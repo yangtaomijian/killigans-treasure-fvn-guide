@@ -11,6 +11,8 @@ This page tracks additions and corrections to the guide. For changes to the game
 
 ## Public 0.58 · Guide update {#public-0-58}
 
+Guide published: <time datetime="2026-12-03">December 3, 2026</time>.
+
 The guide covers Public **0.58c** through the evening of Blueleaf Grove Day 13. The next day’s contest is mentioned in the story but is not yet playable.
 
 - [Blueleaf Grove](guide/blueleaf-grove.md) now covers Day 13’s lakeside activities, afternoon branches and dinner.
@@ -20,5 +22,7 @@ The guide covers Public **0.58c** through the evening of Blueleaf Grove Day 13. 
 For changes to the game itself, see [Eddio’s official release notes](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release).
 
 ## Public 0.57a · First guide edition {#public-0-57a}
+
+First guide edition published: <time datetime="2026-10-01">October 1, 2026</time>.
 
 The Chinese and English guides originally covered the journey through the evening of Blueleaf Grove Day 12, including relationships, Personality, Memories, the Codex and equipment.
