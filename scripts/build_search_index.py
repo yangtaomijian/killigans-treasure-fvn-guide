@@ -175,7 +175,7 @@ def trailmarker_rows(main):
 def content_pages(root, locale):
     for path in sorted(root.rglob("*.html")):
         rel = path.relative_to(root)
-        if rel.as_posix() in {"404.html", "discussions.html"} or "site_libs" in rel.parts or (locale == "zh" and rel.parts[0] == "en"):
+        if rel.as_posix() in {"404.html", "discussions.html", "updates.html"} or "site_libs" in rel.parts or (locale == "zh" and rel.parts[0] == "en"):
             continue
         yield path, rel.as_posix()
 
@@ -293,7 +293,7 @@ def build_locale(locale):
 
     if seen_pages != 14:
         raise ValueError(f"Expected 14 indexed {locale} pages, found {seen_pages}")
-    if Counter(record["type"] for record in records)["memory"] != 87 or Counter(record["type"] for record in records)["codex"] != 56:
+    if Counter(record["type"] for record in records)["memory"] != 93 or Counter(record["type"] for record in records)["codex"] != 56:
         raise ValueError(f"Public collection count changed in {locale}")
     return records, public_names
 

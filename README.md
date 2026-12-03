@@ -2,9 +2,9 @@
 
 [中文站](https://killigans-treasure.carambi.com/) · [English site](https://killigans-treasure.carambi.com/en/)
 
-《Killigan’s Treasure》是 **Eddio** 创作的兽人视觉小说。本项目是面向 **Public v0.57a** 的非官方中英双语玩家攻略，由 [Carambi](https://carambi.com/zh/)（[@yangtaomijian](https://github.com/yangtaomijian)）维护。
+《Killigan’s Treasure》是 **Eddio** 创作的兽人视觉小说。本项目是面向 **Public v0.58c** 的非官方中英双语玩家攻略，由 [Carambi](https://carambi.com/zh/)（[@yangtaomijian](https://github.com/yangtaomijian)）维护。
 
-*Killigan’s Treasure* is a furry visual novel by **Eddio**. This unofficial Chinese and English player guide covers **Public v0.57a** and is maintained by [Carambi](https://carambi.com/) ([@yangtaomijian](https://github.com/yangtaomijian)).
+*Killigan’s Treasure* is a furry visual novel by **Eddio**. This unofficial Chinese and English player guide covers **Public v0.58c** and is maintained by [Carambi](https://carambi.com/) ([@yangtaomijian](https://github.com/yangtaomijian)).
 
 ## 从哪里开始 / Where to start
 
@@ -20,9 +20,9 @@
 
 ## 阅读前 / Before you read
 
-**本攻略包含剧透。** 内容从开场写到蓝叶森林 **Day 12** 晚营后的版本终点，只跟进当前公开版本；后续游戏版本的选择、条件或收集内容可能不同。
+**本攻略包含剧透。** 内容从开场写到蓝叶森林 **Day 13 当晚**的版本终点，次日比赛尚不可玩，只跟进当前公开版本；后续游戏版本的选择、条件或收集内容可能不同。
 
-**The guide contains spoilers.** Coverage runs from the opening through the end of **Blueleaf Grove Day 12**, after the evening camp scene. It follows the public release; later game builds may change choices, conditions or collectibles.
+**The guide contains spoilers.** Coverage runs from the opening through the end of **Blueleaf Grove Day 13 that night**; the following day’s contest is not yet playable. It follows the public release; later game builds may change choices, conditions or collectibles.
 
 ## 官方入口与项目边界 / Official links & project boundaries
 

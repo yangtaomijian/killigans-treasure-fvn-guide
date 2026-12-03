@@ -1,8 +1,8 @@
 # Relationships
 
-For Killigan’s Treasure Public v0.57a. This page follows Macsen's and Zhokhar's confirmed relationships through the journey, alongside Cabotte's and Ray's local intimate events.
+For Killigan’s Treasure Public v0.58c. Find Macsen’s and Zhokhar’s confirmed relationships in story order, along with separate invitations from Cabotte and Ray.
 
-**Jump to:** [Preparation by character](#affection-quick-reference) · [Cabotte](#cabotte-wilds) · [Macsen](#macsen-early) · [Ray](#question-mark-ray) · [Zhokhar](#zhokhar-spiceport). See also the [marks beside Memories titles](#single-status) and the [journey overview](../index.md).
+**Jump to:** [Preparation by character](#affection-quick-reference) · [Cabotte Day 8](#cabotte-wilds) · [Cabotte Day 13](#cabotte-grove-day13) · [Macsen](#macsen-early) · [Ray](#question-mark-ray) · [Zhokhar](#zhokhar-spiceport). See also the [marks beside Memories titles](#single-status) and the [journey overview](../index.md).
 
 ::: {.kt-read-answer}
 **Your current decision, first:**
@@ -78,6 +78,16 @@ Memories relationship icons are fixed entry categories; they do not change with 
 ## Cabotte: Redroot Wilds Day 8
 
 After the Bijouk fight, Cabotte's invitation at the inn requires **a win and the Belt still equipped at the post-fight check**. If you lose or the Belt is damaged or removed, the story continues without this invitation. Drinking or eating at the inn changes the presentation that night, but does not replace the fight condition. Choose `Sure` when Cabotte invites you to enter the optional scene. The [Redroot Wilds Day 8 guide](../guide/redroot.md#redroot-wilds-day8) covers preparation and both images.
+
+<a id="cabotte-grove-day13"></a>
+
+## Cabotte: Blueleaf Grove Day 13
+
+If you’re single, choose `Cabottically` from the Day 13 afternoon menu to help Cabotte. You normally won’t see it if you’ve confirmed a relationship with Macsen or Zhokhar.
+
+The Day 8 fight and Belt requirements don’t apply here. At the wagon, choose `Sure, I'm down` to accept or `Nah, rather not` to decline. If you decline, you’ll finish sorting goods and head back to dinner. Earlier intimacy with Cabotte changes some dialogue, but you don’t need to collect the Day 8 Memories first.
+
+This invitation doesn’t start a confirmed relationship. See [Memory 10](../collectibles/memories.md#blueleaf-memories) for the scene or [Day 13 activities](../guide/blueleaf-grove.md#blueleaf-day13-afternoon) for the other afternoon choices.
 
 ## Macsen
 
@@ -175,3 +185,11 @@ Keep separate saves before the Aris balcony to compare formal relationships with
 ### Blueleaf Grove: one later Zhokhar image
 
 After the Day 11 spar with Zhokhar, choose `Undress the dragon`. If you formally confirmed the relationship with `Yes` on Spiceport Day 7, a Blueleaf Grove Memory with his relationship icon appears. Having sex with him in Spiceport changes the presentation here, **not whether you get the entry**; the spar result does not gate it either. If you never confirmed Zhokhar, reload before the [Spiceport Day 7 decision](#zhokhar-spiceport). If you confirmed Macsen even earlier, branch from before the [Aris balcony](#macsen-balcony). If Zhokhar is already confirmed and you only chose `Find the round boys` in Grove, a save before the two choices after the Day 11 spar is enough. The [Blueleaf Grove journey](../guide/blueleaf-grove.md#blueleaf-day11) and [Memories lookup](../collectibles/memories.md#blueleaf-memories) cover the local save point and entry. The three evening-camp gifts depend on consecutive talks, not on dating their giver.
+
+<a id="blueleaf-zhokhar-day13"></a>
+
+### Day 13: the contest decision after dinner
+
+`I'm still in` keeps your intention to compete. Before bed, Zhokhar asks you to consider withdrawing or letting him win; this release does not yet offer a choice to agree or refuse to throw the contest. `Actually, nah` means watching instead. If Zhokhar is a formally confirmed partner, the night includes thanks and an embrace; otherwise, the ordinary bedtime ending follows.
+
+The contest isn’t playable yet; this choice only affects that evening’s dialogue for now. Save before the question if you want to see the other bedtime conversations. See [dinner and the end of the current release](../guide/blueleaf-grove.md#blueleaf-day13-dinner).

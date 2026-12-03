@@ -13,6 +13,7 @@ from verify_render import OUTPUT, PAGES
 PAGE_LABELS = {
     "discussions": ("全站讨论", "All guide discussions"),
     "help": ("帮助", "Help"),
+    "updates": ("更新记录", "Updates"),
     "guide/redroot": ("红根镇 / 红根镇荒野", "Redroot / Redroot Wilds"),
     "guide/aris": ("阿瑞斯", "Aris"),
     "guide/crystal-plains-shieldfall": ("水晶平原 / ??? / 盾落谷", "Crystal Plains / ??? / Shieldfall Vale"),
@@ -32,8 +33,8 @@ CATEGORY_LABELS = {
     "collectibles": ("收集", "Collectibles"),
 }
 HOME_EYEBROW = {
-    "zh": "非官方玩家攻略 · PUBLIC v0.57a",
-    "en": "UNOFFICIAL PLAYER GUIDE · PUBLIC v0.57a",
+    "zh": "非官方玩家攻略 · PUBLIC v0.58c",
+    "en": "UNOFFICIAL PLAYER GUIDE · PUBLIC v0.58c",
 }
 MAIN_SECTION_RE = re.compile(
     r'(<main class="content" id="quarto-document-content">\s*'

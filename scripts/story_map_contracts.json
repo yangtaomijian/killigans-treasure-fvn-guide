@@ -895,8 +895,8 @@
         {
           "id": "cutoff",
           "label": {
-            "zh": "Public v0.57a<br/>版本终点",
-            "en": "Public v0.57a cutoff"
+            "zh": "Day 13 当晚截止",
+            "en": "Ends on Day 13 at night"
           },
           "href": {
             "zh": "guide/blueleaf-grove.html#public-v0.57a-当前截止位置",

@@ -14,7 +14,7 @@ from urllib.parse import unquote, urlsplit
 SITE = Path(__file__).resolve().parents[1]
 OUTPUT = SITE / "_site"
 PAGES = (
-    "index", "discussions", "help",
+    "index", "discussions", "help", "updates",
     "guide/redroot", "guide/aris", "guide/crystal-plains-shieldfall",
     "guide/spiceport", "guide/blueleaf-grove",
     "reference/relationships", "reference/personality", "reference/combat",
@@ -176,7 +176,7 @@ def main():
     for locale, ids in (("ZH", zh_ids), ("EN", en_ids)):
         count = sum(len(contract[0]) for rel, contract in contracts.items() if ("en" in rel.parts) == (locale == "EN"))
         # Frozen baseline plus eight approved bilingual Personality sections.
-        if count != 133:
+        if count != 150:
             errors.append(f"{locale} source explicit anchor contract changed: occurrences={count}, unique={len(ids)}")
     if zh_ids != en_ids:
         errors.append(f"locale anchor sets differ: ZH-only={sorted(zh_ids - en_ids)}, EN-only={sorted(en_ids - zh_ids)}")

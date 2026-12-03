@@ -52,8 +52,8 @@ def enhance_html(html, locale):
     if main is None:
         raise ValueError("Rendered Memory article is missing")
     rows = list(memory_rows(main, semantic_headings(main)))
-    if len(rows) != 87:
-        raise ValueError(f"Expected 87 public Memory rows, found {len(rows)}")
+    if len(rows) != 93:
+        raise ValueError(f"Expected 93 public Memory rows, found {len(rows)}")
     existing_ids = Counter(node.attrs["id"] for node in document.root.walk() if "id" in node.attrs)
     line_offsets = [0]
     for line in html.splitlines(keepends=True):

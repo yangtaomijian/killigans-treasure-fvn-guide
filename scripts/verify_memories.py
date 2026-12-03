@@ -32,8 +32,8 @@ def check_locale(locale):
     document.feed(html)
     main = next(node for node in document.root.walk() if node.tag == "main" and node.attrs.get("id") == "quarto-document-content")
     rows = list(memory_rows(main, semantic_headings(main)))
-    if len(rows) != 87:
-        raise ValueError(f"{locale or 'ZH'}: expected 87 Memory rows, got {len(rows)}")
+    if len(rows) != 93:
+        raise ValueError(f"{locale or 'ZH'}: expected 93 Memory rows, got {len(rows)}")
     categories = list(dict.fromkeys(anchor for _row, anchor, *_rest in rows))
     navigations = [node for node in main.walk() if node.tag == "nav" and node.attrs.get("id") == LOCATOR_ID]
     if len(navigations) != 1 or navigations[0].attrs.get("aria-label") != ("Memory categories" if locale else "Memories 分类导航"):
@@ -53,7 +53,7 @@ def check_locale(locale):
         raise ValueError(f"{locale or 'ZH'}: locator destinations missing, duplicated, reordered, or generated")
     all_data_rows = [node for node in main.walk() if node.tag == "tr" and node.children("td")]
     all_header_rows = [node for node in main.walk() if node.tag == "tr" and node.children("th")]
-    if len(all_data_rows) != 91 or len(all_header_rows) != 12:
+    if len(all_data_rows) != 97 or len(all_header_rows) != 12:
         raise ValueError(f"{locale or 'ZH'}: public table row count changed")
     tables = [node for node in main.walk() if node.tag == "table" and table_header(node)[:1] and table_header(node)[0] in {"顺序", "No."}]
     if len(tables) != 11:
@@ -78,7 +78,7 @@ def check_locale(locale):
             raise ValueError(f"{locale or 'ZH'}: unexpected Memory row attributes: {fragment}")
         fragments.append(fragment)
         titles[(anchor, native_title)].append((object_id, fragment))
-    if len(set(fragments)) != 87:
+    if len(set(fragments)) != 93:
         raise ValueError(f"{locale or 'ZH'}: Memory row IDs are not unique")
     generated_rows = [node.attrs["id"] for node in all_data_rows if node.attrs.get("id", "").startswith("memory-")]
     if generated_rows != fragments:
@@ -90,8 +90,8 @@ def check_locale(locale):
 
     records = json.loads((root / "kt-search.json").read_text(encoding="utf-8"))
     memories = [record for record in records if record["type"] == "memory"]
-    if len(memories) != 87 or len({record["objectID"] for record in memories}) != 87 or len({record["href"] for record in memories}) != 87:
-        raise ValueError(f"{locale or 'ZH'}: Memory records or hrefs are not 87 unique items")
+    if len(memories) != 93 or len({record["objectID"] for record in memories}) != 93 or len({record["href"] for record in memories}) != 93:
+        raise ValueError(f"{locale or 'ZH'}: Memory records or hrefs are not 93 unique items")
     expected = {memory_identity(anchor, ordinal)[0]: memory_identity(anchor, ordinal)[1] for _, anchor, _, ordinal, _, _ in rows}
     for record in memories:
         fragment = expected.get(record["objectID"])
@@ -116,9 +116,9 @@ def main():
     example = zh_repeated.get(("redroot-memories", "Redroot"))
     if not example or len(example) < 2:
         raise ValueError("Redroot repeated-title example changed")
-    print("Memory rows: ZH=87/87 EN=87/87 unique=87 paired=87 exact hrefs=87/87 per locale unresolved=0")
-    print("Memory tables: 11 per locale, 87 three-column rows; page table rows=91 data/12 headers; enhancer byte-idempotent")
-    print("Memory locator: 11/11 source labels and semantic anchors per locale; three original groups; 87/87 row categories; generated slugs=0")
+    print("Memory rows: ZH=93/93 EN=93/93 unique=93 paired=93 exact hrefs=93/93 per locale unresolved=0")
+    print("Memory tables: 11 per locale, 93 three-column rows; page table rows=97 data/12 headers; enhancer byte-idempotent")
+    print("Memory locator: 11/11 source labels and semantic anchors per locale; three original groups; 93/93 row categories; generated slugs=0")
     print("Memory responsive scope: 11/11 Memory tables per locale; other tables=0; dedicated stylesheet linked once per locale")
     print(f"Repeated Redroot title: {example[0][0]} -> {example[0][1]}; {example[1][0]} -> {example[1][1]}")
     print(f"Repeated-title groups: ZH={len(zh_repeated)} EN={len(en_repeated)}")

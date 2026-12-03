@@ -10,7 +10,7 @@ assert(base && ['localhost', '127.0.0.1', '[::1]'].includes(new URL(base).hostna
 const { route, current, historical } = {
   pw: { route: 'guide/route-overview.html', current: 'b0.85', historical: 'b0.7' },
   dw: { route: 'guide/choices.html', current: 'Public 14.6', historical: 'Public 14.5' },
-  kt: { route: 'guide/redroot.html', current: 'Public v0.57a', historical: 'Public v0.56' },
+  kt: { route: 'guide/redroot.html', current: 'Public v0.58c', historical: 'Public v0.57a' },
 }[prefix];
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const selectors = { root: `.${prefix}-discussion-comment`, reply: `.${prefix}-discussion-reply`,
@@ -19,6 +19,7 @@ const selectors = { root: `.${prefix}-discussion-comment`, reply: `.${prefix}-di
 
 async function open(browser, locale, width, scenario) {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
+  await page.route('**/*', route => new URL(route.request().url()).origin === new URL(base).origin ? route.continue() : route.abort());
   if (scenario) await page.addInitScript(({ prefix, scenario, current, historical }) => {
     const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
     const comment = (n, status = 'published', parent = null, version = current, maintainer = false) => ({

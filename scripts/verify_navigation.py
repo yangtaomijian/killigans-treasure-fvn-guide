@@ -32,6 +32,7 @@ EXPECTED = {
             ("图鉴", "collectibles/codex.html"),
         )),
         ("帮助", "help.html"),
+        ("更新记录", "updates.html"),
     ),
     "en": (
         ("Home", "index.html"),
@@ -54,6 +55,7 @@ EXPECTED = {
             ("Codex", "collectibles/codex.html"),
         )),
         ("Help", "help.html"),
+        ("Updates", "updates.html"),
     ),
 }
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "param", "source", "track", "wbr"}
@@ -180,7 +182,7 @@ def main():
             continue
         global_sidebars += sum(node.attrs.get("id") == "quarto-sidebar" or "sidebar-navigation" in classes(node) for node in nodes)
         toc = [node for node in nodes if node.tag == "nav" and node.attrs.get("id") == "TOC"]
-        expected_toc = 0 if current.stem in {"index", "discussions"} else 1
+        expected_toc = 0 if current.stem in {"index", "discussions", "updates"} else 1
         if len(toc) != expected_toc:
             errors.append(f"expected page TOC on {current}, found {len(toc)}")
         elif toc:

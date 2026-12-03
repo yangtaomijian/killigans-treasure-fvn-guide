@@ -1,10 +1,10 @@
 # Codex 条目、更新与附页查漏
 
-适用版本：**Killigan’s Treasure Public v0.57a**。按 Codex 的五个标签和英文条目名查找；下文有剧情剧透。这里列出**56 个条目**，新增笔记和附页归在原条目下。Codex 随普通存档保存，不同分支的笔记不会合并。[旅程总览](../index.md) · [Codex 与普通存档帮助](../help.md#help-codex)。
+适用版本：**Killigan’s Treasure Public v0.58c**。按 Codex 的五个标签和英文条目名查找；下文有剧情剧透。这里仍列出 **56 个条目**，新增笔记和附页归在原条目下；Day 13 的研究附页补领不会增加条目数。Codex 随普通存档保存，不同分支的笔记不会合并。[旅程总览](../index.md) · [Codex 与普通存档帮助](../help.md#help-codex)。
 
 **跳转：**[People（人物，16）](#codex-people) · [Species（种族，11）](#codex-species) · [Magic（魔法，13）](#codex-magic) · [History（历史，8）](#codex-history) · [World（地区，8）](#codex-world) · [可选页面与补看](#codex-special) · [当前版本边界](#codex-cutoff)。
 
-**怎么读表：**「首次出现」是基本条目进入 Codex 的时间；「后续更新」写之后增加笔记、人物资料或页面的时间。写「本版无后续更新」的条目，在 Public v0.57a 中无需另找更新点。「补充说明」列放个别条件、界面别名和查漏提醒；条件针对哪项内容，以该格写明的条目或页面为准。「—」表示没有补充说明。「起始」指新普通流程已有的资料，游戏到**红根镇荒野（Redroot Wilds）Day 9** 才提示随身查看。
+**怎么读表：**「首次出现」是基本条目进入 Codex 的时间；「后续更新」写之后增加笔记、人物资料或页面的时间。「本版无后续更新」指本页没有另外列出更新点。「补充说明」列放个别条件、界面别名和查漏提醒；条件针对哪项内容，以该格写明的条目或页面为准。「—」表示没有补充说明。「起始」指新普通流程已有的资料，游戏到**红根镇荒野（Redroot Wilds）Day 9** 才提示随身查看。
 
 **附页是什么：**它是已有 Codex 条目里的额外页面，例如 **People → Macsen** 下的 **Cute Things He Does**，不会新增一条人物书签。Macsen 的基本条目按表中「首次出现」的时间进入；阳台选 `Yes` 只决定这张附页。普通笔记显示为 **Notes**；附页有自己的英文标题，部分需要特定选择才能出现。页码可能随存档进度变化，查找时依次看「标签 → 条目 → 附页标题」。
 
@@ -14,19 +14,19 @@
 
 | 游戏内条目 | 首次出现 | 后续更新 | 补充说明 |
 |---|---|---|---|
-| Killigan | 起始 | 阿瑞斯（Aris）Day 10／12、蓝叶森林（Blueleaf Grove）Day 10 | Grove 的 **Enraged** 自动附页；`Join in` 后另有 [**Balls Research (by Mac)**](#codex-balls-research)。 |
+| Killigan | 起始 | 阿瑞斯（Aris）Day 10／12、蓝叶森林（Blueleaf Grove）Day 10；Day 13 有研究附页补领机会 | Grove 的 **Enraged** 自动附页；研究附页可在 Day 10 选 `Join in` 取得，或核对 [Day 13 补领](#codex-balls-research)。 |
 | Riff；Sierra | 起始 | 本版无后续更新 | 书签另显示 `Papa`、`Mama`。 |
-| Cabotte | 起始 | 红根镇荒野 Day 8 可选亲密后加笔记；Grove Day 10 再更新 | `Join in` 后有 [**Balls Research (by Mac)**](#codex-balls-research)。 |
+| Cabotte | 起始 | 红根镇荒野 Day 8 可选亲密后加笔记；Grove Day 10 再更新；Day 13 有研究附页补领机会 | 研究附页可在 Day 10 选 `Join in` 取得，或核对 [Day 13 补领](#codex-balls-research)。 |
 | Macsen | 阿瑞斯 Day 1 晚；若条目尚缺，Day 2 开场可补入 | 阿瑞斯 Day 2–3、平原 Day 10；斯派斯港 Day 4 可再补关系笔记 | 正式伴侣存档在平原更新时有 [**Cute Things He Does**](#codex-macsen-cute-things)。 |
 | Taavi | 阿瑞斯 Day 2 晚完成 Macsen 的提问；未完成则后续剧情可补入 | 阿瑞斯 Day 4、7–12，斯派斯港 Day 8 改资料 | — |
-| Zhokhar | 与 Taavi 同批 | 阿瑞斯 Day 4／12、平原 Day 10、斯派斯港 Day 8 | Day 3 选择试探后，斯派斯港 Day 4 有 [**Things to Tease About**](#codex-zhokhar-tease)；`Join in` 后另有 [Balls Research](#codex-balls-research)。 |
+| Zhokhar | 与 Taavi 同批 | 阿瑞斯 Day 4／12、平原 Day 10、斯派斯港 Day 8；Grove Day 10／Day 13 的研究附页另查 | Day 3 选择试探后，斯派斯港 Day 4 有 [**Things to Tease About**](#codex-zhokhar-tease)；错过研究附页可见 [Day 13 补领](#codex-balls-research)。 |
 | Elise | 阿瑞斯 Day 3 晚／Day 4 开场 | 本版无后续更新 | — |
 | The Clutchmates | 阿瑞斯 Day 5–8 自由行动中去 Coliseum 见到他们；帮助护甲时也可建 | Day 6／7 帮助护甲后可更新职业资料 | 基本书签也是可选行动所得；Day 5 训练后的写入稍晚，见[下文](#codex-clutchmates)。 |
 | Komoli | 阿瑞斯 Day 6 后段／Day 7 开场 | 阿瑞斯 Day 10 | — |
 | Binini | 阿瑞斯 Day 10 战后；若条目尚缺，Day 11 可补入 | 本版无后续更新 | — |
 | Archcenaire | 阿瑞斯 Day 12 离城 | 本版无后续更新 | — |
 | Sir Dion | 水晶平原 Day 10 | 蓝叶森林 Day 10 增补 | — |
-| Cookie | 斯派斯港 Day 4 晚 | 蓝叶森林 Day 10 | `Join in` 后有 [**Balls Research (by Mac)**](#codex-balls-research)。 |
+| Cookie | 斯派斯港 Day 4 晚 | 蓝叶森林 Day 10；Day 13 有研究附页补领机会 | Day 10 可选 `Join in`，错过则看 [Day 13 补领](#codex-balls-research)。 |
 | Banni；Izashi | 斯派斯港 Day 8；若条目尚缺，蓝叶森林 Day 10 可补入 | 蓝叶森林 Day 10 更新 | Banni 的 **Devotion to Va`Taur** 随 Grove 更新；见下文。 |
 
 <a id="codex-species"></a>
@@ -102,7 +102,17 @@
 
 ### 四个人物 · Balls Research (by Mac)
 
-蓝叶森林 Day 10 的车上互动选择 `Join in`，当天夜幕前更新会给 **People → Killigan、Zhokhar、Cookie、Cabotte** 各加入同标题的一页；四个位置仍是四个原有人物条目，不是四个新条目。选 `Cool things down` 则没有这组附页。最晚回到**Day 10 车上该选择前**的普通存档；当晚与 Macsen 交谈和稍后补入尚缺的基本条目都不会替你补这四页。[Day 10 行程](../guide/blueleaf-grove.md#blueleaf-day10)。
+**Day 10 取得：**蓝叶森林 Day 10 的车上互动选择 `Join in`，当天夜幕前更新会给 **People → Killigan、Zhokhar、Cookie、Cabotte** 各加入同标题的一页。选 `Cool things down` 则当天不领这组附页；当晚与 Macsen 交谈或稍后补入基本人物条目，都不能代替研究附页。[Day 10 行程](../guide/blueleaf-grove.md#blueleaf-day10)。
+
+**Day 13 补领机会：**若 Day 10 漏领，实际走到 Day 13 共同泳湖前的谈话时，Macsen 有机会交出这组笔记。补领后到上述四个人物条目翻页查找；四页仍附在既有角色下，Codex 总数是 **56**。[Day 13 共同泳湖](../guide/blueleaf-grove.md#blueleaf-day13-swim)。
+
+想按原来的方式取得附页，就读回 Day 10 车上选择前；已经走到 Day 13 的话，可以先看看泳湖前的谈话。
+
+#### 打水漂后去哪里找附页 {#打水漂的版本限制}
+
+打水漂失手也可以继续到共同泳湖。漏领附页时，先看下水前 Macsen 有没有交出笔记。
+
+见 [Day 13 的泳湖前谈话](../guide/blueleaf-grove.md#blueleaf-day13-swim)。
 
 ### 其他值得核对的变化
 
@@ -116,5 +126,7 @@
 ## 当前版本边界
 
 斯派斯港在 **Day 4 晚**和 **Day 8** 各有一次 Codex 更新。Day 8 会加入或核对 Banni、Izashi、Seascale 和 Banni's "Pirates"，并更新若干人物资料；若这些基本条目尚缺，Grove Day 10 也有补入机会。
+
+Day 13 的补领机会在共同泳湖前。游戏进行到当晚睡前为止，次日比赛还不能玩。
 
 查找时按游戏内标签、条目名和附页标题核对；存档与章节起点问题见[回归与解锁帮助](../help.md#help-trailmarkers)。

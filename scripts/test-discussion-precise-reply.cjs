@@ -8,7 +8,7 @@ const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 const article = n => `#kt-comment-${id(n)}`;
 const reply = n => `${article(n)} > .kt-discussion-actions > .kt-discussion-reply-action`;
 const body = '#kt-discussion-new-body';
-const current = 'Public v0.57a', historical = 'Public v0.56';
+const current = 'Public v0.58c', historical = 'Public v0.56';
 async function settled(page) { await page.waitForFunction(() => document.querySelector('.kt-discussion-comments')?.getAttribute('aria-busy') === 'false'); }
 async function ready(page) { await page.waitForFunction(() => !document.querySelector('.kt-discussion-submit').disabled); }
 async function open(browser, locale, width, suffix = '') {

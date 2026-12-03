@@ -14,7 +14,7 @@ const add = n => panel(n) + ' .kt-discussion-reaction-add';
 const chip = (n, type) => `${panel(n)} .kt-discussion-reaction-chip[data-reaction-type="${type}"]`;
 const option = (n, type) => `${panel(n)} [role="menuitemcheckbox"][data-reaction-type="${type}"]`;
 const key = 'carambi:kt:emoji-visitor:v1';
-const current = 'Public v0.57a', historical = 'Public v0.56';
+const current = 'Public v0.58c', historical = 'Public v0.56';
 async function transportChecks() {
   const source = fs.readFileSync(path.join(__dirname, '../assets/kt-discussion-remote.html'), 'utf8').match(/<script>([\s\S]*?)<\/script>/)[1];
   const context = { window: {}, location: { hostname: 'killigans-treasure.carambi.com' }, document: { querySelector: q => ({ content: q.includes('environment') ? 'production' : q.includes('sitekey') ? '0xFixture' : 'https://discussion.carambi.com' }) }, URL, AbortController, setTimeout, clearTimeout, fetch: null };

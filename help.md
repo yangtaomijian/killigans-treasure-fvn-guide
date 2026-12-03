@@ -1,6 +1,6 @@
 # 回归、存档与解锁帮助
 
-适用版本：Killigan’s Treasure Public v0.57a。按眼前的问题查短答；具体画面、物品和关系的取得条件仍在[旅程总览](index.md)及目标页。
+适用版本：Killigan’s Treasure Public v0.58c，下方旧起点表另行标注 v0.57a 的既有记录。按眼前的问题查短答；具体画面、物品和关系的取得条件仍在[旅程总览](index.md)及目标页。
 
 **先找症状：**[没有 Gallery／Memories 入口](#help-menu) · [某条 Memories 锁着](#help-memories-lock) · [取得提示后找不到物品](#help-item-status) · [选择旁的属性图标](#help-choice-icons) · [没有旧存档](#help-trailmarkers) · [Codex 少附页](#help-codex) · [QTE 操作困难](#help-qte)。各类状态的区别见[下方速查表](#help-state-table)。
 
@@ -53,7 +53,7 @@
 
 设置不会替你满足事件的关系、装备或日期前置。**钓鱼是例外**：`None` 下仍可能失败，`Random` 下仍进入手动钓鱼；基础设置见[官方 FAQ](https://itch.io/t/1320696/faq-updated-11302025)。要查某次互动的成败差别，请看当地行程，例如[斯派斯港 Day 7 海滩与赛跑](guide/spiceport.md#spiceport-day7)、[蓝叶森林 Day 11 切磋](guide/blueleaf-grove.md#blueleaf-day11)；不同事件的结果不能互相套用。
 
-操作成功却打不中，或不知道是否需要重打，见[战斗与 QTE](reference/combat.md#combat-result)。
+操作成功却打不中，或不知道是否需要重打，见[战斗与 QTE](reference/combat.md#combat-result)。Day 13 打水漂失手也可以继续去游泳，见[湖边活动](guide/blueleaf-grove.md#blueleaf-day13-charge-issue)。
 
 <a id="help-trailmarkers"></a>
 
@@ -61,7 +61,25 @@
 
 先看 Eddio 的[官方回归／换设备指南](https://itch.io/t/2741741/returning-player-new-device-click-here)，再查看游戏提供的 **Trailmarkers** 章节起点。它们带有预设状态，可从相应章节继续，但**不会重建你原来的物品、关系和探索选择**。Memories 观看历史与 Dressing Room 外观解锁另行保存，不能从章节起点判断这些记录。比较旧分支时，优先用自己留在选择前的普通存档；若没有旧档，按目标页核对起点预设能否满足前置。
 
-下面列的是 **使用 Trailmarker 时游戏提供的预设状态**，不表示正常游玩到这里应该拥有的状态。已有游戏记录中的 Memories 观看历史与 Dressing Room 解锁可能不同；章节起点也不一定补齐此前的 Codex 历史。
+<a id="help-wagon"></a>
+
+### 0.58 新起点：THE WAGON
+
+`THE WAGON` 从**离开 Spiceport 后**开始，先经过离港转场和蓝叶森林前几天的行程，**不直达 Day 13 湖边**。入口可选性格，以及 Macsen、Zhokhar 或单身状态；这些是新进度的预设，不会还原自己旧档中的全部物品、关系、探索选择或 Codex 附页。
+
+想在 Day 13 下午帮 Cabotte，可以用单身预设。见[邀约选项](reference/relationships.md#cabotte-grove-day13)。
+
+想查 Day 13 钓鱼的次数和报酬，见[钓鱼结算](guide/blueleaf-grove.md#blueleaf-day13-fishing-issue)。
+
+
+
+Day 13 是**周五**。如果旧存档或其他章节起点显示了不同星期，按画面上的 Day 数和所在场景查路线。[作者的说明](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release)。
+
+### Public v0.57a 的既有起点记录
+
+下表为 **0.57a 的九个章节起点**。0.58 新增的 `THE WAGON` 见上节。
+
+表格列的是 **使用 Trailmarker 时游戏提供的预设状态**，不表示正常游玩到这里应该拥有的状态。已有游戏记录中的 Memories 观看历史与 Dressing Room 解锁可能不同；章节起点也不一定补齐此前的 Codex 历史。
 
 表中的 Adventurer’s 三件指 **Adventurer's Armor、Adventurer's Belt、Adventurer's Boots**。能打开 Stats／Personality 面板的起点，性格指示位于中央，对应 **Neutral 倾向**。PROLOGUE 与 `???` 开场无法打开这些面板，表中不列性格，以 `—` 标示未显示的数值。
 
@@ -85,7 +103,9 @@
 
 ## Codex 有人物条目，为什么缺一页？
 
-基本人物／地区条目与**条件性附页**不同。Macsen 的 **Cute Things He Does** 取决于阿瑞斯阳台的正式关系；Zhokhar 的 **Things to Tease About** 与斯派斯港的试探有关；蓝叶森林的 **Balls Research (by Mac)** 来自当地白天的选择。按游戏内标签、条目和附页标题查[Codex 反查页](collectibles/codex.md#codex-special)，可找到前置与最晚回补点。
+基本人物／地区条目与**条件性附页**不同。Macsen 的 **Cute Things He Does** 取决于阿瑞斯阳台的正式关系；Zhokhar 的 **Things to Tease About** 与斯派斯港的试探有关。
+
+蓝叶森林的 **Balls Research (by Mac)** 可在 Day 10 选 `Join in` 取得。漏领的话，到 Day 13 泳湖前留意 Macsen 的谈话。若收到笔记，到 Killigan、Cabotte、Cookie、Zhokhar 的条目翻页；关掉成人图片仍可阅读文字。见 [Day 10／Day 13 取得方式](collectibles/codex.md#codex-balls-research)。
 
 <a id="help-state-table"></a>
 
@@ -104,7 +124,7 @@
 
 ## 更新游戏后怎么办？
 
-本站当前覆盖 **Public v0.57a**。更新或换设备后，先确认游戏版本，再按[官方回归／换设备指南](https://itch.io/t/2741741/returning-player-new-device-click-here)查看存档与章节起点；本站版本范围见[首页说明](index.md#site-info)。
+更新或换设备后，先确认游戏版本，再看[官方回归／换设备指南](https://itch.io/t/2741741/returning-player-new-device-click-here)。**0.58c 到 Day 13 当晚结束，次日比赛尚不可玩。**
 
 <a id="ui-details"></a>
 

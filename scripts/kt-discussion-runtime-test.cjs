@@ -11,7 +11,7 @@ const files = ['kt-discussion-remote.html', 'kt-discussion-runtime.html', 'kt-di
 const pages = ['help', 'guide/redroot', 'guide/aris', 'guide/crystal-plains-shieldfall', 'guide/spiceport',
   'guide/blueleaf-grove', 'reference/relationships', 'reference/personality', 'reference/combat',
   'collectibles/memories', 'collectibles/equipment', 'collectibles/dressing-room', 'collectibles/codex'];
-const version = 'Public v0.57a';
+const version = 'Public v0.58c';
 const uuid = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 function html(url, dark) {
   const en = url.pathname.startsWith('/en/');

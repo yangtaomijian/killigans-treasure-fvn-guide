@@ -277,8 +277,8 @@ async function checkResponsive(page) {
 }
 
 async function main() {
-  assert.equal(memories.zh.length, 87);
-  assert.equal(memories.en.length, 87);
+  assert.equal(memories.zh.length, 93);
+  assert.equal(memories.en.length, 93);
   assert.deepEqual(memories.zh.map(item => item.objectID), memories.en.map(item => item.objectID));
   const browser = await webkit.launch({ headless: true });
   const page = await browser.newPage({ viewport: { width: 1280, height: 800 } });

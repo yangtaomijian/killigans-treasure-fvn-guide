@@ -1,6 +1,6 @@
 # Help with saves, unlocks, and returning to the game
 
-For Killigan’s Treasure Public v0.57a. Start with the problem you can see; the [journey overview](index.md) and target pages give the steps for individual scenes, items, and relationships.
+For Killigan’s Treasure Public v0.58c; the older-start table below is separately labeled as a v0.57a record. Start with the problem you can see; the [journey overview](index.md) and target pages give the steps for individual scenes, items, and relationships.
 
 **Find your symptom:** [No Gallery or Memories menu](#help-menu) · [A Memory is locked](#help-memories-lock) · [An obtained item is missing](#help-item-status) · [Stat icons beside a choice](#help-choice-icons) · [No old save](#help-trailmarkers) · [A Codex page is missing](#help-codex) · [QTE trouble](#help-qte). The [state table](#help-state-table) separates the different kinds of progress.
 
@@ -53,13 +53,31 @@ For gear that raises Charm or another stat, go straight to the [Equipment Stats 
 
 These settings do not meet an event's relationship, equipment, or date requirements for you. **Fishing is an exception:** it may still fail on `None`, and `Random` still enters manual fishing. See the [official FAQ](https://itch.io/t/1320696/faq-updated-11302025) for the basic settings. For the consequences of a particular interaction, use its journey section, such as [Spiceport's Day 7 beach and race](guide/spiceport.md#spiceport-day7) or the [Blueleaf Grove Day 11 spar](guide/blueleaf-grove.md#blueleaf-day11). Results vary by event.
 
-If an input succeeds but the action fails, or you are deciding whether to retry, see [Combat & QTEs](reference/combat.md#combat-result).
+If an input succeeds but the action fails, see [Combat & QTEs](reference/combat.md#combat-result). Missing a throw on Day 13 still leads to the [shared swim](guide/blueleaf-grove.md#blueleaf-day13-charge-issue).
 
 <a id="help-trailmarkers"></a>
 
 ## No old save? Where can I continue?
 
 Start with Eddio's [official guide for returning players and new devices](https://itch.io/t/2741741/returning-player-new-device-click-here), then look at the game's **Trailmarkers** chapter starts. Their preset state lets you continue from a chapter, but **does not rebuild your original items, relationships, or exploration choices**. Memories viewing history and Dressing Room appearances are stored separately, so a Trailmarker does not tell you what those records contain. To compare old branches, use a regular save you made before the choice. Without one, check whether the preset for your chosen start can meet the target page's prerequisites.
+
+<a id="help-wagon"></a>
+
+### New in 0.58: THE WAGON
+
+`THE WAGON` starts **after leaving Spiceport**, with the departure transition and earlier Grove days still ahead. **It does not jump straight to the Day 13 lake.** You can choose Personality and Macsen, Zhokhar, or single status. These are presets for a new playthrough, not a restoration of all your old items, relationships, exploration choices, or Codex pages.
+
+Use the single preset if you want to help Cabotte on Day 13. See [his invitation choices](reference/relationships.md#cabotte-grove-day13).
+
+For the Day 13 fishing attempts and payout, see [fishing payouts](guide/blueleaf-grove.md#blueleaf-day13-fishing-issue).
+
+
+
+Day 13 is **Friday**. If an older save or a different Trailmarker shows another weekday, use the Day number and current scene to find your place in the guide. [Author’s notice](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release).
+
+### Existing Public v0.57a start records
+
+The table below covers the **nine chapter starts in 0.57a**. For `THE WAGON`, added in 0.58, see above.
 
 These are **the preset states the game provides when you use a Trailmarker**, rather than a target state for a normal playthrough. Memories viewing history and Dressing Room unlocks can differ on an existing profile, and chapter starts may leave gaps in earlier Codex history.
 
@@ -85,7 +103,9 @@ These are **the preset states the game provides when you use a Trailmarker**, ra
 
 ## I have a Codex character entry. Why is a page missing?
 
-The base character or region entry and its **conditional extra pages** are different things. Macsen's **Cute Things He Does** depends on the formal Aris balcony decision; Zhokhar's **Things to Tease About** depends on the Spiceport trial; Blueleaf Grove's **Balls Research (by Mac)** comes from a daytime choice there. The [Codex lookup](collectibles/codex.md#codex-special) lists each page under its in-game tab and entry, with the prerequisite and latest useful save point.
+A base character or region entry and its **conditional extra pages** are different things. Macsen's **Cute Things He Does** depends on the formal Aris balcony choice; Zhokhar's **Things to Tease About** depends on the Spiceport trial.
+
+Choose `Join in` on Day 10 to get **Balls Research (by Mac)**. If you missed it, look for Macsen’s conversation before the swim on Day 13. Once he gives you the notes, find them under Killigan, Cabotte, Cookie, and Zhokhar. The text is readable with adult images off. See the [Day 10 / Day 13 page guide](collectibles/codex.md#codex-balls-research).
 
 <a id="help-state-table"></a>
 
@@ -104,7 +124,7 @@ The base character or region entry and its **conditional extra pages** are diffe
 
 ## What about a game update?
 
-This guide covers **Public v0.57a**. After an update or device change, check the game version and use the [official returning-player / new-device guide](https://itch.io/t/2741741/returning-player-new-device-click-here) for saves and chapter starts. See the [home-page version information](index.md#site-info).
+After an update or device change, check your game version and use the [official returning-player / new-device guide](https://itch.io/t/2741741/returning-player-new-device-click-here). **0.58c ends on Day 13 that night; the next day’s contest is not playable.**
 
 <a id="ui-details"></a>
 

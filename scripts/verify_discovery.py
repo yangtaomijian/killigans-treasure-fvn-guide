@@ -42,7 +42,7 @@ def main():
                 else:
                     assert 'kt-names' not in nodes
                     assert all(name not in label(article) for name in ['Heyeah', '顺水行洲zhou', 'Chinese patch'])
-                assert 'v0.57a' in label(article) and 'Day 12' in label(article)
+                assert 'v0.58c' in label(article) and 'Day 13' in label(article)
                 official = ['https://eddio.itch.io/killigans-treasure', 'https://itch.io/t/1320696/faq-updated-11302025', 'https://itch.io/t/2741741/returning-player-new-device-click-here', 'https://itch.io/post/4549066']
                 actual = [n.attrs['href'] for n in article.walk() if n.tag == 'a' and 'href' in n.attrs]
                 assert all(href in actual for href in official), f'{locale}: official/community link lost'

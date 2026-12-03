@@ -207,7 +207,7 @@ def main():
                 hrefs[(record["type"], record["href"])] += 1
         if counts["outfit"] != 124:
             fail(f"{locale}: Outfit target count changed")
-        if counts["memory"] != 87 or counts["codex"] != 56 or counts["page"] != 14:
+        if counts["memory"] != 93 or counts["codex"] != 56 or counts["page"] != 14:
             fail(f"{locale}: required record counts changed: {dict(counts)}")
         trailmarkers = [r for r in records if r['objectID'].startswith('trailmarker:')]
         expected_trailmarkers = {'trailmarker:' + name for name in
@@ -225,7 +225,7 @@ def main():
             fail(f"{locale}: Equipment Stats must be searchable without replacing acquisition prose")
         if counts['equipment'] != 51:
             fail(f"{locale}: expected 46 Equipment identities plus five Supplies records")
-        if destinations["memory-row"] != 87:
+        if destinations["memory-row"] != 93:
             fail(f"{locale}: exact Memory row destinations changed: {destinations['memory-row']}")
         if destinations["codex-entry"] != 56:
             fail(f"{locale}: exact Codex entry destinations changed: {destinations['codex-entry']}")

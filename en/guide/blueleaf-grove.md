@@ -1,10 +1,10 @@
 # Blueleaf Grove
 
-For Killigan’s Treasure Public v0.57a. Dates here follow the game's displayed **Days 9–12**. This volume covers the journey and save points first, then the choices needed for particular scenes.
+For Killigan’s Treasure Public v0.58c. Coverage ends on **Day 13 that night**; the following day’s contest is not playable yet. Day 13 is Friday. If a save shows a different weekday, use the Day number and the scene to find your place.
 
 ## How to use this volume
 
-For the main story, read forward from Day 9. For one of the three camp gifts, **read the Day 10 evening plan first**, then use the [Equipment gift table](../collectibles/equipment.md#blueleaf-gifts). The four entries with identical or similar titles are in [Blueleaf Grove Memories](../collectibles/memories.md#blueleaf-memories). Zhokhar's earlier formal relationship choice is under [Relationships](../reference/relationships.md#zhokhar-spiceport).
+For the main story, read forward from Day 9. For one of the three camp gifts, **read the Day 10 evening plan first**, then use the [Equipment gift table](../collectibles/equipment.md#blueleaf-gifts). The lake sequence starts on [Day 13](#blueleaf-day13). The ten entries with identical or similar titles are in [Blueleaf Grove Memories](../collectibles/memories.md#blueleaf-memories). Zhokhar’s earlier relationship choice is under [Relationships](../reference/relationships.md#zhokhar-spiceport).
 
 ## Arrival and equipment
 
@@ -22,7 +22,7 @@ The arrival image appears with the story as one `Blueleaf Grove Day 9` Memory. A
 
 During the daytime travel scene, `Join in` adds **Balls Research (by Mac)** extra Codex pages at that day's update. Afterward, look under **Killigan, Zhokhar, Cookie, and Cabotte**; all four get a page. The ordinary **Blueleaf Grove** region entry also updates with the story. Save before the daytime choice if you want the optional pages. Talking with Macsen at camp later does not add them retroactively.
 
-The [Codex lookup](../collectibles/codex.md#codex-special) gives the four locations. Answers before and after this choice also change Personality and what Killigan wears; see [tendency and clothing](../reference/personality.md#blueleaf-personality).
+You have another chance to get the pages during the **Day 13 shared lake sequence**, provided you missed them on Day 10 and actually reach that sequence. See [where to find the pages in the Codex](../collectibles/codex.md#codex-balls-research). Answers around the Day 10 choice also change Personality and what Killigan wears; see [tendency and clothing](../reference/personality.md#blueleaf-personality).
 
 **Tonight is the first split for the three gifts.** There is time for one full talk with **Macsen, Cabotte, or Zhokhar**. You can click a character and choose `Nevermind` to return without using the opportunity. Choosing `Talk` and finishing the conversation advances that person's series.
 
@@ -40,12 +40,85 @@ Afterward, choose between `Find the round boys` and `Undress the dragon`. The fi
 
 There is still only one full evening talk tonight. If you are pursuing a Day 12 gift, return to the person you chose on Day 10. Switching now leaves too few nights for any person's three talks. Taavi's short exchange and Cookie's dinner do not replace that talk.
 
-## Day 12: final evening
+<a id="day-12-final-evening"></a>
+<a id="day-12最后一晚"></a>
+<a id="blueleaf-day12"></a>
 
-The daytime story continues without a new free-exploration map or a battle you must win. This camp is the **last full evening talk for Grove gifts** in Public v0.57a. Talk to the same person for a third consecutive night and the relevant item gets an **Obtained** notification. If Equipment's **Special** slot is full, check for the physical item in the shared trunk; use Equipment to confirm what is worn. See [notifications versus equipped gear](../help.md#help-item-status). One continuous playthrough can get at most one of the three gifts.
+## Day 12: the third gift evening
 
-## Where Public v0.57a ends
+The daytime story continues without a new free-exploration map or a battle you must win. The three Grove gifts still require full talks on **Days 10–12**; Day 13 lake activities do not make up a missed evening talk. Talk to the same person for a third consecutive night and the relevant item gets an **Obtained** notification. If Equipment's **Special** slot is full, check for the physical item in the shared trunk; use Equipment to confirm what is worn. See [notifications versus equipped gear](../help.md#help-item-status). One continuous playthrough can get at most one of the three gifts.
 
-After dinner on Day 12 evening, the story makes an automatic save, shows a short passage before sleep, and reaches the end of this release. **There is no Day 13 journey you can naturally continue into after this camp**. Blueleaf Grove has no separate inventory **Map** or memento pickup to find in this version.
+<a id="blueleaf-day13"></a>
+
+## Day 13: a day at the lake
+
+Version 0.58 continues beyond the Day 12 camp to the lake. Adjust your outfit before entering the water. If the game asks you to put away a weapon, armor, boots, or map, return to Equipment, make the changes, then choose `Yes` at `Am I satisfied with this?`. `No` returns to preparation.
+
+### Sunbathing and skipping rocks
+
+Macsen and Zhokhar are already sunbathing on shore. `Bask with the boys` has Killigan join them and shows his sunbathing image; `I'll pass` goes straight to skipping rocks with Zhokhar. The opening image of the two on shore appears before this choice, separately from Killigan's joining-in Memory.
+
+You charge twice, then aim if you pass the second charge. In 0.58c, releasing early on the second charge or missing the aim still leads to the shared swim. No need to reload just for that. If you want to see the different reactions, save before the second charge.
+
+<a id="blueleaf-day13-swim"></a>
+
+### At the shared swim: check for missed research pages
+
+If you missed **Balls Research (by Mac)** on Day 10, Macsen has a chance to give you his notes during the conversation before the shared swim. These are extra pages under existing characters, not four new character entries.
+
+Once you get the notes, turn to the research page under each character in **People → Killigan, Cabotte, Cookie, and Zhokhar**. With adult images off, you can still read the text even if the illustrations are hidden. See [Codex](../collectibles/codex.md#codex-balls-research).
+
+Everyone goes swimming and splashing, then you choose whom to help that afternoon.
+
+<a id="blueleaf-day13-afternoon"></a>
+
+### Afternoon: fish, join Macsen, or help Cabotte
+
+| Choice | What happens |
+|---|---|
+| `Practically` | Take Cookie’s fishing gear and fish for 12 attempts. You’re [paid for the current catch](#blueleaf-day13-fishing-issue) before returning to camp. |
+| `Magically` | Join Macsen at the lake. At `Take a look?`, choose `Sure` to look at the distant bathers or `Nah` to skip the look. |
+| `Cabottically` | Help Cabotte if single. You normally won’t see this option if you’ve confirmed a relationship with Macsen or Zhokhar. |
+
+At the wagon, choose `Sure, I'm down` to accept Cabotte’s invitation or `Nah, rather not` to decline. If you decline, you’ll finish sorting goods and head to dinner. This invitation is separate from the Day 8 fight and Belt requirements. See [Relationships](../reference/relationships.md#cabotte-grove-day13).
+
+<a id="blueleaf-day13-dinner"></a>
+
+### Dinner and the contest decision
+
+The afternoon activities lead back to camp for Cookie’s dinner. The conversation turns to tomorrow’s contest and the **First of Thirst**, the first day of Thirst.
+
+At `Compete in the First of Thirst contest?`:
+
+- `I'm still in`: keep your intention to compete. Before bed, Zhokhar asks you to consider withdrawing or letting him win. **This release does not yet offer a choice to agree or refuse to throw the contest.**
+- `Actually, nah`: decide to watch. A formally confirmed Zhokhar relationship adds thanks and an embrace that night; otherwise, the ordinary bedtime ending follows.
+
+Save before the contest question if you want to see the different bedtime conversations.
+
+<a id="where-public-v0.57a-ends"></a>
+<a id="public-v0.57a-当前截止位置"></a>
+<a id="blueleaf-cutoff"></a>
+
+## Where Public v0.58 ends
+
+**The current version ends at bedtime on Day 13.** The next day’s contest is only a preview and isn’t playable yet.
+
+There is no separate inventory **Map** or new memento pickup to seek in this Grove chapter. See [Memories](../collectibles/memories.md#blueleaf-memories) for the six new Day 13 entries.
+
+## Lakeside activity quick reference {#original-0.58-two-reproduced-issues}
+
+<a id="blueleaf-day13-charge-issue"></a>
+
+### Rock skipping and the shared swim
+
+#### What happens if you miss {#c-three-outcomes-checked-from-the-same-save}
+
+Releasing the second charge early, passing the charge but missing the aim, and passing both all lead to the shared swim and afternoon choices. If you missed the research pages on Day 10, look out for Macsen’s conversation before the swim.
+
+<a id="blueleaf-day13-fishing-issue"></a>
+
+### Fishing payouts {#fishing-payouts-the-original-crash-and-the-0.58b-fix}
+
+After 12 attempts, you’re paid based on the current catch. Save before choosing an afternoon activity if you want to try the others.
 
 For earlier regions, return to the [journey overview](../index.md).

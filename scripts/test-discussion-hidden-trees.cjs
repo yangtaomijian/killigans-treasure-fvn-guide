@@ -10,7 +10,7 @@ assert(prefix, 'Run inside a guide site or set GUIDE_ROOT');
 const config = {
   pw: { route: 'guide/route-overview.html', current: 'b0.85', historical: 'b0.7' },
   dw: { route: 'guide/choices.html', current: 'Public 14.6', historical: 'Public 14.5' },
-  kt: { route: 'guide/redroot.html', current: 'Public v0.57a', historical: 'Public v0.56' },
+  kt: { route: 'guide/redroot.html', current: 'Public v0.58c', historical: 'Public v0.56' },
 }[prefix];
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 function installFixture({ prefix, current, historical, scenario }) {

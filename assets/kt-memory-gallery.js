@@ -38,7 +38,7 @@
   // without transpose. Missing children are trailing empty slots.
   const columns = 4, slotsPerPage = 16;
   try {
-    if (links.length !== 11 || rows.length !== 87) throw Error('Public Memory shape changed');
+    if (links.length !== 11 || rows.length !== 93) throw Error('Public Memory shape changed');
     for (const link of links) {
       const anchor = new URL(link.href).hash.slice(1);
       const label = clean(link.textContent);
@@ -65,7 +65,7 @@
         records.set(row.id, {row, page, nativeTitle, shortTitle, marker});
       });
     }
-    if (records.size !== 87 || groups.length !== 8 || groups.map(g => g.pages.length).join() !== '1,1,2,1,1,1,3,1')
+    if (records.size !== 93 || groups.length !== 8 || groups.map(g => g.pages.length).join() !== '1,1,2,1,1,1,3,1')
       throw Error('Category/page coverage changed');
   } catch (error) { console.error('Memory Gallery enhancement skipped:', error); return; }
 

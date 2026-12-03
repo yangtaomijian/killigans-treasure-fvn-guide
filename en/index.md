@@ -1,8 +1,8 @@
 ---
-pagetitle: "Killigan’s Treasure Public v0.57a Guide"
+pagetitle: "Killigan’s Treasure Public v0.58c Guide"
 toc: false
 body-classes: kt-home
-description: "An unofficial guide to Eddio's Killigan’s Treasure Public v0.57a, covering the journey, relationships, Personality, Memories, Codex, and equipment."
+description: "An unofficial guide to Eddio's Killigan’s Treasure Public v0.58c, covering the journey, relationships, Personality, Memories, Codex, and equipment."
 ---
 
 ```{=html}

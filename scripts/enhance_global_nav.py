@@ -41,7 +41,7 @@ def enhance(text, page, locale):
     new_toggler = new_toggler.replace('aria-label="展开或折叠导航栏"', f'aria-label="{open_label}"')
     text = once(text, toggler, new_toggler, page)
 
-    edition = "攻略 · Public v0.57a" if zh else "Guide · Public v0.57a"
+    edition = "攻略 · Public v0.58c" if zh else "Guide · Public v0.58c"
     brand = ('<div id="kt-publication-brand">'
              '<span class="kt-brand-name">Killigan’s Treasure</span>'
              f'<span class="kt-brand-edition">{edition}</span></div>')

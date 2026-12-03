@@ -9,7 +9,7 @@ const sourceRoot = process.env.KT_DISCUSSION_SOURCE_DIR || path.join(__dirname, 
 const base = process.env.GUIDE_BASE_URL;
 assert(base && ['localhost', '127.0.0.1'].includes(new URL(base).hostname));
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
-const current = 'Public v0.57a', historic = 'Public v0.56';
+const current = 'Public v0.58c', historic = 'Public v0.56';
 const states = ['not_requested', 'verification_pending', 'verification_failed', 'verification_unknown', 'active', 'cancelled', 'expired'];
 const box = '.kt-discussion-subscription-optin', email = '#kt-discussion-subscription-email';
 const panel = '.kt-discussion-subscription-panel', status = '.kt-discussion-subscription-status';

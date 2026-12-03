@@ -64,7 +64,7 @@ async function run(engine, type, options = {}) {
         for(const p of ["color","bg","font","display"])assert.equal(a[p],e[p]); });
       if (expected.route === "collectibles/memories") {
         assert.equal(await page.locator("#kt-memory-gallery [role=tab]").count(),8);
-        assert.equal(await page.locator("tr[id^=memory-]").count(),87);
+        assert.equal(await page.locator("tr[id^=memory-]").count(),93);
         assert.equal(await page.locator("table.kt-memory-responsive-table").count(),11);
       }
       assert.equal((await state(page)).active,false);

@@ -17,7 +17,7 @@ flowchart LR
     vale["盾落谷<br/>行进／营地"]
     spice["斯派斯港<br/>城镇／探索"]
     grove["蓝叶森林<br/>营地／当地活动"]
-    cutoff["Public v0.57a<br/>版本终点"]
+    cutoff["Day 13 当晚截止"]
     redroot --> wilds
     wilds --> aris
     aris --> plains
@@ -34,11 +34,11 @@ flowchart LR
     click vale href "guide/crystal-plains-shieldfall.html#shieldfall-vale" "盾落谷 行进／营地" _self
     click spice href "guide/spiceport.html#spiceport-early-excursions" "斯派斯港 城镇／探索" _self
     click grove href "guide/blueleaf-grove.html#蓝叶森林blueleaf-grove" "蓝叶森林 营地／当地活动" _self
-    click cutoff href "guide/blueleaf-grove.html#public-v0.57a-当前截止位置" "Public v0.57a 版本终点" _self
+    click cutoff href "guide/blueleaf-grove.html#public-v0.57a-当前截止位置" "Day 13 当晚截止" _self
 ```
 
 </div>
-<ol class="kt-map-compact-overview"><li><a href="guide/redroot.html#redroot">红根镇 · 城镇</a></li><li><a href="guide/redroot.html#redroot-wilds">红根镇荒野 · 行进</a></li><li><a href="guide/aris.html#阿瑞斯aris">阿瑞斯 · 城镇／探索</a></li><li><a href="guide/crystal-plains-shieldfall.html#crystal-plains">水晶平原 · 行进</a></li><li><a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · 当地活动</a></li><li><a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">盾落谷 · 行进／营地</a></li><li><a href="guide/spiceport.html#spiceport-early-excursions">斯派斯港 · 城镇／探索</a></li><li><a href="guide/blueleaf-grove.html#蓝叶森林blueleaf-grove">蓝叶森林 · 营地／当地活动</a></li><li><a href="guide/blueleaf-grove.html#public-v0.57a-当前截止位置">Public v0.57a · 版本终点</a></li></ol>
+<ol class="kt-map-compact-overview"><li><a href="guide/redroot.html#redroot">红根镇 · 城镇</a></li><li><a href="guide/redroot.html#redroot-wilds">红根镇荒野 · 行进</a></li><li><a href="guide/aris.html#阿瑞斯aris">阿瑞斯 · 城镇／探索</a></li><li><a href="guide/crystal-plains-shieldfall.html#crystal-plains">水晶平原 · 行进</a></li><li><a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · 当地活动</a></li><li><a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">盾落谷 · 行进／营地</a></li><li><a href="guide/spiceport.html#spiceport-early-excursions">斯派斯港 · 城镇／探索</a></li><li><a href="guide/blueleaf-grove.html#蓝叶森林blueleaf-grove">蓝叶森林 · 营地／当地活动</a></li><li><a href="guide/blueleaf-grove.html#public-v0.57a-当前截止位置">Day 13 当晚截止</a></li></ol>
 <p class="kt-map-note">按顺序查看各地区及主要活动；点击节点打开对应攻略。</p>
-<details class="kt-map-text-links"><summary>文字链接</summary><p><a href="guide/redroot.html#redroot">红根镇 · 城镇</a> · <a href="guide/redroot.html#redroot-wilds">红根镇荒野 · 行进</a> · <a href="guide/aris.html#阿瑞斯aris">阿瑞斯 · 城镇／探索</a> · <a href="guide/crystal-plains-shieldfall.html#crystal-plains">水晶平原 · 行进</a> · <a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · 当地活动</a> · <a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">盾落谷 · 行进／营地</a> · <a href="guide/spiceport.html#spiceport-early-excursions">斯派斯港 · 城镇／探索</a> · <a href="guide/blueleaf-grove.html#蓝叶森林blueleaf-grove">蓝叶森林 · 营地／当地活动</a> · <a href="guide/blueleaf-grove.html#public-v0.57a-当前截止位置">Public v0.57a · 版本终点</a></p></details>
+<details class="kt-map-text-links"><summary>文字链接</summary><p><a href="guide/redroot.html#redroot">红根镇 · 城镇</a> · <a href="guide/redroot.html#redroot-wilds">红根镇荒野 · 行进</a> · <a href="guide/aris.html#阿瑞斯aris">阿瑞斯 · 城镇／探索</a> · <a href="guide/crystal-plains-shieldfall.html#crystal-plains">水晶平原 · 行进</a> · <a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · 当地活动</a> · <a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">盾落谷 · 行进／营地</a> · <a href="guide/spiceport.html#spiceport-early-excursions">斯派斯港 · 城镇／探索</a> · <a href="guide/blueleaf-grove.html#蓝叶森林blueleaf-grove">蓝叶森林 · 营地／当地活动</a> · <a href="guide/blueleaf-grove.html#public-v0.57a-当前截止位置">Day 13 当晚截止</a></p></details>
 </div>

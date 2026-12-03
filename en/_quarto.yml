@@ -6,6 +6,7 @@ project:
   render:
     - index.md
     - discussions.md
+    - updates.md
     - help.md
     - guide/redroot.md
     - guide/aris.md
@@ -25,7 +26,7 @@ website:
   search: false
   page-footer:
     left: |
-      <div class="kt-publication-footer"><p>Unofficial player guide · Killigan’s Treasure Public v0.57a</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">Maintained by <a class="kt-carambi-link" href="https://carambi.com/">Carambi</a></span><button class="kt-feedback-slot" type="button" disabled>Private feedback</button><button class="kt-back-to-top" type="button">↑ Back to top</button></div></div>
+      <div class="kt-publication-footer"><p>Unofficial player guide · Killigan’s Treasure Public v0.58c</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">Maintained by <a class="kt-carambi-link" href="https://carambi.com/">Carambi</a></span><button class="kt-feedback-slot" type="button" disabled>Private feedback</button><button class="kt-back-to-top" type="button">↑ Back to top</button></div></div>
   navbar:
     left:
       - text: Home
@@ -62,6 +63,8 @@ website:
             href: collectibles/codex.md
       - text: Help
         href: help.md
+      - text: Updates
+        href: updates.md
     right:
       - text: 中文
         href: ../index.html

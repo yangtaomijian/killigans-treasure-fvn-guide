@@ -1,10 +1,10 @@
 # Codex entries, updates, and extra pages
 
-For **Killigan’s Treasure Public v0.57a**. Look up an English entry name under the Codex's five in-game tabs. Story spoilers follow. This page covers **56 entries**; new notes and extra pages belong to their existing entries. Codex progress is stored in a regular save, so notes from different branches do not merge. See the [journey overview](../index.md) or [Help with Codex and saves](../help.md#help-codex).
+For **Killigan’s Treasure Public v0.58c**. Look up an English entry name under the Codex's five in-game tabs. Story spoilers follow. This page covers **56 entries**; new notes and extra pages belong to their existing entries. Codex progress is stored in a regular save, so notes from different branches do not merge. See the [journey overview](../index.md) or [Help with Codex and saves](../help.md#help-codex).
 
 **Jump to:** [People (16)](#codex-people) · [Species (11)](#codex-species) · [Magic (13)](#codex-magic) · [History (8)](#codex-history) · [World (8)](#codex-world) · [Optional pages and recovery](#codex-special) · [Current-version limits](#codex-cutoff).
 
-**Reading the tables:** “First appears” refers to the base Codex entry. “Later updates” gives the later time for a note, profile detail, or page. If a row says “No later update in this version,” there is no further update point to chase in Public v0.57a. The final column carries individual conditions, bookmark aliases, and lookup tips; its conditions apply to the entry or page named there. “—” means no extra note. “Starting” means present in a new regular playthrough, though the game does not prompt you to inspect the portable Codex until **Redroot Wilds Day 9**.
+**Reading the tables:** “First appears” refers to the base Codex entry. “Later updates” gives the later time for a note, profile detail, or page. If a row says “No later update in this version,” there is no further update point listed within this page’s v0.58c coverage. The final column carries individual conditions, bookmark aliases, and lookup tips; its conditions apply to the entry or page named there. “—” means no extra note. “Starting” means present in a new regular playthrough, though the game does not prompt you to inspect the portable Codex until **Redroot Wilds Day 9**.
 
 **What is an extra page?** It is a page within an existing Codex entry, such as **Cute Things He Does** under **People → Macsen**, not a new character bookmark. Macsen's base entry arrives at the time in the table; balcony `Yes` controls that extra page alone. Ordinary notes are labeled **Notes**. An extra page has its own English title and sometimes needs a particular choice. Page numbers may change with save progress, so look by **tab → entry → page title**.
 
@@ -14,19 +14,19 @@ For **Killigan’s Treasure Public v0.57a**. Look up an English entry name under
 
 | In-game entry | First appears | Later updates | Extra note |
 |---|---|---|---|
-| Killigan | Starting | Aris Days 10 / 12; Blueleaf Grove Day 10 | Grove automatically adds **Enraged**; `Join in` also adds [**Balls Research (by Mac)**](#codex-balls-research). |
+| Killigan | Starting | Aris Days 10 / 12; Blueleaf Grove Day 10; missed research pages may be recovered on Day 13 | Grove automatically adds **Enraged**. Choose `Join in` on Day 10 or check [Day 13 recovery](#codex-balls-research) for **Balls Research (by Mac)**. |
 | Riff; Sierra | Starting | No later update in this version | Bookmarks also display `Papa` and `Mama`. |
-| Cabotte | Starting | Note after optional Redroot Wilds Day 8 intimacy; another Grove Day 10 update | `Join in` adds [**Balls Research (by Mac)**](#codex-balls-research). |
+| Cabotte | Starting | Note after optional Redroot Wilds Day 8 intimacy; Grove Day 10; missed research pages may be recovered on Day 13 | Choose `Join in` on Day 10 or check [Day 13 recovery](#codex-balls-research) for **Balls Research (by Mac)**. |
 | Macsen | Aris Day 1 evening; can fill in the base entry at the Day 2 opening if missing | Aris Days 2–3, Crystal Plains Day 10; another relationship note possible on Spiceport Day 4 | A confirmed partner save adds [**Cute Things He Does**](#codex-macsen-cute-things) at the Plains update. |
 | Taavi | Aris Day 2 evening if you complete Macsen's question; otherwise the later story can add a missing base entry | Aris Days 4 and 7–12; Spiceport Day 8 profile change | — |
-| Zhokhar | In the same batch as Taavi | Aris Days 4 / 12, Crystal Plains Day 10, Spiceport Day 8 | A Day 3 trial allows [**Things to Tease About**](#codex-zhokhar-tease) at Spiceport Day 4; `Join in` also adds [Balls Research](#codex-balls-research). |
+| Zhokhar | In the same batch as Taavi | Aris Days 4 / 12, Crystal Plains Day 10, Spiceport Day 8; research on Grove Day 10 or conditional Day 13 recovery | A Day 3 trial allows [**Things to Tease About**](#codex-zhokhar-tease) at Spiceport Day 4. For **Balls Research**, see [Day 10 / Day 13](#codex-balls-research); this page has been opened after Day 13 recovery. |
 | Elise | Aris Day 3 evening / Day 4 opening | No later update in this version | — |
 | The Clutchmates | Meet them at the Coliseum during Aris Days 5–8 free time; armor help can also add the entry | Career detail after helping with armor on Day 6 / 7 | The base bookmark itself depends on an optional action. A Day 5 training entry arrives a little later; see [below](#codex-clutchmates). |
 | Komoli | Late Aris Day 6 / Day 7 opening | Aris Day 10 | — |
 | Binini | After the Aris Day 10 battle; can fill in a missing base entry on Day 11 | No later update in this version | — |
 | Archcenaire | Aris Day 12 departure | No later update in this version | — |
 | Sir Dion | Crystal Plains Day 10 | Blueleaf Grove Day 10 addition | — |
-| Cookie | Spiceport Day 4 evening | Blueleaf Grove Day 10 | `Join in` adds [**Balls Research (by Mac)**](#codex-balls-research). |
+| Cookie | Spiceport Day 4 evening | Blueleaf Grove Day 10; missed research pages may be recovered on Day 13 | Choose `Join in` on Day 10 or check [Day 13 recovery](#codex-balls-research) for **Balls Research (by Mac)**. |
 | Banni; Izashi | Spiceport Day 8; can fill in missing base entries on Blueleaf Grove Day 10 | Blueleaf Grove Day 10 update | Grove adds Banni's **Devotion to Va`Taur**; see below. |
 
 <a id="codex-species"></a>
@@ -102,7 +102,17 @@ Do **not** formally confirm Macsen at the Aris balcony. Enter Zhokhar's private 
 
 ### Four characters · Balls Research (by Mac)
 
-Choose `Join in` during the Blueleaf Grove Day 10 travel interaction. Before nightfall, that day's update adds a same-title page under **People → Killigan, Zhokhar, Cookie, and Cabotte**. These are still four existing character entries, not four new Codex entries. `Cool things down` skips the pages. The latest useful regular save is **before that Day 10 travel choice**. Talking with Macsen at camp or later filling in a missing base entry will not add these four pages for you. See the [Day 10 journey](../guide/blueleaf-grove.md#blueleaf-day10).
+**Obtain them on Day 10:** Choose `Join in` during the travel interaction. Before nightfall, that day's update adds a same-title page under **People → Killigan, Zhokhar, Cookie, and Cabotte**. `Cool things down` skips this group that day. Talking with Macsen at camp or later filling in a missing base entry does not replace the research pages. See the [Day 10 journey](../guide/blueleaf-grove.md#blueleaf-day10).
+
+**A Day 13 recovery opportunity:** If you missed the pages on Day 10 and actually reach the conversation before the shared swim, Macsen has a chance to give you the notes. Turn the pages under those four characters afterward. The text stays readable with adult images off, even if the illustrations are hidden. They remain pages under existing characters, so the Codex still has **56 entries**. See the [shared swim](../guide/blueleaf-grove.md#blueleaf-day13-swim).
+
+To pick up the pages the original way, reload before the Day 10 travel choice. If you’re already on Day 13, check the conversation before the swim first.
+
+#### Finding the pages after skipping rocks {#rock-skipping-version-limits}
+
+Missing a throw still leads to the shared swim. If you missed the pages earlier, look for Macsen’s conversation before you get into the water.
+
+See the [conversation before the swim](../guide/blueleaf-grove.md#blueleaf-day13-swim).
 
 ### Other changes worth checking
 
@@ -116,5 +126,7 @@ Choose `Join in` during the Blueleaf Grove Day 10 travel interaction. Before nig
 ## Current-version limits
 
 Spiceport has Codex updates on **Day 4 evening** and **Day 8**. Day 8 adds or checks Banni, Izashi, Seascale, and Banni's "Pirates", along with several character details. If those base entries are missing, Grove Day 10 offers another chance to fill them in.
+
+The extra chance to get the research pages is before the Day 13 swim. The game ends that night; the next day’s contest isn’t playable yet.
 
 Find pages by the in-game tab, entry name and extra-page title. For saves and chapter starts, see [Help](../help.md#help-trailmarkers).

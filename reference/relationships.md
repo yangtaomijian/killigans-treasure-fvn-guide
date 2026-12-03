@@ -1,8 +1,8 @@
 # 关系发展
 
-适用版本：Killigan’s Treasure Public v0.57a。这里按旅程顺序整理 Macsen、Zhokhar 的正式关系，以及 Cabotte、Ray 的局部亲密／邀请事件。
+适用版本：Killigan’s Treasure Public v0.58c。按旅程查 Macsen、Zhokhar 的正式关系，以及 Cabotte、Ray 的单独邀约。
 
-**按人物查：**[关系事件准备速查](#affection-quick-reference) · [Cabotte](#cabotte-wilds) · [Macsen](#macsen-early) · [Ray](#question-mark-ray) · [Zhokhar](#zhokhar-spiceport)；[Memories 标题旁标记的含义](#single-status)与[旅程总览](../index.md)另见相应短答。
+**按人物查：**[关系事件准备速查](#affection-quick-reference) · [Cabotte Day 8](#cabotte-wilds) · [Cabotte Day 13](#cabotte-grove-day13) · [Macsen](#macsen-early) · [Ray](#question-mark-ray) · [Zhokhar](#zhokhar-spiceport)；[Memories 标题旁标记的含义](#single-status)与[旅程总览](../index.md)另见相应短答。
 
 ::: {.kt-read-answer}
 **当前决定，先查这里：**
@@ -76,6 +76,16 @@ Memories 的关系图标是固定的条目分类，不会随当前存档的伴�
 ## Cabotte：红根镇荒野 Day 8
 
 与 Bijouk 战斗后，**获胜且 Belt 在战后检查时仍穿着**，Cabotte 才会在旅店提出当晚的亲密邀约；战败或 Belt 已损坏／卸下，剧情仍继续，不过这晚没有邀约。旅店选喝酒或吃饭影响当晚呈现，不替代战斗后的条件。有邀约时仍须选 `Sure` 才进入当晚的可选场景。准备和两条场景的操作见[红根镇荒野 Day 8](../guide/redroot.md#redroot-wilds-day8)。
+
+<a id="cabotte-grove-day13"></a>
+
+## Cabotte：蓝叶森林 Day 13
+
+单身时走到 Day 13 的下午活动菜单，选 `Cabottically` 去帮 Cabotte。已有 Macsen 或 Zhokhar 的正式关系时，通常看不到这一项。
+
+Day 8 的战斗和 Belt 不影响这次邀约。到马车后，`Sure, I'm down` 是接受，`Nah, rather not` 是拒绝。拒绝后会继续整理货物，再回去吃晚餐。以前是否与 Cabotte 亲密过会改变部分对话，但不用先收齐 Day 8 的回忆。
+
+这次邀约不会确认新的正式关系。想找对应画面，见 [Memories 第十条](../collectibles/memories.md#blueleaf-memories)；想换下午活动，见 [Day 13 行程](../guide/blueleaf-grove.md#blueleaf-day13-afternoon)。
 
 ## Macsen
 
@@ -173,3 +183,11 @@ Day 7 海滩之后，若没有 Macsen 正式关系，且此前与 Zhokhar 相处
 ### 蓝叶森林（Blueleaf Grove）：Zhokhar 的一条后续画面
 
 Day 11 与 Zhokhar 切磋后选 `Undress the dragon`，若此前在斯派斯港 Day 7 已对正式交往选 `Yes`，会出现一条带 Zhokhar 关系图标的 Blueleaf Grove Memories。此前是否接受当晚性爱只改变这段后续的呈现，不是取得这条画面的必要条件；切磋输赢也不关这道入口。**若尚未正式确认 Zhokhar**，须回到[斯派斯港 Day 7 的正式决定](#zhokhar-spiceport)前；若更早已在阿瑞斯阳台确认 Macsen，还须从[阳台决定](#macsen-balcony)前分支。**若已确认 Zhokhar、只是在 Grove 选了 `Find the round boys`**，回到 Day 11 切磋后的两项选择前即可。[蓝叶森林行程](../guide/blueleaf-grove.md#blueleaf-day11)和[逐条画面](../collectibles/memories.md#blueleaf-memories)分别说明本地存档点与辨认方式。蓝叶森林三件夜营赠礼则按连续交谈对象决定，不要求与赠礼人物正式交往。
+
+<a id="blueleaf-zhokhar-day13"></a>
+
+### Day 13：晚餐后的参赛决定
+
+`I'm still in` 继续表示参赛，睡前 Zhokhar 会再谈比赛，希望你考虑退出或让他获胜；本版还没有当场选择答应／拒绝放水。`Actually, nah` 改为观赛；若已正式与 Zhokhar 交往，夜间另有感谢与拥抱，否则是普通的睡前收束。
+
+比赛还不能玩，参赛选择目前只影响当晚的对话。想对照不同的睡前对话，可以在参赛提问前存档。[晚餐与版本终点](../guide/blueleaf-grove.md#blueleaf-day13-dinner)。

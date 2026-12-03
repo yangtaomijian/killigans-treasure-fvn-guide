@@ -72,7 +72,7 @@ def main():
             ids = parser.ids
             if ids["quarto-margin-sidebar"]:
                 errors.append(f"{page}: KT TOC still owned by Quarto margin collision manager")
-            has_toc = route not in {"index", "discussions"}
+            has_toc = route not in {"index", "discussions", "updates"}
             required = ("quarto-content", "kt-page-toc-panel", "quarto-document-content", "TOC", "toc-title",
                         "kt-page-toc-trigger", "kt-page-toc-close", "kt-page-toc-backdrop",
                         "kt-search-launcher", "navbarCollapse", "kt-global-nav-toolbar",
@@ -118,7 +118,7 @@ def main():
             if parser.nodes.get("kt-global-nav-close", (None, {}))[1].get("aria-label") != close_label:
                 errors.append(f"{page}: global-navigation close")
             brand = re.findall(r'<div id="kt-publication-brand">.*?</div>', html, re.S)
-            edition = "攻略 · Public v0.57a" if locale == "zh" else "Guide · Public v0.57a"
+            edition = "攻略 · Public v0.58c" if locale == "zh" else "Guide · Public v0.58c"
             if (len(brand) != 1 or '<span class="kt-brand-name">Killigan’s Treasure</span>' not in brand[0]
                     or f'<span class="kt-brand-edition">{edition}</span>' not in brand[0]
                     or not re.search(r'<button class="navbar-toggler"[^>]*>.*?</button>\s*<div id="kt-publication-brand">', html, re.S)):

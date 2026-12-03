@@ -21,7 +21,7 @@ def discussion_version(text):
 assert page_contexts(runtime) == expected
 source_version = discussion_version(runtime)
 assert "site: 'killigans-treasure'" in runtime
-assert source_version == 'Public v0.57a'
+assert source_version == 'Public v0.58c'
 config = (root / 'assets/kt-discussion-config.html').read_text()
 assets = ['kt-discussion-remote.html', 'kt-discussion-runtime.html', 'kt-discussion-ui.html', 'kt-feedback-ui.html']
 for prefix in ('', 'en/'):

@@ -128,8 +128,8 @@ async function geometry(browser, engine) {
         const narrow = width <= 575;
         assert.equal(item.stylesheetCount, 1, `${engine} ${width} ${locale}: stylesheet`);
         assert.equal(item.tableCount, 11, `${engine} ${width} ${locale}: table count`);
-        assert.equal(item.rowCount, 87, `${engine} ${width} ${locale}: row count`);
-        assert.equal(item.rowIds, 87, `${engine} ${width} ${locale}: row IDs`);
+        assert.equal(item.rowCount, 93, `${engine} ${width} ${locale}: row count`);
+        assert.equal(item.rowIds, 93, `${engine} ${width} ${locale}: row IDs`);
         assert.equal(item.documentOverflow, 0, `${engine} ${width} ${locale}: document overflow`);
         assert.equal(item.locator.count, 11);
         assert.equal(item.locator.position, "static");
@@ -343,8 +343,8 @@ async function runEngine(engine, browser, fullFragments) {
 }
 
 async function main() {
-  assert.equal(memories.zh.length, 87);
-  assert.equal(memories.en.length, 87);
+  assert.equal(memories.zh.length, 93);
+  assert.equal(memories.en.length, 93);
   assert.deepEqual(memories.zh.map(item => item.objectID), memories.en.map(item => item.objectID));
   if (qaDir) fs.mkdirSync(qaDir, { recursive: true });
   const results = [];

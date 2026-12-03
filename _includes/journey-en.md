@@ -17,7 +17,7 @@ flowchart LR
     vale["Shieldfall<br/>Vale<br/>Travel /<br/>camp"]
     spice["Spiceport<br/>Town /<br/>exploration"]
     grove["Blueleaf<br/>Grove<br/>Camp /<br/>local activities"]
-    cutoff["Public v0.57a<br/>cutoff"]
+    cutoff["Ends on Day 13 at night"]
     redroot --> wilds
     wilds --> aris
     aris --> plains
@@ -34,11 +34,11 @@ flowchart LR
     click vale href "guide/crystal-plains-shieldfall.html#shieldfall-vale" "Shieldfall Vale Travel / camp" _self
     click spice href "guide/spiceport.html#spiceport-early-excursions" "Spiceport Town / exploration" _self
     click grove href "guide/blueleaf-grove.html#blueleaf-grove" "Blueleaf Grove Camp / local activities" _self
-    click cutoff href "guide/blueleaf-grove.html#where-public-v0.57a-ends" "Public v0.57a cutoff" _self
+    click cutoff href "guide/blueleaf-grove.html#where-public-v0.57a-ends" "Ends on Day 13 at night" _self
 ```
 
 </div>
-<ol class="kt-map-compact-overview"><li><a href="guide/redroot.html#redroot">Redroot · Town</a></li><li><a href="guide/redroot.html#redroot-wilds">Redroot Wilds · Travel</a></li><li><a href="guide/aris.html#aris">Aris · Town / exploration</a></li><li><a href="guide/crystal-plains-shieldfall.html#crystal-plains">Crystal Plains · Travel</a></li><li><a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · Local activities</a></li><li><a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">Shieldfall Vale · Travel / camp</a></li><li><a href="guide/spiceport.html#spiceport-early-excursions">Spiceport · Town / exploration</a></li><li><a href="guide/blueleaf-grove.html#blueleaf-grove">Blueleaf Grove · Camp / local activities</a></li><li><a href="guide/blueleaf-grove.html#where-public-v0.57a-ends">Public v0.57a cutoff</a></li></ol>
+<ol class="kt-map-compact-overview"><li><a href="guide/redroot.html#redroot">Redroot · Town</a></li><li><a href="guide/redroot.html#redroot-wilds">Redroot Wilds · Travel</a></li><li><a href="guide/aris.html#aris">Aris · Town / exploration</a></li><li><a href="guide/crystal-plains-shieldfall.html#crystal-plains">Crystal Plains · Travel</a></li><li><a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · Local activities</a></li><li><a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">Shieldfall Vale · Travel / camp</a></li><li><a href="guide/spiceport.html#spiceport-early-excursions">Spiceport · Town / exploration</a></li><li><a href="guide/blueleaf-grove.html#blueleaf-grove">Blueleaf Grove · Camp / local activities</a></li><li><a href="guide/blueleaf-grove.html#where-public-v0.57a-ends">Ends on Day 13 at night</a></li></ol>
 <p class="kt-map-note">Follow the regions and their main activities. Select a node to open its guide.</p>
-<details class="kt-map-text-links"><summary>Text links</summary><p><a href="guide/redroot.html#redroot">Redroot · Town</a> · <a href="guide/redroot.html#redroot-wilds">Redroot Wilds · Travel</a> · <a href="guide/aris.html#aris">Aris · Town / exploration</a> · <a href="guide/crystal-plains-shieldfall.html#crystal-plains">Crystal Plains · Travel</a> · <a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · Local activities</a> · <a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">Shieldfall Vale · Travel / camp</a> · <a href="guide/spiceport.html#spiceport-early-excursions">Spiceport · Town / exploration</a> · <a href="guide/blueleaf-grove.html#blueleaf-grove">Blueleaf Grove · Camp / local activities</a> · <a href="guide/blueleaf-grove.html#where-public-v0.57a-ends">Public v0.57a cutoff</a></p></details>
+<details class="kt-map-text-links"><summary>Text links</summary><p><a href="guide/redroot.html#redroot">Redroot · Town</a> · <a href="guide/redroot.html#redroot-wilds">Redroot Wilds · Travel</a> · <a href="guide/aris.html#aris">Aris · Town / exploration</a> · <a href="guide/crystal-plains-shieldfall.html#crystal-plains">Crystal Plains · Travel</a> · <a href="guide/crystal-plains-shieldfall.html#question-mark-sequence">??? · Local activities</a> · <a href="guide/crystal-plains-shieldfall.html#shieldfall-vale">Shieldfall Vale · Travel / camp</a> · <a href="guide/spiceport.html#spiceport-early-excursions">Spiceport · Town / exploration</a> · <a href="guide/blueleaf-grove.html#blueleaf-grove">Blueleaf Grove · Camp / local activities</a> · <a href="guide/blueleaf-grove.html#where-public-v0.57a-ends">Ends on Day 13 at night</a></p></details>
 </div>

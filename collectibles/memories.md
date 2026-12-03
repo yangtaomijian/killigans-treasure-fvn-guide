@@ -1,6 +1,6 @@
 # Memories / CG 反查
 
-适用版本：Killigan’s Treasure Public v0.57a。按游戏内分类、标题和场景描述找画面。同名条目可用这里的场景提示区分；一条 Memories 下的多幅回看变化不必在剧情中逐幅经历。
+适用版本：Killigan’s Treasure Public v0.58c。全游戏共 **93 条** Memories，其中蓝叶森林十条，新增六条都在 Day 13。同一格可能包含多个画面变化。
 
 <details class="kt-memory-marker-help">
 <summary>标记说明</summary>
@@ -352,11 +352,13 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 
 **第二条与回看：**正式确认 Zhokhar 后，继续看完当晚的亲吻与余韵，再到 Memories 分别核对上一页的亲吻条目和本页第二条；无需另找一道选择。晚间余韵呈现哪种画面，取决于是否发生性爱及体位；这**一条** Memories 可回看三种画面，无需分别完成三种路线来解锁三个条目。两条均标为成人锁定；Day 8 五条均未标为 NSFW 锁定。
 
+<a id="blueleaf-grove-four-images"></a>
+<a id="蓝叶森林blueleaf-grove四条画面"></a>
 <a id="blueleaf-memories"></a>
 
-## 蓝叶森林（Blueleaf Grove）：四条画面
+## 蓝叶森林（Blueleaf Grove）：十条画面
 
-游戏的原生 **Blueleaf Grove** 分类共有 **四条**，按原生列表顺序如下。三条 Day 11 标题很相似，以画面内容和 Zhokhar 关系图标辨认；每条的多幅变化仍只占一格。四条在原生列表中都**没有标为 NSFW**。
+游戏的原生 **Blueleaf Grove** 分类共有 **十条**，按原生列表顺序如下。原有前四条顺序不变，均未标为 NSFW；新增第 5–10 条标题都是 `Blueleaf Grove Day 13`，均没有关系图标，须按场景辨认。多幅回看变化仍只占一格。
 
 | 顺序 | 游戏内标题 | 辨认与取得 |
 |---|---|---|
@@ -364,5 +366,17 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 | 2 | `Blueleaf Grove Day 11`，无关系图标 | 切磋中 Zhokhar 倒地：**主角获胜或平局**时出现；见[切磋行程](../guide/blueleaf-grove.md#blueleaf-day11)，两幅回看变化。 |
 | 3 | `Blueleaf Grove Day 11`，无关系图标 | 切磋中主角倒地：**Zhokhar 获胜或平局**时出现；见[切磋行程](../guide/blueleaf-grove.md#blueleaf-day11)，两幅回看变化；平局可同时呈现第二、三条。 |
 | 4 | `Blueleaf Grove Day 11`，Zhokhar 关系图标 | 切磋后选 `Undress the dragon`，并且此前在斯派斯港 Day 7 **正式与 Zhokhar 确认关系**；见[关系与补看条件](../reference/relationships.md#blueleaf-zhokhar)，三幅回看变化属于这一条。 |
+| 5 | `Blueleaf Grove Day 13`，无关系图标 | **岸边 Macsen、Zhokhar 日光浴，NSFW。**开场早于 `Bask with the boys`／`I'll pass`，无需选择加入日光浴。八幅变化归在一格。 |
+| 6 | `Blueleaf Grove Day 13`，无关系图标 | **Killigan 加入日光浴，未标 NSFW。**选择 `Bask with the boys` 并继续该段；`I'll pass` 跳过这幅加入后的画面。 |
+| 7 | `Blueleaf Grove Day 13`，无关系图标 | **共同泳湖的泼水画面，未标 NSFW。**须实际走到[共同泳湖段](../guide/blueleaf-grove.md#blueleaf-day13-swim)。 |
+| 8 | `Blueleaf Grove Day 13`，无关系图标 | **共同泳湖时 Cookie 的成人近景，NSFW。**对应画面位于共同段；不另占下午活动选择。 |
+| 9 | `Blueleaf Grove Day 13`，无关系图标 | **Macsen 段查看远处沐浴者，NSFW。**进入该段后，在 `Take a look?` 选 `Sure`；`Nah` 跳过查看。两幅变化归在一格。 |
+| 10 | `Blueleaf Grove Day 13`，无关系图标 | **Cabotte 的马车亲密场景，NSFW。**单身档到下午菜单选 `Cabottically`，之后选 `Sure, I'm down`；`Nah, rather not` 拒绝亲密。两幅变化归在一格。 |
+
+第 5、8、9、10 条标为 NSFW。想在 Gallery 回看这几格，请开启 **NSFW Images**。第 6、7 条未标 NSFW。无关系图标的条目也可能要选特定剧情选项。
+
+六条的场景与选择见 [Day 13 行程](../guide/blueleaf-grove.md#blueleaf-day13)。
+
+上表标的是画面在剧情里的位置；收集时记得到 Gallery 确认对应条目。
 
 切磋时若穿着武器，它会暂时收起，其加成不计入有效 Brawn；正面攻击成功时的表现和本场收益可能随当前属性有所不同，但这不决定第二、三条画面的取得。使用 `Weighty Wallop` 后，Zhokhar 的回应会提示这招对他不起作用；防守仍可影响胜负，详见[Day 11 行程](../guide/blueleaf-grove.md#blueleaf-day11)。输、赢、平都会继续剧情；想比较结果，在切磋前留普通存档。第四条由**切磋后的选择**和早前正式关系决定，不要求切磋获胜，也**不要求**先前在斯派斯港接受 Zhokhar 性爱；那段经历只改变此处的后续呈现。若早前没有确认关系，须回到斯派斯港 Day 7 的决定前重选；只读 Day 11 的存档无法补上。[关系入口](../reference/relationships.md#zhokhar-spiceport)。

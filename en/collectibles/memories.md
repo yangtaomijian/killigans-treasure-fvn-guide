@@ -1,6 +1,6 @@
 # Memories / CG lookup
 
-For Killigan’s Treasure Public v0.57a. Find an image by the game's category, displayed title, and scene description. The descriptions distinguish repeated titles. Several replay images under one Memory do not require seeing every variation during the story.
+For Killigan’s Treasure Public v0.58c. There are **93** Memories, ten in Blueleaf Grove. All six new entries are on Day 13. One Gallery entry can contain several variations.
 
 <details class="kt-memory-marker-help">
 <summary>Icon guide</summary>
@@ -354,11 +354,13 @@ The first two relate to Zhokhar's Day 7 evening; the remaining five follow the D
 
 **Entry 2 and replay:** After confirming Zhokhar, continue through the kiss and aftermath that night, then check both the kiss entry on the previous page and entry 2 here in Memories. No separate choice is needed to unlock the second entry. The aftermath image varies with whether sex happened and which position was chosen; these are **three replay images under one Memory**, not three entries to unlock on three routes. Both entries are NSFW-locked. The five Day 8 entries are not marked NSFW-locked.
 
+<a id="blueleaf-grove-four-images"></a>
+<a id="蓝叶森林blueleaf-grove四条画面"></a>
 <a id="blueleaf-memories"></a>
 
-## Blueleaf Grove: four images
+## Blueleaf Grove: ten images
 
-The native **Blueleaf Grove** category has **four entries**, in the order below. Three Day 11 titles are similar; use the scene and Zhokhar relationship icon to distinguish them. Replay variations stay within each entry. **None of the four is marked NSFW.**
+The native **Blueleaf Grove** category has **ten entries**, in the order below. The original first four keep their order and are not marked NSFW. New entries 5–10 all use `Blueleaf Grove Day 13` with no relationship icon; distinguish them by scene. Several replay images still occupy one entry.
 
 | No. | In-game title | Scene and acquisition |
 |---|---|---|
@@ -366,6 +368,19 @@ The native **Blueleaf Grove** category has **four entries**, in the order below.
 | 2 | `Blueleaf Grove Day 11`, no relationship icon | Zhokhar falls during the spar after **Killigan wins or ties**. See the [spar journey](../guide/blueleaf-grove.md#blueleaf-day11); two replay variations. |
 | 3 | `Blueleaf Grove Day 11`, no relationship icon | Killigan falls after **Zhokhar wins or ties**. See the [spar journey](../guide/blueleaf-grove.md#blueleaf-day11); two replay variations. A tie can show entries 2 and 3. |
 | 4 | `Blueleaf Grove Day 11`, Zhokhar relationship icon | Choose `Undress the dragon` after the spar, having **formally confirmed Zhokhar on Spiceport Day 7**. See [relationship and recovery](../reference/relationships.md#blueleaf-zhokhar); three replay variations under one entry. |
+| 5 | `Blueleaf Grove Day 13`, no relationship icon | **Macsen and Zhokhar sunbathing on shore, NSFW.** Appears before `Bask with the boys` / `I'll pass`; joining them is not required. Eight variations occupy one entry. |
+| 6 | `Blueleaf Grove Day 13`, no relationship icon | **Killigan joins the sunbathing, not marked NSFW.** Choose `Bask with the boys` and continue the scene; `I'll pass` skips his joining-in image. |
+| 7 | `Blueleaf Grove Day 13`, no relationship icon | **Splashing during the shared swim, not marked NSFW.** You must reach the [shared lake sequence](../guide/blueleaf-grove.md#blueleaf-day13-swim). |
+| 8 | `Blueleaf Grove Day 13`, no relationship icon | **Cookie's adult close-up during the shared swim, NSFW.** It belongs to the shared sequence rather than using an afternoon activity choice. |
+| 9 | `Blueleaf Grove Day 13`, no relationship icon | **Looking at distant bathers in Macsen's scene, NSFW.** At `Take a look?`, choose `Sure`; `Nah` skips the look. Two variations occupy one entry. |
+| 10 | `Blueleaf Grove Day 13`, no relationship icon | **Cabotte's intimate wagon scene, NSFW.** On a single save, choose `Cabottically`, then `Sure, I'm down`; `Nah, rather not` declines intimacy. Two variations occupy one entry. |
+
+Entries 5, 8, 9, and 10 are marked NSFW. Enable **NSFW Images** to view them in the Gallery. Entries 6 and 7 aren’t marked NSFW. An entry without a relationship icon can still depend on a story choice.
+
+See the [Day 13 itinerary](../guide/blueleaf-grove.md#blueleaf-day13) for these six scenes and choices.
+
+The table tells you where to find each scene. If you’re collecting Memories, check the Gallery for the entry afterward.
+
 
 A worn weapon is temporarily put away during the spar, so its bonus does not count toward Brawn there. The presentation and reward for a successful frontal attack can vary with current stats, but this does not decide entries 2 or 3. Zhokhar's response after `Weighty Wallop` indicates that it does not work against him in this spar; defense can still affect the result. See the [Day 11 guide](../guide/blueleaf-grove.md#blueleaf-day11). A win, loss, or tie all continue the story; save before the spar to compare them.
 

@@ -10,7 +10,7 @@ const asset = suffix => fs.readFileSync(path.join(root, 'assets', `kt-discussion
 const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
 function fixture() {
   const id = n => `00000000-0000-4000-8000-${String(n).padStart(12, '0')}`;
-  const current = 'Public v0.57a', historical = 'Public v0.56';
+  const current = 'Public v0.58c', historical = 'Public v0.56';
   window.reads = []; window.posts = []; window.summaries = []; window.locked = false;
   window.turnstile = { render(slot, options) { queueMicrotask(() => options.callback('synthetic-only')); return 1; }, remove() {} };
   const row = (n, publicationLocale, version = current, scope = 'versioned') => ({ id: id(n), publicationLocale,

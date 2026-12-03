@@ -28,15 +28,17 @@ PAGE_DESCRIPTIONS = {'collectibles/codex': ('按人物、种族、魔法、历�
  'collectibles/memories': ('按游戏内地区分类和条目位置反查 Memories / CG，辨认同名画面、关键选择与补收集所需的存档。',
                            'Find Memories and CGs by in-game region and entry position, distinguish repeated '
                            'titles, and check choices and saves for missing scenes.'),
+ 'updates': ('《Killigan’s Treasure》非官方攻略更新记录与公开版覆盖范围。',
+             'Updates to the unofficial Killigan’s Treasure guide and the Public versions it covers.'),
  'discussions': ('浏览 Killigan’s Treasure 攻略各页的玩家讨论，查阅攻略问题、补充与反馈。',
                  'Browse player discussions across the Killigan’s Treasure guide, including questions, '
                  'additions and feedback.'),
  'guide/aris': ('按阿瑞斯当地日期查自由行动、竞技场准备、Prime Attire、Athlima Summit，以及宴会与离城前的关系选择。',
                 'Plan Aris by local day: free time, Coliseum preparation, Prime Attire, the Athlima Summit, '
                 'banquet choices and departure.'),
- 'guide/blueleaf-grove': ('查阅蓝叶森林的抵达准备、夜间交谈、赠礼路线、Zhokhar 切磋与最后一晚，衔接 Public v0.57a 当前终点。',
+ 'guide/blueleaf-grove': ('查阅蓝叶森林的抵达准备、夜间交谈、赠礼路线、Zhokhar 切磋与 Day 13 湖边活动，衔接 Public v0.58c 当晚终点。',
                           'Check Blueleaf Grove arrivals, evening conversations, gift routes, Zhokhar '
-                          'sparring and the final night through the Public v0.57a endpoint.'),
+                          'sparring and Day 13 lake activities through the Public v0.58c bedtime endpoint.'),
  'guide/crystal-plains-shieldfall': ('查阅水晶平原、途中夜宿与盾落谷的旅程提醒、可选 Memories，以及前往斯派斯港的衔接。',
                                      'Follow Crystal Plains, the overnight stop and Shieldfall Vale, with '
                                      'optional Memories and the onward journey to Spiceport.'),
@@ -95,8 +97,8 @@ def finalize():
             title = unescape(re.search(r"<title>(.*?)</title>", head, re.S).group(1))
             description_match = re.search(r'<meta name="description" content="([^"]*)"', head)
             description = unescape(description_match.group(1)) if description_match else (
-                "Unofficial bilingual guide for Killigan’s Treasure Public v0.57a."
-                if english else "Killigan’s Treasure Public v0.57a 非官方双语攻略。")
+                "Unofficial bilingual guide for Killigan’s Treasure Public v0.58c."
+                if english else "Killigan’s Treasure Public v0.58c 非官方双语攻略。")
             if page != "index":
                 h1 = re.search(r"<h1\b[^>]*>(.*?)</h1>", source, re.S)
                 if not h1:
@@ -127,10 +129,10 @@ def finalize():
                     'description':description, 'url':url, 'locale':'en_US' if english else 'zh_CN',
                     'locale:alternate':'zh_CN' if english else 'en_US', 'image':image,
                     'image:type':'image/png', 'image:width':'1200', 'image:height':'630',
-                    'image:alt':'Killigan’s Treasure Public v0.57a · Carambi'}.items():
+                    'image:alt':'Killigan’s Treasure Public v0.58c · Carambi'}.items():
                 tags.append(meta('og:' + key, value, True))
             for key, value in {'card':'summary_large_image','title':title,'description':description,
-                    'image':image,'image:alt':'Killigan’s Treasure Public v0.57a · Carambi'}.items():
+                    'image':image,'image:alt':'Killigan’s Treasure Public v0.58c · Carambi'}.items():
                 tags.append(meta('twitter:' + key, value))
             urls.append((url, zh, en))
             head = re.sub(r'<script data-kt-analytics>.*?</script>', '', head, flags=re.S)
@@ -165,7 +167,7 @@ def finalize():
     for metadata in OUTPUT.rglob('.DS_Store'):
         metadata.unlink()
     print('Publication visuals: SVG/PNG favicons and bilingual social cards present')
-    print('PASS: production metadata; 28 canonical sitemap routes; analytics '+('configured' if token else 'awaiting dedicated KT beacon ID'))
+    print(f'PASS: production metadata; {2 * len(PAGES)} canonical sitemap routes; analytics '+('configured' if token else 'awaiting dedicated KT beacon ID'))
 
 
 if __name__ == '__main__':

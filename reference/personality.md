@@ -130,7 +130,7 @@ Day 1 住进 Zhokhar 的房间后，第二天早晨的一场突发状况有三�
 
 ### 蓝叶森林（Blueleaf Grove）Day 10：同行时的回应
 
-这组同行选择会改变倾向，提问措辞先按当时是否穿着 **Undies** 或 **Belt** 区分。穿着时，`"It feels better"` 向 **Noble** 移动；`"True...but this feels better"` 向 **Barbaric** 移动，并卸下衣物。未穿着时，`"You're right..."` 向 **Noble** 移动并穿上 **Marchanide Langou**；`"You're damn right."` 向 **Barbaric** 移动。随后两种状态都能遇到 `Cool things down`／`Join in`：前者继续向 **Noble** 移动，后者开启当天的可选 Codex 人物附页 **Balls Research (by Mac)**。这组选择不决定夜营三件赠礼；若想比较 Codex 与性格／穿着，在相应选择前留普通存档。[Day 10 行程](../guide/blueleaf-grove.md#blueleaf-day10)。
+这组同行选择会改变倾向，提问措辞先按当时是否穿着 **Undies** 或 **Belt** 区分。穿着时，`"It feels better"` 向 **Noble** 移动；`"True...but this feels better"` 向 **Barbaric** 移动，并卸下衣物。未穿着时，`"You're right..."` 向 **Noble** 移动并穿上 **Marchanide Langou**；`"You're damn right."` 向 **Barbaric** 移动。随后两种状态都能遇到 `Cool things down`／`Join in`：前者继续向 **Noble** 移动，后者开启当天的可选 Codex 人物附页 **Balls Research (by Mac)**。这组选择不决定夜营三件赠礼；若想比较 Codex 与性格／穿着，在相应选择前留普通存档。[Day 10 行程](../guide/blueleaf-grove.md#blueleaf-day10)。 Day 10 漏领的研究附页可再查 [Day 13 有条件补领](../collectibles/codex.md#codex-balls-research)，不改变这道选择原有的性格效果。
 
 <details class="kt-read-more">
 <summary>更多局部 Personality 差分</summary>
