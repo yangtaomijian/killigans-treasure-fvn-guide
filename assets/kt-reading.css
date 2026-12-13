@@ -1,0 +1,221 @@
+/* Killigan’s Treasure · Reading surfaces. Keep the footer and service controls on their own tokens. */
+body.nav-fixed:not(.kt-home) {
+  --kt-read-roman: "Iowan Old Style", "Palatino Linotype", Palatino, "Songti SC", "STSong", serif;
+  --kt-read-sans: -apple-system, "PingFang SC", "Hiragino Sans GB", system-ui, sans-serif;
+  --kt-read-fixed: "SFMono-Regular", Menlo, Consolas, monospace;
+  --kt-read-narrow: "Avenir Next Condensed", "Arial Narrow", var(--kt-read-sans);
+  --kt-read-paper: #faf9f5;
+  --kt-read-ink: #2d2a27;
+  --kt-read-ink2: #57544e;
+  --kt-read-deep: #201f1c;
+  --kt-read-fine: #d1cfc7;
+  --kt-read-rule: #8e8c84;
+  --kt-read-wash: #f1f0ea;
+  --kt-read-mark: #6f4d30;
+  --kt-read-link: #61452d;
+  background: var(--kt-read-paper) !important;
+  color: var(--kt-read-ink) !important;
+}
+body.nav-fixed:not(.kt-home).quarto-dark {
+  --kt-read-paper: #1b1b1a;
+  --kt-read-ink: #e4e2dc;
+  --kt-read-deep: #f7f5ec;
+  --kt-read-ink2: #bdbab0;
+  --kt-read-fine: #43433f;
+  --kt-read-rule: #87877f;
+  --kt-read-wash: #242422;
+  --kt-read-mark: #e3bc8c;
+  --kt-read-link: #e2c197;
+}
+body.nav-fixed:not(.kt-home) :is(#quarto-header, #quarto-sidebar, #quarto-margin-sidebar, #kt-page-toc-panel, #quarto-document-content) {
+  --kt-bg: var(--kt-read-paper);
+  --kt-surface: var(--kt-read-paper);
+  --kt-surface-muted: var(--kt-read-wash);
+  --kt-heading: var(--kt-read-deep);
+  --kt-text: var(--kt-read-ink);
+  --kt-text-muted: var(--kt-read-ink2);
+  --kt-border: var(--kt-read-fine);
+  --kt-accent: var(--kt-read-link);
+}
+body.nav-fixed:not(.kt-home) :is(#quarto-header .navbar, #kt-page-toc-panel, #quarto-sidebar, #quarto-margin-sidebar) {
+  background: var(--kt-read-paper) !important;
+  border-color: var(--kt-read-fine) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-header .navbar :is(.navbar-brand, .navbar-title, .nav-link.active) { color: var(--kt-read-deep) !important; }
+body.nav-fixed:not(.kt-home) :is(#kt-page-toc-panel, #quarto-sidebar, #quarto-margin-sidebar) #TOC a.active {
+  color: var(--kt-read-deep) !important;
+  border-left-color: var(--kt-read-mark) !important;
+  background: transparent !important;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
+
+/* Article headings, links and tables. */
+body.nav-fixed:not(.kt-home) #quarto-document-content { color: var(--kt-read-ink); }
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(h1, h2, h3, h4) {
+  color: var(--kt-read-deep) !important;
+  text-shadow: none !important;
+  letter-spacing: .01em;
+  line-height: 1.38;
+  text-wrap: pretty;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content h1 { font: 600 clamp(1.74rem, 3.7vw, 2.45rem)/1.27 var(--kt-read-roman) !important; }
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(p, li, td) > a[href]:not([class*=btn], [class*=stage], .anchorjs-link) {
+  color: var(--kt-read-link);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(.subtitle, .description, .kt-page-breadcrumb, figcaption) {
+  color: var(--kt-read-ink2) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2 > h2 {
+  margin: 1.7em 0 .72em !important;
+  border: 0 !important;
+  position: relative;
+  background: none !important;
+  font: 600 clamp(1.43rem, 2.65vw, 1.85rem)/1.44 var(--kt-read-roman) !important;
+  border-top: none !important;
+  border-bottom: 1px solid var(--kt-read-ink) !important;
+  padding: .25em 0 .33em !important;
+  font-size: clamp(1.29rem, 2.31vw, 1.7rem) !important;
+  line-height: 1.46 !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2 > h2::before, body.nav-fixed:not(.kt-home) #quarto-document-content .level3 > h3::before {
+  content: none !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level3 > h3 {
+  font-size: 1.15rem !important;
+  font-weight: 670;
+  line-height: 1.38;
+  margin: 1.36em 0 .5em !important;
+  padding: 0 !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(.level2, .level3) > p { line-height: 1.78; margin-bottom: .86em; }
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(.callout-note, .callout-header, .kt-read-answer) {
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  border-color: var(--kt-read-rule) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .kt-read-answer {
+  padding: .58em 1em !important;
+  border: 0 !important;
+  border-left: 2px solid var(--kt-read-rule) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content table.table {
+  --bs-table-bg: transparent;
+  --bs-table-striped-bg: transparent;
+  --bs-table-color: var(--kt-read-ink);
+  font-variant-numeric: tabular-nums;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content table.table :is(th, td) {
+  color: var(--kt-read-ink) !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  border-color: var(--kt-read-fine) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content table.table th {
+  background: var(--kt-read-wash) !important;
+  font-weight: 640 !important;
+  color: var(--kt-read-deep) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content table.table tbody tr:hover td { background: var(--kt-read-wash) !important; }
+body.nav-fixed:not(.kt-home) #quarto-document-content a:focus-visible, body.nav-fixed:not(.kt-home) #quarto-document-content summary:focus-visible {
+  outline: 2px solid var(--kt-read-link);
+  outline-offset: 4px;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2 > h2, body.nav-fixed:not(.kt-home) #quarto-document-content .level3 > h3 {
+  font-kerning: normal;
+  text-wrap: pretty;
+  scroll-margin-top: 8rem;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(h2, h3) > .anchorjs-link {
+  position: absolute !important;
+  right: 0 !important;
+  top: .3em;
+  float: none !important;
+  margin: 0 !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(h2, h3).anchored { position: relative; padding-right: 1.05rem !important; }
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(td, th) { font-variant-numeric: tabular-nums; }
+body.nav-fixed:not(.kt-home) #quarto-document-content :is(summary, a, button):focus-visible { outline-offset: 3px; }
+
+/* Itinerary stops and reference entries. */
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2 > h2.itinerary-stop {
+  position: relative;
+  padding-left: 1.12em !important;
+  border-bottom: 1px dotted var(--kt-read-rule) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2 > h2.itinerary-stop:before {
+  content: "" !important;
+  background: transparent !important;
+  transform: rotate(45deg);
+  position: absolute;
+  border: 1.3px solid var(--kt-read-mark);
+  width: .46em;
+  height: .46em;
+  left: .1em;
+  top: .745em;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2:has(> .itinerary-stop) > p {
+  position: relative;
+  border-left: 1px dotted var(--kt-read-rule);
+  margin-left: .48rem !important;
+  padding-left: 1.12rem !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .level2 > p code {
+  color: var(--kt-read-link);
+  border: none;
+  background: transparent;
+  padding-inline: .12rem;
+  font-family: var(--kt-read-narrow);
+  font-weight: 670;
+  font-size: 1.02em;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content .kt-codex-entry { color: var(--kt-read-ink) !important; }
+body.nav-fixed:not(.kt-home) #quarto-document-content table.kt-codex-responsive-table th {
+  background: transparent !important;
+  box-shadow: inset 0 -1px var(--kt-read-rule) !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content table.kt-codex-responsive-table td:first-child {
+  box-shadow: inset 1px 0 var(--kt-read-fine) !important;
+  border-left: 0 !important;
+}
+body.nav-fixed:not(.kt-home) #quarto-document-content table.kt-codex-responsive-table tbody tr:hover td {
+  box-shadow: inset 0 -1px var(--kt-read-mark) !important;
+}
+@media (max-width: 600px) {
+  body.nav-fixed:not(.kt-home) #quarto-document-content .level2:has(> .itinerary-stop) > p {
+    padding-left: 0 !important;
+    margin-left: 0 !important;
+    border-left: 0 !important;
+  }
+}
+
+/* Only the Codex changes the width of the expanded desktop contents. */
+@media (min-width: 992px) {
+  body:has(main table.kt-codex-responsive-table) { --kt-codex-rail: clamp(176px, calc(50vw - 320px), 220px); }
+  body:not(.kt-desktop-toc-collapsed):has(main table.kt-codex-responsive-table) #quarto-content.page-columns:has(> #kt-page-toc-panel) {
+    grid-template-columns: var(--kt-codex-rail) minmax(0, min(960px, calc(100% - var(--kt-codex-rail) - 40px))) minmax(0, 1fr);
+  }
+  body:has(main table.kt-codex-responsive-table) #quarto-content.page-columns > #kt-page-toc-panel {
+    width: var(--kt-codex-rail);
+    padding-left: clamp(13px, calc(var(--kt-codex-rail) * .16 - 15.16px), 20px);
+    padding-right: clamp(9px, calc(var(--kt-codex-rail) * .10455 - 9.4px), .8rem);
+  }
+}
+
+/* The three stable Help links point to empty anchors before the headings. */
+main :is(#help-trailmarkers, #help-state-table, #help-wagon):empty {
+  scroll-margin-top: max(85px, calc(var(--kt-mobile-header-height, 68px) + 9px));
+}
+#kt-search-dialog .kt-query-tip {
+  font-size: .9rem !important;
+  font-weight: 400 !important;
+  line-height: 1.68 !important;
+  margin: 0 1.2rem 1rem !important;
+  text-wrap: pretty;
+  overflow-wrap: anywhere;
+  max-width: 36em;
+}

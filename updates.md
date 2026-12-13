@@ -9,6 +9,14 @@ search: false
 
 这里记录攻略新增或修正的内容。游戏的更新内容另见作者公告。
 
+## 攻略站界面与查找 {#guide-layout}
+
+攻略站更新于 <time datetime="2026-12-14">2026 年 12 月 14 日</time>。
+
+- [蓝叶森林](guide/blueleaf-grove.md#blueleaf-day10)等旅程攻略在每天的标题旁加了菱形标记。分屏查[图鉴](collectibles/codex.md)时，左侧目录会随窗口收窄，给表格多留一些位置。
+- 从搜索结果跳到帮助页的[章节起点](help.md#help-trailmarkers)、[THE WAGON](help.md#help-wagon)或[进度保存对照表](help.md#help-state-table)时，顶部导航不再挡住标题。
+- 输入较长的问题却没搜到结果时，搜索框下方会提示你试试地名和天数。
+
 ## Public 0.58 · 攻略更新 {#public-0-58}
 
 攻略上线：<time datetime="2026-12-03">2026 年 12 月 3 日</time>。

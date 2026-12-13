@@ -9,6 +9,14 @@ search: false
 
 This page tracks additions and corrections to the guide. For changes to the game itself, see the developer’s release notes.
 
+## Reading and searching the guide {#guide-layout}
+
+Guide updated on <time datetime="2026-12-14">December 14, 2026</time>.
+
+- A diamond marks the start of each day in [Blueleaf Grove](guide/blueleaf-grove.md#blueleaf-day10) and other parts of the journey. When you read the [Codex](collectibles/codex.md) alongside the game, the contents column narrows to leave more room for the tables.
+- When you open [Trailmarkers](help.md#help-trailmarkers), [THE WAGON](help.md#help-wagon) or the [save data table](help.md#help-state-table) from search results, the heading in Help now stays clear of the navigation bar.
+- If a longer search finds nothing, you’ll see a suggestion to try the place and day together.
+
 ## Public 0.58 · Guide update {#public-0-58}
 
 Guide published: <time datetime="2026-12-03">December 3, 2026</time>.

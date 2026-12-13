@@ -12,15 +12,23 @@ const url = (locale, route = "guide/aris") => `${base}/${locale === "en" ? "en/"
 // a537c6d: .93rem primary links at the 17px root. Browser layout rounds
 // their line boxes differently. Keep these independent of the page under test.
 const desktopHeader = { WebKit: 66.46875, Edge: 66.5 };
-function desktopBaseline(engine, width, entry) {
+function desktopBaseline(engine, width, route, entry) {
   const h = desktopHeader[engine];
-  // b143c9d: the 220px rail is flush left. The grid retains two 16px
-  // insets and two 20px gaps. The article remains capped at 960px.
+  // Non-home reading pages use the approved paper, ink and secondary text.
+  // Keep the fixture independent of computed styles, including the Codex ramp.
+  const ink = "rgb(45, 42, 39)", muted = "rgb(87, 84, 78)";
+  const rail = route === "collectibles/codex"
+    ? Math.min(220, Math.max(176, width / 2 - 320)) : 220;
   switch (entry.s) {
-    case "#quarto-header": return { ...entry, h };
-    case "#kt-page-toc-panel": return { ...entry, x:0, y:h, w:220, font:"15.81px" };
+    case "#quarto-header": return { ...entry, color: ink, h };
+    case "#kt-publication-brand":
+    case "#kt-theme-controls": return { ...entry, color: ink };
+    case ".kt-language-utility":
+    case "#kt-search-launcher": return { ...entry, color: muted };
+    case "#kt-page-toc-panel":
+      return { ...entry, color: ink, bg: "rgb(250, 249, 245)", x:0, y:h, w:rail, font:"15.81px" };
     case "#quarto-document-content":
-      return { ...entry, x:16 + 220 + 20, y:Math.round(h), w:Math.min(960, width - 32 - 220 - 40) };
+      return { ...entry, color: ink, x:16 + rail + 20, y:Math.round(h), w:Math.min(960, width - 32 - rail - 40) };
     default: return entry;
   }
 }
@@ -64,7 +72,7 @@ async function run(engine, type, options = {}) {
         const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);
         return {s,x:r.x,y:r.y,w:r.width,h:r.height,color:c.color,bg:c.backgroundColor,font:c.fontSize,display:c.display};
       }), expected.state);
-      actual.forEach((a,i)=>{ const e=desktopBaseline(engine,expected.width,expected.state[i]);
+      actual.forEach((a,i)=>{ const e=desktopBaseline(engine,expected.width,expected.route,expected.state[i]);
         for(const p of ["x","y","w","h"]){
           // Header geometry is fixed; article and TOC height depend on content.
           // Compare those heights across a live resize round trip below.

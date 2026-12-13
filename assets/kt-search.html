@@ -76,6 +76,12 @@
   let dataPromise;
   let prepared;
   let generation = 0;
+  const tip = document.createElement("p");
+  tip.className = "kt-query-tip";
+  tip.setAttribute("role", "note");
+  tip.textContent = locale === "zh"
+    ? "试试地名和天数。保留会改变意思的版本、序号和否定词。"
+    : "Try the place and day together. Keep any version, number or “not” that changes the question.";
   const syncClearButton = () => { clearButton.hidden = !input.value.length; };
   const asset = name => new URL(`assets/${name}`, siteRoot);
 
@@ -141,10 +147,12 @@
       results.append(link);
     }
     status.textContent = results.childElementCount ? words.count(results.childElementCount) : words.none;
+    if (!results.childElementCount && query.trim().length >= 6) status.after(tip);
   }
 
   async function updateResults() {
     const current = ++generation;
+    tip.remove();
     const query = input.value;
     syncClearButton();
     results.replaceChildren();

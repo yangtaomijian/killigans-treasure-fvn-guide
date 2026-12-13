@@ -1,0 +1,8 @@
+<script>
+(() => {
+  const main = document.getElementById("quarto-document-content");
+  main?.querySelectorAll("section.level2 > h2").forEach(heading => {
+    if (/Day\s+\d/i.test(heading.textContent)) heading.classList.add("itinerary-stop");
+  });
+})();
+</script>

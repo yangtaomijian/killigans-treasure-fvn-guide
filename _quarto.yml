@@ -97,9 +97,11 @@ format:
       - assets/kt-production-shell.css
       - assets/kt-discussion.css
       - assets/kt-feedback.css
+      - assets/kt-reading.css
     include-in-header:
       - assets/kt-discussion-config.html
     include-after-body:
+      - assets/kt-reading.html
       - assets/kt-language-switch.html
       - assets/kt-search.html
       - assets/kt-discussion-remote.html
