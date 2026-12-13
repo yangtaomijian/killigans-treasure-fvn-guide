@@ -120,6 +120,19 @@ async function runEngine(name, type, options = {}) {
       await page.setViewportSize({ width, height });
       await page.goto(url(locale, route));
       await page.evaluate(() => scrollTo(0, 900));
+      // As in the viewport suite, synchronize to completion of Quarto's
+      // header / rail transitions, independently of the measured geometry.
+      await page.evaluate(async () => {
+        await document.fonts.ready;
+        const nodes = ["quarto-header", "kt-page-toc-panel"].map(id=>document.getElementById(id));
+        const deadline = performance.now() + 30000;
+        for (let idle = 0; idle < 3;) {
+          await new Promise(resolve=>requestAnimationFrame(resolve));
+          if (performance.now() > deadline) throw new Error("Header transitions did not settle");
+          const moving = nodes.some(n=>n.getAnimations().some(a=>a.pending || a.playState === "running"));
+          idle = moving ? 0 : idle + 1;
+        }
+      });
       const before = await measure(page);
       const last = page.locator("#TOC a.nav-link:visible").last();
       await page.keyboard.press("Tab");

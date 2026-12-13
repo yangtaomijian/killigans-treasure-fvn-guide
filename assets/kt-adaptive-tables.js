@@ -48,19 +48,30 @@
   }).observe(wrap);
   update();
  });
- // The record switch changes content above Equipment's existing destinations.
- // Complete that first layout before restoring an initial Search / deep link.
- if(document.getElementById('equipment-quick-find') && location.hash){
+ // Finish the first layout before restoring an Equipment link or one of
+ // Blueleaf's four day markers. Keep the browser's restored reading position.
+ const dayLink=/^#blueleaf-day1[0-3]$/.test(location.hash) &&
+   performance.getEntriesByType('navigation')[0]?.type!=='back_forward';
+ if((document.getElementById('equipment-quick-find')||dayLink) && location.hash){
   const initialHash=location.hash;let interacted=false;
   const inputs=['wheel','touchstart','pointerdown','keydown'];
   const mark=()=>{interacted=true;};inputs.forEach(t=>addEventListener(t,mark,{passive:true}));
   const land=async()=>{
    await whenSettled();
+   // WebKit may still apply native fragment positioning on the first
+   // frame after load. Let it finish first, including mobile Aris where
+   // the native placement can still put the heading behind the header.
+   const mobileAris=initialHash==='#equipment-aris' && matchMedia('(max-width:991px)').matches;
+   if(dayLink||mobileAris||initialHash==='#blueleaf-gifts'||initialHash==='#equipment-blueleaf'){
+    await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+   }
    inputs.forEach(t=>removeEventListener(t,mark));
    if(interacted||location.hash!==initialHash)return;
    let id;try{id=decodeURIComponent(initialHash.slice(1));}catch{return;}
    const target=document.getElementById(id);if(!target)return;
-   const top=target.getBoundingClientRect().top;
+   // Each legacy day marker is the last paragraph of the preceding section.
+   const dayHeading=dayLink && target.closest('section')?.nextElementSibling?.querySelector(':scope > h2');
+   const top=(dayHeading||target).getBoundingClientRect().top;
    // Quarto sections include a header-offset pseudo element; bare anchors do not.
    // Keep the readable heading below the header in either case, with integer
    // scroll positioning so subpixel rounding cannot clip the target above zero.

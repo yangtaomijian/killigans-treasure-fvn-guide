@@ -29,6 +29,34 @@ const expectedTableHeights = {
   820: { zh: 5610, en: 6450 },
 };
 
+// 7f729b5 added Blueleaf 5–10. These six heights are independent of the
+// 87-row spike above. Keep that original pixel budget even for the total.
+// Values are the sum of the six row boxes on the historical 0.58c build.
+const blueleafAddition = {
+  WebKit: {
+    575: { zh: 585.28125, en: 712.78125 },
+    576: { zh: 720, en: 873.0 },
+    430: { zh: 712.78125, en: 967.78125 },
+    390: { zh: 763.78125, en: 1044.28125 },
+    375: { zh: 916.78125, en: 1069.78125 },
+    320: { zh: 993.28125, en: 1197.28125 },
+    600: { zh: 720, en: 873.0 },
+    768: { zh: 567.0, en: 567.0 },
+    820: { zh: 567.0, en: 567.0 },
+  },
+  Edge: {
+    575: { zh: 585.28125, en: 712.78125 },
+    576: { zh: 618.0, en: 745.5 },
+    430: { zh: 712.78125, en: 967.78125 },
+    390: { zh: 738.28125, en: 1044.28125 },
+    375: { zh: 916.78125, en: 1069.78125 },
+    320: { zh: 993.28125, en: 1197.28125 },
+    600: { zh: 618.0, en: 720.0 },
+    768: { zh: 465.0, en: 592.5 },
+    820: { zh: 465.0, en: 541.5 },
+  },
+};
+
 function route(locale, fragment = "", query = "") {
   return `${base}/${locale === "en" ? "en/" : ""}collectibles/memories.html${query ? `?q=${encodeURIComponent(query)}` : ""}${fragment ? `#${fragment}` : ""}`;
 }
@@ -85,6 +113,8 @@ async function measure(page) {
       tableCount: tables.length, otherTableCount: otherTables.length, rowCount: rows.length,
       rowIds: new Set(rows.map(row => row.id)).size,
       tableWidth: Math.max(...tables.map(table => table.getBoundingClientRect().width)),
+      addedRows: rows.filter(row => /^memory-blueleaf-memories-([5-9]|10)$/.test(row.id))
+        .map(row => row.getBoundingClientRect().height),
       tableHeight: tables.reduce((sum, table) => sum + table.getBoundingClientRect().height, 0),
       rowMedian: heights[Math.floor(heights.length / 2)], rowMax: heights.at(-1),
       tableDisplay: getComputedStyle(first).display,
@@ -151,8 +181,14 @@ async function geometry(browser, engine) {
         } else {
           const expected = expectedTableHeights[width][locale];
           const tolerance = width === 375 ? 0.18 : 0.12;
-          assert(Math.abs(item.tableHeight - expected) / expected < tolerance,
-            `${engine} ${width} ${locale}: table height deviates from spike ${Math.round(item.tableHeight)} vs ${expected}`);
+          assert.equal(item.addedRows.length, 6);
+          assert(item.addedRows.every(height => height > 0));
+          const added = item.addedRows.reduce((sum, h) => sum + h, 0);
+          const addition = blueleafAddition[engine][width][locale];
+          const label = engine + ' ' + width + ' ' + locale;
+          assert(Math.abs(item.tableHeight - added - expected) / expected < tolerance, label + ': original 87');
+          assert(Math.abs(added - addition) / addition < tolerance, label + ': added six');
+          assert(Math.abs(item.tableHeight - (expected + addition)) / expected < tolerance, label + ': full 93');
         }
         results.push({ engine, locale, width, ...item });
         if (qaDir && [575, 576, 390, 320].includes(width)) {
@@ -292,9 +328,10 @@ async function accessibility(browser, engine) {
         assert(snapshot.startsWith("- table:"), `${engine} ${width} ${locale}: table role absent`);
         assert(snapshot.includes("- columnheader") && snapshot.includes("- cell"), `${engine} ${width} ${locale}: header/cell roles absent`);
         assert.equal(roles.tables, 12);
-        assert.equal(roles.rows, 103);
+        // 0.58c added six three-cell Blueleaf rows. Header and table counts did not change.
+        assert.equal(roles.rows, 103 + 6);
         assert.equal(roles.headers, 35);
-        assert.equal(roles.cells, 269);
+        assert.equal(roles.cells, 269 + 6 * 3);
         const first = page.locator('table.kt-memory-responsive-table td a[href]').first();
         await first.focus();
         const focus = await first.evaluate(link => {

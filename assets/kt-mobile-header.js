@@ -64,7 +64,45 @@
     }
     offsets();
   }
-  narrow.addEventListener("change", place);
+  narrow.addEventListener("change", () => {
+    place();
+    // Match Quarto's headerOffset now. Its deferred ResizeObserver can miss
+    // a quick round trip and leave the two-row inset on a one-row page.
+    const height = header.clientHeight;
+    document.body.style.paddingTop = height + "px";
+    document.body.setAttribute("data-bs-offset", String(height));
+  });
+
+  // Quarto's initial fragment scroll is navigation, not a reading gesture.
+  // Keep Headroom running, only protecting its initial mobile presentation.
+  let target;
+  try { target = document.getElementById(decodeURIComponent(new URL(document.URL).hash.slice(1))); } catch {}
+  if (target) {
+    root.classList.add("kt-initial-fragment");
+    const guard = new AbortController();
+    const options = { passive: true, signal: guard.signal };
+    const reading = event => !event.defaultPrevented &&
+      !event.target.closest?.("#quarto-header,#kt-page-toc-panel,dialog,input,textarea,select,[contenteditable=true]");
+    function release() {
+      root.classList.remove("kt-initial-fragment");
+      guard.abort();
+    }
+    window.addEventListener("wheel", e => {
+      if (e.deltaY > 0 && !e.ctrlKey && reading(e)) release();
+    }, options);
+    window.addEventListener("keydown", e => {
+      if (!e.shiftKey && !e.metaKey && !e.altKey && !e.ctrlKey && reading(e) &&
+          ["ArrowDown", "PageDown", "End", " "].includes(e.key) &&
+          !(e.key === " " && e.target.closest?.("button,[role=button]"))) release();
+    }, options);
+    let y;
+    window.addEventListener("touchstart", e => {
+      y = e.touches.length === 1 && reading(e) ? e.touches[0].clientY : null;
+    }, options);
+    window.addEventListener("touchmove", e => {
+      if (y != null && e.touches.length === 1 && y - e.touches[0].clientY > 5) release();
+    }, options);
+  }
   new ResizeObserver(offsets).observe(header);
   new MutationObserver(settleOffsets).observe(header, { attributes: true, attributeFilter: ["class"] });
   window.addEventListener("resize", offsets);

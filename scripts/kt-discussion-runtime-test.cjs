@@ -33,7 +33,7 @@ async function run(engine, launch) {
   const browser = await launch.launch({ headless: true, ...(executablePath ? { executablePath } : {}) });
   const context = await browser.newContext({ viewport: { width: 390, height: 844 } });
   let dark = false, locked = false, postError = null, paginated = false;
-  const posted = [], feedback = [], reads = [], rows = new Map();
+  const reactions = [], posted = [], feedback = [], reads = [], rows = new Map();
   await context.addInitScript(() => {
     // The assembled site owns theme switching and its native stylesheet state.
     localStorage.removeItem('quarto-color-scheme');
@@ -52,7 +52,7 @@ async function run(engine, launch) {
       if (request.method() === 'OPTIONS') return json(204, {});
       if (request.method() === 'GET') {
         reads.push(Object.fromEntries(url.searchParams));
-        const key = `${url.searchParams.get('locale')}:${url.searchParams.get('pageKey')}`;
+        const key = url.searchParams.get('pageKey');
         const comments = rows.get(key) || [];
         const current = paginated ? [{ id: uuid(url.searchParams.has('cursor') ? 92 : 91), authorKind:'guest',
           displayName:'Visitor', body:'<img src=x onerror=alert(1)>', status:'published', canReply: !locked, createdAt:'2026-10-01T00:00:00Z', replies:[] }] : comments;
@@ -60,14 +60,31 @@ async function run(engine, launch) {
           currentVersion:{ guideVersion:url.searchParams.get('guideVersion'), comments:current,
             nextCursor:paginated && !url.searchParams.has('cursor') ? 'local-cursor' : null }, earlierVersions:[] });
       }
-      const payload = request.postDataJSON(); assert.equal(payload.schemaVersion, 1);
+      assert.equal(request.method(), 'POST');
+      const payload = request.postDataJSON();
+      if (url.pathname === '/v1/discussion/reactions/read') {
+        // Reads use reactionVersion, not the comment/feedback schema or challenge.
+        const ids = payload.commentIds;
+        assert(Object.keys(payload).every(k => ['pageKey','locale','commentIds','visitorId','reactionVersion'].includes(k)));
+        assert.equal(payload.reactionVersion, 2);
+        assert(pages.some(page => page.replace('/', '.') === payload.pageKey));
+        assert(['zh-CN','en'].includes(payload.locale));
+        assert(Array.isArray(ids) && ids.length <= 50 && new Set(ids.map(id => id.toLowerCase())).size === ids.length);
+        for (const id of ids) assert.match(id, /^[a-f0-9]{8}(-[a-f0-9]{4}){3}-[a-f0-9]{12}$/i);
+        if ('visitorId' in payload) assert.match(payload.visitorId, /^[a-f0-9]{64}$/i);
+        reactions.push(payload);
+        return json(200, { ok:true, reactions:ids.map(commentId => ({ commentId, selected:[], canReact:!locked,
+          counts:{like:0,heart:0,smile:0,celebrate:0,thinking:0,sad:0} })) });
+      }
+      assert(['/v1/discussion/comments','/v1/feedback'].includes(url.pathname), url.pathname);
+      assert.equal(payload.schemaVersion, 1);
       assert(!Object.hasOwn(payload, 'site'), 'Site identity must come from Origin, not client JSON');
       assert.equal(payload.guideVersion, version); assert.equal(payload.turnstileToken, 'local-only-token');
       if (url.pathname === '/v1/feedback') { feedback.push(payload); return json(202, { ok:true }); }
       posted.push(payload);
       if (postError) return json(429, { ok:false, code:postError });
-      const key = `${payload.locale}:${payload.pageKey}`; const comments = rows.get(key) || [];
-      const item = { id:uuid(posted.length), authorKind:'guest', displayName:payload.displayName,
+      const key = payload.pageKey; const comments = rows.get(key) || [];
+      const item = { id:uuid(posted.length), authorKind:'guest', locale:payload.locale, displayName:payload.displayName,
         body:payload.body, pageHash:payload.pageHash, status:'published', canReply: !locked, createdAt:'2026-10-01T00:00:00Z', replies:[] };
       if (payload.parentCommentId) comments.find(x => x.id === payload.parentCommentId).replies.push(item);
       else comments.unshift(item);
@@ -101,12 +118,13 @@ async function run(engine, launch) {
       assert.equal(result.context.locale, prefix ? 'en' : 'zh-CN');
       assert.equal(result.context.guideVersion, version);
     }
-    await go('en/guide/redroot.html#section');
+    const anchor = assembled ? '#redroot-heading' : '#section';
+    await go('en/guide/redroot.html' + anchor);
     await page.locator('.kt-discussion-add').click();
     await page.locator('#kt-discussion-new-body').fill('Local root');
     await page.locator('.kt-discussion-submit').click();
     await page.locator('.kt-discussion-body').filter({ hasText:'Local root' }).waitFor();
-    assert.equal(posted.at(-1).pageHash, '#section'); assert.equal(posted.at(-1).parentCommentId, null);
+    assert.equal(posted.at(-1).pageHash, anchor); assert.equal(posted.at(-1).parentCommentId, null);
     await page.locator('.kt-discussion-reply-action').first().click();
     await page.locator('#kt-discussion-new-body').fill('Local reply');
     await page.locator('.kt-discussion-submit').click();
@@ -166,8 +184,10 @@ async function run(engine, launch) {
       await page.locator('.kt-discussion-body').filter({ hasText:body }).waitFor();
       assert.equal(posted.at(-1).pageKey, 'help');
       assert.equal(posted.at(-1).locale, prefix ? 'en' : 'zh-CN');
-      assert.equal(await page.locator('.kt-discussion-body').count(), 1, 'Help comments stay separate by locale');
+      assert.equal(await page.locator('.kt-discussion-body').count(), prefix ? 2 : 1, 'Help shares one page thread across locales');
     }
+    assert.equal(await page.locator('.kt-discussion-body').filter({hasText:'Chinese help question'}).count(),1);
+    assert(reactions.some(input => input.commentIds.includes(uuid(1))), 'read reactions for the posted comment');
     paginated = true;
     for (const geometryRoute of ['en/reference/combat.html', 'help.html', 'en/help.html'])
     for (dark of [false, true]) for (const width of [320, 390, 960, 1280, 1440]) {
@@ -210,7 +230,9 @@ async function run(engine, launch) {
       assert(dimensions.content.footerTop >= dimensions.discussion.bottom - 1, 'Discussion precedes the footer');
       if (assembled && width >= 992) {
         assert(Math.abs(dimensions.discussion.left - dimensions.content.left) <= 1, 'Discussion uses the guide column');
-        assert(Math.abs(dimensions.discussion.width - dimensions.content.width) <= 1, 'Discussion has the guide column width');
+        // 2c58dc9 and test_toc_discussion_layout_runtime: 840px discussion cap.
+        assert(Math.abs(dimensions.discussion.width - Math.min(840, dimensions.content.width)) <= 1, 'Discussion fills its capped column');
+        assert(dimensions.discussion.right <= dimensions.content.left + dimensions.content.width + 1);
       }
       assert.equal(dimensions.dialog.background, dimensions.tokens.bg);
       assert.equal(dimensions.dialog.text, dimensions.tokens.text);
@@ -224,7 +246,7 @@ async function run(engine, launch) {
       }
       await page.locator('.kt-feedback-close').click();
     }
-    console.log(`${engine}: 26 route contexts, bilingual Help posting/isolation, post/reply/report/private feedback, pagination, lock, rate draft, host exclusion, 30 width/${assembled ? 'native-theme' : 'theme-token'} checks PASS`);
+    console.log(`${engine}: 26 route contexts, bilingual Help shared thread and posting locale, post/reply/report/private feedback, pagination, lock, rate draft, host exclusion, 30 width/${assembled ? 'native-theme' : 'theme-token'} checks PASS`);
   } finally { await browser.close(); }
 }
 (async () => { await run('Chromium', chromium); await run('WebKit', webkit); })().catch(error => { console.error(error); process.exitCode = 1; });

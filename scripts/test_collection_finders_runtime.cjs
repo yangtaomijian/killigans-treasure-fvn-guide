@@ -12,7 +12,31 @@ for(const width of [1280,390,320])for(const scheme of ['light','dark']){await pa
 await page.goto(url+'#equipment-item-prime-attire');ok(lang+' original item anchor',await page.locator('#equipment-item-prime-attire').isVisible());ok(lang+' all35 after deep link',await visible()===35);
 }return out;};
 const codex=async(page)=>{let out=[];const ok=(n,v)=>{out.push({name:n,pass:v});if(!v)throw Error(n)};await page.context().route('**/*',r=>r.request().url().startsWith((base+'/'))||r.request().url().startsWith('data:')?r.continue():r.abort());for(const lang of ['zh','en']){const url=(base+'/')+(lang==='en'?'en/':'')+'collectibles/codex.html';await page.goto(url);await page.locator('#codex-finder').waitFor();const rows=()=>page.locator('.kt-codex-responsive-table tbody tr:visible');ok(lang+'56names',await page.locator('.kt-codex-entry').count()===56);await page.locator('#cx-category').selectOption('People');ok(lang+'people16',await page.locator('.kt-codex-entry:visible').count()===16);await page.locator('#cx-query').fill('Cute Things');ok(lang+'cute1row',await rows().count()===1);ok(lang+'cuteMacsen',(await rows().innerText()).includes('Macsen'));await rows().locator('a').first().click();await page.waitForTimeout(250);ok(lang+'cute deep link',new URL(page.url()).hash==='#codex-macsen-cute-things');ok(lang+'anchor clears',await page.locator('#cx-query').inputValue()==='');
-await page.locator('#cx-query').fill('Balls Research');ok(lang+'balls4rows',await rows().count()===4);await page.locator('#cx-reset').click();await page.locator('#cx-category').selectOption('World');ok(lang+'world8',await page.locator('.kt-codex-entry:visible').count()===8);await page.locator('#cx-query').fill('nothing-matches');ok(lang+'empty',await rows().count()===0&&await page.locator('#cx-empty').isVisible());await page.locator('#cx-reset').focus();await page.keyboard.press('Enter');ok(lang+'keyboard reset',await page.locator('.kt-codex-entry:visible').count()===56);
+await page.locator('#cx-query').fill('Balls Research');ok(lang+'balls4rows',await rows().count()===4);
+const researchNames=['Killigan','Cabotte','Zhokhar','Cookie'];
+const matches=()=>rows().locator('.kt-codex-entry').evaluateAll(nodes=>nodes.map(n=>n.textContent.trim()));
+assert.deepEqual(await matches(),researchNames,lang+' research entries');
+const researchLinks=rows().locator('a[href$="#codex-balls-research"]');
+ok(lang+' research link in each row',await rows().evaluateAll(rs=>rs.every(row=>
+  [...row.querySelectorAll('a')].some(a=>a.origin===location.origin&&a.pathname===location.pathname&&a.hash==='#codex-balls-research'))));
+if(lang==='zh'){
+  await page.locator('#cx-query').fill('Balls Research (by Mac)');
+  assert.deepEqual(await matches(),researchNames,'zh full research title');
+  await page.locator('#cx-query').fill('Day 13 补领');
+  assert.deepEqual(await matches(),researchNames,'zh recovery wording');
+}
+await page.locator('#cx-query').fill('Balls');
+assert.deepEqual(await matches(),researchNames,lang+' partial research title');
+await page.locator('#cx-query').fill('  bALLs rESEARCH  ');
+await page.locator('#cx-category').selectOption('World');
+ok(lang+' research excluded from World',await rows().count()===0&&await page.locator('#cx-empty').isVisible());
+await page.locator('#cx-category').selectOption('People');
+assert.deepEqual(await matches(),researchNames,lang+' research case and whitespace');
+await researchLinks.first().click();
+await page.waitForURL(url=>url.hash==='#codex-balls-research');
+ok(lang+' research clears both filters',await page.locator('#cx-query').inputValue()===''&&await page.locator('#cx-category').inputValue()==='');
+ok(lang+' research restores all entries',await page.locator('.kt-codex-entry:visible').count()===56);
+await page.locator('#cx-reset').click();await page.locator('#cx-category').selectOption('World');ok(lang+'world8',await page.locator('.kt-codex-entry:visible').count()===8);await page.locator('#cx-query').fill('nothing-matches');ok(lang+'empty',await rows().count()===0&&await page.locator('#cx-empty').isVisible());await page.locator('#cx-reset').focus();await page.keyboard.press('Enter');ok(lang+'keyboard reset',await page.locator('.kt-codex-entry:visible').count()===56);
 for(const width of [1280,390,320])for(const colorScheme of ['light','dark']){await page.setViewportSize({width,height:900});await page.emulateMedia({colorScheme});await page.goto(url);await page.locator('#cx-query').fill('Cute Things');await page.locator('#codex-finder').scrollIntoViewIfNeeded();ok(lang+'actual1 '+width+colorScheme,await rows().count()===1);ok(lang+'overflow '+width+colorScheme,await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));}
 await page.goto(url+'#codex-people-5');ok(lang+'original entry anchor',await page.locator('#codex-people-5').isVisible());}return out;};
 

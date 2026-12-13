@@ -37,7 +37,7 @@ async function gestureCase(browser,engine,prefix,route,index=0){
   const initial=await box(svg,'initial');await page.mouse.move(x,y);await page.mouse.down();await page.mouse.up();assert.deepEqual((await box(svg,'empty click')).v,initial.v);
   const sizing=await surface.evaluate(n=>({surface:n.getBoundingClientRect().height,svg:n.querySelector('svg').getBoundingClientRect().height}));
   assert(Math.abs(sizing.surface-sizing.svg)<1,'SVG exceeds bounded inline preview');
-  assert(Math.abs(sizing.surface-(route==='index'?260:route==='reference/relationships'?380:440))<1,'per-map inline height');
+  assert(Math.abs(sizing.surface-(route==='index'?150:route==='reference/relationships'?380:440))<1,'per-map inline height');
   await map.locator('.kt-map-zoom-out').click();assert((await box(svg,'inline extra zoom-out')).v[2]>initial.v[2]);
   await map.locator('.kt-map-reset').click();assert(Math.abs((await box(svg,'inline reset')).v[2]-initial.v[2])<.1);
   await surface.focus();await page.keyboard.press('+');await box(svg,'keyboard zoom');await page.keyboard.press('ArrowRight');await box(svg,'keyboard pan');await page.keyboard.press('0');

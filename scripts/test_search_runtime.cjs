@@ -126,9 +126,14 @@ async function engineRun(browserType) {
     assert.equal(await page.locator("mark.kt-search-mark").count(), 0);
     assert.equal(new URL(page.url()).searchParams.has("q"), false);
     assert.equal(new URL(page.url()).hash, preservedHash);
+    // Chromium can acknowledge history traversal in the previous document.
+    // Wait for the exact dismissed result, including its unmodified fragment.
+    const dismissed = page.url();
     await page.goBack();
+    await page.waitForURL(base + "/en/", { waitUntil: "load" });
     assert.equal(new URL(page.url()).pathname, "/en/");
     await page.goForward();
+    await page.waitForURL(dismissed, { waitUntil: "load" });
     assert.equal(new URL(page.url()).hash, preservedHash);
     assert.equal(new URL(page.url()).searchParams.has("q"), false);
 

@@ -305,8 +305,8 @@ async function run(engine, launcher, options = {}) {
         }
       }
       for (const [route, width, selector, count, headers, cells] of [
-        ["collectibles/memories", 575, "table.kt-memory-responsive-table", 11, 33, 261],
-        ["collectibles/memories", 576, "table.kt-memory-responsive-table", 11, 33, 261],
+        ["collectibles/memories", 575, "table.kt-memory-responsive-table", 11, 33, 93 * 3],
+        ["collectibles/memories", 576, "table.kt-memory-responsive-table", 11, 33, 93 * 3],
         ["collectibles/codex", 459, "table.kt-codex-responsive-table", 5, 20, 156],
         ["collectibles/codex", 460, "table.kt-codex-responsive-table", 5, 20, 156],
       ]) {
@@ -327,8 +327,10 @@ async function run(engine, launcher, options = {}) {
     // +6 headers/+46 cells, and one fewer three-column table.
     // Also account exactly for the pre-existing Personality table checked above
     // (+1 table/9 rows/2 headers/16 cells/4 choices per locale), without editing it.
-    assert.deepEqual(totals, { states: 504, tables: 46, three: 12, rows: 318, headers: 154, cells: 990,
-      links: 64, code: 82, focus: 12 }, `${engine}: ordinary table inventory`);
+    // 7f729b5 adds the Day 13 table in each locale: 4 rows including the
+    // header, 2 headers, 6 cells, 1 link and 6 code spans.
+    assert.deepEqual(totals, { states: 504, tables: 48, three: 12, rows: 326, headers: 158, cells: 1002,
+      links: 66, code: 94, focus: 12 }, `${engine}: ordinary table inventory`);
     // Check actual text containment at 320px; row heights depend on content.
     for (const locale of ["zh","en"]) for (const route of ["collectibles/equipment","guide/spiceport","reference/combat"]) {
       await page.setViewportSize({width:320,height:800}); await page.goto(url(locale,route));

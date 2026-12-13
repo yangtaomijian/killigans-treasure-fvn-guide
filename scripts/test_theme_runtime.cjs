@@ -21,6 +21,10 @@ async function ready(page, mode) {
   await page.waitForFunction(mode => document.body && document.body.classList.contains(`quarto-${mode}`)
     && getComputedStyle(document.body).backgroundColor === (mode === "dark" ? "rgb(36, 35, 33)" : "rgb(251, 250, 247)"), mode);
   await page.evaluate(() => document.fonts.ready);
+  // The deferred journey map adds its toolbar after the load event.
+  // Compare the same rendered component state in both themes.
+  if (await page.locator('#kt-reading').count())
+    await page.locator('.kt-story-map[data-map-id="journey"].kt-map-enhanced').waitFor({state:"attached"});
   await page.waitForTimeout(65);
 }
 async function state(page, mode, auto) {
@@ -67,7 +71,123 @@ function geometry(actual, expected, label, styles) {
     t.cols.forEach((v,j)=>close(v,e.cols[j],`${label} table${i} col${j}`));
   });
 }
+async function paperContrast(page) {
+  // The book uses opaque gradients, texture, filters and translucent type.
+  // Sample the painted paper behind each text run at the actual glyph pixels.
+  const prior = await page.evaluate(async () => {
+    const book = document.querySelector('#kt-reading .v10-tabs');
+    if (!book) return null;
+    await document.fonts.ready;
+    const y = scrollY;
+    scrollTo({top: y + book.getBoundingClientRect().top - 150, behavior:'instant'});
+    return y;
+  });
+  if (prior===null) return [];
+  const shot = async () => (await page.screenshot({scale:'css'})).toString('base64');
+  const frame = () => page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+  await frame();
+  // The cover is transformed on approach. Align once more in settled coordinates.
+  await page.evaluate(()=>{
+    const tab=document.querySelector('#kt-reading .v10-tabs');
+    scrollTo({top:scrollY+tab.getBoundingClientRect().top-150,behavior:'instant'});
+  });
+  await frame();
+  try {
+    const runs=await page.evaluate(()=>{
+      const runs=[], tree=document.createTreeWalker(document.querySelector('#kt-reading'),NodeFilter.SHOW_TEXT);
+      for(let t; (t=tree.nextNode());) {
+        if(!t.data.trim()) continue;
+        const n=t.parentElement, owner=n.closest('a,p,h1,h2,h3');
+        if(!owner || !n.getClientRects().length || getComputedStyle(n).visibility==='hidden') continue;
+        const range=document.createRange();range.selectNodeContents(t);
+        const rects=[...range.getClientRects()].filter(r=>r.width>0&&r.height>0).map(r=>[r.left,r.top,r.right,r.bottom]);
+        if(!rects.length) continue;
+        const style=getComputedStyle(n);
+        let opacity=1,filters=[];
+        for(let el=n;el;el=el.parentElement) {
+          const s=getComputedStyle(el);opacity*=Number(s.opacity);
+          if(s.filter!=='none')filters.push(s.filter);
+        }
+        const large=parseFloat(style.fontSize)>=24||(parseFloat(style.fontSize)>=18.66&&parseFloat(style.fontWeight)>=700);
+        runs.push({node:owner.id||owner.className||owner.tagName,part:n.className||n.tagName,text:t.data.trim().slice(0,36),
+          rects,opacity,filter:filters.join(' ')||'none',color:style.color,minimum:large?3:4.5});
+      }
+      return runs;
+    });
+    const image=await shot();
+    await page.evaluate(rows=>{
+      const overlay=document.createElement('div');overlay.id='kt-paper-contrast-samples';
+      overlay.style.cssText='position:fixed;inset:0 0 auto 0;height:6px;z-index:2147483647;pointer-events:none;display:flex';
+      for (const r of rows) {
+        const swatch=document.createElement('i');
+        swatch.style.cssText='width:6px;height:6px;flex:none;background:'+r.color+';filter:'+r.filter;
+        overlay.append(swatch);
+      }
+      const style=document.createElement('style');
+      style.textContent='#kt-reading,#kt-reading *{-webkit-text-fill-color:transparent!important;text-shadow:none!important}';
+      overlay.append(style);document.body.append(overlay);
+    },runs);
+    await frame();
+    const paper=await shot();
+    return await page.evaluate(async ({runs,image,paper})=>{
+      const pixels=async data=>{
+        const img=new Image();img.src='data:image/png;base64,'+data;await img.decode();
+        const canvas=document.createElement('canvas');canvas.width=img.width;canvas.height=img.height;
+        const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0);
+        return ctx.getImageData(0,0,img.width,img.height).data;
+      };
+      const [visible,blank]=await Promise.all([pixels(image),pixels(paper)]);
+      const lum=v=>v.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
+      const rgb=(data,x,y)=>Array.from(data.slice((y*innerWidth+x)*4,(y*innerWidth+x)*4+3));
+      return runs.map(({rects,...r},i)=>{
+        const ink=rgb(blank,6*i+3,3);let low=Infinity,high=0,worst,coverage=0;
+        for(const [l,t,right,b] of rects) {
+          for(let y=Math.max(6,Math.floor(t));y<Math.min(innerHeight,b);y++) for(let x=Math.max(0,Math.floor(l));x<Math.min(innerWidth,right);x++){
+            const bg=rgb(blank,x,y), drawn=rgb(visible,x,y);
+            if(!drawn.some((v,j)=>Math.abs(v-bg[j])>2))continue;
+            const fg=ink.map((v,j)=>v*r.opacity+bg[j]*(1-r.opacity));
+            const a=lum(fg),c=lum(bg),ratio=(Math.max(a,c)+.05)/(Math.min(a,c)+.05);
+            if(ratio<low){low=ratio;worst=bg}
+            high=Math.max(high,ratio);coverage++;
+          }
+        }
+        return {...r,ink,ratio:low,high,bg:worst,coverage,bounds:rects.map(x=>x.map(Math.round))};
+      });
+    },{runs,image,paper});
+  } finally {
+    await page.evaluate(y=>{document.getElementById('kt-paper-contrast-samples')?.remove();scrollTo({top:y,behavior:'instant'});},prior);
+    await frame();
+  }
+}
+async function measuredBook(page, count) {
+  if (!await page.locator('#kt-reading .v10-tabs').count()) return;
+  const viewport = page.viewportSize();
+  if (viewport.height < 900) await page.setViewportSize({...viewport, height:900});
+  try {
+    const runs = await paperContrast(page);
+    assert(runs.length && [0,1,2,3].every(i => runs.some(r => r.node === 'codex-tab-'+i)));
+    assert(runs.some(r=>r.part==='P'), 'visible paper text required');
+    for (const r of runs) {
+      assert(r.coverage > 0 && r.bounds.every(([l,t,b,y])=>l>=0 && t>6 && b<=viewport.width && y<=Math.max(900, viewport.height)), JSON.stringify(r));
+      assert(r.ratio>=r.minimum, 'painted contrast '+JSON.stringify(r));
+    }
+    count.contrast += runs.length;
+    // Recheck for a newly selected panel. Reuse this document's measurement
+    // while a modal or dropdown covers the book, never across navigations.
+    await page.evaluate(()=>{
+      const tab=document.querySelector('#kt-reading .v10-tabs [aria-selected=true]');
+      document.__ktMeasuredTab=tab.id;
+    });
+  } finally {
+    if (viewport.height < 900) await page.setViewportSize(viewport);
+  }
+}
+
 async function contrast(page, count) {
+  if (await page.evaluate(()=>{
+    const tab=document.querySelector('#kt-reading .v10-tabs [aria-selected=true]');
+    return tab && document.__ktMeasuredTab !== tab.id;
+  })) await measuredBook(page,count);
   const entries = await page.evaluate(() => {
     const rgb = color => {
       const nums = color.match(/[\d.]+/g)?.map(Number) || [];
@@ -82,7 +202,8 @@ async function contrast(page, count) {
     };
     const lum = v => v.map(x=>{x/=255;return x<=.04045?x/12.92:((x+.055)/1.055)**2.4}).reduce((s,v,i)=>s+v*[.2126,.7152,.0722][i],0);
     const nodes = [...document.querySelectorAll(".nav-link,.dropdown-item,#TOC a,.kt-brand-name,.kt-brand-edition,#kt-theme-auto,.quarto-color-scheme-toggle,#kt-search-launcher,#kt-page-toc-trigger,#kt-global-nav-close,#kt-page-toc-close,#kt-search-status,#kt-search-close,#kt-search-clear,#kt-search-input,.kt-search-result-title,.kt-search-result-section,.kt-search-result-text,#quarto-document-content :is(p,h1,h2,h3,a,code,th,td,summary)")];
-    return nodes.filter(n=>n.getClientRects().length && getComputedStyle(n).visibility!=="hidden")
+    return nodes.filter(n=>!(document.__ktMeasuredTab && n.closest('#kt-reading .v10-tabs,#kt-reading .kt-home-entry')))
+      .filter(n=>n.getClientRects().length && getComputedStyle(n).visibility!=="hidden")
       .filter(n=>n.textContent.trim() || n.tagName === "INPUT" || n.getAttribute("aria-label"))
       .map(n=>{const c=getComputedStyle(n),bg=background(n),fg=blend(rgb(c.color),bg),a=lum(fg),b=lum(bg);
         const large=parseFloat(c.fontSize)>=24 || (parseFloat(c.fontSize)>=18.66 && parseFloat(c.fontWeight)>=700);
@@ -217,6 +338,7 @@ async function searchStates(browser,count){
   for(const locale of ["zh","en"]){
     const context=await browser.newContext({colorScheme:"dark",viewport:{width:390,height:500}});
     const page=await context.newPage();await page.goto(url(locale));await ready(page,"dark");
+    await measuredBook(page,count);
     let release;
     const gate=new Promise(resolve=>release=resolve);
     await page.route("**/kt-search.json",async route=>{await gate;await route.continue();});
@@ -227,7 +349,9 @@ async function searchStates(browser,count){
     await page.locator("#kt-search-input").fill("zzzz-kt-no-match");
     await page.waitForFunction(()=>/没有找到结果|No results/.test(document.getElementById("kt-search-status").textContent));await contrast(page,count);
     await page.locator("#kt-search-close").click();
-    await page.goto(url(locale));await ready(page,"dark");await page.route("**/kt-search.json",route=>route.abort());
+    await page.goto(url(locale));await ready(page,"dark");
+    await measuredBook(page,count);
+    await page.route("**/kt-search.json",route=>route.abort());
     await page.locator("#kt-search-launcher").click();await page.locator("#kt-search-input").fill("Memories");
     await page.waitForFunction(()=>/暂时不可用|temporarily unavailable/.test(document.getElementById("kt-search-status").textContent));await contrast(page,count);
     await page.locator("#kt-search-close").click();await page.unroute("**/kt-search.json");

@@ -169,6 +169,9 @@ async function searchCase(page, locale, query, objectID) {
 async function historyTarget(page, locale, fragment, context) {
   const item = codex[locale].find(record => record.href.endsWith(`#${fragment}`));
   assert(item, `${context}: missing Codex record`);
+  // History traversal can replace the execution context before the first rAF.
+  await page.waitForURL(route(locale, fragment), { waitUntil: "load" });
+  await page.locator("#" + fragment).waitFor({ state: "attached" });
   await settle(page);
   await inspectTarget(page, fragment, item.section.split(" · ").at(-1), context);
 }

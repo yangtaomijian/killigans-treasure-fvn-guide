@@ -92,17 +92,17 @@ async function run(name, launcher, options = {}) {
           assert(initial.docWidth <= width + 1, `${name} ${locale} ${width}x${height}: closed overflow`);
           assert.equal(initial.aria, "false");
           assert.equal(initial.panelVisibility, "hidden");
-          // Fourteen content pages, plus the alternate-language utility.
+          // Fifteen content pages, plus the alternate-language utility.
           const canonical = pathname => pathname.replace(/\/index\.html$/, "/");
           const paths = initial.destinations.map(href => canonical(new URL(href, page.url()).pathname));
-          const contentRoutes = ["index", "help", "guide/redroot", "guide/aris",
+          const contentRoutes = ["index", "help", "updates", "guide/redroot", "guide/aris",
             "guide/crystal-plains-shieldfall", "guide/spiceport", "guide/blueleaf-grove",
             "reference/relationships", "reference/personality", "reference/combat",
             "collectibles/memories", "collectibles/equipment", "collectibles/dressing-room", "collectibles/codex"];
           const expectedPaths = contentRoutes.map(route => canonical(new URL(url(locale, route)).pathname));
           expectedPaths.push(canonical(new URL(url(locale === "zh" ? "en" : "zh", route)).pathname));
           assert.deepEqual([...paths].sort(), expectedPaths.sort());
-          assert.equal(new Set(paths).size, 15);
+          assert.equal(new Set(paths).size, 16);
           assert.equal(await page.locator("#kt-page-toc-trigger").count(), route === "index" ? 0 : 1);
           assert.equal(await page.locator("#kt-search-launcher").count(), 1);
           assert.equal(await page.locator("#kt-global-nav-page, #kt-global-nav-search, #kt-global-nav-utilities, #kt-page-toc-search").count(), 0);

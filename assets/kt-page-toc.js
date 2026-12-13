@@ -15,7 +15,8 @@
     if (!narrow.matches) document.documentElement.style.setProperty(
       "--kt-desktop-header-height", `${header.getBoundingClientRect().bottom}px`);
   }
-  new ResizeObserver(desktopOffset).observe(header);
+  // Padding changes move the bottom edge without resizing the content box.
+  new ResizeObserver(desktopOffset).observe(header, { box: "border-box" });
   narrow.addEventListener("change", desktopOffset);
   desktopOffset();
   // A desktop choice lasts only for this tab's session and is shared by locales.
@@ -178,7 +179,8 @@
   new MutationObserver(() => { branchIndicators(); queueFollow(); }).observe(toc, {subtree:true,attributes:true,attributeFilter:["class"]});
   const followResize = new ResizeObserver(queueFollow);
   followResize.observe(panel); followResize.observe(toc);
-  panel.addEventListener("scroll", queueFollow, {passive:true});
+  // The rail is also scrolled by keyboard focus and native click reveal,
+  // before pointerenter. Only reading / geometry changes should drive follow.
   window.addEventListener("resize", queueFollow);
   window.addEventListener("quarto-sectionChanged", queueFollow);
   function applyDesktop() {

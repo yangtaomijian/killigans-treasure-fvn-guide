@@ -76,9 +76,11 @@ async function run(name, engine, options = {}) {
         const s = await snapshot(page);
         assert.equal(s.brandCount, 1, `${name} ${locale} ${width}: one masthead`);
         assert.equal(s.brandName, "Killigan’s Treasure");
-        assert.equal(s.brandEdition, locale === "zh" ? "攻略 · Public v0.57a" : "Guide · Public v0.57a");
+        assert.equal(s.brandEdition, locale === "zh" ? "攻略 · Public v0.58c" : "Guide · Public v0.58c");
         if (width >= 992) {
-          assert(s.header.height >= 67 && s.header.height <= 69,
+          // a537c6d: .93rem desktop links. Same ±1px as the original 68px baseline.
+          const desktopHeader = { WebKit: 66.46875, Edge: 66.5 };
+          assert(Math.abs(s.header.height - desktopHeader[name]) <= 1,
             `${name} ${locale} ${width}: desktop header height ${s.header.height}`);
         } else {
           assert(s.twoTier ? s.header.height >= 108 && s.header.height <= 110 : s.header.height <= 63, `${name} ${locale} ${width}: narrow header grew to ${s.header.height}`);
@@ -263,7 +265,8 @@ async function run(name, engine, options = {}) {
             languageSize: parseFloat(lang.fontSize), rootSize: parseFloat(getComputedStyle(document.documentElement).fontSize),
             languageWeight: parseFloat(lang.fontWeight) };
         });
-        assert(toc.railRight < toc.articleLeft && Math.abs(toc.railWidth - 192) <= 1,
+        // b143c9d fixes the desktop rail at 220px.
+        assert(toc.railRight < toc.articleLeft && Math.abs(toc.railWidth - 220) <= 1,
           `${name} ${locale} ${width}: left TOC geometry changed`);
         assert.equal(toc.railBorder, "1px", `${name} ${locale} ${width}: TOC rule missing`);
         assert.equal(toc.railBackground, toc.bodyBackground,
@@ -293,15 +296,19 @@ async function run(name, engine, options = {}) {
           const rail = document.querySelector("#kt-page-toc-panel");
           const box = rail.getBoundingClientRect();
           const probe = document.createElement("span");
-          probe.style.borderRight = "1px solid var(--kt-border)";
+          // b143c9d gives the desktop separator its own light/dark token.
+          const expected = document.body.classList.contains("quarto-dark") ? "#3b3833" : "#ddd6cb";
+          const token = getComputedStyle(rail).getPropertyValue("--kt-toc-border").trim();
+          probe.style.borderRight = "1px solid " + expected;
           document.body.append(probe);
           const structural = getComputedStyle(probe).borderRightColor;
           probe.remove();
           return { headerBottom: header.bottom, railTop: box.top, railBottom: box.bottom,
-            railBorder: getComputedStyle(rail).borderRightColor, structural };
+            railBorder: getComputedStyle(rail).borderRightColor, structural, token, expected };
         });
         assert(Math.abs(s.railTop - s.headerBottom) <= 1 && Math.abs(s.railBottom - height) <= 1,
           `${name} ${route} ${width}x${height} scroll=${scrollY}: broken full-height separator ${JSON.stringify(s)}`);
+        assert.equal(s.token, s.expected, `${name}: desktop separator token`);
         assert.equal(s.railBorder, s.structural, `${name}: TOC separator is not neutral`);
         counts.toc++;
       }

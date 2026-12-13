@@ -81,7 +81,10 @@ async function targetState(page, anchor) {
 async function inspectAnchor(page, anchor, category, label) {
   const actual = await state(page);
   const target = await targetState(page, anchor);
-  record(actual.hash === `#${anchor}`, category, `${label}: hash ${actual.hash} != #${anchor}`);
+  // URL.hash serializes non-ASCII legacy IDs as UTF-8 percent escapes.
+  const expectedHash = new URL(`#${anchor}`, base).hash;
+  record(actual.hash === expectedHash, category, `${label}: hash ${actual.hash} != ${expectedHash}`);
+  record(decodeURIComponent(actual.hash.slice(1)) === anchor, category, `${label}: fragment ID changed`);
   record(target.count === 1, category, `${label}: target count ${target.count}`);
   record(target.hidden === false, category, `${label}: target hidden`);
   record(target.nearViewport === true, category, `${label}: native scroll top=${target.top}, viewport=${target.viewport}`);

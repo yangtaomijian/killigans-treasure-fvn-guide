@@ -464,3 +464,9 @@
     border-left-color: var(--kt-toc-accent) !important;
   }
 }
+
+/* Blueleaf day markers are empty legacy anchors outside the heading.
+   Leave Quarto's section offsets and Equipment's own landings alone. */
+main a[id^="blueleaf-day"]:empty {
+  scroll-margin-top: calc(var(--kt-mobile-header-height, 68px) + 10px);
+}

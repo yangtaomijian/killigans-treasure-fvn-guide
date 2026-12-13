@@ -94,7 +94,8 @@ async function run(name, engine, options) {
     }
   }finally{await browser.close();}
 }
-(async()=>{
+// Only a deliberately supplied legacy replay site can run the withdrawn beta suite.
+async function legacyReplay() {
   const {createTransport} = await import('../assets/ai-beta/transport.mjs');
   for(const response of [{type:'opaqueredirect',status:0},{status:302}]) {
     const transport = createTransport({origin:base,storage:null,fetchImpl:async(url,init)=>{assert.equal(init.redirect,'manual');return response;}});
@@ -107,4 +108,47 @@ async function run(name, engine, options) {
   assert.deepEqual(writes,[]);assert.deepEqual(errors,[]);
   fs.writeFileSync(path.join(out,'ask-guide.json'),JSON.stringify({records,writes,errors,realAuth:false,realQuestions:0},null,2));
   console.log(`PASS ${records.length} bilingual desktop/mobile account cases; zero AI/feedback writes, no background authentication redirects`);
+}
+
+async function publicClosed(name, engine, options) {
+  const browser = await engine.launch({headless:true,...options});
+  const ai = [];
+  try {
+    const pages = fs.readdirSync(path.resolve(__dirname,'../_site'), {recursive:true})
+      .filter(file => file.endsWith('.html') && file!=='404.html' && !file.startsWith('en/') && !file.startsWith('site_libs/'));
+    assert.equal(pages.length,16);
+    for (const locale of ['zh','en']) for (const width of [1440,390,320]) {
+      const context = await browser.newContext({viewport:{width,height:900}});
+      context.on('request', req => {
+        const url = new URL(req.url());
+        if (/\/assets\/ai-beta\/|\/auth\/|\/api\/ai\/|\/v1\/ask|accounts\.google\.com/.test(req.url())) ai.push(url.pathname);
+        if (!['GET','HEAD'].includes(req.method())) writes.push(req.method());
+      });
+      const page = await context.newPage();
+      page.on('pageerror', e => errors.push({name,locale,width,message:e.message}));
+      for (const file of pages) {
+        const response = await page.goto(base + '/' + (locale==='en'?'en/':'') + file);
+        assert(response.ok(), file);
+        assert.equal(await page.locator('main.content').count(),1);
+        assert.equal(await page.locator('#kt-ai-launcher,#kt-ai-panel,#kt-ai-release,#kt-search-ai-entry,[src*="assets/ai-beta/"],[href*="assets/ai-beta/"]').count(),0);
+        if (file==='index.html') {
+          await page.locator('#kt-search-launcher').click();
+          assert(await page.locator('#kt-search-input').isVisible());
+          assert.equal(await page.locator('#kt-search-dialog [id*="kt-ai"],#kt-search-ai-entry').count(),0);
+          await page.keyboard.press('Escape');
+        }
+        records.push({engine:name,locale,width,file,closed:true});
+      }
+      await context.close();
+    }
+    assert.deepEqual(ai,[]);
+  } finally {await browser.close();}
+}
+(async()=>{
+  if (process.env.KT_LEGACY_AI_FIXTURE === '1') return legacyReplay();
+  await publicClosed('Edge',chromium,{executablePath:'/Applications/Microsoft Edge.app/Contents/MacOS/Microsoft Edge'});
+  await publicClosed('WebKit',webkit,{});
+  assert.deepEqual(errors,[]);assert.deepEqual(writes,[]);
+  fs.writeFileSync(path.join(out,'ask-guide.json'),JSON.stringify({records,writes,errors,realAuth:false,realQuestions:0},null,2));
+  console.log(`PASS public AI closed on ` + records.length + ' bilingual page/width/engine states, zero AI or write requests');
 })().catch(e=>{console.error(e);process.exitCode=1;});

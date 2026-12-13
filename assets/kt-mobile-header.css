@@ -9,7 +9,7 @@
     will-change: top;
     transition: top .2s linear;
   }
-  html.kt-two-tier-mobile #quarto-header.headroom--unpinned {
+  html.kt-two-tier-mobile:not(.kt-initial-fragment) #quarto-header.headroom--unpinned {
     top: calc(-1 * var(--kt-mobile-header-height));
     transform: none;
   }

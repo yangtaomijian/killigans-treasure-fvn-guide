@@ -9,6 +9,21 @@ const evidence = path.resolve(process.env.KT_HEADER_DIR || path.join(__dirname, 
 const before = JSON.parse(fs.readFileSync(path.join(__dirname, "fixtures/desktop-layout.json")));
 const close = (a, b, label) => assert(Math.abs(a - b) <= 1, `${label}: ${a} / ${b}`);
 const url = (locale, route = "guide/aris") => `${base}/${locale === "en" ? "en/" : ""}${route}.html`;
+// a537c6d: .93rem primary links at the 17px root. Browser layout rounds
+// their line boxes differently. Keep these independent of the page under test.
+const desktopHeader = { WebKit: 66.46875, Edge: 66.5 };
+function desktopBaseline(engine, width, entry) {
+  const h = desktopHeader[engine];
+  // b143c9d: the 220px rail is flush left. The grid retains two 16px
+  // insets and two 20px gaps. The article remains capped at 960px.
+  switch (entry.s) {
+    case "#quarto-header": return { ...entry, h };
+    case "#kt-page-toc-panel": return { ...entry, x:0, y:h, w:220, font:"15.81px" };
+    case "#quarto-document-content":
+      return { ...entry, x:16 + 220 + 20, y:Math.round(h), w:Math.min(960, width - 32 - 220 - 40) };
+    default: return entry;
+  }
+}
 const reports = [];
 async function state(page) {
   return page.evaluate(() => {
@@ -49,17 +64,13 @@ async function run(engine, type, options = {}) {
         const e=document.querySelector(s),r=e.getBoundingClientRect(),c=getComputedStyle(e);
         return {s,x:r.x,y:r.y,w:r.width,h:r.height,color:c.color,bg:c.backgroundColor,font:c.fontSize,display:c.display};
       }), expected.state);
-      actual.forEach((a,i)=>{ const e=expected.state[i];
+      actual.forEach((a,i)=>{ const e=desktopBaseline(engine,expected.width,expected.state[i]);
         for(const p of ["x","y","w","h"]){
           // Header geometry is fixed; article and TOC height depend on content.
           // Compare those heights across a live resize round trip below.
           const changedArticleHeight = p === "h"
             && ["#quarto-document-content","#kt-page-toc-panel"].includes(a.s);
-          // The approved desktop article expanded from 840 to 960; the
-          // historical header fixture remains valid for every other dimension.
-          const approved = a.s === "#quarto-document-content" && p === "w"
-            ? Math.min(960, expected.width - 264) : e[p];
-          if (!changedArticleHeight) close(a[p],approved,`${engine} desktop ${expected.width} ${a.s} ${p}`);
+          if (!changedArticleHeight) close(a[p],e[p],`${engine} desktop ${expected.width} ${a.s} ${p}`);
         }
         for(const p of ["color","bg","font","display"])assert.equal(a[p],e[p]); });
       if (expected.route === "collectibles/memories") {
@@ -153,9 +164,40 @@ async function run(engine, type, options = {}) {
         await page.setViewportSize({width,height:900});await page.waitForTimeout(150);const s=await state(page);
         assert.equal(s.active,width<=991);assert.equal(s.themeInTools,width<=991);
         assert.deepEqual(s.ids,[1,1,1,1,1,1]);
-        if(width===992){assert.equal(s.row.h,0);close(s.header.h,68.28125,"desktop restored");}
+        if(width===992){assert.equal(s.row.h,0);close(s.header.h,desktopHeader[engine],"desktop restored");}
         else {assert(s.row.h>=44);await page.locator(".navbar-toggler").click();await page.keyboard.press("Escape");}
         result.transition++;
+      }
+    }
+    result.initialFragments = 0;
+    for (const locale of ["zh", "en"]) for (const reducedMotion of ["reduce", "no-preference"]) {
+      await page.emulateMedia({reducedMotion});
+      for (const [route, hash] of [["guide/blueleaf-grove","#blueleaf-day10"], ["collectibles/equipment","#equipment-aris"]]) {
+        await page.setViewportSize({width:390,height:844});
+        await page.goto(url(locale,route)+hash);
+        await page.evaluate(()=>document.fonts.ready);
+        await page.waitForTimeout(400);
+        const head = () => page.locator("#quarto-header").evaluate(h=>h.getBoundingClientRect().bottom);
+        const shown = await head();
+        assert(shown > 90 && await page.evaluate(()=>scrollY)>0, "initial fragment must leave the header visible");
+        const title = await page.evaluate(hash=>{
+          const node = document.getElementById(hash.slice(1));
+          const heading = hash === "#blueleaf-day10" ? node.closest("section").nextElementSibling.querySelector("h2") : node.querySelector("h2");
+          return heading.getBoundingClientRect().top;
+        },hash);
+        assert(title >= shown && title < 844, hash + " must expose its heading below the header");
+        const trigger = page.locator("#kt-page-toc-trigger");
+        await trigger.click();
+        assert.equal(await trigger.getAttribute("aria-expanded"),"true");
+        await page.keyboard.press("Escape");
+        assert.equal(await page.evaluate(()=>document.activeElement.id),"kt-page-toc-trigger");
+        await page.mouse.move(220,470);
+        await page.mouse.wheel(0,220); await page.waitForTimeout(400);
+        assert(await head() <= 1, "reader scroll hides the header");
+        await page.mouse.wheel(0,-160); await page.waitForTimeout(400);
+        close(await head(),shown,"reader scroll restores the header");
+        assert.equal(new URL(page.url()).hash,hash);
+        result.initialFragments++;
       }
     }
     console.log(`${engine}: two-tier PASS ${JSON.stringify(result)}`);reports.push(result);
