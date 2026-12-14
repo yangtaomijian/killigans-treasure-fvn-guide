@@ -3,9 +3,139 @@
 :is(.kt-story-map,.kt-map-viewer) svg a:hover .nodeLabel{text-decoration:underline!important;text-underline-offset:3px}
 :is(.kt-story-map,.kt-map-viewer) svg a:focus-visible{outline:2px solid var(--kt-focus);outline-offset:3px}
 :is(.kt-story-map,.kt-map-viewer) svg a:focus-visible .nodeLabel{text-decoration:underline!important}
-/* One slate-blue family in both themes, across nodes, arrows and full viewer. */
-body.kt-home:not(.quarto-dark) :is(.kt-story-map,.kt-map-viewer){--kt-bg:#e7edf2;--kt-surface:#edf3f7;--kt-surface-panel:#dfe8ef;--kt-surface-muted:#d2dfe9;--kt-text:#273d4e;--kt-heading:#22394b;--kt-text-muted:#4b6273;--kt-link:#284e68;--kt-border:#a3b8c8;--kt-border-strong:#708da2;--kt-focus:#235d83;--kt-accent:#547d98;background:#dfe8ef;color:#273d4e;border-color:#a3b8c8}
-body.kt-home:not(.quarto-dark) .kt-map-text-links summary{background:#d2dfe9!important;color:#284e68!important;border-color:#a3b8c8!important}
+
+/* One sheet from the section title to the text equivalent of the route. */
+body.kt-home #quarto-document-content :is(#旅程导航图, #journey-navigation-map) {
+  --map-inset: clamp(15px, 2.05vw, 29px);
+  & > h2 {
+    margin-bottom: 0 !important;
+    border: 0 !important;
+    border-radius: 3px 3px 0 0;
+    padding: 1.12rem var(--map-inset) .52rem !important;
+    font: 650 clamp(1.45rem, 2.15vw, 1.85rem)/1.3 "Iowan Old Style", Palatino, "Songti SC", serif !important;
+    letter-spacing: .012em;
+    background: #faf9f5 !important;
+    color: #29231e !important;
+    text-shadow: none !important;
+    box-shadow: 0 -1px 3px #241c1112;
+  }
+  & > h2::before { display: none !important; }
+  & > h2 a.anchorjs-link { color: #613e20 !important; }
+}
+body.kt-home #quarto-document-content .kt-story-map {
+  margin: 0 0 2.3rem;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: 0 10px 22px #170e0512;
+  & :is(.kt-map-title, .kt-map-controls, .kt-map-hint, .kt-map-note, .kt-map-text-links) {
+    margin: 0 var(--map-inset);
+    padding: 0;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  & .kt-story-map-scroll {
+    margin-inline: var(--map-inset);
+    width: calc(100% - 2 * var(--map-inset));
+  }
+  & .kt-map-title { border-bottom: 1px solid var(--map-rule); padding-bottom: .5rem; }
+  & .kt-map-title strong {
+    color: var(--kt-heading);
+    font: 650 .99rem/1.4 -apple-system, "PingFang SC", system-ui, sans-serif;
+    letter-spacing: .012em;
+  }
+  & :is(.kt-map-hint, .kt-map-note) { color: var(--kt-text-muted); font-size: .85rem; line-height: 1.68; }
+  & .kt-map-hint { margin-block: .56rem .76rem; max-width: 55em; text-wrap: pretty; }
+  & .kt-map-note { margin-block: .2rem .72rem; }
+  & .kt-map-text-links {
+    border: 0 !important;
+    border-top: 1px solid var(--kt-border) !important;
+    border-radius: 0 !important;
+    overflow: visible;
+  }
+  & .kt-map-text-links summary {
+    width: max-content;
+    max-width: 100%;
+    min-height: 48px;
+    margin: 0 !important;
+    padding: .74rem .25rem .74rem 0 !important;
+    list-style: revert;
+    background: transparent !important;
+    color: var(--kt-link) !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: inherit;
+    font-size: .91rem;
+    font-weight: 620;
+    line-height: 1.5;
+  }
+  & .kt-map-text-links summary::marker { color: var(--map-route); font-size: .8em; }
+  & .kt-map-text-links summary::before { color: var(--map-route); }
+  & .kt-map-text-links summary:is(:hover, :focus-visible) { color: var(--kt-focus) !important; text-decoration: underline; }
+  & .kt-map-text-links summary:focus-visible { outline-offset: -1px; }
+  & .kt-map-text-links p {
+    margin: 0;
+    padding: .32rem 0 1rem;
+    color: var(--kt-text-muted);
+    line-height: 2.1;
+    text-wrap: pretty;
+    background: transparent;
+  }
+  & :is(.kt-map-compact-overview, .kt-map-text-links) a {
+    color: var(--kt-link) !important;
+    background: none !important;
+    font-weight: 540;
+    text-underline-offset: .22em;
+    text-decoration-color: var(--map-outline) !important;
+  }
+  & :is(.kt-map-compact-overview, .kt-map-text-links) a:is(:hover, :focus-visible) {
+    color: var(--kt-focus) !important;
+    text-decoration: underline !important;
+  }
+  & .kt-map-compact-overview {
+    color: var(--kt-text);
+    padding: 0;
+    margin: .8rem var(--map-inset) .8rem calc(var(--map-inset) + 1.62rem);
+  }
+  & .kt-map-compact-overview li { margin: 0; padding: 0; list-style: decimal; }
+  & .kt-map-compact-overview li::marker {
+    color: var(--kt-text-muted);
+    font-family: var(--map-roman);
+    font-variant-numeric: lining-nums tabular-nums;
+  }
+  & .kt-map-compact-overview li a {
+    display: grid;
+    align-items: baseline;
+    grid-template-columns: minmax(0, 1fr);
+    gap: .55rem;
+    border-bottom: 1px solid var(--kt-border);
+    padding: .56rem 0 .56rem .34rem;
+    min-height: 46px;
+    line-height: 1.6;
+    text-decoration: underline !important;
+  }
+  & .kt-map-compact-overview li a:has(.kt-route-place) {
+    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
+    text-decoration: none !important;
+  }
+  & .kt-map-compact-overview li a:is(:hover, :focus-visible) { background: var(--kt-surface-muted) !important; }
+  & .kt-map-compact-overview li:last-child a { border-bottom: 0; }
+  & .kt-map-compact-overview .kt-route-place {
+    font-weight: 640;
+    text-decoration: underline;
+    text-decoration-color: var(--map-outline);
+    text-underline-offset: .21em;
+  }
+  & .kt-map-compact-overview .kt-route-activity {
+    font: 400 .82rem/1.52 var(--bs-body-font-family);
+    color: var(--kt-text-muted);
+    text-align: right;
+    align-self: center;
+  }
+  & .kt-map-separator { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+}
 
 /* On narrow screens both leaves form one continuous sheet. The shared
    intrinsic panel height, not the link count, owns its layered paper edge. */
@@ -15,4 +145,162 @@ body.kt-home:not(.quarto-dark) .kt-map-text-links summary{background:#d2dfe9!imp
   #kt-reading .kt-home-entry{box-shadow:3px 3px #b29c78,5px 5px #d8c49e,7px 7px #826647}
   #kt-reading .v10-leaf-intro{flex:0 0 auto}
   #kt-reading .v10-leaf-links{flex:1 0 auto;box-shadow:none;border-radius:0 0 7px 7px}
+}
+
+/* The route is an enhancement of the existing links in the horizontal and portrait diagrams. */
+body.kt-home :is(.kt-story-map, .kt-map-viewer) {
+  & button.kt-map-button {
+    color: var(--kt-heading);
+    background: var(--kt-surface);
+    box-shadow: none;
+    border: 1px solid var(--map-outline);
+    border-radius: 3px;
+    min-height: 44px;
+    min-width: 44px;
+    padding: .38rem .83rem;
+    font-size: .86rem;
+    line-height: 1.34;
+    white-space: normal;
+    letter-spacing: .01em;
+  }
+  & button:is(.kt-map-zoom-in, .kt-map-zoom-out) {
+    font-size: 1.12rem;
+    padding: .38rem .5rem;
+    font-family: system-ui, sans-serif;
+  }
+  & button.kt-map-expand { font-weight: 650; border-color: var(--kt-text-muted); background: var(--map-wash); }
+  & button.kt-map-button:is(:hover, :focus-visible) {
+    background: var(--kt-surface-muted);
+    color: var(--kt-focus);
+    border-color: var(--kt-focus);
+  }
+  & :is(a, summary, button):focus-visible { outline: 2px solid var(--kt-focus); outline-offset: 2px; }
+  & svg[data-stops] {
+    & .edgePaths { opacity: 0; pointer-events: none; }
+    & .kt-route-line {
+      pointer-events: none;
+      stroke: var(--map-route);
+      stroke-width: 1.28px;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+    & .kt-route-stop { fill: var(--kt-bg); stroke: var(--map-route); stroke-width: 1.65px; }
+    & .nodes > a { cursor: pointer; }
+    & .nodes > a:is(:first-of-type, :last-of-type) .kt-route-stop { fill: var(--map-route); }
+    & .nodes > a > .node > rect.basic { stroke: transparent !important; fill: transparent !important; }
+    & .nodes > a .nodeLabel p { color: var(--kt-text) !important; }
+    & .nodes > a .kt-route-activity { color: var(--kt-text-muted) !important; }
+    & .nodes > a .kt-route-place {
+      color: var(--kt-link) !important;
+      -webkit-text-stroke: .018em currentColor;
+      text-decoration: underline .92px color-mix(in srgb, var(--kt-link) 58%, transparent);
+      text-underline-offset: .175em;
+    }
+    & .nodes > a:last-of-type .nodeLabel p {
+      text-decoration: underline;
+      text-decoration-color: var(--map-outline);
+      text-underline-offset: .16em;
+    }
+    & .kt-route-hit { fill: transparent; stroke: none; pointer-events: all; }
+    & .nodes > a:is(:hover, :focus-visible) .nodeLabel p {
+      color: var(--kt-focus) !important;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+    & .nodes > a:is(:hover, :focus-visible) .nodeLabel span {
+      color: var(--kt-focus) !important;
+      text-decoration-color: currentColor;
+      text-decoration-thickness: 1.4px;
+    }
+    & .nodes > a:is(:hover, :focus-visible) > .kt-route-stop {
+      stroke: var(--kt-focus);
+      fill: var(--kt-focus);
+      stroke-width: 3.25px;
+    }
+    & .nodes > a:hover > .node > rect.basic { fill: var(--map-wash) !important; }
+    & .nodes > a:focus-visible { outline: none; }
+    & .nodes > a:focus-visible > .kt-route-hit {
+      stroke: var(--kt-focus);
+      stroke-width: 2px;
+      vector-effect: non-scaling-stroke;
+    }
+  }
+}
+body.kt-home .kt-map-viewer-header {
+  padding: .75rem 1.1rem;
+  background: var(--kt-bg);
+  color: var(--kt-text);
+  border-color: var(--kt-border);
+  & strong { font: 650 1.15rem/1.3 var(--map-roman); }
+  & .kt-map-viewer-controls { min-width: 0; }
+}
+@media (min-width: 992px) {
+  body.kt-home #quarto-document-content :is(#旅程导航图, #journey-navigation-map) > h2 { padding-bottom: .15rem !important; }
+  body.kt-home #quarto-document-content .kt-story-map {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 1rem;
+    & > * { grid-column: 1 / -1; }
+    & .kt-map-title { grid-area: 1 / 1; margin-right: 0; border: 0; padding-bottom: 0; }
+    & .kt-map-controls { grid-area: 1 / 2; margin-left: 0; margin-top: .14rem; gap: .36rem; }
+    & .kt-map-expand { margin-left: .6rem; }
+    & .kt-map-hint { margin-block: .52rem 0; border-top: 1px solid var(--map-rule); padding-top: .68rem; }
+    & .kt-map-note {
+      grid-row: 4;
+      margin-block: 0;
+      padding: .77rem 0 .77rem 7.3rem;
+      min-height: 3.05rem;
+      text-align: right;
+      line-height: 1.67;
+      border-top: 1px solid var(--kt-border);
+      align-self: start;
+      pointer-events: none;
+    }
+    & .kt-map-text-links { grid-row: 4; align-self: start; border: none !important; pointer-events: none; }
+    & .kt-map-text-links summary { padding-inline-end: .68rem !important; margin-inline-end: auto !important; pointer-events: auto; }
+    & .kt-map-text-links[open] p { padding-top: .34rem; line-height: 2.22; border-top: 1px solid var(--kt-border); pointer-events: auto; }
+  }
+}
+@media (min-width: 1021px) {
+  body.kt-home #quarto-document-content .kt-story-map .kt-story-map-scroll {
+    margin-inline: calc(var(--map-inset) / 2);
+    width: calc(100% - var(--map-inset));
+  }
+}
+@media (max-width: 767.98px) {
+  body.kt-home .kt-map-viewer-header { padding: .52rem .72rem .65rem; gap: .52rem; }
+  body.kt-home .kt-map-viewer .kt-map-viewer-controls button.kt-map-button {
+    font-size: .8rem;
+    min-width: 40px;
+    padding: .32rem .54rem;
+  }
+  body.kt-home .kt-map-controls { gap: 0; }
+}
+@media (max-width: 430px) {
+  body.kt-home .kt-map-viewer .kt-map-viewer-header:has(.kt-map-fullscreen:not([hidden])) {
+    display: grid;
+    grid-template-columns: 44px 44px minmax(0, 1fr) auto;
+    gap: .25rem;
+    align-items: center;
+    padding: .38rem .52rem .52rem;
+    & strong { grid-area: 1 / 1 / 2 / 4; font-size: 1.09rem; }
+    & .kt-map-viewer-controls { display: contents; }
+    & .kt-map-viewer-controls button.kt-map-button { min-height: 44px; min-width: 0; padding: .32rem .4rem; }
+    & .kt-map-viewer-controls button:last-child { grid-column: 4; grid-row: 1; justify-self: end; }
+    & .kt-map-fullscreen { grid-area: 2 / 4; }
+    & .kt-map-reset { grid-area: 2 / 3; }
+    & .kt-map-zoom-out { grid-area: 2 / 1; }
+    & .kt-map-zoom-in { grid-area: 2 / 2; }
+  }
+}
+@media (max-width: 350px) {
+  body.kt-home .kt-map-viewer .kt-map-viewer-header:has(.kt-map-fullscreen:not([hidden])) {
+    grid-template-columns: 42px 42px minmax(0, 1fr) auto;
+    gap: .22rem;
+    padding-inline: .44rem;
+    & strong { font-size: .95rem; }
+    & .kt-map-viewer-controls button.kt-map-button { padding-inline: .23rem; font-size: .78rem; }
+  }
 }

@@ -3,21 +3,31 @@ pagetitle: "Updates"
 description: "Major changes to the unofficial Killigan’s Treasure guide and the Public versions it covers."
 toc: false
 search: false
+include-after-body:
+  - ../assets/update-log.html
 ---
 
 # Updates
 
 This page tracks additions and corrections to the guide. For changes to the game itself, see the developer’s release notes.
 
-## Reading and searching the guide {#guide-layout}
+## Layout and navigation {#layout-updates .update-group}
 
-Guide updated on <time datetime="2026-12-14">December 14, 2026</time>.
+### <time datetime="2026-12-15">December 15, 2026</time> {#journey-map-and-collections}
+
+- The [journey map](index.md#journey-navigation-map) on the home page now traces the route from Redroot Town to Blueleaf Grove. Select a place name or the dot beside it to open that part of the guide.
+- In dark mode, the small map on the home page stays on white paper. The full map opens against a dark background.
+- A line marks the selected slot in [Memories](collectibles/memories.md). In the [Dressing Room](collectibles/dressing-room.md#dressing-room-locator), the numbers for expressions and outfits are spaced farther apart so you can pick them out individually.
+
+### <time datetime="2026-12-14">December 14, 2026</time> {#guide-layout}
 
 - A diamond marks the start of each day in [Blueleaf Grove](guide/blueleaf-grove.md#blueleaf-day10) and other parts of the journey. When you read the [Codex](collectibles/codex.md) alongside the game, the contents column narrows to leave more room for the tables.
 - When you open [Trailmarkers](help.md#help-trailmarkers), [THE WAGON](help.md#help-wagon) or the [save data table](help.md#help-state-table) from search results, the heading in Help now stays clear of the navigation bar.
 - If a longer search finds nothing, you’ll see a suggestion to try the place and day together.
 
-## Public 0.58 · Guide update {#public-0-58}
+## Guide releases {#guide-versions .update-group .major-update}
+
+### Public 0.58 · Guide update {#public-0-58}
 
 Guide published: <time datetime="2026-12-03">December 3, 2026</time>.
 
@@ -29,7 +39,7 @@ The guide covers Public **0.58c** through the evening of Blueleaf Grove Day 13. 
 
 For changes to the game itself, see [Eddio’s official release notes](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release).
 
-## Public 0.57a · First guide edition {#public-0-57a}
+### Public 0.57a · First guide edition {#public-0-57a}
 
 First guide edition published: <time datetime="2026-10-01">October 1, 2026</time>.
 

@@ -219,3 +219,109 @@ main :is(#help-trailmarkers, #help-state-table, #help-wagon):empty {
   overflow-wrap: anywhere;
   max-width: 36em;
 }
+
+/* Collection indexes share a baseline. Keep the game's slots, including blanks. */
+body.nav-fixed #quarto-document-content {
+  & :is(.kt-gallery-tabs, .kt-gallery-panel, .kt-gallery-pages, .kt-gallery-detail, .kt-dressing-locator, .equipment-finder) {
+    padding-inline: 0 !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none;
+  }
+  & :is(.kt-memory-gallery, .kt-dressing-locator, .equipment-finder) { border-block: 1px solid var(--kt-read-rule) !important; }
+  & :is(.kt-memory-gallery, .kt-dressing-controls) { container: collection / inline-size; }
+  & :is(.kt-gallery-detail, .kt-gallery-pages) { border-top: 1px solid var(--kt-read-fine) !important; }
+  & .kt-gallery-pages { margin: 0 0 .7rem !important; }
+  & .kt-gallery-detail { margin-inline: 0; margin-bottom: 0; }
+  & :is(.kt-gallery-tabs, .kt-dressing-tabs) {
+    display: flex;
+    align-items: stretch;
+    flex-wrap: wrap;
+    gap: .3rem .2rem;
+    border-bottom: 1px solid var(--kt-read-rule) !important;
+    padding: .42rem 0 !important;
+  }
+  & :is(.kt-gallery-tabs, .kt-dressing-tabs) > button[role="tab"] {
+    flex: 1 1 auto;
+    min-height: 44px;
+    padding: .42rem .44rem !important;
+    border: 0 !important;
+    border-radius: 1px !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: var(--kt-read-ink) !important;
+    font-size: .9rem;
+    line-height: 1.32 !important;
+  }
+  & :is(.kt-gallery-tabs, .kt-dressing-tabs) > button[aria-selected="true"] { font-weight: 700; }
+  & :is(.kt-gallery-tabs, .kt-dressing-tabs) > button[role="tab"]:is([aria-selected="true"], :hover) {
+    color: var(--kt-read-link) !important;
+    background: var(--kt-read-wash) !important;
+    box-shadow: inset 0 -3px var(--kt-read-mark) !important;
+  }
+  & :is(.kt-memory-gallery, .kt-dressing-locator) :is(a, button):focus-visible {
+    outline: 2px solid var(--kt-read-link) !important;
+    outline-offset: -2px;
+  }
+  & :is(.kt-gallery-page-heading, .kt-dressing-character-title) { font: 600 1.32rem/1.42 var(--kt-read-roman) !important; }
+  & .kt-gallery-grid { gap: .25rem; }
+  & .kt-gallery-grid .kt-gallery-entry {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: .22rem;
+    min-height: 58px;
+    border: 1px solid var(--kt-read-fine);
+    border-radius: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  & .kt-gallery-ordinal {
+    color: var(--kt-read-ink2);
+    font: 500 .81rem/1.22 var(--kt-read-fixed);
+    font-variant-numeric: tabular-nums;
+  }
+  & .kt-dressing-detail { border-color: var(--kt-read-rule); }
+  & .kt-dressing-tab-section { margin: .36rem 0 .55rem; }
+  & .kt-dressing-label { font-weight: 630; letter-spacing: .018em; }
+  & .kt-dressing-category { border: 0; }
+  & .kt-dressing-values { gap: .38rem; }
+  & .kt-dressing-values .kt-dressing-value {
+    min-width: 45px;
+    min-height: 45px;
+    margin: 0;
+    background: none;
+    border: 1px solid var(--kt-read-fine);
+    border-radius: 2px;
+    font: 600 1rem/1.25 var(--kt-read-roman);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+  }
+  & .kt-dressing-value:is(:hover, :focus-visible) {
+    background: var(--kt-read-wash);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+  & .kt-dressing-value.is-selected { color: var(--kt-read-deep); font-weight: 700; }
+  & :is(.kt-gallery-grid .kt-gallery-entry[aria-current="true"], .kt-dressing-value.is-selected) {
+    border-color: var(--kt-read-link);
+    background: var(--kt-read-wash) !important;
+    box-shadow: inset 0 -3px var(--kt-read-link) !important;
+  }
+  & .equipment-finder h2 {
+    border: 0 !important;
+    padding: 0 !important;
+    margin: 0 0 .54rem !important;
+    font: 600 1.35rem/1.35 var(--kt-read-roman) !important;
+  }
+  & .equipment-filter-controls :is(input, select, button) { border-color: var(--kt-read-rule); border-radius: 2px; }
+}
+@container collection (max-width: 700px) {
+  body.nav-fixed #quarto-document-content :is(.kt-gallery-tabs, .kt-dressing-tabs) > button[role="tab"] {
+    border: 1px solid var(--kt-read-fine) !important;
+    padding: .34rem .29rem !important;
+    font-size: .82rem !important;
+    &[aria-selected="true"] { border-color: var(--kt-read-rule) !important; }
+  }
+}

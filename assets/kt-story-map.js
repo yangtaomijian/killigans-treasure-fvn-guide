@@ -9,19 +9,120 @@
   const zoomOutLimit = 1.6;
   const el = (tag, cls, text) => { const node = document.createElement(tag); if (cls) node.className=cls; if (text) node.textContent=text; return node; };
   const button = (text, action) => {const node=el('button','kt-map-button',text);node.type='button';node.addEventListener('click',action);return node;};
+
+  // Reuse the overview's labels and real destinations for both orientations.
+  function journeyLabels(map) {
+    const links = [...map.querySelectorAll('.kt-map-compact-overview a')];
+    return links.map(link => {
+      const label = link.textContent;
+      const cut = label.indexOf(' · ');
+      const place = cut < 0 ? label : label.slice(0, cut);
+      if (cut >= 0) {
+        link.replaceChildren(el('span', 'kt-route-place', place), el('span', 'kt-map-separator', ' · '),
+          el('span', 'kt-route-activity', label.slice(cut + 3)));
+      }
+      return {href: link.href, place: place.replace(/\s/g, '')};
+    });
+  }
+
+  function markPlace(label, place) {
+    if (!label) return;
+    // Mermaid may insert line breaks inside a multi-word English place name.
+    const runs = [...label.childNodes].filter(node => node.nodeType === Node.TEXT_NODE && node.textContent.trim());
+    let text = '';
+    const end = runs.findIndex(run => {
+      text += run.textContent.replace(/\s/g, '');
+      return text === place;
+    });
+    if (end < 0 || end === runs.length - 1) return;
+    runs.forEach((run, index) => {
+      const span = el('span', index <= end ? 'kt-route-place' : 'kt-route-activity');
+      run.replaceWith(span);
+      span.append(run);
+    });
+  }
+
+  function drawJourney(svg, labels) {
+    const group = svg.querySelector('g.nodes');
+    const links = [...(group?.querySelectorAll(':scope > a') || [])];
+    const last = links.length - 1;
+    // Keep Mermaid's native diagram if a new version changes the graph or link order.
+    if (links.length !== labels.length || last < 1 || svg.querySelectorAll('path.flowchart-link').length !== last) return;
+    const stops = links.map((link, i) => {
+      const rect = link.querySelector('.node > rect');
+      const href = link.getAttribute('href') || link.getAttribute('xlink:href');
+      const transforms = link.transform?.baseVal;
+      if (!rect || !transforms?.numberOfItems || !href || new URL(href, location.href).href !== labels[i].href) return null;
+      const {e: x, f: y} = transforms.getItem(0).matrix;
+      const w = Number(rect.getAttribute('width')), h = Number(rect.getAttribute('height'));
+      return w > 0 && h > 0 ? {link, x, y, w, h} : null;
+    });
+    if (stops.includes(null)) return;
+
+    // Use local coordinates along and across the route so both maps share one drawing.
+    const vertical = stops[last].y - stops[0].y > stops[last].x - stops[0].x;
+    const xy = (along, across) => vertical ? [across, along] : [along, across];
+    const point = (along, across) => xy(along, across).join(' ');
+    const route = stops.map(({link, x, y, w, h}) => {
+      const [at, center] = xy(x, y);
+      const [length, depth] = xy(w, h);
+      return {link, at, center, half: length / 2, radius: depth / 2};
+    });
+    if (route.some((stop, i) => i && stop.at <= route[i - 1].at)) return;
+    const track = Math.min(...route.map(stop => stop.center - stop.radius)) - 3;
+    const shape = (name, attrs) => {
+      const node = document.createElementNS('http://www.w3.org/2000/svg', name);
+      for (const [key, value] of Object.entries(attrs)) node.setAttribute(key, value);
+      node.setAttribute('aria-hidden', 'true');
+      return node;
+    };
+    let line = 'M' + point(route[0].at, track) + 'L' + point(route[last].at, track);
+    const shortEnd = vertical && route[last].half < route[last - 1].half * .83;
+    route.forEach(({link, at, center, half, radius}, i) => {
+      const prev = route[i - 1], next = route[i + 1];
+      if (prev) {
+        const mid = (at + prev.at) / 2;
+        line += 'M' + point(mid - 2.6, track - 2.7) + 'L' + point(mid + 1, track) + 'L' + point(mid - 2.6, track + 2.7);
+      }
+      line += 'M' + point(at, track + 3) + 'L' + point(at, center - radius + 2.5);
+      if (next) markPlace(link.querySelector('.nodeLabel p'), labels[i].place);
+
+      // Bridge the dot to its label inside the original link. Never share a hit area.
+      const gap = other => Math.abs(other.at - at) - half - other.half;
+      const inset = other => other ? Math.min(6, Math.max(0, (gap(other) - 3) / 2)) : 4;
+      const before = shortEnd && !next ? Math.min(14, Math.max(0, gap(prev) - 3)) : inset(prev);
+      const after = shortEnd && !next ? 10.5 : shortEnd && i === last - 1 ? 0 : inset(next);
+      const near = track - center - 5.5;
+      const [x, y] = xy(-half - before, near);
+      const [width, height] = xy(2 * half + before + after, radius + 3 - near);
+      link.prepend(shape('rect', {class: 'kt-route-hit', x, y, width, height, rx: 3}));
+      const [cx, cy] = xy(0, track - center);
+      const terminal = !prev || !next;
+      link.append(shape('circle', {class: 'kt-route-stop', cx, cy, r: terminal ? 4.1 : 3.2}));
+    });
+    group.prepend(shape('path', {class: 'kt-route-line', d: line}));
+    svg.dataset.stops = vertical ? 'vertical' : 'horizontal';
+  }
+
   function init(map, portraitSvg = null) {
     const scroller=map.querySelector('.kt-story-map-scroll');
     const bar=el('div','kt-map-controls');
     let inlineSvg;
     let inlineBox;
     const graphBoxes = new WeakMap();
+    const journey = map.dataset.mapId === 'journey' && document.body.classList.contains('kt-home')
+      ? journeyLabels(map) : null;
     const finiteBox = box => box && [box.x, box.y, box.width, box.height].every(Number.isFinite) &&
       box.width > 0 && box.height > 0;
     const graphBox = svg => {
       if (!graphBoxes.has(svg)) {
         const b = svg.getBBox();
         const box = {x:b.x - 12, y:b.y - 12, width:b.width + 24, height:b.height + 24};
-        if (finiteBox(box)) graphBoxes.set(svg, box);
+        if (finiteBox(box)) {
+          // Preserve the native bounds for zoom, reset and panning before adding hit areas.
+          graphBoxes.set(svg, box);
+          if (journey) drawJourney(svg, journey);
+        }
       }
       return graphBoxes.get(svg);
     };

@@ -1,15 +1,49 @@
-/* Private homepage only: the map inherits the blue-fire night, not brown cards. */
-body.kt-home.quarto-dark :is(.kt-story-map,.kt-map-viewer){
- --kt-bg:#101b26;--kt-surface:#172736;--kt-surface-panel:#142330;--kt-surface-muted:#213647;
- --kt-text:#e2e9eb;--kt-heading:#edf1ec;--kt-text-muted:#b5c5cd;--kt-link:#d7e8ed;
- --kt-border:#344c5c;--kt-border-strong:#728c9b;--kt-focus:#b4dfed;--kt-accent:#aac9d4;
- background:#142330;color:var(--kt-text);border-color:#344c5c;
- box-shadow:0 16px 38px #0002;
+/* The small itinerary is a paper insert even at night. Only the full viewer follows the reading theme. */
+body.kt-home :is(.kt-story-map, .kt-map-viewer) {
+  color-scheme: light;
+  --kt-bg: #faf9f5;
+  --kt-surface: #fffef9;
+  --kt-surface-panel: #faf9f5;
+  --kt-surface-muted: #ece8de;
+  --kt-text: #2f2a26;
+  --kt-heading: #29231e;
+  --kt-text-muted: #665d53;
+  --kt-link: #603e20;
+  --kt-border: #cec6b8;
+  --kt-border-strong: #928675;
+  --kt-focus: #843e1f;
+  --kt-accent: #83582e;
+  --map-wash: #f0ede4;
+  --map-rule: #8c7d68;
+  --map-route: #764131;
+  --map-outline: #a29989;
+  --map-roman: "Iowan Old Style", Palatino, "Songti SC", serif;
+  background: var(--kt-bg);
+  color: var(--kt-text);
+  border-color: var(--kt-border);
 }
-body.kt-home.quarto-dark .kt-map-compact-overview a,body.kt-home.quarto-dark .kt-map-text-links a,body.kt-home.quarto-dark .kt-map-text-links summary{color:#d7e8ed}
+body.kt-home.quarto-dark .kt-map-viewer {
+  color-scheme: dark;
+  --kt-bg: #22211f;
+  --kt-surface: #2d2b27;
+  --kt-surface-panel: #22211f;
+  --kt-surface-muted: #39362f;
+  --kt-text: #eeeae0;
+  --kt-heading: #f6f2e9;
+  --kt-text-muted: #c3bcaf;
+  --kt-link: #ecd5ab;
+  --kt-border: #504d46;
+  --kt-border-strong: #918571;
+  --kt-focus: #fdd48f;
+  --kt-accent: #f7bd8c;
+  --map-wash: #2b2925;
+  --map-rule: #9d9281;
+  --map-route: #edbe99;
+  --map-outline: #726c62;
+}
+
 body.kt-home.quarto-dark .v4-intro{background:#152330;border-color:#344c5c;border-left-color:#9bb4bd;color:#e2e9eb}
 body.kt-home.quarto-dark .v4-intro summary{color:#e2e9eb}
-body.kt-home.quarto-dark :is(#旅程导航图,#journey-navigation-map)>h2{background:transparent!important;border-color:#738d9b!important;color:#e2e9eb!important}
 body.kt-home.quarto-dark .v4-intro{background:#152330!important;border-color:#344c5c!important;border-left-color:#9bb4bd!important;color:#e2e9eb!important}
 /* Reading notes live inside the night scene in both themes. Keep this local
    surface independent from the light article-page palette. */

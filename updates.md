@@ -3,21 +3,31 @@ pagetitle: "更新记录"
 description: "《Killigan’s Treasure》非官方攻略的主要更新，以及当前覆盖的公开版本。"
 toc: false
 search: false
+include-after-body:
+  - assets/update-log.html
 ---
 
 # 更新记录
 
 这里记录攻略新增或修正的内容。游戏的更新内容另见作者公告。
 
-## 攻略站界面与查找 {#guide-layout}
+## 界面与排版 {#layout-updates .update-group}
 
-攻略站更新于 <time datetime="2026-12-14">2026 年 12 月 14 日</time>。
+### <time datetime="2026-12-15">2026 年 12 月 15 日</time> {#journey-map-and-collections}
+
+- 重画了首页的[旅程导航图](index.md#旅程导航图)。从红根镇一路到蓝叶森林，点沿途的地名或旁边的圆点，就能打开对应的攻略。
+- 深色模式下，首页的小图仍是白底，展开后的完整地图改用深色背景。
+- [回忆与画面](collectibles/memories.md)里选中的格子下方加了一道线。[Dressing Room](collectibles/dressing-room.md#dressing-room-locator) 里的表情和服装编号之间也留出了空隙，方便逐个对照。
+
+### <time datetime="2026-12-14">2026 年 12 月 14 日</time> {#guide-layout}
 
 - [蓝叶森林](guide/blueleaf-grove.md#blueleaf-day10)等旅程攻略在每天的标题旁加了菱形标记。分屏查[图鉴](collectibles/codex.md)时，左侧目录会随窗口收窄，给表格多留一些位置。
 - 从搜索结果跳到帮助页的[章节起点](help.md#help-trailmarkers)、[THE WAGON](help.md#help-wagon)或[进度保存对照表](help.md#help-state-table)时，顶部导航不再挡住标题。
 - 输入较长的问题却没搜到结果时，搜索框下方会提示你试试地名和天数。
 
-## Public 0.58 · 攻略更新 {#public-0-58}
+## 版本更新 {#guide-versions .update-group .major-update}
+
+### Public 0.58 · 攻略更新 {#public-0-58}
 
 攻略上线：<time datetime="2026-12-03">2026 年 12 月 3 日</time>。
 
@@ -29,7 +39,7 @@ search: false
 
 游戏本身的改动请看 [Eddio 的官方发布说明](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release)。
 
-## Public 0.57a · 攻略首版 {#public-0-57a}
+### Public 0.57a · 攻略首版 {#public-0-57a}
 
 攻略首版上线：<time datetime="2026-10-01">2026 年 10 月 1 日</time>。
 

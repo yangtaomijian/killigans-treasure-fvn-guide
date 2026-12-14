@@ -1,0 +1,89 @@
+<style>
+#quarto-document-content section.update-group > details {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-top: 1px solid var(--kt-read-fine);
+  border-radius: 0;
+  background: none;
+}
+#quarto-document-content .update-group > details > summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1rem;
+  align-items: center;
+  gap: .6rem;
+  min-height: 48px;
+  padding: .8rem .22rem .8rem 0;
+  margin: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  list-style: none;
+}
+#quarto-document-content .update-group > details > summary::-webkit-details-marker { display: none; }
+#quarto-document-content .update-group > details > summary::before,
+#quarto-document-content .update-group > details > summary h2::before,
+#quarto-document-content .update-group > details > summary h2::after { content: none !important; }
+#quarto-document-content .update-group > details > summary::after {
+  content: "";
+  width: .55rem;
+  height: .55rem;
+  justify-self: center;
+  border: solid var(--kt-read-link);
+  border-width: 0 1.5px 1.5px 0;
+  transform: rotate(-45deg);
+}
+#quarto-document-content .update-group > details[open] > summary::after { transform: translateY(-.11rem) rotate(45deg); }
+#quarto-document-content .update-group > details > summary h2 {
+  display: flex;
+  align-items: center;
+  gap: .65rem;
+  border: 0;
+  padding: 0;
+  margin: 0 !important;
+  font: 600 1.26rem/1.42 var(--kt-read-roman);
+}
+#quarto-document-content .update-group > details > summary:is(:hover, :focus-visible) h2 {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: .22em;
+}
+#quarto-document-content section.level2.update-group > details > :last-child { margin-bottom: 1.25rem; }
+#quarto-document-content section.level2.update-group > details > section.level3 > h3 {
+  margin-block: 1.24rem .55rem !important;
+  font-size: 1.06rem !important;
+  line-height: 1.45;
+}
+#quarto-document-content section.level2.update-group > details > summary + section.level3 > h3 { margin-top: .18rem !important; }
+#quarto-document-content section.update-group h3 time {
+  font: 600 .98rem/1.55 var(--kt-read-sans);
+  font-variant-numeric: tabular-nums;
+  color: var(--kt-read-ink2);
+}
+#quarto-document-content :is(section.update-group, .update-group section.level3) {
+  scroll-margin-top: calc(var(--kt-mobile-header-height, 68px) + .65rem);
+}
+</style>
+<script>
+(() => {
+  // Keep the original headings and fragment links usable without JavaScript.
+  for (const group of document.querySelectorAll("main section.update-group")) {
+    const heading = group.querySelector(":scope > h2");
+    if (!heading) continue;
+    const details = document.createElement("details");
+    details.open = group.classList.contains("major-update");
+    const summary = document.createElement("summary");
+    summary.append(heading);
+    details.append(summary, ...group.childNodes);
+    group.append(details);
+  }
+
+  function revealTarget() {
+    const target = document.getElementById(location.hash.slice(1));
+    const details = target?.closest("section.update-group")?.querySelector(":scope > details");
+    if (details) details.open = true;
+  }
+  revealTarget();
+  window.addEventListener("hashchange", revealTarget);
+})();
+</script>
