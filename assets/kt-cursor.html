@@ -1,0 +1,138 @@
+<script>
+(() => {
+  "use strict";
+  const root = document.documentElement;
+  const finePointer = matchMedia("(hover: hover) and (pointer: fine) and (forced-colors: none)");
+  const key = "carambi.kt.cursor";
+  const images = ["trail", "signal", "signal-down", "unfold", "fold"];
+  const action = ":any-link,button,summary,select,[role=button],[role=tab],label,svg a";
+  const passive = { capture: true, passive: true };
+  let control, notice, warmed = false;
+  let down = false, canSelect = false, previous = null;
+  let x = 0, y = 0, time = 0, until = 0, timer = 0;
+  const enabled = () => root.hasAttribute("data-themed-cursor") && finePointer.matches;
+
+  // Only the artwork changes during a fast pass. Clicks and scrolling stay native.
+  function settle() {
+    const remaining = until - performance.now();
+    if (remaining > 0) {
+      timer = setTimeout(settle, Math.ceil(remaining));
+      return;
+    }
+    timer = 0;
+    root.removeAttribute("data-cursor-skimming");
+  }
+  function glide(ms) {
+    until = Math.max(until, performance.now() + ms);
+    if (timer) return;
+    root.setAttribute("data-cursor-skimming", "");
+    timer = setTimeout(settle, ms);
+  }
+  function release() {
+    down = canSelect = false;
+    previous = null;
+    if (timer) {
+      clearTimeout(timer);
+      until = 0;
+      settle();
+    }
+    root.removeAttribute("data-cursor-selecting");
+  }
+  function onScroll() {
+    if (enabled() && !down) glide(96);
+  }
+  document.addEventListener("scroll", onScroll, passive);
+  document.addEventListener("wheel", event => {
+    if (!event.ctrlKey && !event.metaKey && (event.deltaX || event.deltaY)) onScroll();
+  }, passive);
+  window.addEventListener("pointermove", event => {
+    if (event.pointerType !== "mouse" || event.buttons || !enabled()) return;
+    if (down) release();
+    const dt = event.timeStamp - time;
+    const dx = event.clientX - x, dy = event.clientY - y;
+    if (previous && dt >= 0 && dt < 85 && dx * dx + dy * dy > Math.max(25, dt * dt * 0.36)) {
+      if (timer) glide(64);
+      else if (event.target !== previous) {
+        const target = event.target.closest?.(action);
+        if (target && !target.contains(previous)) glide(64);
+      }
+    }
+    x = event.clientX;
+    y = event.clientY;
+    time = event.timeStamp;
+    previous = event.target;
+  }, passive);
+  window.addEventListener("pointerdown", event => {
+    release();
+    if (!enabled() || event.button !== 0 || event.pointerType !== "mouse") return;
+    down = true;
+    canSelect = !event.target.closest?.(action + ",input,textarea,[contenteditable],.kt-map-gesture-ready");
+  }, passive);
+  document.addEventListener("selectionchange", () => {
+    if (!canSelect || root.hasAttribute("data-cursor-selecting")) return;
+    const selection = document.getSelection();
+    if (selection && !selection.isCollapsed) root.setAttribute("data-cursor-selecting", "");
+  }, passive);
+  for (const name of ["pointerup", "pointercancel"]) window.addEventListener(name, release, passive);
+  for (const name of ["blur", "pagehide"]) window.addEventListener(name, release);
+  document.addEventListener("visibilitychange", release);
+
+  // Resolve the saved choice before first paint. Do not fetch art for a native pointer.
+  function preload() {
+    if (warmed || !enabled()) return;
+    warmed = true;
+    for (const name of images) {
+      const image = new Image();
+      const path = "/assets/cursors/" + name;
+      image.srcset = path + ".png 1x, " + path + "@2x.png 2x";
+      image.src = path + ".png";
+    }
+  }
+  function apply(themed) {
+    if (root.hasAttribute("data-themed-cursor") !== themed) release();
+    root.toggleAttribute("data-themed-cursor", themed);
+    preload();
+    if (!control) return;
+    control.setAttribute("aria-checked", String(themed));
+    control.title = root.lang.startsWith("en")
+      ? (themed ? "Use the system cursor" : "Use the themed cursor")
+      : (themed ? "关闭后使用系统指针" : "开启后使用作品风格指针");
+  }
+  function restore() {
+    let themed = true;
+    try { themed = localStorage.getItem(key) !== "system"; }
+    catch { if (control) return; }
+    apply(themed);
+  }
+  restore();
+  finePointer.addEventListener("change", () => { release(); preload(); });
+  window.addEventListener("storage", event => {
+    if (event.key === key || event.key === null) restore();
+  });
+  window.addEventListener("pageshow", event => { if (event.persisted) restore(); });
+  document.addEventListener("DOMContentLoaded", () => {
+    control = document.getElementById("cursor-style");
+    if (!control) return;
+    apply(root.hasAttribute("data-themed-cursor"));
+    control.hidden = false;
+    control.addEventListener("click", () => {
+      const themed = !root.hasAttribute("data-themed-cursor");
+      apply(themed);
+      try {
+        localStorage.setItem(key, themed ? "themed" : "system");
+        if (notice) notice.hidden = true;
+      } catch {
+        if (!notice) {
+          notice = document.createElement("span");
+          notice.setAttribute("role", "status");
+          control.parentElement.after(notice);
+        }
+        notice.hidden = false;
+        notice.textContent = root.lang.startsWith("en")
+          ? "Your browser could not save this setting. It applies to this page only."
+          : "浏览器无法保存设置，本次选择仅在当前页面生效。";
+      }
+    });
+  }, { once: true });
+})();
+</script>

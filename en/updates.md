@@ -18,6 +18,7 @@ This page tracks additions and corrections to the guide. For changes to the game
 - The [journey map](index.md#journey-navigation-map) on the home page now traces the route from Redroot Town to Blueleaf Grove. Select a place name or the dot beside it to open that part of the guide.
 - In dark mode, the small map on the home page stays on white paper. The full map opens against a dark background.
 - A line marks the selected slot in [Memories](collectibles/memories.md). In the [Dressing Room](collectibles/dressing-room.md#dressing-room-locator), the numbers for expressions and outfits are spaced farther apart so you can pick them out individually.
+- The mouse cursor now looks like a small blade. It turns into a leather glove over links and closes into a fist when you drag the map. To use your system cursor, turn off “Themed cursor” in the footer. Your browser remembers the setting for both languages.
 
 ### <time datetime="2026-12-14">December 14, 2026</time> {#guide-layout}
 

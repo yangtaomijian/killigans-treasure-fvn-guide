@@ -18,6 +18,7 @@ include-after-body:
 - 重画了首页的[旅程导航图](index.md#旅程导航图)。从红根镇一路到蓝叶森林，点沿途的地名或旁边的圆点，就能打开对应的攻略。
 - 深色模式下，首页的小图仍是白底，展开后的完整地图改用深色背景。
 - [回忆与画面](collectibles/memories.md)里选中的格子下方加了一道线。[Dressing Room](collectibles/dressing-room.md#dressing-room-locator) 里的表情和服装编号之间也留出了空隙，方便逐个对照。
+- 用鼠标查攻略时，指针变成了一把短刃。移到链接上会换成皮手套，拖动地图时手套会握紧。想用系统指针，可以在页脚关掉「作品风格指针」。浏览器会记住这个选择，中英文攻略共用。
 
 ### <time datetime="2026-12-14">2026 年 12 月 14 日</time> {#guide-layout}
 

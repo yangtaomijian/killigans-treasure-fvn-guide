@@ -4,6 +4,7 @@ project:
   type: website
   output-dir: _site
   resources:
+    - assets/cursors/
     - assets/portrait-blink/
     - assets/ai-beta/**
     - assets/favicon.svg
@@ -37,7 +38,7 @@ website:
   search: false
   page-footer:
     left: |
-      <div class="kt-publication-footer"><p>非官方玩家攻略 · Killigan’s Treasure Public v0.58c</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">由 <a class="kt-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="kt-feedback-slot" type="button" disabled>私下反馈</button><button class="kt-back-to-top" type="button">↑ 返回顶部</button></div></div>
+      <div class="kt-publication-footer"><p>非官方玩家攻略 · Killigan’s Treasure Public v0.58c</p><div class="kt-publication-footer-links"><span class="kt-publication-attribution">由 <a class="kt-carambi-link" href="https://carambi.com/zh/">Carambi</a> 维护</span><button class="kt-feedback-slot" type="button" disabled>私下反馈</button><button id="cursor-style" type="button" role="switch" aria-checked="true" hidden>作品风格指针<span aria-hidden="true"></span></button><button class="kt-back-to-top" type="button">↑ 返回顶部</button></div></div>
   navbar:
     left:
       - text: 首页
@@ -98,7 +99,9 @@ format:
       - assets/kt-discussion.css
       - assets/kt-feedback.css
       - assets/kt-reading.css
+      - assets/kt-cursor.css
     include-in-header:
+      - assets/kt-cursor.html
       - assets/kt-discussion-config.html
     include-after-body:
       - assets/kt-reading.html

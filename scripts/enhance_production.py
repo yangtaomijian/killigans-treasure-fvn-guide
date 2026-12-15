@@ -163,7 +163,11 @@ def finalize():
         shutil.copyfile(asset, destination)
     (OUTPUT / '404.html').write_text('''<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,follow"><title>Page not found · Killigan’s Treasure</title><style>body{background:#fbfaf7;color:#28251f;font:1.1rem system-ui;max-width:40rem;margin:12vh auto;padding:1.5rem}a{color:inherit}@media(prefers-color-scheme:dark){body{background:#242321;color:#eee9df}}</style></head><body><h1>Page not found / 未找到页面</h1><p><a href="/">中文首页</a> · <a href="/en/">English home</a></p></body></html>''')
     not_found = OUTPUT / '404.html'
-    not_found.write_text(not_found.read_text().replace('</head>', '\n'.join(favicon_links(not_found, OUTPUT / 'assets', root_relative=True)) + '</head>'))
+    # The not-found page can be served at any depth, outside the Quarto page layout.
+    extras = favicon_links(not_found, OUTPUT / 'assets', root_relative=True)
+    extras.append('<link rel="stylesheet" href="/assets/kt-cursor.css">')
+    extras.append((SITE / 'assets/kt-cursor.html').read_text())
+    not_found.write_text(not_found.read_text().replace('</head>', '\n'.join(extras) + '</head>'))
     for metadata in OUTPUT.rglob('.DS_Store'):
         metadata.unlink()
     print('Publication visuals: SVG/PNG favicons and bilingual social cards present')

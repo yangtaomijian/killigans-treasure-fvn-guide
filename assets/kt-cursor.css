@@ -1,0 +1,134 @@
+/* The desktop switch shares the existing footer row. */
+footer.footer button#cursor-style { display: none; }
+@media (hover: hover) and (pointer: fine) and (forced-colors: none) {
+  footer.footer button#cursor-style:not([hidden]) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: max(2.75rem, 44px);
+    gap: .52em;
+    flex: none;
+    padding: 0;
+    border: 0;
+    border-radius: var(--kt-control-radius, .25rem);
+    color: var(--kt-text-muted);
+    background: none;
+    font: inherit;
+    white-space: nowrap;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  #cursor-style span {
+    box-sizing: border-box;
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    width: 30px;
+    height: 17px;
+    padding: 2px;
+    border: 1px solid currentColor;
+    border-radius: 17px;
+    color: var(--kt-text-muted);
+  }
+  #cursor-style span::before {
+    content: "";
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: currentColor;
+  }
+  #cursor-style[aria-checked="true"] span {
+    color: var(--kt-link);
+    background: currentColor;
+    justify-content: flex-end;
+  }
+  #cursor-style[aria-checked="true"] span::before { background: var(--kt-bg); }
+  footer.footer button#cursor-style:not([hidden]):is(:hover, :focus-visible) {
+    color: var(--kt-link-hover);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+  }
+  footer.footer button#cursor-style:focus-visible {
+    outline: 2px solid var(--kt-focus);
+    outline-offset: 2px;
+  }
+  @media (max-width: 500px) {
+    footer.footer .kt-publication-footer-links { max-width: min(100%, 17rem); }
+  }
+  @media (max-width: 630px) {
+    footer.footer:lang(en) .kt-publication-footer-links { max-width: min(100%, 19rem); }
+  }
+
+  html[data-themed-cursor] {
+    --cursor-trail: url("cursors/trail.png") 1 1, default;
+    --cursor-signal: url("cursors/signal.png") 5 2, pointer;
+    --cursor-signal-down: url("cursors/signal-down.png") 5 2, pointer;
+    --cursor-unfold: url("cursors/unfold.png") 13 12, grab;
+    --cursor-fold: url("cursors/fold.png") 13 12, grabbing;
+    --cursor-idle: var(--cursor-trail);
+    --cursor-follow: var(--cursor-signal);
+    --cursor-press: var(--cursor-signal-down);
+    cursor: var(--cursor-idle);
+  }
+  @supports (cursor: -webkit-image-set(url("cursors/trail.png") 1x) 1 1, auto) {
+    html[data-themed-cursor] {
+      --cursor-trail: -webkit-image-set(url("cursors/trail.png") 1x, url("cursors/trail@2x.png") 2x) 1 1, default;
+      --cursor-signal: -webkit-image-set(url("cursors/signal.png") 1x, url("cursors/signal@2x.png") 2x) 5 2, pointer;
+      --cursor-signal-down: -webkit-image-set(url("cursors/signal-down.png") 1x, url("cursors/signal-down@2x.png") 2x) 5 2, pointer;
+      --cursor-unfold: -webkit-image-set(url("cursors/unfold.png") 1x, url("cursors/unfold@2x.png") 2x) 13 12, grab;
+      --cursor-fold: -webkit-image-set(url("cursors/fold.png") 1x, url("cursors/fold@2x.png") 2x) 13 12, grabbing;
+    }
+  }
+  html[data-themed-cursor] body { cursor: var(--cursor-idle); }
+  html[data-themed-cursor] :is(
+    :any-link, button:enabled, details > summary, [role=button], [role=tab],
+    [role=link], [role=menuitem], [role=switch], [data-bs-toggle=dropdown],
+    label:has(input:is([type=checkbox],[type=radio]):enabled),
+    input:is([type=radio],[type=checkbox],[type=submit],[type=button],[type=reset]):enabled,
+    svg a[xlink\:href]
+  ):not([aria-disabled=true], :disabled, .disabled, [inert]) {
+    &, & * { cursor: var(--cursor-follow) !important; }
+    &:active, &:active * { cursor: var(--cursor-press) !important; }
+  }
+
+  /* Preserve native editing, control and disabled states, including inside labels. */
+  html[data-themed-cursor] :is(
+    textarea, input:not([type=button],[type=reset],[type=submit],[type=checkbox],[type=radio],[type=range],[type=file],[type=color]),
+    [contenteditable]:not([contenteditable=false]), [role=textbox]
+  ):not(:disabled) { cursor: text !important; }
+  html[data-themed-cursor] :is(
+    select, optgroup, option, input:is([type=range],[type=file],[type=color]), video, audio, [draggable=true],
+    [role=slider], [role=separator]
+  ):not(:disabled) { cursor: auto !important; }
+  /* Only the closed control gets the themed cursor. The popup and list boxes stay native. */
+  html[data-themed-cursor] select:enabled:not([multiple], [aria-disabled=true], .disabled, [inert]):is(:not([size]), [size="0"], [size="1"]) {
+    cursor: var(--cursor-follow) !important;
+    &:active { cursor: var(--cursor-press) !important; }
+  }
+  html[data-themed-cursor] :is([aria-disabled=true], :disabled, .disabled, [inert]) {
+    &, & * { cursor: default !important; }
+  }
+
+  html[data-themed-cursor][data-cursor-skimming] { --cursor-follow: var(--cursor-idle); }
+  html[data-themed-cursor][data-cursor-selecting] {
+    --cursor-idle: text;
+    --cursor-follow: text;
+    --cursor-press: text;
+  }
+  /* The map owns its existing drag threshold and click handling. */
+  html[data-themed-cursor] :is(.kt-story-map-scroll, .kt-map-viewer-stage).kt-map-gesture-ready {
+    &, & * { cursor: var(--cursor-unfold) !important; }
+    & svg :is(a[href], a[xlink\:href], a:any-link) {
+      &, & * { cursor: var(--cursor-follow) !important; }
+      &:active, &:active * { cursor: var(--cursor-press) !important; }
+    }
+    &.kt-map-dragging {
+      --cursor-follow: var(--cursor-fold);
+      --cursor-press: var(--cursor-fold);
+      &, & *, & svg a, & svg a * { cursor: var(--cursor-fold) !important; }
+    }
+  }
+  html[data-themed-cursor][data-cursor-skimming] .kt-map-gesture-ready:not(.kt-map-dragging) {
+    --cursor-follow: var(--cursor-unfold);
+  }
+}
