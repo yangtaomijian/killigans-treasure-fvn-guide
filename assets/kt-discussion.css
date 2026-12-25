@@ -70,6 +70,32 @@
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+/* BEGIN SHARED COMMENT BODY DISCLOSURE (generated) */
+/* Keep only the first five rendered lines until a reader chooses to expand. */
+#kt-public-discussion .kt-discussion-body-collapsed {
+  max-height: 8.5em;
+  overflow: hidden;
+}
+#kt-public-discussion .kt-discussion-body-toggle {
+  display: inline-block;
+  margin: 0 0 .35rem;
+  padding: .2rem 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--kt-link);
+  font: inherit;
+  font-size: .86rem;
+  cursor: pointer;
+  text-decoration: underline;
+  text-underline-offset: .18em;
+}
+#kt-public-discussion .kt-discussion-body-toggle[hidden] { display: none !important; }
+#kt-public-discussion .kt-discussion-body-toggle:focus-visible { outline: 2px solid var(--kt-link); outline-offset: 3px; }
+@media (max-width:767.98px), (pointer:coarse) {
+  #kt-public-discussion .kt-discussion-body-toggle { min-height:44px; }
+}
+/* END SHARED COMMENT BODY DISCLOSURE */
 #kt-public-discussion .kt-discussion-actions {
   display: flex;
   align-items: center;

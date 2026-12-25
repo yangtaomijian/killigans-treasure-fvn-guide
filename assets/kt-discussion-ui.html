@@ -504,6 +504,76 @@
     url.hash = `kt-comment-${id}`;
     return url.href;
   }
+  // BEGIN SHARED COMMENT BODY DISCLOSURE (generated)
+  /* Shared comment disclosure; vendored into each guide's existing discussion UI. */
+  function createCommentBodyDisclosure({ make, prefix, locale }) {
+    const labels = locale === 'en'
+      ? { expand: 'Show more', collapse: 'Show less' }
+      : { expand: '展开全文', collapse: '收起全文' };
+    // Keep choices across pagination and refresh; measure actual wrapped lines, not characters.
+    const expandedIds = new Set();
+    const controls = new Map();
+    const observer = typeof ResizeObserver === 'function' ? new ResizeObserver(entries => {
+      // Defer layout-affecting updates outside ResizeObserver delivery.
+      requestAnimationFrame(() => {
+        for (const { target } of entries) controls.get(target)?.update();
+      });
+    }) : null;
+    const collapsedClass = `${prefix}-discussion-body-collapsed`;
+    function render(article, comment) {
+      const body = make('p', `${prefix}-discussion-body`, comment.body ?? '');
+      body.id = `${prefix}-body-${comment.id}`;
+      const toggle = make('button', `${prefix}-discussion-body-toggle`);
+      toggle.type = 'button'; toggle.hidden = true;
+      toggle.setAttribute('aria-controls', body.id);
+      const update = () => {
+        const expanded = expandedIds.has(comment.id);
+        body.classList.toggle(collapsedClass, !expanded);
+        const lineHeight = parseFloat(getComputedStyle(body).lineHeight);
+        const hidden = !Number.isFinite(lineHeight) || body.scrollHeight <= lineHeight * 5 + 1;
+        if (toggle.hidden !== hidden) toggle.hidden = hidden;
+        const label = expanded ? labels.collapse : labels.expand;
+        if (toggle.textContent !== label) toggle.textContent = label;
+        if (toggle.getAttribute('aria-expanded') !== String(expanded)) toggle.setAttribute('aria-expanded', String(expanded));
+      };
+      toggle.addEventListener('click', () => {
+        if (expandedIds.has(comment.id)) {
+          expandedIds.delete(comment.id);
+          update();
+          if (!toggle.hidden) toggle.scrollIntoView({ block: 'nearest' });
+        } else {
+          expandedIds.add(comment.id);
+          update();
+        }
+      });
+      controls.set(body, { update, id: comment.id });
+      // Avoid a full-text flash before measuring the mounted content.
+      body.classList.toggle(collapsedClass, !expandedIds.has(comment.id));
+      article.append(body, toggle);
+    }
+    function reset() {
+      observer?.disconnect();
+      controls.clear();
+    }
+    function refresh() {
+      for (const [body, control] of controls) {
+        control.update();
+        observer?.observe(body);
+      }
+    }
+    function revealTarget(target) {
+      const body = target.querySelector(`:scope > .${prefix}-discussion-body`);
+      const control = controls.get(body);
+      if (control) {
+        expandedIds.add(control.id);
+        control.update();
+      }
+    }
+    if (!observer) window.addEventListener('resize', refresh);
+    return Object.freeze({ render, reset, refresh, revealTarget });
+  }
+  // END SHARED COMMENT BODY DISCLOSURE
+  const bodyDisclosure = createCommentBodyDisclosure({ make, prefix: 'kt', locale: context.locale });
   function renderComment(comment, isRoot, root = comment) {
     const article = make('article', isRoot ? 'kt-discussion-comment' : 'kt-discussion-reply');
     article.dataset.commentId = comment.id;
@@ -533,7 +603,7 @@
         }
         article.append(reference);
       }
-      article.append(make('p', 'kt-discussion-body', comment.body ?? ''));
+      bodyDisclosure.render(article, comment);
       const actions = make('div', 'kt-discussion-actions');
       if (reactionEnabled && root.status === 'published') actions.append(makeReactionPanel(comment.id));
       if (isRoot && typeof comment.pageHash === 'string' && /^#[^?#]{1,255}$/.test(comment.pageHash)) {
@@ -597,6 +667,7 @@
     lockedNotice.hidden = page.status !== 'locked';
     rootAction.hidden = !writeEnabled || state.threadLocked || state.activeVersion !== context.guideVersion;
     rootAction.disabled = state.pending || state.posting;
+    bodyDisclosure.reset();
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
     persistent.hidden = !persistentPage || (!projectRoots(persistentPage.comments).length && !persistentPage.nextCursor);
@@ -609,6 +680,7 @@
     else if (!page.nextCursor) comments.append(make('p', 'kt-discussion-empty', words.empty));
     more.hidden = !page.nextCursor;
     more.disabled = state.pending;
+    bodyDisclosure.refresh();
     renderVersions();
     if (state.activeTarget === 'root' && (state.threadLocked || state.activeVersion !== context.guideVersion))
       closeComposer(false);
@@ -1160,7 +1232,10 @@
     const visited = new Set();
     while (run === locationGeneration) {
       const target = document.getElementById(id);
-      if (target) { target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return; }
+      if (target) {
+        bodyDisclosure.revealTarget(target);
+        target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return;
+      }
       const persistentTarget = new URLSearchParams(location.search).get('discussionScope') === 'persistent';
       const page = persistentTarget ? state.persistent : state.pages.get(state.activeVersion);
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
