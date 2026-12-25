@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Verify the production Discussion configuration and markup."""
 import re
+import hashlib
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit
 
@@ -49,11 +50,12 @@ for prefix in ('', 'en/'):
     for route in ['index', 'discussions', *pages]:
         relative = f'{prefix}{route}.html'
         text = (root / '_site' / relative).read_text()
-        styles = re.findall(r'<link[^>]+href="([^"]*kt-discussion\.css)"', text)
+        styles = re.findall(r'<link[^>]+href="([^"]*kt-discussion\.css\?v=[0-9a-f]{12})"', text)
         assert styles, (relative, 'Missing Discussion CSS link')
         for style in styles:
             resource = urlsplit(urljoin('/' + relative, style)).path.lstrip('/')
             assert (root / '_site' / resource).is_file(), (relative, 'Missing Discussion CSS artifact')
+            assert urlsplit(style).query == 'v=' + hashlib.sha256((root / '_site' / resource).read_bytes()).hexdigest()[:12], (relative, 'Discussion CSS cache version mismatch')
     assert not (root / '_site' / f'{prefix}about.html').exists()
 for name in assets:
     source = (root / 'assets' / name).read_text()

@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Add publication metadata to the assembled pages, never to guide prose."""
 import json
+import hashlib
 import os
 import re
 import shutil
@@ -142,6 +143,11 @@ def finalize():
                 tagscript = f'''<script data-kt-analytics>if(location.protocol==='https:'&&location.hostname==='killigans-treasure.carambi.com'){{const s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.defer=true;s.dataset.cfBeacon={json.dumps(config)};document.head.append(s);}}</script>'''
                 head += tagscript
             head = re.sub(r'<script data-kt-analytics>.*?</script>', '', head, flags=re.S) if not token else head
+            discussion_css = OUTPUT / 'assets/kt-discussion.css'
+            version = hashlib.sha256(discussion_css.read_bytes()).hexdigest()[:12]
+            head, count = re.subn(r'(href="[^"\n]*assets/kt-discussion\.css)(?:\?v=[0-9a-f]+)?(")',
+                                  lambda m: m[1] + '?v=' + version + m[2], head)
+            assert count == 1, (path, 'Discussion stylesheet link')
             path.write_text(source[:match.start(1)] + head + source[match.end(1):])
     ns = 'http://www.sitemaps.org/schemas/sitemap/0.9'
     xhtml = 'http://www.w3.org/1999/xhtml'
