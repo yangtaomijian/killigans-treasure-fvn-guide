@@ -100,7 +100,22 @@ async function run(engine, launch) {
   });
   const page = await context.newPage();
   page.on('pageerror', error => console.error(`${engine} page error: ${error.message}`));
-  const go = async (route, host = 'killigans-treasure.carambi.com') => page.goto(`https://${host}/${route}`);
+  const go = async (route, host = 'killigans-treasure.carambi.com') => {
+    const before = reads.length;
+    await page.goto(`https://${host}/${route}`);
+    const mount = page.locator('#kt-public-discussion');
+    if (!assembled || !await mount.isVisible()) return;
+    if (route.endsWith('guide/crystal-plains-shieldfall.html')) {
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      assert.equal(reads.length, before, 'Long guide must not fetch discussion at the top');
+      await mount.evaluate(node => scrollBy(0, node.getBoundingClientRect().top - innerHeight - 180));
+      await page.locator('.kt-discussion-add').waitFor();
+      await page.evaluate(() => scrollTo(0, 0));
+    }
+    await mount.scrollIntoViewIfNeeded();
+    await page.waitForFunction(() => document.querySelector('.kt-discussion-comments')?.getAttribute('aria-busy') === 'false');
+    assert.equal(reads.length, before + 1, 'One initial list request per page');
+  };
   try {
     for (const prefix of ['', 'en/']) for (const route of pages) {
       await go(`${prefix}${route}.html`);
@@ -194,8 +209,10 @@ async function run(engine, launch) {
       await page.setViewportSize({ width, height:844 });
       await page.emulateMedia({ colorScheme:dark ? 'dark' : 'light' });
       await go(geometryRoute);
-      if (assembled) await page.waitForFunction(dark => document.body.classList.contains(`quarto-${dark ? 'dark' : 'light'}`)
-        && getComputedStyle(document.body).backgroundColor === (dark ? 'rgb(36, 35, 33)' : 'rgb(251, 250, 247)'), dark);
+      // Article backgrounds use kt-reading.css, while service controls keep the foundation palette.
+      const paper = dark ? 'rgb(27, 27, 26)' : 'rgb(250, 249, 245)';
+      if (assembled) await page.waitForFunction(({ dark, paper }) => document.body.classList.contains(`quarto-${dark ? 'dark' : 'light'}`)
+        && getComputedStyle(document.body).backgroundColor === paper, { dark, paper });
       await page.locator('.kt-discussion-comment').waitFor();
       await page.locator('.kt-feedback-slot').click();
       const dimensions = await page.evaluate(() => {
@@ -241,7 +258,7 @@ async function run(engine, launch) {
       assert.equal(dimensions.discussion.heading, dimensions.tokens.heading);
       if (assembled) {
         assert.equal(dimensions.nativeTheme, dark ? 'dark' : 'light');
-        assert.equal(dimensions.bodyBg, dark ? 'rgb(36, 35, 33)' : 'rgb(251, 250, 247)');
+        assert.equal(dimensions.bodyBg, paper);
         assert(dimensions.nativeSheet.some(sheet => sheet.alternate === dark && sheet.media !== 'not all'));
       }
       await page.locator('.kt-feedback-close').click();

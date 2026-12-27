@@ -57,7 +57,7 @@ async function open(browser, locale, width, scenario) {
     Object.defineProperty(window, `__${prefix}DiscussionFixtureTransport`, { get: () => transport, set() {} });
   }, { prefix, scenario, current, historical });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}${route}`);
-  await page.locator(`.${prefix}-discussion`).waitFor();
+  await page.locator(`.${prefix}-discussion`).scrollIntoViewIfNeeded();
   await page.waitForFunction(prefix => document.querySelector(`.${prefix}-discussion-comments`)?.getAttribute('aria-busy') === 'false', prefix);
   return { page };
 }

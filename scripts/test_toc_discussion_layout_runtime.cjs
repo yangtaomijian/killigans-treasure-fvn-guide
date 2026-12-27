@@ -86,6 +86,7 @@ async function geometry(page, meta) {
         const page = await context.newPage(); page.on('pageerror', e => errors.push(e.message));
         await page.goto(`${base}/${locale}${site.route}`);
         await page.locator(`.${prefix}-discussion`).waitFor();
+        await page.locator(`#${prefix}-public-discussion`).scrollIntoViewIfNeeded();
         await page.waitForFunction(prefix => document.querySelector(`.${prefix}-discussion-comments`)?.getAttribute('aria-busy') === 'false', prefix);
         for (const width of quick ? [1440] : [site.breakpoint, site.breakpoint + 32, 1280, 1440, 1920]) {
           await page.setViewportSize({ width, height: 800 });
@@ -107,6 +108,7 @@ async function geometry(page, meta) {
         const meta = { engine, theme, locale: locale ? 'en' : 'zh-CN', loaded, width: 1440 };
         await page.setViewportSize({ width: 1440, height: 800 });
         await page.locator(site.collapse).click(); await frames(page); await page.reload();
+        await page.locator(`#${prefix}-public-discussion`).scrollIntoViewIfNeeded();
         await page.waitForFunction(prefix => document.querySelector(`.${prefix}-discussion-comments`)?.getAttribute('aria-busy') === 'false', prefix);
         await page.locator(site.expand).waitFor({ state: 'visible' });
         await geometry(page, { ...meta, state: 'collapsed-reloaded' });

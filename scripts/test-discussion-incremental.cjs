@@ -35,8 +35,31 @@ async function remoteChecks() {
     assert.equal((await transport.postComment({ parentCommentId: id(1), replyToCommentId: id(2) })).commentId, id(3));
     context.fetch = async () => { throw Error('Connection lost'); };
     await assert.rejects(transport.postComment({}), e => e.outcomeUnknown === true);
+
+    // Exercise the production GETs with a stalled response body and a controlled clock.
+    const runtime = fs.readFileSync(path.join(__dirname, '../assets/kt-discussion-runtime.html'), 'utf8');
+    context.document.documentElement = { lang: 'en' };
+    context.location.pathname = '/en/discussions.html';
+    Object.assign(context, { AbortController, DOMException, matchMedia: () => ({ matches: false }) });
+    vm.runInContext(runtime.match(/<script>([\s\S]*?)<\/script>/)[1], context);
+    for (const method of ['readDiscussion', 'readSummary']) {
+      let expire, signal, reading = false;
+      context.setTimeout = (callback, delay) => { assert.equal(delay, 8000); expire = callback; return 1; };
+      context.clearTimeout = timer => { assert.equal(timer, 1); expire = null; };
+      context.fetch = async (url, options) => {
+        assert.equal(options.method, 'GET');
+        signal = options.signal;
+        return { ok: true, json() { reading = true; return new Promise(() => {}); } };
+      };
+      const pending = context.window.__ktDiscussionRuntime.readList(method, { guideVersion: current, locale: 'en' });
+      await new Promise(resolve => setImmediate(resolve));
+      assert(reading && !signal.aborted && expire);
+      expire();
+      await assert.rejects(pending, { name: 'TimeoutError' });
+      assert(signal.aborted && expire === null);
+    }
   }
-  console.log('kt remote: PASS production 201 missing body, known refusal, 408/5xx/invalid/network unknown');
+  console.log('kt remote: PASS production response handling and 8s list/summary body cancellation');
 }
 async function open(browser, locale, width, suffix = '') {
   const page = await browser.newPage({ viewport: { width, height: 900 } });
@@ -75,6 +98,7 @@ async function open(browser, locale, width, suffix = '') {
     Object.defineProperty(window, '__ktDiscussionFixtureTransport', { get: () => transport, set() {} });
   }, { current, historical });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}guide/redroot.html${suffix}`);
+  if (!suffix) await page.locator('#kt-public-discussion').scrollIntoViewIfNeeded();
   await page.locator(sel('refresh')).waitFor(); await settled(page);
   return page;
 }
@@ -139,6 +163,21 @@ async function run(name, type, options) {
       assert.equal(await page.locator(sel('comment')).count(), 4);
       assert.equal(await page.locator(sel('composer')).evaluate(n => n.closest('article').dataset.commentId), id(1));
       assert.equal(await page.locator('#kt-discussion-new-body').inputValue(), 'Saved synthetic draft');
+      if (width === 390) {
+        // Even a non-cooperative transport must not replace a draft or retry on its own.
+        const count = await page.evaluate(() => { window.slowRead = true; return window.discussionReads.length; });
+        await page.locator(sel('refresh')).click();
+        const retry = page.locator(sel('status') + ' button');
+        await retry.waitFor({ timeout: 12000 });
+        assert.match(await page.locator(sel('status')).innerText(), locale === 'en' ? /timed out/ : /超时/);
+        assert.deepEqual(await page.locator(sel('comment')).evaluateAll(nodes => nodes.map(n => n.id)), beforeIds);
+        assert.equal(await page.evaluate(() => window.discussionReads.length), count + 1);
+        assert.equal(await page.locator('#kt-discussion-new-body').inputValue(), 'Saved synthetic draft');
+        await page.evaluate(() => { window.slowRead = false; window.releaseRead(); delete window.releaseRead; });
+        await retry.click(); await settled(page);
+        assert.equal(await page.locator('#kt-discussion-new-body').inputValue(), 'Saved synthetic draft');
+        assert.equal(await page.evaluate(() => window.discussionPosts.length), 0);
+      }
       await page.evaluate(() => { window.slowRead = true; document.querySelector('#kt-discussion-new-body').focus(); window.beforeScroll = scrollY; document.querySelector('.kt-discussion-refresh').click(); document.querySelector('.kt-discussion-refresh').click(); });
       await page.waitForFunction(() => typeof window.releaseRead === 'function');
       assert(await page.locator(sel('refresh')).isDisabled()); assert(await page.locator(sel('submit')).isDisabled());

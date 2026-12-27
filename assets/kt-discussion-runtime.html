@@ -67,8 +67,25 @@
   const productionHost = location.hostname === 'killigans-treasure.carambi.com';
   const transport = localHost ? window.__ktDiscussionFixtureTransport ?? null :
     productionHost ? window.__ktDiscussionRemoteTransport ?? null : null;
+  // Each list read includes JSON body consumption. A late result cannot update the UI,
+  // even if a local fixture ignores cancellation.
+  async function readList(method, request) {
+    const controller = new AbortController();
+    let timer;
+    const deadline = new Promise((_, reject) => {
+      timer = setTimeout(() => {
+        reject(new DOMException('Discussion read timed out', 'TimeoutError'));
+        controller.abort();
+      }, 8_000);
+    });
+    try {
+      return await Promise.race([transport[method](request, controller.signal), deadline]);
+    } finally {
+      clearTimeout(timer);
+    }
+  }
   window.__ktDiscussionRuntime = Object.freeze({
-    getContext, getContentHash, transport, mode: transport ?
+    getContext, getContentHash, readList, transport, mode: transport ?
       (localHost ? 'fixture' : 'production') : 'inactive',
   });
   const context = getContext();

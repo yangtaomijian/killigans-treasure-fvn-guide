@@ -14,6 +14,7 @@
     maintainer: 'Maintainer', pinned: 'Pinned', hidden: 'This comment was hidden by the maintainer.',
     deleted: 'This comment was deleted.', fragment: 'Referenced section', earlier: 'Earlier guide versions',
     loadMore: 'Load more', loading: 'Loading discussion…', error: 'Couldn’t load the discussion.',
+    timeout: 'Loading the discussion timed out.',
     retry: 'Try again', count: number => `${number} ${number === 1 ? 'comment' : 'comments'}`,
     replyTo: name => `Reply to ${name}`, replyHidden: 'Reply to a hidden comment', replyDeleted: 'Reply to a deleted comment', replyUnavailable: 'Reply to an unavailable comment', targetUnavailable: 'This reply target is unavailable. Your draft is kept; choose another published comment to reply to.',
     replies: 'Replies', persistent: 'Persistent discussions', persistentNote: 'Kept across guide versions by the maintainer.', all: 'View all discussions', original: 'Original guide version', missing: 'This comment is unavailable.',
@@ -66,6 +67,7 @@
     maintainer: '维护者', pinned: '置顶', hidden: '此评论已由维护者隐藏。',
     deleted: '此评论已删除。', fragment: '对应段落', earlier: '较早的攻略版本',
     loadMore: '加载更多', loading: '正在加载讨论…', error: '无法加载讨论。',
+    timeout: '讨论加载超时。',
     retry: '重试', count: number => `${number} 条评论`, replyTo: name => `回复 ${name}`, replyHidden: '回复已隐藏的评论', replyDeleted: '回复已删除的评论', replyUnavailable: '回复当前不可用的评论', targetUnavailable: '回复对象当前不可用。草稿仍保留；请另选可回复的已发布评论。', replies: '回复', persistent: '长期讨论', persistentNote: '由维护者保留，跨攻略版本显示。', all: '查看全站讨论', original: '最初攻略版本', missing: '此评论当前不可用。',
     add: '发表评论', reply: '回复', report: '举报', name: '昵称（可选）', body: '评论',
     identity: '无需账号；昵称不会验证身份。', rootSubmit: '发表评论',
@@ -428,22 +430,31 @@
     site: context.site, locale: context.locale, pageKey: context.pageKey, guideVersion, cursor, section,
   });
   const read = async (guideVersion, cursor, section = 'current') => {
-    const response = await runtime.transport.readDiscussion(requestFor(guideVersion, cursor, section));
+    const response = await runtime.readList('readDiscussion', requestFor(guideVersion, cursor, section));
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
         response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions)) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
     }
     return response;
   };
-  function message(kind, retry) {
+  function message(kind, retry, error) {
     status.replaceChildren();
     if (!kind) return;
-    status.append(make('span', '', kind === 'loading' ? words.loading : words.error));
-    if (kind === 'error') {
+    if (error?.name === 'TimeoutError') {
+      kind = 'timeout';
+      // A queued history event must not restart a timed-out read on its own.
+      if (pendingLocation) retry = followLocation;
+      pendingLocation = false;
+      if (postNotice.textContent === words.missing) postNotice.textContent = '';
+    }
+    status.append(make('span', '', words[kind]));
+    if (retry) {
       const button = make('button', 'kt-discussion-action', words.retry);
       button.type = 'button';
       button.addEventListener('click', retry);
       status.append(button);
+      if (followingLocation && !pendingLocation && commentHash.test(location.hash))
+        status.scrollIntoView({ block: 'center', behavior: 'instant' });
     }
   }
   function busy(value) {
@@ -1023,10 +1034,9 @@
     const y = window.scrollY, x = window.scrollX;
     busy(true); message('loading');
     try { await refreshDiscussion(); status.textContent = words.refreshed; }
-    catch {
-      status.replaceChildren(make('span', '', words.manualRefreshFailed));
-      const retry = make('button', 'kt-discussion-action', words.retry); retry.type = 'button';
-      retry.addEventListener('click', manualRefresh); status.append(retry); scheduleReactionRead();
+    catch (error) {
+      message('manualRefreshFailed', manualRefresh, error);
+      scheduleReactionRead();
     } finally {
       busy(false);
       const replacement = focused?.isConnected ? focused : focusedId ? document.getElementById(focusedId) :
@@ -1036,7 +1046,7 @@
       window.scrollTo(x, y);
     }
   }
-  refreshButton.addEventListener('click', manualRefresh);
+  refreshButton.addEventListener('click', () => started ? manualRefresh() : startDiscussion());
   function postError(error) {
     if (error?.code === 'RATE_LIMITED') return words.rateLimited;
     if (error?.code === 'VERIFICATION_FAILED') return words.verifyFailed;
@@ -1087,8 +1097,9 @@
         await refreshDiscussion();
         const rendered = posted.commentId && document.getElementById(`kt-comment-${posted.commentId}`);
         (rendered || postNotice).focus({ preventScroll: true });
-      } catch {
+      } catch (error) {
         postNotice.textContent = words.refreshFailed;
+        if (error?.name === 'TimeoutError') message('error', manualRefresh, error);
         postNotice.focus({ preventScroll: true });
       }
     } catch (error) {
@@ -1103,7 +1114,10 @@
         for (const page of state.pages.values()) page.status = 'locked';
         state.threadLocked = true;
         postNotice.textContent = messageText;
-        try { await refreshDiscussion(); } catch { renderPage(); }
+        try { await refreshDiscussion(); } catch (readError) {
+          renderPage();
+          if (readError?.name === 'TimeoutError') message('error', manualRefresh, readError);
+        }
       } else if (error?.fieldErrors?.replyToCommentId || error?.fieldErrors?.parentCommentId) {
         const found = target.startsWith('reply:') ? findReply(target.slice(6)) : null;
         if (found) {
@@ -1141,7 +1155,7 @@
     draftEmail.addEventListener('input', saveDraft);
     form.addEventListener('submit', submitDraft);
   }
-  async function loadVersion(guideVersion) {
+  async function loadVersion(guideVersion, retry = () => loadVersion(guideVersion)) {
     if (state.pending || state.posting) return;
     const cached = state.pages.get(guideVersion);
     if (cached) {
@@ -1162,8 +1176,8 @@
         state.index = response.earlierVersions;
       state.activeVersion = guideVersion;
       message();
-    } catch {
-      message('error', () => loadVersion(guideVersion));
+    } catch (error) {
+      message('error', retry, error);
     } finally {
       busy(false); renderPage();
     }
@@ -1182,8 +1196,9 @@
       }
       page.nextCursor = response.currentVersion.nextCursor;
       message();
-    } catch {
-      message('error', loadMore);
+    } catch (error) {
+      message('error', followingLocation ? followLocation : loadMore, error);
+      return false;
     } finally {
       busy(false); renderPage();
     }
@@ -1203,32 +1218,34 @@
       if (!Array.isArray(response.persistent?.comments)) throw Error('INVALID_DISCUSSION_RESPONSE');
       for (const root of response.persistent.comments) if (!page.seen.has(root.id)) { page.comments.push(root); page.seen.add(root.id); }
       page.nextCursor = response.persistent.nextCursor; message();
-    } catch { message('error', loadPersistent); }
+    } catch (error) {
+      message('error', followingLocation ? followLocation : loadPersistent, error);
+      return false;
+    }
     finally { busy(false); renderPage(); }
   }
   persistentMore.addEventListener('click', loadPersistent);
-  const anchorParams = new URLSearchParams(location.search);
-  const historicalVersion = anchorParams.get('discussionVersion')?.trim();
-  const initialVersion = anchorParams.get('discussionScope') !== 'persistent' && historicalVersion && Array.from(historicalVersion).length <= 80 ? historicalVersion : context.guideVersion;
+  const commentHash = /^#kt-comment-[0-9a-f]{8}-[0-9a-f-]{27}$/i;
+  let started = false;
+  let observer;
   let locationGeneration = 0;
   let pendingLocation = false;
   let followingLocation = false;
   let locationReplayScheduled = false;
-  let initializingLocation = true;
   function replayLocation() {
-    if (!pendingLocation || state.pending || state.posting || followingLocation ||
-        initializingLocation || locationReplayScheduled) return;
+    if (!pendingLocation || state.pending || state.posting || followingLocation || locationReplayScheduled) return;
     locationReplayScheduled = true;
     queueMicrotask(() => {
       locationReplayScheduled = false;
-      if (pendingLocation && !state.pending && !state.posting && !followingLocation && !initializingLocation)
+      if (pendingLocation && !state.pending && !state.posting && !followingLocation)
         followLocation();
     });
   }
   async function locateComment() {
     const run = ++locationGeneration;
     const id = location.hash.slice(1);
-    if (!new RegExp('^kt-comment-[0-9a-f]{8}-[0-9a-f-]{27}$', 'i').test(id)) return;
+    if (!commentHash.test(location.hash)) return;
+    if (postNotice.textContent === words.missing) postNotice.textContent = '';
     const visited = new Set();
     while (run === locationGeneration) {
       const target = document.getElementById(id);
@@ -1240,33 +1257,60 @@
       const page = persistentTarget ? state.persistent : state.pages.get(state.activeVersion);
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
       visited.add(page.nextCursor);
-      if (persistentTarget) await loadPersistent(); else await loadMore();
-      if (state.pending || state.posting) return;
+      const result = persistentTarget ? await loadPersistent() : await loadMore();
+      if (result === false || state.pending || state.posting) return;
     }
-    if (run === locationGeneration) postNotice.textContent = words.missing;
+    if (run === locationGeneration) {
+      postNotice.textContent = words.missing;
+      postNotice.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
   }
   async function followLocation() {
     // Browser history can move while controls are disabled. Keep the latest URL
     // pending and replay it after the active read/post finishes, without overlap.
     pendingLocation = true;
     locationGeneration++;
-    if (state.pending || state.posting || followingLocation || initializingLocation) return;
+    if (state.pending || state.posting || followingLocation) return;
     followingLocation = true;
     pendingLocation = false;
     try {
       const params = new URLSearchParams(location.search); const version = params.get('discussionVersion')?.trim();
-      await loadVersion(params.get('discussionScope') !== 'persistent' && version && Array.from(version).length <= 80 ? version : context.guideVersion);
-      if (!pendingLocation && !state.pending && !state.posting) await locateComment();
+      const selected = params.get('discussionScope') !== 'persistent' && version && Array.from(version).length <= 80 ? version : context.guideVersion;
+      // The current response supplies the version index and persistent roots.
+      if (!state.pages.has(context.guideVersion)) await loadVersion(context.guideVersion, followLocation);
+      if (pendingLocation || !state.pages.has(context.guideVersion)) return;
+      if (state.activeVersion !== selected) await loadVersion(selected, followLocation);
+      if (!pendingLocation && state.activeVersion === selected && !state.pending && !state.posting) await locateComment();
     } finally {
       followingLocation = false;
       replayLocation();
     }
   }
-  window.addEventListener('hashchange', followLocation); window.addEventListener('popstate', followLocation);
+  function startDiscussion() {
+    if (started) return;
+    started = true;
+    observer?.disconnect();
+    mount.removeEventListener('focusin', startDiscussion);
+    mount.removeEventListener('click', startDiscussion);
+    followLocation();
+  }
+  function onNavigation() {
+    if (started) return followLocation();
+    const params = new URLSearchParams(location.search);
+    if (commentHash.test(location.hash) || ['#kt-public-discussion', '#kt-discussion-title'].includes(location.hash) ||
+        params.has('discussionVersion') || params.get('discussionScope') === 'persistent') startDiscussion();
+  }
+  window.addEventListener('hashchange', onNavigation);
+  window.addEventListener('popstate', onNavigation);
   more.addEventListener('click', loadMore);
-  loadVersion(context.guideVersion)
-    .then(() => initialVersion === context.guideVersion ? undefined : loadVersion(initialVersion))
-    .then(() => pendingLocation ? undefined : locateComment())
-    .finally(() => { initializingLocation = false; replayLocation(); });
+  onNavigation();
+  if (!started && typeof IntersectionObserver === 'function') {
+    mount.addEventListener('focusin', startDiscussion);
+    mount.addEventListener('click', startDiscussion);
+    observer = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) startDiscussion();
+    }, { rootMargin: '0px 0px 480px' });
+    observer.observe(mount);
+  } else if (!started) startDiscussion();
 })();
 </script>

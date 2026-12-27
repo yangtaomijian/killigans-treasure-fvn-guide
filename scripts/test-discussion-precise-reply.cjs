@@ -58,6 +58,7 @@ async function open(browser, locale, width, suffix = '') {
     Object.defineProperty(window, '__ktDiscussionFixtureTransport', { get: () => transport, set() {} });
   }, { current, historical });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}guide/redroot.html${suffix}`);
+  if (!suffix) await page.locator('#kt-public-discussion').scrollIntoViewIfNeeded();
   await page.locator('.kt-discussion-refresh').waitFor(); await settled(page); return page;
 }
 async function run(name, engine, executablePath) {

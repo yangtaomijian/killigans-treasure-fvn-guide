@@ -90,6 +90,7 @@ async function open(browser, locale, width, config = {}) {
     Object.defineProperty(window, '__ktDiscussionFixtureTransport', { get: () => transport, set() {} });
   }, { current, historical, config });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}guide/redroot.html${config.suffix || ''}`);
+  if (!config.suffix) await page.locator('#kt-public-discussion').scrollIntoViewIfNeeded();
   await page.locator('.kt-discussion-refresh').waitFor(); await settled(page); return page;
 }
 async function choose(page, n, type) { await reactReady(page, n); await page.locator(add(n)).click(); await page.locator(option(n, type)).click(); await reactReady(page, n); }

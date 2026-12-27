@@ -77,7 +77,9 @@ async function open(browser, locale, width, config = {}) {
     });
     Object.defineProperty(window, '__ktDiscussionFixtureTransport', { get: () => transport, set() {} });
   }, { current, historic, config });
-  await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}guide/redroot.html`); await page.locator('.kt-discussion-refresh').waitFor(); await settled(page); return page;
+  await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}guide/redroot.html`);
+  await page.locator('#kt-public-discussion').scrollIntoViewIfNeeded();
+  await page.locator('.kt-discussion-refresh').waitFor(); await settled(page); return page;
 }
 async function settled(page) { await page.waitForFunction(() => document.querySelector('.kt-discussion-comments')?.getAttribute('aria-busy') === 'false'); }
 async function draft(page, target = 'root', optIn = false, value = 'notify@example.invalid') {
