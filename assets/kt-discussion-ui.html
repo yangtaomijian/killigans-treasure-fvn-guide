@@ -8,6 +8,11 @@
   if (!mount || !context?.pageKey || !['fixture', 'staging', 'production'].includes(runtime.mode) || !runtime.transport) return;
 
   const words = context.locale === 'en' ? {
+    placeholder: 'Ask a question or share a thought about your journey…',
+    draft: 'Your text stays on this device for 7 days.', restored: 'Draft restored from this device.',
+    unsaved: 'Storage unavailable. Copy your draft before leaving.', discard: 'Clear draft',
+    confirm: 'Clear this draft from this device?', resume: 'Continue draft', resumeReply: 'Continue reply',
+    expressions: 'Insert emoji or text faces', faces: 'Text faces', close: 'Close picker',
     title: 'Discussion', explainer: 'Public comments and replies about this guide page.',
     current: 'Current guide version', empty: 'No comments for this guide version yet.',
     locked: 'This discussion is locked. Existing comments remain available.', guest: 'Guest',
@@ -61,6 +66,11 @@
     reactionReadFailed: 'Couldn’t load reactions. Comments remain available.', reactionReadRetry: 'Reload reactions',
     reactionStorage: 'Reactions require browser storage. Counts remain available.', reactionUnavailable: 'Reactions are unavailable for this comment.',
   } : {
+    placeholder: '卡在哪一步了？也欢迎聊聊这段旅程里的感想……',
+    draft: '正文草稿在本机保留 7 天。', restored: '已恢复本机草稿。',
+    unsaved: '无法在本机保存，离开前请复制正文。', discard: '清除草稿',
+    confirm: '清除本机上的这份草稿？', resume: '继续草稿', resumeReply: '继续回复',
+    expressions: '插入表情或颜文字', faces: '颜文字', close: '收起表情',
     title: '讨论', explainer: '关于本页内容的公开评论与回复。',
     current: '当前攻略版本', empty: '这个攻略版本还没有评论。',
     locked: '此讨论已锁定；现有评论仍可查看。', guest: '访客',
@@ -585,7 +595,7 @@
   }
   // END SHARED COMMENT BODY DISCLOSURE
   const bodyDisclosure = createCommentBodyDisclosure({ make, prefix: 'kt', locale: context.locale });
-  function renderComment(comment, isRoot, root = comment) {
+  function renderComment(comment, isRoot, root = comment, scope = 'current') {
     const article = make('article', isRoot ? 'kt-discussion-comment' : 'kt-discussion-reply');
     article.dataset.commentId = comment.id;
     article.id = `kt-comment-${comment.id}`;
@@ -629,6 +639,7 @@
         const replyAction = make('button', 'kt-discussion-action kt-discussion-reply-action', words.reply);
         replyAction.type = 'button'; replyAction.disabled = state.pending;
         replyAction.addEventListener('click', () => openComposer(`reply:${comment.id}`, replyAction));
+        describeDraft(replyAction, draftKey(`reply:${comment.id}`, scope, root.guideVersion));
         actions.append(replyAction);
       }
       if (reportEnabled) {
@@ -637,6 +648,9 @@
         reportAction.addEventListener('click', () => window.__ktFeedbackDialog?.openReport(comment.id, reportAction));
         actions.append(reportAction);
       }
+      const share = window.__ktShare?.comment(comment.id, root.guideVersion || state.activeVersion,
+        scope === 'persistent' || root.discussionScope === 'persistent', !isRoot);
+      if (share) actions.append(share);
       if (actions.childElementCount) article.append(actions);
     } else {
       article.append(make('p', 'kt-discussion-tombstone',
@@ -646,7 +660,7 @@
     if (isRoot && Array.isArray(comment.replies) && comment.replies.length) {
       const replies = make('div', 'kt-discussion-replies');
       replies.setAttribute('aria-label', words.replies);
-      comment.replies.forEach(reply => replies.append(renderComment(reply, false, root)));
+      comment.replies.forEach(reply => replies.append(renderComment(reply, false, root, scope)));
       article.append(replies);
     }
     return article;
@@ -678,11 +692,12 @@
     lockedNotice.hidden = page.status !== 'locked';
     rootAction.hidden = !writeEnabled || state.threadLocked || state.activeVersion !== context.guideVersion;
     rootAction.disabled = state.pending || state.posting;
+    if (!rootAction.hidden) describeDraft(rootAction, draftKey('root'));
     bodyDisclosure.reset();
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
     persistent.hidden = !persistentPage || (!projectRoots(persistentPage.comments).length && !persistentPage.nextCursor);
-    if (persistentPage) projectRoots(persistentPage.comments).forEach(comment => persistentComments.append(renderComment(comment, true)));
+    if (persistentPage) projectRoots(persistentPage.comments).forEach(comment => persistentComments.append(renderComment(comment, true, comment, 'persistent')));
     persistentMore.hidden = !persistentPage?.nextCursor;
     persistentMore.disabled = state.pending || state.posting;
     comments.replaceChildren();
@@ -715,8 +730,16 @@
   bodyLabel.htmlFor = 'kt-discussion-new-body';
   const bodyInput = make('textarea', 'kt-discussion-input');
   bodyInput.id = 'kt-discussion-new-body'; bodyInput.rows = 5;
+  bodyInput.placeholder = words.placeholder;
+  bodyInput.autocomplete = 'off';
   const bodyError = make('p', 'kt-discussion-field-error');
   bodyError.id = 'kt-discussion-body-error'; bodyInput.setAttribute('aria-describedby', bodyError.id);
+  const tools = make('div', 'kt-composer-tools');
+  const draftStatus = make('span', 'kt-draft-status');
+  draftStatus.setAttribute('role', 'status');
+  const discard = make('button', 'kt-draft-discard', words.discard);
+  discard.type = 'button'; discard.hidden = true;
+  tools.append(draftStatus, discard);
   const subscriptionOptions = make('div', 'kt-discussion-subscription-options');
   subscriptionOptions.hidden = !subscriptionEnabled;
   const optInLabel = make('label', 'kt-discussion-subscription-optin-label');
@@ -744,7 +767,7 @@
   const checkedNotPosted = make('button', 'kt-discussion-action kt-discussion-confirm-unposted', words.checkedNotPosted);
   checkedNotPosted.type = 'button'; checkedNotPosted.hidden = true;
   actions.append(submit, checkedNotPosted, cancel);
-  form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError,
+  form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError, tools,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
   if (writeEnabled) composerHost.append(form);
 
@@ -829,10 +852,145 @@
   let token = null;
   let widgetGeneration = 0;
   const points = value => Array.from(value).length;
+  const draftPrefix = 'kt:discussion:draft:';
+  const week = 7 * 86400000;
+  let activeDraftKey = null;
+  function draftKey(target, scope = 'current', version = state.activeVersion) {
+    return draftPrefix + JSON.stringify([context.locale, context.pageKey, context.guideVersion, scope, version, target]);
+  }
+  function storedDraft(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return '';
+      const saved = JSON.parse(raw);
+      if (typeof saved?.body === 'string' && Number.isFinite(saved.expires) && saved.expires > Date.now())
+        return saved.body;
+      localStorage.removeItem(key);
+    } catch { /* The composer also works without browser storage. */ }
+    return '';
+  }
+  if (writeEnabled) {
+    try {
+      for (const key of Object.keys(localStorage)) if (key.startsWith(draftPrefix)) storedDraft(key);
+    } catch {}
+  }
+  function describeDraft(action, key) {
+    if (!action) return;
+    const hasBody = (state.drafts.get(key)?.body ?? storedDraft(key)).trim();
+    action.textContent = action === rootAction ? (hasBody ? words.resume : words.add) : (hasBody ? words.resumeReply : words.reply);
+  }
+  // Nickname and subscription fields live only in the current document.
   function saveDraft() {
-    if (state.activeTarget) state.drafts.set(state.activeTarget,
+    if (activeDraftKey) state.drafts.set(activeDraftKey,
       { name: nameInput.value, body: bodyInput.value, optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
+  function saveText() {
+    if (!activeDraftKey) return;
+    saveDraft();
+    const body = bodyInput.value;
+    discard.hidden = !body;
+    try {
+      if (body.trim()) localStorage.setItem(activeDraftKey, JSON.stringify({body, expires:Date.now() + week}));
+      else localStorage.removeItem(activeDraftKey);
+      draftStatus.textContent = body.trim() ? words.draft : '';
+    } catch { draftStatus.textContent = words.unsaved; }
+    describeDraft(state.opener, activeDraftKey);
+  }
+  function forgetDraft() {
+    state.drafts.delete(activeDraftKey);
+    try { localStorage.removeItem(activeDraftKey); } catch {}
+    describeDraft(state.opener, activeDraftKey);
+    draftStatus.textContent = '';
+    discard.hidden = true;
+    bodyInput.value = '';
+  }
+  discard.addEventListener('click', () => {
+    if (!state.posting && activeDraftKey && confirm(words.confirm)) {
+      forgetDraft();
+      activeDraftKey = null;
+      closeComposer();
+    }
+  });
+  function createPicker() {
+    const en = context.locale === 'en';
+    const groups = [
+      ['Emoji', ['😊','😂','🥹','🥰','😳','😅','😭','🤔','👀','🙏','🤝','❤️','👍','🎉','✨','🗺️','🏕️','🛡️','💎','🐾','🐺','🐱','🐶','🐉']],
+      [words.faces, [':)',';)',':D',':P',':(',':O','XD','<3',':3','>:3','UwU','OwO',';w;','T_T','^-^','TwT',
+        ':-)',';-)','^_^',":')",":'(",':/',':|','D:','x3','owo','>w<','^w^','o_O',':>','-_-','B)',
+        '(=・ω・=)','(｡･ω･｡)','(≧▽≦)','(つд⊂)','(・∀・)','(ง •̀_•́)ง','(¬_¬ )','( ˘ω˘ )']],
+    ];
+    const button = (label, action, cls = '') => {
+      const b = make('button', cls, label);
+      b.type = 'button';
+      b.addEventListener('click', action);
+      return b;
+    };
+    const panel = make('div', 'kt-expressions');
+    panel.hidden = true;
+    panel.id = 'kt-expressions';
+    panel.setAttribute('role', 'group');
+    panel.setAttribute('aria-label', words.expressions);
+    const tabs = make('div', 'kt-expression-tabs');
+    const grid = make('div', 'kt-expression-grid');
+    const toggle = button(en ? '☺ Emoji' : '☺ 表情', () => {
+      if (!panel.hidden) return close();
+      panel.hidden = false;
+      toggle.setAttribute('aria-expanded', 'true');
+      tabs.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+      panel.scrollIntoView({block:'nearest', behavior:'instant'});
+    }, 'kt-expression-toggle');
+    toggle.setAttribute('aria-controls', panel.id);
+    toggle.setAttribute('aria-expanded', 'false');
+    toggle.title = words.expressions;
+    function close() {
+      panel.hidden = true;
+      toggle.setAttribute('aria-expanded', 'false');
+    }
+    function dismiss() { close(); toggle.focus({preventScroll:true}); }
+    function insert(value) {
+      if (state.posting || !state.activeTarget) return;
+      const {selectionStart:start, selectionEnd:end, value:text} = bodyInput;
+      if (points(text.slice(0, start) + value + text.slice(end)) > 2000) {
+        fieldError(bodyInput, bodyError, words.bodyLong);
+        return;
+      }
+      bodyInput.setRangeText(value, start, end, 'end');
+      bodyInput.dispatchEvent(new Event('input', {bubbles:true}));
+      if (bodyInput.selectionEnd === bodyInput.value.length) bodyInput.scrollTop = bodyInput.scrollHeight;
+    }
+    function select(index) {
+      groups.forEach((_, i) => tabs.children[i].setAttribute('aria-pressed', String(i === index)));
+      grid.classList.toggle('kt-text-faces', index === 1);
+      grid.replaceChildren(...groups[index][1].map(face =>
+        button(face, () => insert(face), face.length > 4 ? 'kt-expression-wide' : '')));
+      grid.scrollTop = 0;
+    }
+    groups.forEach(([title], i) => tabs.append(button(title, () => select(i))));
+    const exit = button('×', dismiss);
+    exit.setAttribute('aria-label', words.close);
+    tabs.append(exit);
+    panel.append(tabs, grid);
+    tools.prepend(toggle);
+    tools.after(panel);
+    select(0);
+    document.addEventListener('keydown', event => {
+      if (!panel.hidden && event.key === 'Escape' && !event.isComposing) {
+        event.preventDefault();
+        dismiss();
+      }
+    });
+    const outside = event => {
+      if (!panel.hidden && !panel.contains(event.target) && !toggle.contains(event.target)) close();
+    };
+    document.addEventListener('click', outside);
+    document.addEventListener('keyup', event => { if (event.key === 'Tab') outside(event); });
+    return {toggle, close};
+  }
+  const picker = writeEnabled ? createPicker() : null;
+  bodyError.setAttribute('role', 'alert');
+  bodyInput.addEventListener('input', () => {
+    if (bodyError.textContent) { bodyError.textContent = ''; bodyInput.removeAttribute('aria-invalid'); }
+  });
   function fieldError(input, messageNode, messageText) {
     messageNode.textContent = messageText || '';
     if (messageText) input.setAttribute('aria-invalid', 'true');
@@ -843,7 +1001,7 @@
     fieldError(bodyInput, bodyError, '');
   }
   function updateSubmit() {
-    const uncertain = state.uncertainTargets.has(state.activeTarget);
+    const uncertain = state.uncertainTargets.has(activeDraftKey);
     submit.disabled = state.posting || state.pending || uncertain || !token || !state.activeTarget ||
       (state.activeTarget.startsWith('reply:') && !replyAllowed(findReply(state.activeTarget.slice(6))));
     checkedNotPosted.hidden = !uncertain;
@@ -922,6 +1080,8 @@
   function closeComposer(restoreFocus = true) {
     if (!state.activeTarget) return;
     saveDraft();
+    activeDraftKey = null;
+    picker.close();
     const opener = state.opener;
     state.activeTarget = null; state.activeReply = null; state.opener = null;
     clearWidget();
@@ -943,13 +1103,13 @@
       composerTarget.dataset.replyToCommentId = targetId;
       const allowed = replyAllowed(found);
       composerTarget.textContent = found?.comment.status === 'published' && !allowed ? words.replyUnavailable : replyLabel(found?.comment);
-      if (!found && state.activeReply?.section === 'current' && state.activeReply.guideVersion !== state.activeVersion) { closeComposer(false); return; }
+      if (state.activeReply?.section === 'current' && state.activeReply.guideVersion !== state.activeVersion) { closeComposer(false); return; }
       if (action && allowed) {
         const wasUnavailable = state.activeReply?.unavailable === true;
-        state.activeReply = { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section, unavailable: false };
+        state.activeReply = { rootId: found.root.id, guideVersion: found.root.guideVersion || state.activeVersion, section: found.section, unavailable: false };
         state.opener = action;
         action.parentElement.after(composerHost);
-        if (wasUnavailable && !state.uncertainTargets.has(state.activeTarget)) renderChallenge();
+        if (wasUnavailable && !state.uncertainTargets.has(activeDraftKey)) renderChallenge();
       } else {
         if (state.activeReply) state.activeReply.unavailable = true;
         comments.before(composerHost);
@@ -964,8 +1124,12 @@
     if (target.startsWith('reply:') && !replyAllowed(found)) return;
     if (state.activeTarget === target) { nameInput.focus(); return; }
     if (state.activeTarget) closeComposer(false);
-    state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion, section: found.section } : null; state.opener = opener;
-    const draft = state.drafts.get(target);
+    state.activeTarget = target; state.activeReply = found ? { rootId: found.root.id, guideVersion: found.root.guideVersion || state.activeVersion, section: found.section } : null; state.opener = opener;
+    activeDraftKey = draftKey(target, found?.section, found?.root.guideVersion);
+    const savedBody = storedDraft(activeDraftKey);
+    const draft = state.drafts.get(activeDraftKey) ?? {body:savedBody};
+    discard.hidden = !draft.body;
+    draftStatus.textContent = draft.body ? (savedBody === draft.body ? words.restored : words.unsaved) : '';
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
@@ -973,7 +1137,7 @@
     submit.textContent = target === 'root' ? words.rootSubmit : words.replySubmit;
     placeComposer();
     nameInput.focus({ preventScroll: true });
-    if (state.uncertainTargets.has(target)) {
+    if (state.uncertainTargets.has(activeDraftKey)) {
       clearWidget(); formStatus.textContent = words.postUnknown; verifyRetry.hidden = true; updateSubmit();
     } else renderChallenge();
   }
@@ -1059,7 +1223,7 @@
   async function submitDraft(event) {
     event.preventDefault();
     const target = state.activeTarget;
-    if (!target || state.posting || state.pending || state.uncertainTargets.has(target) || !validateDraft(target)) return;
+    if (!target || state.posting || state.pending || state.uncertainTargets.has(activeDraftKey) || !validateDraft(target)) return;
     const found = target.startsWith('reply:') ? findReply(target.slice(6)) : null;
     if (target.startsWith('reply:') && !replyAllowed(found)) { saveDraft(); formStatus.textContent = words.targetUnavailable; updateSubmit(); return; }
     if (!token) { formStatus.textContent = words.verifyWait; return; }
@@ -1070,6 +1234,8 @@
     subscriptionJob = null; privateEmail.value = ''; privatePanel.hidden = true;
     token = null;
     state.posting = true; refreshButton.disabled = true;
+    picker.close();
+    picker.toggle.disabled = discard.disabled = bodyInput.readOnly = true;
     versionButtons.querySelectorAll('button').forEach(button => { button.disabled = true; }); updateSubmit(); cancel.disabled = true;
     rootAction.disabled = true;
     more.disabled = persistentMore.disabled = true;
@@ -1087,7 +1253,8 @@
     try {
       const posted = await runtime.transport.postComment(payload);
       if (posted?.httpStatus !== 201) throw Error('DISCUSSION_POST_FAILED');
-      state.drafts.delete(target); state.uncertainTargets.delete(target);
+      state.uncertainTargets.delete(activeDraftKey);
+      forgetDraft(); activeDraftKey = null;
       state.activeTarget = null; state.activeReply = null; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
@@ -1108,7 +1275,7 @@
       const uncertain = error?.outcomeUnknown === true || (error?.outcomeUnknown !== false && !knownCodes.includes(error?.code) && !error?.fieldErrors);
       const messageText = uncertain ? words.postUnknown : postError(error);
       if (uncertain) {
-        state.uncertainTargets.add(target); clearWidget(); formStatus.textContent = messageText;
+        state.uncertainTargets.add(activeDraftKey); clearWidget(); formStatus.textContent = messageText;
         verifyRetry.hidden = true;
       } else if (error?.code === 'THREAD_LOCKED') {
         for (const page of state.pages.values()) page.status = 'locked';
@@ -1132,6 +1299,7 @@
       }
     } finally {
       state.posting = false; cancel.disabled = false; refreshButton.disabled = state.pending;
+      picker.toggle.disabled = discard.disabled = bodyInput.readOnly = false;
       replayLocation();
       versionButtons.querySelectorAll('button').forEach(button => { button.disabled = state.pending; });
       updateSubmit();
@@ -1143,14 +1311,14 @@
   if (writeEnabled) {
     rootAction.addEventListener('click', () => openComposer('root', rootAction));
     cancel.addEventListener('click', () => closeComposer());
-    verifyRetry.addEventListener('click', () => { if (!state.pending && !state.posting && !state.uncertainTargets.has(state.activeTarget)) renderChallenge(); });
+    verifyRetry.addEventListener('click', () => { if (!state.pending && !state.posting && !state.uncertainTargets.has(activeDraftKey)) renderChallenge(); });
     checkedNotPosted.addEventListener('click', () => {
       if (state.pending || state.posting || !state.activeTarget ||
           (state.activeTarget.startsWith('reply:') && !replyAllowed(findReply(state.activeTarget.slice(6))))) return;
-      state.uncertainTargets.delete(state.activeTarget); updateSubmit(); renderChallenge();
+      state.uncertainTargets.delete(activeDraftKey); updateSubmit(); renderChallenge();
     });
     nameInput.addEventListener('input', saveDraft);
-    bodyInput.addEventListener('input', saveDraft);
+    bodyInput.addEventListener('input', saveText);
     optIn.addEventListener('change', () => { draftEmailWrap.hidden = !optIn.checked; saveDraft(); });
     draftEmail.addEventListener('input', saveDraft);
     form.addEventListener('submit', submitDraft);

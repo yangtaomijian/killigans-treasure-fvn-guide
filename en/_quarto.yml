@@ -97,6 +97,7 @@ format:
       - ../assets/kt-search.html
       - ../assets/kt-discussion-remote.html
       - ../assets/kt-discussion-runtime.html
+      - ../assets/kt-share.html
       - ../assets/kt-discussion-ui.html
       - ../assets/kt-discussion-hub.html
       - ../assets/kt-feedback-ui.html

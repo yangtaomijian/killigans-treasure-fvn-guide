@@ -1,0 +1,141 @@
+<!-- Build links from public destinations only, never from the current query or selected text. -->
+<script>
+(() => {
+  'use strict';
+  const main = document.getElementById('quarto-document-content');
+  const context = window.__ktDiscussionRuntime?.getContext();
+  if (!main || !context || !['http:', 'https:'].includes(location.protocol)) return;
+  const en = context.locale === 'en';
+  const words = en ? {
+    page: 'Share page', section: 'Share section', paragraph: 'Share paragraph', comment: 'Share comment',
+    reply: 'Share reply', share: 'Share', system: 'System share', copy: 'Copy link', copied: 'Link copied',
+    manual: 'Select and copy the link', close: 'Close', preview: ' (local preview)',
+  } : {
+    page: '分享本页', section: '分享小节', paragraph: '分享段落', comment: '分享评论', reply: '分享回复',
+    share: '分享', system: '系统分享', copy: '复制链接', copied: '已复制链接',
+    manual: '请手动复制链接', close: '关闭', preview: '（本地预览）',
+  };
+  const preview = ['127.0.0.1','localhost','[::1]'].includes(location.hostname) ? words.preview : '';
+  const canShare = typeof navigator.share === 'function';
+  const nativeFirst = canShare && matchMedia('(pointer: coarse)').matches;
+  function button(label, cls, run) {
+    const b = document.createElement('button');
+    b.className = cls;
+    b.type = 'button';
+    b.textContent = label;
+    b.addEventListener('click', event => { event.preventDefault(); run(b); });
+    return b;
+  }
+  const bar = document.createElement('aside');
+  bar.className = 'kt-share-result';
+  bar.hidden = true;
+  bar.setAttribute('aria-label', words.share);
+  const status = document.createElement('span');
+  status.setAttribute('role', 'status');
+  const manual = document.createElement('textarea');
+  manual.readOnly = true;
+  manual.rows = 3;
+  manual.setAttribute('aria-label', words.manual);
+  manual.addEventListener('click', () => manual.select());
+  let active, timer;
+  function close() {
+    clearTimeout(timer);
+    if (bar.contains(document.activeElement)) active?.origin.focus({preventScroll:true});
+    active = null;
+    bar.hidden = true;
+    manual.value = '';
+  }
+  function scheduleClose() {
+    clearTimeout(timer);
+    if (manual.hidden && !bar.matches(':hover,:focus-within')) timer = setTimeout(close, 5500);
+  }
+  function show(item, message, fallback = false) {
+    if (active !== item) return;
+    status.textContent = message + preview;
+    manual.hidden = !fallback;
+    manual.value = fallback ? item.url : '';
+    bar.hidden = false;
+    if (fallback) { manual.focus({preventScroll:true}); manual.select(); }
+    scheduleClose();
+  }
+  async function copy(item) {
+    try { await navigator.clipboard.writeText(item.url); show(item, words.copied); }
+    catch { show(item, words.manual, true); }
+  }
+  async function share(item) {
+    try {
+      await navigator.share({url:item.url});
+      if (item === active) close();
+    } catch (error) {
+      if (item !== active) return;
+      if (error?.name === 'AbortError') { close(); return; }
+      await copy(item);
+    }
+  }
+  bar.append(status, button(words.copy, '', () => copy(active)));
+  if (canShare) bar.append(button(words.system, '', () => share(active)));
+  const exit = button('×', 'kt-share-close', close);
+  exit.setAttribute('aria-label', words.close);
+  bar.append(exit, manual);
+  bar.addEventListener('mouseenter', () => clearTimeout(timer));
+  bar.addEventListener('mouseleave', scheduleClose);
+  bar.addEventListener('focusin', () => clearTimeout(timer));
+  bar.addEventListener('focusout', () => queueMicrotask(scheduleClose));
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bar.hidden) close(); });
+  document.body.append(bar);
+
+  function link(path = context.pagePath) {
+    const url = new URL(location.origin);
+    url.pathname = path;
+    return url;
+  }
+  function action(kind, url, cls, label = '') {
+    const b = button(label, 'kt-share ' + cls, origin => {
+      close();
+      active = {origin, url:url.href};
+      if (nativeFirst) share(active);
+      else copy(active);
+    });
+    b.title = words[kind] + preview;
+    b.setAttribute('aria-label', b.title);
+    if (kind === 'page' || !label) {
+      b.insertAdjacentHTML('afterbegin', '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m-5 5 5-5 5 5M5 11H4v10h16V11h-1"/></svg>');
+    }
+    return b;
+  }
+  function comment(id, version, persistent, reply, path) {
+    if (!/^[a-f0-9]{8}-(?:[a-f0-9]{4}-){3}[a-f0-9]{12}$/i.test(id)) return null;
+    const url = link(path);
+    if (persistent) url.searchParams.set('discussionScope', 'persistent');
+    else if (/^Public v[0-9]+(?:\.[0-9]+)*[a-z]?$/i.test(version)) url.searchParams.set('discussionVersion', version);
+    url.hash = 'kt-comment-' + id;
+    return action(reply ? 'reply' : 'comment', url, 'kt-share-comment', words.share);
+  }
+  window.__ktShare = Object.freeze({comment});
+  function place() {
+    const host = main.querySelector('.kt-page-breadcrumb') || document.querySelector('.kt-publication-footer-links');
+    host?.append(action('page', link(), 'kt-share-page', words.page));
+    // Quarto can leave an explicit marker at the end of the preceding section.
+    // Prefer the last such marker over a localized heading slug or a legacy alias.
+    let marker;
+    for (const el of main.querySelectorAll('p,h2,h3,h4,h5,h6,ul,ol,table,figure,pre,blockquote')) {
+      if (el.closest('nav,header,aside,form,dialog,footer,.footnotes,.kt-story-map,#kt-discussion-hub,summary')) continue;
+      const paragraph = el.tagName === 'P';
+      const anchor = paragraph && el.querySelector(':scope > a[id]:not([href]):last-of-type');
+      if (anchor && !el.textContent.trim()) { marker = anchor.id; continue; }
+      const heading = el.matches('section[id] > :is(h2,h3,h4,h5,h6)');
+      const id = heading ? marker || el.parentElement.id : paragraph && (el.id || anchor?.id || marker);
+      marker = null;
+      if (!id || !el.textContent.trim() || el.querySelector('button,input,select') ||
+          !el.closest('.kt-ordinary-page') || !document.getElementById(id)) continue;
+      const url = link();
+      url.hash = encodeURIComponent(id);
+      const target = document.getElementById(id);
+      if (target.matches('a:empty')) target.classList.add('kt-share-marker');
+      el.append(action(heading ? 'section' : 'paragraph', url, 'kt-share-anchor'));
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', place, {once:true});
+  else place();
+})();
+</script>

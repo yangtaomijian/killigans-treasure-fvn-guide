@@ -235,7 +235,16 @@ async function run(name, type, options) {
         await page.evaluate(operation => { if (operation === 'refresh') { window.slowRead = false; window.releaseRead(); } else { window.slowPost = false; window.releasePost(); } }, operation);
         await page.waitForFunction(current => document.querySelector('.kt-discussion-version-buttons button[aria-pressed="true"]')?.textContent.includes(current), current);
         await settled(page);
-        if (!await page.locator(sel('composer-host')).isVisible()) await page.locator(`#kt-comment-${id(1)} > ${sel('actions')} > ${sel('reply-action')}`).click();
+        // This fixture reuses the same UUID in both versions. Neither the draft nor
+        // an uncertain submission may be offered on the other version's reply.
+        const reply = page.locator(`#kt-comment-${id(1)} > ${sel('actions')} > ${sel('reply-action')}`);
+        await reply.click(); await ready(page);
+        assert.equal(await page.locator('#kt-discussion-new-body').inputValue(), '');
+        assert(!await page.locator(sel('confirm-unposted')).isVisible());
+        await page.goForward();
+        await page.waitForFunction(version => document.querySelector('.kt-discussion-version-buttons button[aria-pressed="true"]')?.textContent.includes(version), historical);
+        await settled(page);
+        await reply.click();
         assert.equal(await page.locator('#kt-discussion-new-body').inputValue(), 'Saved synthetic draft');
         if (operation === 'post') { assert(await page.locator(sel('confirm-unposted')).isVisible()); assert(await page.locator(sel('submit')).isDisabled()); }
         await page.close(); cases++;

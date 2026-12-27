@@ -32,6 +32,8 @@
     const meta=node('div','','meta');meta.append(node('span',d.locale==='en'?'English':'简体中文'),node('span',d.guideVersion),node('span',d.discussionScope==='persistent'?words.persistent:words.reply(d.replyCount)));
     if(d.discussionScope==='persistent')meta.append(node('span',words.reply(d.replyCount)));
     const time=node('time',new Intl.DateTimeFormat(en?'en':'zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(d.lastActivityAt)));time.dateTime=d.lastActivityAt;
+    const share=window.__ktShare?.comment(d.rootCommentId,d.guideVersion,d.discussionScope==='persistent',false,url.pathname);
+    if(share)meta.append(share);
     article.append(meta,title,node('p',d.summary,'summary'),time);return article;
   }
   async function load(reset, scope=el('scope').value) {
