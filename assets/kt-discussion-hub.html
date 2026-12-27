@@ -16,11 +16,47 @@
   const words = en ? {title:'All guide discussions',description:'Public discussions from all pages, in English and Chinese. Open a discussion to read or reply on its original page.',scope:'Guide version',all:'All discussions',current:'Current version',historical:'Earlier versions',persistent:'Persistent discussions',refresh:'Refresh',more:'Load more',loading:'Loading discussions…',empty:'No public discussions match these filters.',error:'Couldn’t load discussions. Try refreshing.',reply:n=>`${n} ${n===1?'reply':'replies'}`} : {title:'全站讨论',description:'汇集中英文各页面的公开讨论。打开讨论后，可在原页面阅读和回复。',scope:'攻略版本',all:'全部讨论',current:'当前版本',historical:'历史版本',persistent:'长期讨论',refresh:'刷新',more:'加载更多',loading:'正在加载讨论…',empty:'暂无符合筛选条件的公开讨论。',error:'无法加载讨论，请刷新重试。',reply:n=>`${n} 条回复`};
   const el = id => document.getElementById(id);
   for (const [id,text] of Object.entries({title:words.title,description:words.description,'scope-label':words.scope,'all-scopes':words.all,current:en?'Current':words.current,historical:en?'Earlier':words.historical,persistent:en?'Persistent':words.persistent,'refresh-label':words.refresh,more:words.more})) el(id).textContent=text;
+  const community = runtime.community;
+  const filters = [['scope','all']];
+  if (community) {
+    const label = el('scope').closest('label').cloneNode(true);
+    label.querySelector('span').removeAttribute('id');
+    label.querySelector('span').textContent = en ? 'Topic' : '分类';
+    const category = label.querySelector('select');
+    category.id = 'kt-hub-category';
+    category.replaceChildren(new Option(en ? 'All topics' : '全部分类',''));
+    for (const [value,text] of Object.entries(runtime.categories)) category.add(new Option(text,value));
+    category.add(new Option(en ? 'Uncategorized' : '未分类','none'));
+    const open = document.createElement('label');
+    open.className = 'kt-open-filter';
+    const check = document.createElement('input');
+    check.type = 'checkbox'; check.id = 'kt-unresolved';
+    open.append(check,en ? 'Unsolved questions' : '只看待解答');
+    el('refresh').before(label,open);
+    filters.push([category.id,'']);
+    category.onchange = () => {
+      if (category.value !== 'help') check.checked = false;
+      load(true);
+    };
+    check.onchange = () => {
+      category.value = check.checked ? 'help' : '';
+      load(true);
+    };
+  }
+  const readFilters = () => ({scope:el('scope').value,category:el('kt-hub-category')?.value,open:el('kt-unresolved')?.checked});
+  function applyFilters(value) {
+    el('scope').value = value.scope;
+    if (community) {
+      el('kt-hub-category').value = value.category;
+      el('kt-unresolved').checked = value.open;
+    }
+    syncFilterAppearance();
+  }
   function syncFilterAppearance() {
-    for (const [id, defaultValue] of [['scope', 'all']])
+    for (const [id, defaultValue] of filters)
       el(id).parentElement.dataset.active = String(el(id).value !== defaultValue);
   }
-  let cursor=null, generation=0, pending=false, displayedScope='all';
+  let cursor=null, generation=0, pending=false, displayed=readFilters();
   const ids=new Set();
   const node=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
   function card(d) {
@@ -34,31 +70,43 @@
     const time=node('time',new Intl.DateTimeFormat(en?'en':'zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(d.lastActivityAt)));time.dateTime=d.lastActivityAt;
     const share=window.__ktShare?.comment(d.rootCommentId,d.guideVersion,d.discussionScope==='persistent',false,url.pathname);
     if(share)meta.append(share);
-    article.append(meta,title,node('p',d.summary,'summary'),time);return article;
+    let summary = d.summary;
+    if (community) {
+      if (Object.hasOwn(runtime.categories,d.category)) meta.append(node('span',runtime.categories[d.category],'kt-category'));
+      if (d.category === 'help') meta.append(node('span',d.resolved ? (en ? 'Solved' : '已解决') : (en ? 'Awaiting an answer' : '待解答')));
+      if (d.spoiler || d.replySpoiler) summary = d.spoiler === 'ending'
+        ? (en ? 'Ending spoilers · Preview hidden' : '结局或重大剧透 · 摘要已隐藏')
+        : d.spoiler ? (en ? 'Story spoilers · Preview hidden' : '后续剧情 · 摘要已隐藏')
+        : (en ? 'Replies contain spoilers · Preview hidden' : '回复含剧透 · 摘要已隐藏');
+    }
+    article.append(meta,title,node('p',summary,'summary'),time);return article;
   }
-  async function load(reset, scope=el('scope').value) {
+  async function load(reset, selection=readFilters()) {
+    const {scope,category,open}=selection;
     if(pending)return;pending=true;const run=++generation;
-    el('scope').value=scope;syncFilterAppearance();
-    for(const id of ['scope','refresh','more'])el(id).disabled=true;
+    applyFilters(selection);
+    for(const control of mount.querySelectorAll('.filters select,.filters input,#refresh,#more'))control.disabled=true;
     el('discussions').setAttribute('aria-busy','true');el('state').textContent=words.loading;
     try {
       const params=new URLSearchParams({guideVersion:config.guideVersion,scope,limit:'20'});
+      if(category)params.set('category',category);
+      if(open)params.set('unresolved','1');
       params.set('locale',config.locale);if(!reset && cursor)params.set('cursor',cursor);
       const data=await runtime.readList('readSummary',Object.fromEntries(params));
       if(!data.ok||!Array.isArray(data.discussions))throw Error('DISCUSSION_READ_FAILED');if(run!==generation)return;
       const cards=[];for(const d of data.discussions)if(reset || !ids.has(d.rootCommentId)){cards.push([d.rootCommentId,card(d)]);}
-      if(reset){displayedScope=scope;ids.clear();el('discussions').replaceChildren();}
+      if(reset){displayed=selection;ids.clear();el('discussions').replaceChildren();}
       for(const [id,article] of cards){ids.add(id);el('discussions').append(article);}
       cursor=data.nextCursor;el('more').hidden=!cursor;el('state').textContent=ids.size?'':words.empty;
     }catch(error){
-      el('scope').value=displayedScope;syncFilterAppearance();
+      applyFilters(displayed);
       const timeout=en?'Loading discussions timed out.':'讨论列表加载超时。';
       el('state').textContent=error?.name==='TimeoutError'?timeout:words.error;
       const retry=node('button',en?'Try again':'重试');retry.type='button';
-      retry.addEventListener('click',()=>load(reset,scope));
+      retry.addEventListener('click',()=>load(reset,selection));
       el('state').append(' ',retry);
     }
-    finally{pending=false;for(const id of ['scope','refresh','more'])el(id).disabled=false;el('discussions').setAttribute('aria-busy','false');}
+    finally{pending=false;for(const control of mount.querySelectorAll('.filters select,.filters input,#refresh,#more'))control.disabled=false;el('discussions').setAttribute('aria-busy','false');}
   }
   el('refresh').addEventListener('click',()=>load(true));el('more').addEventListener('click',()=>load(false));
   el('scope').addEventListener('change',()=>load(true));

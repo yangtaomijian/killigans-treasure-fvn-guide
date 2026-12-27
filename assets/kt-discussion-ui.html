@@ -132,6 +132,14 @@
     return element;
   };
 
+  const en = context.locale === 'en';
+  const community = runtime.community;
+  if (community) mount.classList.add('kt-community');
+  const spoilers = en ? {story:'Story spoilers', ending:'Ending or major spoilers'} : {story:'后续剧情', ending:'结局或重大剧透'};
+  const solved = en ? 'Solved' : '已解决';
+  const reopened = en ? 'Awaiting an answer' : '待解答';
+  const withdrawn = en ? 'The author withdrew this comment.' : '这条留言已由作者撤回。';
+  const starter = en ? 'Thread starter' : '楼主';
   const section = make('section', 'kt-discussion');
   section.setAttribute('aria-labelledby', 'kt-discussion-title');
   const heading = make('h2', '', words.title);
@@ -185,9 +193,12 @@
   const state = { persistent: null, activeVersion: context.guideVersion, pages: new Map(), index: [], pending: false,
     uncertainTargets: new Set(), drafts: new Map(), activeTarget: null, activeReply: null, opener: null, posting: false, threadLocked: false };
   // Reactions are an independent, optional transport capability. No comment state is reused.
-  const reactionProtocol = runtime.transport.reactionVersion === 2 ? { reactionVersion: 2 } : {};
-  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(reactionProtocol.reactionVersion === 2 ? ['sad'] : [])];
-  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢' };
+  const extended = community && runtime.transport.reactionVersion === 3;
+  if (extended) Object.assign(words.reactionNames, en
+    ? {heart:'Love', surprised:'Surprised', thanks:'Thanks'} : {heart:'喜欢', surprised:'惊讶', thanks:'感谢'});
+  const reactionProtocol = extended ? {reactionVersion:3} : runtime.transport.reactionVersion === 2 ? { reactionVersion: 2 } : {};
+  const reactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking', ...(extended ? ['sad', 'surprised', 'thanks'] : reactionProtocol.reactionVersion === 2 ? ['sad'] : [])];
+  const reactionEmoji = { like: '👍', heart: '❤️', smile: '😄', celebrate: '🎉', thinking: '🤔', sad: '😢', surprised: '😮', thanks: '🙏' };
   const reactionEnabled = typeof runtime.transport.readReactions === 'function';
   const reactionWriteEnabled = reactionEnabled && typeof runtime.transport.setReaction === 'function';
   const reactionVisitorKey = 'carambi:kt:emoji-visitor:v1';
@@ -439,8 +450,8 @@
   const requestFor = (guideVersion, cursor = null, section = 'current') => ({
     site: context.site, locale: context.locale, pageKey: context.pageKey, guideVersion, cursor, section,
   });
-  const read = async (guideVersion, cursor, section = 'current') => {
-    const response = await runtime.readList('readDiscussion', requestFor(guideVersion, cursor, section));
+  const read = async (guideVersion, cursor, section = 'current', extra = {}) => {
+    const response = await runtime.readList('readDiscussion', {...requestFor(guideVersion, cursor, section), ...extra});
     if (response?.ok !== true || !response.thread || !Array.isArray(response.currentVersion?.comments) ||
         response.currentVersion.guideVersion !== guideVersion || !Array.isArray(response.earlierVersions)) {
       throw Error('INVALID_DISCUSSION_RESPONSE');
@@ -474,7 +485,7 @@
     comments.setAttribute('aria-busy', String(value));
     more.disabled = persistentMore.disabled = value;
     rootAction.disabled = value;
-    section.querySelectorAll('.kt-discussion-reply-action').forEach(button => { button.disabled = value; });
+    section.querySelectorAll('.kt-discussion-reply-action,.kt-replies-more,.kt-owner-action').forEach(button => { button.disabled = value; });
     versionButtons.querySelectorAll('button').forEach(button => { button.disabled = value; });
     if (!value) replayLocation();
   }
@@ -488,7 +499,8 @@
   // Keep raw pages/seen IDs/cursors intact; project only the public display tree.
   function projectRoots(roots) {
     return roots.flatMap(root => {
-      // Root pagination returns the complete flat reply list for each tree.
+      if (community && Number.isInteger(root.replyCount)) return root.status === 'published' || root.publishedReplies > 0 ? [root] : [];
+      // Legacy pagination returns the complete flat reply list for each tree.
       // Keep anonymous context only when this tree still has published content.
       if (root.status !== 'published' && !(root.replies ?? []).some(reply => reply.status === 'published')) return [];
       const referenced = new Set((root.replies ?? []).filter(reply => reply.status === 'published').map(reply => reply.replyToCommentId).filter(Boolean));
@@ -497,7 +509,7 @@
     });
   }
   function visibleCount(page) {
-    return projectRoots(page.comments).reduce((count, root) => count + 1 + root.replies.length, 0);
+    return projectRoots(page.comments).reduce((count, root) => count + 1 + (community ? root.replyCount ?? root.replies.length : root.replies.length), 0);
   }
   function findReply(id) {
     const pages = [[state.persistent, 'persistent'], [state.pages.get(state.activeVersion), 'current']];
@@ -512,13 +524,14 @@
       found.root.canReply === true && found.comment.status === 'published' && found.comment.canReply === true;
   }
   function replyLabel(comment) {
-    if (comment?.status === 'published') return words.replyTo(comment.displayName || words.guest);
+    if (comment?.status === 'published') return words.replyTo(author(comment) + (community && comment.isStarter ? ' · ' + starter : ''));
+    if (community && comment?.status === 'withdrawn') return en ? 'Reply to a withdrawn comment' : '回复已撤回的留言';
     if (comment?.status === 'hidden') return words.replyHidden;
     if (comment?.status === 'deleted') return words.replyDeleted;
     return words.replyUnavailable;
   }
   function replyUrl(id, root) {
-    const url = new URL(location.href);
+    const url = community ? new URL(location.pathname, location.origin) : new URL(location.href);
     url.searchParams.delete('discussionVersion'); url.searchParams.delete('discussionScope');
     if (root.discussionScope === 'persistent') url.searchParams.set('discussionScope', 'persistent');
     else url.searchParams.set('discussionVersion', root.guideVersion);
@@ -595,6 +608,175 @@
   }
   // END SHARED COMMENT BODY DISCLOSURE
   const bodyDisclosure = createCommentBodyDisclosure({ make, prefix: 'kt', locale: context.locale });
+  function author(comment) {
+    if (comment.displayName) return comment.displayName;
+    if (community && Number.isInteger(comment.guestNumber) && comment.guestNumber > 0)
+      return words.guest + ' ' + String(comment.guestNumber).padStart(2, '0');
+    if (community && comment.legacyFloor > 1) return words.guest + (en ? ' · #' : ' · ') + comment.legacyFloor + (en ? '' : ' 楼');
+    return words.guest;
+  }
+  function spoilerLevel(comment, root) {
+    const levels = [root.spoiler, comment.spoiler, comment.replyTo?.spoiler];
+    return levels.includes('ending') ? 'ending' : levels.some(Boolean) ? 'story' : '';
+  }
+  function renderBody(article, comment, root) {
+    const level = community && spoilerLevel(comment, root);
+    if (!level) return bodyDisclosure.render(article, comment);
+    const box = make('div', 'kt-spoiler');
+    const toggle = make('button', 'kt-discussion-action kt-spoiler-toggle');
+    toggle.type = 'button';
+    const content = make('div');
+    content.id = 'kt-protected-' + comment.id;
+    toggle.setAttribute('aria-controls', content.id);
+    function show(open) {
+      content.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggle.textContent = spoilers[level] + ' · ' + (open ? (en ? 'Hide' : '收起') : (en ? 'Reveal' : '展开查看'));
+      if (open && !content.childElementCount) {
+        bodyDisclosure.render(content, comment);
+        bodyDisclosure.refresh();
+      }
+    }
+    toggle.onclick = () => show(content.hidden);
+    show(false);
+    box.append(toggle,content);
+    article.append(box);
+  }
+  function addQuote(reference, comment, root) {
+    const target = comment.replyTo;
+    if (target?.status !== 'published') return;
+    const original = root.id === target.id ? root : root.replies.find(row => row.id === target.id);
+    let quote = '';
+    if (target.spoiler || root.spoiler || original && spoilerLevel(original, root))
+      quote = en ? 'Spoiler hidden' : '引用含剧透，已隐藏';
+    else if (original?.status === 'published' && original.body) {
+      const chars = Array.from(original.body.replace(/\s+/g, ' ').trim());
+      quote = chars.slice(0,64).join('') + (chars.length > 64 ? '…' : '');
+    } else if (!original) quote = en ? 'View original' : '查看原留言';
+    if (quote) reference.append(make('span', 'kt-quote', quote));
+  }
+  function ownerActions(host, comment, root, isRoot) {
+    if (!community || !writeEnabled || comment.authorKind !== 'guest') return;
+    const own = runtime.transport.control?.(comment.id);
+    if (!own) return;
+    function add(action, label) {
+      const button = make('button', 'kt-discussion-action kt-owner-action', label);
+      button.type = 'button';
+      button.dataset.action = action;
+      button.onclick = async () => {
+        if (state.pending || state.posting) return;
+        const withdraw = action === 'withdraw';
+        if (withdraw && !confirm(en ? 'Withdraw this comment? Replies will remain. This cannot be undone.' :
+            '确认撤回这条留言？其他人的回复会保留。撤回后无法恢复。')) return;
+        busy(true);
+        const before = button.getBoundingClientRect().top;
+        try {
+          await runtime.transport.change(comment.id, action, !comment.resolved);
+          if (withdraw) {
+            Object.assign(comment, {status:'withdrawn', body:null, displayName:null, pageHash:null, canReply:false});
+            for (const row of root.replies) if (row.replyToCommentId === comment.id)
+              row.replyTo = {id:comment.id, status:'withdrawn'};
+            if (isRoot) for (const row of root.replies) row.isStarter = false;
+            else if (!root.replies.some(row => row.status === 'published' && row.replyToCommentId === comment.id) && !root.nextReply) {
+              root.replies = root.replies.filter(row => row.id !== comment.id);
+              root.replyCount--;
+            }
+            if (!isRoot) root.publishedReplies--;
+          } else comment.resolved = !comment.resolved;
+          renderPage();
+          postNotice.textContent = withdraw ? withdrawn : comment.resolved ? solved : reopened;
+          const next = document.getElementById('kt-comment-' + comment.id)?.querySelector('[data-action="resolve"]')
+            || document.getElementById('kt-comment-' + root.id) || postNotice;
+          next.focus({preventScroll:true});
+          window.scrollBy(0, next.getBoundingClientRect().top - before);
+        } catch {
+          let error = host.querySelector('.kt-control-error');
+          if (!error) {
+            error = make('span','kt-control-error'); error.setAttribute('role','alert'); host.append(error);
+          }
+          error.textContent = en ? 'Could not confirm the change. Refresh to check the status and time limit.' : '未能确认操作结果，请刷新核对状态和撤回时限。';
+        } finally { busy(false); }
+      };
+      host.append(button);
+      return button;
+    }
+    if (isRoot && comment.category === 'help')
+      add('resolve', comment.resolved ? (en ? 'Reopen' : '取消已解决') : (en ? 'Mark solved' : '标为已解决'));
+    const remaining = Math.min(own.until - Date.now(), 15 * 60000);
+    if (remaining > 0) {
+      const undo = add('withdraw', en ? 'Withdraw' : '撤回');
+      undo.title = en ? 'Available within 15 minutes of posting' : '发布后 15 分钟内可撤回';
+      withdrawalTimers.push(setTimeout(() => undo.remove(), remaining));
+    }
+  }
+  const withdrawalTimers = [];
+  // A target response contains the initial window plus the requested reply.
+  // Keep the sequential cursor independent of out-of-order deep links.
+  async function readThread(version, scope, target, afterReply = null) {
+    const response = await read(scope === 'persistent' ? context.guideVersion : version, null, scope, {target, afterReply});
+    const slice = (scope === 'persistent' ? response.persistent : response.currentVersion)?.comments;
+    if (!Array.isArray(slice) || slice.length > 1) throw Error('INVALID_DISCUSSION_SLICE');
+    const root = slice[0];
+    if (!root) return null;
+    if (!Array.isArray(root.replies) || root.replies.some(row => row.parentCommentId !== root.id) ||
+        (scope === 'persistent' ? root.discussionScope !== 'persistent' : root.guideVersion !== version || root.discussionScope === 'persistent'))
+      throw Error('INVALID_THREAD');
+    if (afterReply) {
+      if (root.id !== target || !root.replies.length || root.nextReply === afterReply ||
+          root.nextReply && root.nextReply !== root.replies.at(-1).id) throw Error('INVALID_REPLY_WINDOW');
+    } else if (root.id !== target && !root.replies.some(row => row.id === target)) {
+      // A withdrawn reply without public descendants may be omitted from the returned tree.
+      return null;
+    }
+    return root;
+  }
+  function mergeThread(page, incoming, advance) {
+    const root = page.comments.find(row => row.id === incoming.id);
+    if (!root) {
+      incoming.linked = true;
+      page.comments.unshift(incoming);
+      page.seen.add(incoming.id);
+      return incoming;
+    }
+    const replies = new Map([...root.replies, ...incoming.replies].map(row => [row.id,row]));
+    const nextReply = advance ? incoming.nextReply : root.nextReply;
+    Object.assign(root, incoming, {nextReply, replies:[...replies.values()].sort((a,b) =>
+      a.createdAt.localeCompare(b.createdAt) || a.id.localeCompare(b.id))});
+    return root;
+  }
+  function replyPager(host, root, scope) {
+    const button = make('button','kt-discussion-action kt-replies-more',
+      (en ? 'More replies' : '加载更多回复') + ' · ' + root.replies.length + '/' + root.replyCount);
+    const note = make('span','kt-reply-status');
+    note.setAttribute('role','status');
+    button.type = 'button';
+    button.onclick = async () => {
+      if (state.pending || state.posting) return;
+      const page = scope === 'persistent' ? state.persistent : state.pages.get(state.activeVersion);
+      const cursor = root.nextReply;
+      const previous = new Set(root.replies.map(row => row.id));
+      busy(true);
+      note.textContent = words.loading;
+      try {
+        const incoming = await readThread(state.activeVersion, scope, root.id, cursor);
+        if (!incoming || incoming.id !== root.id) throw Error('MISSING_THREAD');
+        const top = button.getBoundingClientRect().top;
+        mergeThread(page, incoming, true);
+        root.loadedWindows = (root.loadedWindows ?? 0) + 1;
+        const next = incoming.replies.find(row => !previous.has(row.id));
+        renderPage();
+        const target = document.getElementById('kt-comment-' + (next?.id || root.id));
+        if (target) {
+          target.focus({preventScroll:true});
+          window.scrollBy(0, target.getBoundingClientRect().top - top);
+        }
+      } catch (error) {
+        note.textContent = error?.name === 'TimeoutError' ? words.timeout : words.error;
+        button.textContent = words.retry;
+      } finally { busy(false); }
+    };
+    host.append(button, note);
+  }
   function renderComment(comment, isRoot, root = comment, scope = 'current') {
     const article = make('article', isRoot ? 'kt-discussion-comment' : 'kt-discussion-reply');
     article.dataset.commentId = comment.id;
@@ -603,7 +785,13 @@
     const published = comment.status === 'published';
     if (published) {
       const meta = make('div', 'kt-discussion-meta');
-      meta.append(make('strong', 'kt-discussion-author', comment.displayName || words.guest));
+      if (community && isRoot && root.linked) meta.append(make('span','kt-discussion-time',en ? 'Linked thread' : '链接指向的讨论'));
+      if (community && isRoot && Object.hasOwn(runtime.categories, comment.category)) {
+        meta.append(make('span','kt-category',runtime.categories[comment.category]));
+        if (comment.category === 'help') meta.append(make('span','kt-discussion-tag',comment.resolved ? solved : reopened));
+      }
+      meta.append(make('strong', 'kt-discussion-author', author(comment)));
+      if (community && (isRoot || comment.isStarter)) meta.append(make('span','kt-discussion-tag',starter));
       if (comment.authorKind === 'maintainer') meta.append(make('span', 'kt-discussion-tag', words.maintainer));
       if (isRoot && comment.authorKind === 'maintainer' && comment.pinnedAt)
         meta.append(make('span', 'kt-discussion-tag', words.pinned));
@@ -611,11 +799,20 @@
       if (isRoot && comment.discussionScope === 'persistent') meta.append(make('span', 'kt-discussion-tag', words.original + ' · ' + comment.guideVersion));
       article.append(meta);
       if (!isRoot && comment.replyToCommentId) {
-        const target = comment.replyTo;
-        const knownTarget = ['published', 'hidden', 'deleted'].includes(target?.status);
+        let target = comment.replyTo;
+        if (community) {
+          if (target?.id !== comment.replyToCommentId) target = null;
+          else {
+            const original = root.id === target.id ? root : root.replies.find(row => row.id === target.id);
+            if (original?.status === 'withdrawn') target = original;
+            else if (original && target.status === 'published') target = {...target, ...original};
+          }
+        }
+        const knownTarget = ['published', 'hidden', 'deleted', 'withdrawn'].includes(target?.status);
         const reference = make(knownTarget ? 'a' : 'span', 'kt-discussion-reply-reference', replyLabel(target));
         reference.dataset.replyToCommentId = comment.replyToCommentId;
         if (knownTarget) {
+          if (community && target.status === 'published') addQuote(reference, comment, root);
           reference.href = replyUrl(comment.replyToCommentId, root);
           reference.addEventListener('click', event => {
             if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
@@ -624,7 +821,7 @@
         }
         article.append(reference);
       }
-      bodyDisclosure.render(article, comment);
+      renderBody(article, comment, root);
       const actions = make('div', 'kt-discussion-actions');
       if (reactionEnabled && root.status === 'published') actions.append(makeReactionPanel(comment.id));
       if (isRoot && typeof comment.pageHash === 'string' && /^#[^?#]{1,255}$/.test(comment.pageHash)) {
@@ -651,16 +848,20 @@
       const share = window.__ktShare?.comment(comment.id, root.guideVersion || state.activeVersion,
         scope === 'persistent' || root.discussionScope === 'persistent', !isRoot);
       if (share) actions.append(share);
+      ownerActions(actions, comment, root, isRoot);
       if (actions.childElementCount) article.append(actions);
     } else {
       article.append(make('p', 'kt-discussion-tombstone',
-        comment.status === 'hidden' ? words.hidden : words.deleted));
+        community && comment.status === 'withdrawn' ? withdrawn : comment.status === 'hidden' ? words.hidden : words.deleted));
       article.append(dateTime(comment.createdAt));
     }
     if (isRoot && Array.isArray(comment.replies) && comment.replies.length) {
       const replies = make('div', 'kt-discussion-replies');
       replies.setAttribute('aria-label', words.replies);
-      comment.replies.forEach(reply => replies.append(renderComment(reply, false, root, scope)));
+      comment.replies.forEach(reply => {
+        replies.append(renderComment(reply, false, root, scope));
+        if (community && reply.id === root.nextReply) replyPager(replies, root, scope);
+      });
       article.append(replies);
     }
     return article;
@@ -693,6 +894,7 @@
     rootAction.hidden = !writeEnabled || state.threadLocked || state.activeVersion !== context.guideVersion;
     rootAction.disabled = state.pending || state.posting;
     if (!rootAction.hidden) describeDraft(rootAction, draftKey('root'));
+    withdrawalTimers.splice(0).forEach(clearTimeout);
     bodyDisclosure.reset();
     persistentComments.replaceChildren();
     const persistentPage = state.persistent;
@@ -769,6 +971,37 @@
   actions.append(submit, checkedNotPosted, cancel);
   form.append(composerTarget, identity, nameLabel, nameInput, nameError, bodyLabel, bodyInput, bodyError, tools,
     subscriptionOptions, honeypot, verifySlot, formStatus, verifyRetry, actions);
+  const category = make('select','kt-discussion-input');
+  const spoiler = make('select','kt-discussion-input');
+  const categoryLabel = make('label','',en ? 'Topic' : '主评分类');
+  const spoilerNote = make('p','kt-discussion-explainer');
+  if (community) {
+    category.id = 'kt-category'; spoiler.id = 'kt-spoiler';
+    category.add(new Option(en ? 'Choose a topic' : '请选择分类',''));
+    for (const [key,text] of Object.entries(runtime.categories)) category.add(new Option(text,key));
+    categoryLabel.append(category);
+    const label = make('label','',en ? 'Spoiler warning' : '剧透提醒');
+    spoiler.add(new Option(en ? 'No spoilers' : '不含剧透',''));
+    for (const [key,text] of Object.entries(spoilers)) spoiler.add(new Option(text,key));
+    label.append(spoiler);
+    const fields = make('div','kt-community-fields');
+    fields.append(categoryLabel,label);
+    identity.after(fields,spoilerNote);
+    identity.textContent = en ? 'Names are unverified. Leave yours blank for a number within this thread. This browser keeps your controls. Withdraw within 15 minutes.' :
+      '昵称未经验证，留空可用楼内匿名编号。本浏览器保存操作凭证，发布后 15 分钟内可撤回。';
+    category.onchange = saveDraft;
+    spoiler.onchange = () => { setSpoilerMinimum(); saveDraft(); };
+  }
+  function setSpoilerMinimum() {
+    if (!community) return;
+    const found = state.activeReply && findReply(state.activeTarget.slice(6));
+    const level = found ? spoilerLevel(found.comment, found.root) : '';
+    for (const option of spoiler.options) option.disabled = !!level && (!option.value || level === 'ending' && option.value !== 'ending');
+    if (spoiler.selectedOptions[0]?.disabled) spoiler.value = level;
+    spoilerNote.hidden = !spoiler.value;
+    spoilerNote.textContent = level ? (en ? 'This reply inherits the spoiler warning.' : '此回复继承上文的剧透保护。') :
+      (en ? 'The text and replies will be collapsed by default.' : '正文及后续回复默认折叠。');
+  }
   if (writeEnabled) composerHost.append(form);
 
   const privatePanel = make('section', 'kt-discussion-subscription-panel'); privatePanel.hidden = true;
@@ -882,7 +1115,7 @@
   // Nickname and subscription fields live only in the current document.
   function saveDraft() {
     if (activeDraftKey) state.drafts.set(activeDraftKey,
-      { name: nameInput.value, body: bodyInput.value, optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
+      { name: nameInput.value, body: bodyInput.value, category:category.value, spoiler:spoiler.value, optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value });
   }
   function saveText() {
     if (!activeDraftKey) return;
@@ -1116,6 +1349,7 @@
         clearWidget(); formStatus.textContent = state.threadLocked ? words.postLocked : words.targetUnavailable; verifyRetry.hidden = true;
       }
     }
+    setSpoilerMinimum();
     composerHost.hidden = false; updateSubmit();
   }
   function openComposer(target, opener) {
@@ -1128,8 +1362,17 @@
     activeDraftKey = draftKey(target, found?.section, found?.root.guideVersion);
     const savedBody = storedDraft(activeDraftKey);
     const draft = state.drafts.get(activeDraftKey) ?? {body:savedBody};
+    if (community) {
+      // Persistent drafts contain text only. Protect restored text until reviewed.
+      categoryLabel.hidden = !!found;
+      category.value = found ? '' : draft.category || '';
+      spoiler.value = draft.spoiler ?? (savedBody ? 'ending' : '');
+    }
     discard.hidden = !draft.body;
     draftStatus.textContent = draft.body ? (savedBody === draft.body ? words.restored : words.unsaved) : '';
+    if (community && savedBody && draft.spoiler === undefined)
+      draftStatus.textContent += en ? ' Only text was saved. Check the topic and spoiler warning before posting.' :
+        ' 仅恢复了正文，请在发送前核对分类和剧透提醒。';
     nameInput.value = draft?.name ?? ''; bodyInput.value = draft?.body ?? '';
     optIn.checked = draft?.optIn === true; draftEmail.value = draft?.email ?? ''; draftEmailWrap.hidden = !optIn.checked;
     honeypot.value = '';
@@ -1156,14 +1399,15 @@
     if (!valid) (nameInput.hasAttribute('aria-invalid') ? nameInput : bodyInput).focus();
     return valid;
   }
-  async function refreshDiscussion() {
+  async function refreshDiscussion(posted = null) {
     saveDraft();
     const selectedVersion = state.activeVersion;
     const activeReplyId = state.activeTarget?.startsWith('reply:') ? state.activeTarget.slice(6) : null;
     const activeRootId = activeReplyId ? state.activeReply?.rootId : null;
     const replySection = state.activeReply?.section ?? 'current';
-    const loadedVersionRoots = state.pages.get(selectedVersion)?.comments.length ?? 0;
-    const loadedPersistentRoots = state.persistent?.comments.length ?? 0;
+    const loadedCount = page => page?.comments.filter(root => !root.linked).length ?? 0;
+    const loadedVersionRoots = loadedCount(state.pages.get(selectedVersion));
+    const loadedPersistentRoots = loadedCount(state.persistent);
     const response = await read(selectedVersion, null);
     const prepare = (data, status) => {
       if (!Array.isArray(data?.comments)) throw Error('INVALID_DISCUSSION_RESPONSE');
@@ -1174,7 +1418,7 @@
     for (const [selected, expected, selectedPage] of [['current', loadedVersionRoots, page], ['persistent', loadedPersistentRoots, persistentPage]]) {
       const cursors = new Set();
       while (selectedPage.nextCursor && (selectedPage.comments.length < expected ||
-          (activeRootId && selected === replySection && !selectedPage.seen.has(activeRootId)))) {
+          (!community && activeRootId && selected === replySection && !selectedPage.seen.has(activeRootId)))) {
         if (cursors.has(selectedPage.nextCursor)) throw Error('REPEATED_DISCUSSION_CURSOR');
         cursors.add(selectedPage.nextCursor);
         const next = await read(selected === 'persistent' ? context.guideVersion : selectedVersion, selectedPage.nextCursor, selected);
@@ -1183,6 +1427,28 @@
         for (const root of data.comments) if (!selectedPage.seen.has(root.id)) { selectedPage.comments.push(root); selectedPage.seen.add(root.id); }
         selectedPage.nextCursor = data.nextCursor;
       }
+      if (!community) continue;
+      const prior = selected === 'current' ? state.pages.get(selectedVersion) : state.persistent;
+      for (const old of prior?.comments ?? []) {
+        let root = selectedPage.comments.find(row => row.id === old.id);
+        if (!root && (old.linked || old.loadedWindows || old.targets || old.id === activeRootId)) {
+          const linked = await readThread(selectedVersion,selected,old.id);
+          if (linked) root = mergeThread(selectedPage,linked,false);
+        }
+        if (!root) continue;
+        // Replay windows against fresh cursors so moderation cannot leave stale quotes.
+        for (let i = 0; i < (old.loadedWindows ?? 0) && root.nextReply; i++) {
+          const cursor = root.nextReply;
+          const slice = await readThread(selectedVersion,selected,root.id,cursor);
+          if (!slice) throw Error('MISSING_THREAD');
+          mergeThread(selectedPage,slice,true);
+          root.loadedWindows = (root.loadedWindows ?? 0) + 1;
+        }
+        const targets = new Set(old.targets);
+        if (old.id === activeRootId) targets.add(activeReplyId);
+        for (const id of targets) await addTarget(selectedPage,selectedVersion,selected,id);
+      }
+      if (posted?.id && selected === posted.scope) await addTarget(selectedPage,selectedVersion,selected,posted.id);
     }
     state.pages.set(selectedVersion, page); state.persistent = persistentPage;
     if (selectedVersion === context.guideVersion) state.index = response.earlierVersions;
@@ -1227,6 +1493,10 @@
     const found = target.startsWith('reply:') ? findReply(target.slice(6)) : null;
     if (target.startsWith('reply:') && !replyAllowed(found)) { saveDraft(); formStatus.textContent = words.targetUnavailable; updateSubmit(); return; }
     if (!token) { formStatus.textContent = words.verifyWait; return; }
+    if (community) {
+      setSpoilerMinimum();
+      category.disabled = spoiler.disabled = true;
+    }
     const usedToken = token;
     const subscriptionSnapshot = { optIn: subscriptionEnabled && optIn.checked, email: draftEmail.value.trim(),
       proof: subscriptionEnabled && optIn.checked ? subscriptionProof() : null, generation: ++subscriptionGeneration,
@@ -1249,6 +1519,10 @@
       replyToCommentId: target === 'root' ? null : found.comment.id,
       turnstileToken: usedToken, honeypot: honeypot.value,
     };
+    if (community) {
+      if (!found && category.value) payload.category = category.value;
+      if (spoiler.value) payload.spoiler = spoiler.value;
+    }
     if (subscriptionSnapshot.proof) payload.subscriptionProof = subscriptionSnapshot.proof;
     try {
       const posted = await runtime.transport.postComment(payload);
@@ -1258,10 +1532,11 @@
       state.activeTarget = null; state.activeReply = null; state.opener = null;
       clearWidget(); composerHost.hidden = true; comments.before(composerHost);
       postNotice.textContent = target === 'root' ? words.rootSuccess : words.replySuccess;
+      if (posted.savedControl === false) postNotice.textContent += en ? ' Controls could not be saved on this device.' : ' 本机未能保存操作凭证。';
       postNotice.dataset.state = 'success';
       queueMicrotask(() => beginSubscription(subscriptionSnapshot, posted.commentId));
       try {
-        await refreshDiscussion();
+        await refreshDiscussion(community && found ? {id:posted.commentId, scope:found.section} : null);
         const rendered = posted.commentId && document.getElementById(`kt-comment-${posted.commentId}`);
         (rendered || postNotice).focus({ preventScroll: true });
       } catch (error) {
@@ -1299,6 +1574,7 @@
       }
     } finally {
       state.posting = false; cancel.disabled = false; refreshButton.disabled = state.pending;
+      category.disabled = spoiler.disabled = false;
       picker.toggle.disabled = discard.disabled = bodyInput.readOnly = false;
       replayLocation();
       versionButtons.querySelectorAll('button').forEach(button => { button.disabled = state.pending; });
@@ -1409,6 +1685,13 @@
         followLocation();
     });
   }
+  async function addTarget(page, version, scope, id) {
+    if (page.comments.some(root => root.id === id || root.replies.some(row => row.id === id))) return;
+    const incoming = await readThread(version,scope,id);
+    if (!incoming) return;
+    const root = mergeThread(page,incoming,false);
+    if (root.id !== id) (root.targets ??= new Set()).add(id);
+  }
   async function locateComment() {
     const run = ++locationGeneration;
     const id = location.hash.slice(1);
@@ -1419,10 +1702,24 @@
       const target = document.getElementById(id);
       if (target) {
         bodyDisclosure.revealTarget(target);
-        target.focus({ preventScroll: true }); target.scrollIntoView({ block: 'center', behavior: 'instant' }); return;
+        target.focus({ preventScroll: true });
+        target.scrollIntoView({block:community && target.classList.contains('kt-discussion-comment') ? 'start' : 'center', behavior:'instant'});
+        return;
       }
       const persistentTarget = new URLSearchParams(location.search).get('discussionScope') === 'persistent';
       const page = persistentTarget ? state.persistent : state.pages.get(state.activeVersion);
+      if (community && page) {
+        if (visited.size) break;
+        visited.add(id);
+        busy(true); message('loading');
+        try {
+          await addTarget(page,state.activeVersion,persistentTarget ? 'persistent' : 'current',id.slice('kt-comment-'.length));
+          message(); renderPage();
+        } catch (error) {
+          message('error',followLocation,error); return;
+        } finally { busy(false); }
+        continue;
+      }
       if (!page?.nextCursor || visited.has(page.nextCursor)) break;
       visited.add(page.nextCursor);
       const result = persistentTarget ? await loadPersistent() : await loadMore();

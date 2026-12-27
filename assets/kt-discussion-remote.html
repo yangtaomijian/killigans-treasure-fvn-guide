@@ -10,10 +10,12 @@
   const turnstileSitekey = meta('kt-discussion-turnstile-sitekey');
   const expectedApiHost = `discussion${environment === 'staging' ? '-staging' : ''}.carambi.com`;
   if (origin !== `https://${expectedApiHost}` || !/^0x[A-Za-z0-9]+$/.test(turnstileSitekey)) return;
+  const community = meta('kt-discussion-community') === 'on';
   const config = Object.freeze({ origin, turnstileSitekey });
   const endpoint = config.origin + '/v1/discussion';
   const legacyReactionTypes = ['like', 'heart', 'smile', 'celebrate', 'thinking'];
   function reactionTypesFor(input) {
+    if (community && input.reactionVersion === 3) return [...legacyReactionTypes, 'sad', 'surprised', 'thanks'];
     if (input.reactionVersion !== undefined && input.reactionVersion !== 1 && input.reactionVersion !== 2) throw Error('INVALID_REACTION_VERSION');
     return input.reactionVersion === 2 ? [...legacyReactionTypes, 'sad'] : legacyReactionTypes;
   }
@@ -81,8 +83,57 @@
       return { ok: true, subscription: { state: row.state, mayRetry: row.mayRetry, ...(row.expiresAt === undefined ? {} : { expiresAt: row.expiresAt }) } };
     } finally { clearTimeout(timer); }
   }
+  // Keep thread identities and control receipts separate from drafts and reaction visitors.
+  const memory = new Map();
+  const secret = value => typeof value === 'string' && /^[0-9a-f]{64}$/.test(value);
+  function stored(key) {
+    if (memory.has(key)) return memory.get(key);
+    try { return JSON.parse(localStorage.getItem(key)); } catch { return null; }
+  }
+  function save(key, value) {
+    try {
+      if (value === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(value));
+      memory.delete(key);
+      return true;
+    } catch { memory.set(key, value); return false; }
+  }
+  const ownerKey = id => 'kt:discussion:owner:' + id;
+  const threadKey = id => 'kt:discussion:thread:' + id;
+  function communityFields(input) {
+    const root = input.parentCommentId;
+    const known = root && stored(threadKey(root));
+    const participant = secret(known) ? known : [...crypto.getRandomValues(new Uint8Array(32))]
+      .map(n => n.toString(16).padStart(2, '0')).join('');
+    if (root && uuid(root) && participant !== known) save(threadKey(root), participant);
+    const fields = { participant };
+    if (!root && ['help','tip','story','other'].includes(input.category)) fields.category = input.category;
+    if (['story','ending'].includes(input.spoiler)) fields.spoiler = input.spoiler;
+    return fields;
+  }
+  function control(id) {
+    const own = community && uuid(id) && stored(ownerKey(id));
+    return secret(own?.receipt) && Number.isSafeInteger(own.until) ? { until:own.until } : null;
+  }
+  async function change(commentId, action, resolved) {
+    const own = control(commentId);
+    if (!own || !(action === 'resolve' && typeof resolved === 'boolean' || action === 'withdraw' && Date.now() < own.until))
+      throw Error('CONTROL_UNAVAILABLE');
+    const { receipt } = stored(ownerKey(commentId));
+    const controller = new AbortController(), timer = setTimeout(() => controller.abort(), 15000);
+    try {
+      const response = await fetch(endpoint + '/control', {
+        method:'POST', mode:'cors', credentials:'omit', redirect:'error', referrerPolicy:'no-referrer',
+        signal:controller.signal, headers:{'content-type':'application/json'},
+        body:JSON.stringify({commentId, receipt, action, ...(action === 'resolve' ? {resolved} : {})}),
+      });
+      if (response.status !== 200 || (await response.json())?.ok !== true) throw Error('CONTROL_FAILED');
+      if (action === 'withdraw') save(ownerKey(commentId), null);
+    } finally { clearTimeout(timer); }
+  }
   window.__ktDiscussionRemoteTransport = Object.freeze({
-    reactionVersion: 2,
+    community, control, change,
+    reactionVersion: community ? 3 : 2,
     turnstileSitekey: config.turnstileSitekey,
     async readDiscussion(request, signal) {
       const url = new URL(endpoint);
@@ -90,6 +141,18 @@
         url.searchParams.set(key, request[key]);
       for (const key of ['cursor', 'limit', 'section'])
         if (request[key] !== null && request[key] !== undefined) url.searchParams.set(key, request[key]);
+      if (community) {
+        url.searchParams.set('paged', '1');
+        url.searchParams.set('spoilerAware', '1');
+        if (request.target) {
+          if (!uuid(request.target) || request.cursor || !['current','persistent'].includes(request.section)) throw Error('INVALID_TARGET');
+          url.searchParams.set('target', request.target);
+        }
+        if (request.afterReply) {
+          if (!request.target || !uuid(request.afterReply)) throw Error('INVALID_REPLY_CURSOR');
+          url.searchParams.set('afterReply', request.afterReply);
+        }
+      }
       const response = await fetch(url, { method: 'GET', signal, mode: 'cors', credentials: 'omit',
         referrerPolicy: 'no-referrer' });
       if (!response.ok) throw Error('DISCUSSION_READ_FAILED');
@@ -97,6 +160,8 @@
     },
     async readSummary(request, signal) {
       const url = new URL(endpoint + '/summary');
+      if (community && ['help','tip','story','other','none'].includes(request.category)) url.searchParams.set('category', request.category);
+      if (community && request.unresolved === '1') url.searchParams.set('unresolved', '1');
       for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit'])
         if (request[key] !== null && request[key] !== undefined && request[key] !== '') url.searchParams.set(key, request[key]);
       const response = await fetch(url, { method: 'GET', signal, mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
@@ -136,20 +201,29 @@
         replyToCommentId: input.replyToCommentId,
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,
       };
+      if (community) payload.community = communityFields(input);
       if (/^[0-9a-f]{64}$/.test(input.subscriptionProof)) payload.subscriptionProof = input.subscriptionProof;
       let response;
       try { response = await fetch(endpoint + '/comments', {
         method: 'POST', mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer',
-        ...(payload.subscriptionProof ? { redirect: 'error' } : {}),
+        ...(community || payload.subscriptionProof ? { redirect: 'error' } : {}),
         headers: { 'content-type': 'application/json' }, body: JSON.stringify(payload),
       }); } catch {
         const error = Error('DISCUSSION_POST_UNKNOWN'); error.outcomeUnknown = true; throw error;
       }
       let data = null;
       try { data = await response.json(); } catch { /* HTTP status remains authoritative. */ }
-      if (response.status === 201) return {
-        ok: true, httpStatus: 201, commentId: typeof data?.commentId === 'string' ? data.commentId : null,
-      };
+      if (response.status === 201) {
+        const result = {ok:true, httpStatus:201, commentId:typeof data?.commentId === 'string' ? data.commentId : null};
+        if (community) {
+          result.savedControl = false;
+          if (uuid(data?.commentId) && secret(data.receipt) && Number.isSafeInteger(data.until)) {
+            if (!input.parentCommentId) save(threadKey(data.commentId), payload.community.participant);
+            result.savedControl = save(ownerKey(data.commentId), {receipt:data.receipt, until:data.until});
+          }
+        }
+        return result;
+      }
       const error = Error('DISCUSSION_POST_FAILED');
       error.outcomeUnknown = ![400, 401, 403, 404, 405, 409, 413, 415, 422, 423, 429].includes(response.status);
       error.code = typeof data?.code === 'string' ? data.code : null;

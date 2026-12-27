@@ -15,6 +15,11 @@ This page tracks additions and corrections to the guide. For changes to the game
 
 ### <time datetime="2026-12-27">December 27, 2026</time> {#discussion-loading}
 
+- Choose a topic when you start a discussion. You can filter for open questions and mark your own question as solved in the browser you used to post it.
+- Mark story or ending spoilers before posting. Replies inherit the warning, so readers can choose when to reveal them.
+- Guest numbers and a label for the thread starter make replies easier to follow. Long threads show two replies first. Load up to ten more at a time.
+- You can withdraw a post in the same browser within 15 minutes. Replies from other readers stay visible.
+- Links from the discussion list now open the guide in your current language. Each thread shows the language of the original post.
 - Share a page, a section with a share button, or an individual comment or reply. Only the link is shared.
 - Insert several emoji or emoticons in a row. This browser saves only the text of your draft for 7 days.
 - Comments load as you scroll near the discussion. Links to comments and replies take you straight to the post. If it’s no longer available, you’ll see a notice.

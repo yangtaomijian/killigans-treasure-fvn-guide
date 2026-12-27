@@ -387,3 +387,37 @@
 }
 /* Legacy empty markers can precede the heading in the previous section. */
 main a.kt-share-marker:empty { scroll-margin-top: calc(var(--kt-mobile-header-height, 68px) + 10px); }
+
+/* Thread tools share the guide palette and existing action sizes. */
+#kt-public-discussion .kt-community-fields {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap: .65rem;
+}
+#kt-public-discussion .kt-community-fields label { min-width: 0; }
+#kt-public-discussion .kt-community-fields select { display: block; min-height: 44px; margin-top: .3rem; }
+#kt-public-discussion .kt-community-fields [hidden] { display: none; }
+#kt-public-discussion .kt-quote {
+  display: block; padding: .25rem .65rem; margin-top: .25rem; color: var(--kt-text-muted);
+  border-inline-start: 2px solid var(--kt-border-strong); overflow-wrap: anywhere;
+}
+#kt-public-discussion .kt-spoiler {
+  padding: .55rem .7rem; border-radius: var(--kt-radius-md); background: var(--kt-surface-muted);
+  border-inline-start: 3px solid var(--kt-accent); margin-block: .4rem .65rem;
+}
+#kt-public-discussion .kt-spoiler-toggle { margin: 0; white-space: normal; }
+#kt-public-discussion .kt-spoiler-toggle[aria-expanded="true"] { margin-bottom: .5rem; }
+#kt-public-discussion .kt-replies-more { margin-block: .45rem; }
+#kt-public-discussion :is(.kt-reply-status,.kt-control-error) { font-size: .87rem; margin-inline-start: .4rem; }
+#kt-public-discussion.kt-community :is(.kt-discussion-comment,.kt-discussion-reply):focus {
+  outline: 2px solid var(--kt-link); outline-offset: 3px;
+}
+#kt-public-discussion.kt-community [id^='kt-comment-'] { scroll-margin-top: calc(var(--kt-mobile-header-height, 68px) + 12px); }
+:is(#kt-discussion-hub,#kt-public-discussion) .kt-category {
+  background: var(--kt-accent-soft); color: var(--kt-heading); font-size: .8rem;
+  font-weight: 600; padding: .16rem .45rem; border-radius: var(--kt-radius-sm);
+}
+#kt-discussion-hub .filters .kt-open-filter { display: flex; align-items: center; min-height: 44px; cursor: pointer; }
+#kt-discussion-hub .kt-open-filter input { width: 1.1rem; height: 1.1rem; accent-color: var(--kt-accent); }
+@media(min-width: 768px) {
+  #kt-discussion-hub .filters:has(.kt-open-filter) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  #kt-discussion-hub .filters:has(.kt-open-filter) #refresh { justify-self: end; }
+}
