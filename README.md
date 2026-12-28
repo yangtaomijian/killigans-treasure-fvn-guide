@@ -32,11 +32,17 @@
 
 This guide is not affiliated with Eddio or the game's official publisher. It does not distribute the game, complete scripts, extracted CGs, original game assets, or third-party fan works. Rights to the game, characters and original materials belong to their respective owners.
 
+## 阅读与收藏 / Reading & bookmarks
+
+补回忆时，可以收藏对应的攻略段落，记下要从哪个存档重来。下次从首页继续阅读，在页顶「阅读与收藏」里可以搜索备注、调整字号和行距。换设备前先导出阅读备份，再用同一语言的攻略导入。
+
+When you’re collecting memories, bookmark a passage and note which save to load. Resume from the homepage. Open **Reading & bookmarks** at the top of a guide page to search notes or adjust text size and line spacing. To switch devices, export a reading backup and import it in the same language edition.
+
 ## 讨论与反馈 / Discussion & feedback
 
-正文攻略页底部提供**公开讨论区**，无需账号即可发表评论和回复；内容会对其他访客公开显示。页面底部的**「私下反馈」**用于攻略错误、表述不清或网站问题，只发送给维护者，不进入公开讨论区。
+页顶搜索查攻略正文，[全站讨论](https://killigans-treasure.carambi.com/discussions.html)可以查玩家的评论和回复。发言无需账号，涉及后续剧情请标记剧透。发现攻略有误时，可以点对应段落的「反馈此处」，也可以用页脚的「私下反馈」。两种反馈都只发给维护者。
 
-Guide pages include **Discussion** for public comments and replies without an account. **Private feedback** in the footer is for errors, unclear guidance or site problems; it is sent to the maintainer and is not shown in Discussion.
+Use the search at the top for guide content or [search discussions](https://killigans-treasure.carambi.com/en/discussions.html) for player comments and replies. You can post publicly without an account. Please mark spoilers. To report a mistake privately, tap the passage and choose **Give feedback here**, or use **Private feedback** in the footer. Only the maintainer receives these reports.
 
 如站内反馈不可用，或问题涉及仓库本身，可使用 [GitHub Issues](https://github.com/yangtaomijian/killigans-treasure-fvn-guide/issues)。
 

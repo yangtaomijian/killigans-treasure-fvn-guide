@@ -1,0 +1,1 @@
+window.route19=(op,...args)=>{const run=()=>{try{window.visits19?.[op](...args)}catch{}};if(window.visits19)run();else document.addEventListener('visits19-ready',run,{once:true})}

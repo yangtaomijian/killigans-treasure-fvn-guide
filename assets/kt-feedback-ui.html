@@ -14,15 +14,15 @@
   const en = context.locale === 'en';
   const words = en ? {
     feedback: 'Feedback', privateFeedback: 'Private feedback', report: 'Report comment',
-    feedbackIntro: "Found something wrong, unclear, or difficult to use? Send me a private note — it won't appear in Discussion.",
-    reportIntro: 'Tell me what is wrong with this comment. Reports are sent privately to the maintainer.',
+    feedbackIntro: "Spot an error or find something confusing? Send me a private message here. It won’t appear in the discussion.",
+    reportIntro: 'What’s wrong with this comment? Only the maintainer will see your report.',
     type: 'Type', message: 'Message', reason: 'Reason', contact: 'Contact (optional)',
     contactHelp: 'Only used if I need to follow up on this feedback.',
     reportContactHelp: 'Only used if I need to follow up on this report.',
     sendFeedback: 'Send feedback', sendReport: 'Send report',
     cancel: 'Cancel', close: 'Close', sending: 'Sending…',
-    feedbackSuccess: 'Thanks — your feedback was sent.',
-    reportSuccess: 'Thanks — the report was sent.',
+    feedbackSuccess: 'Thanks for your feedback!',
+    reportSuccess: 'Thanks for reporting this.',
     messageShort: 'Enter at least 3 characters.',
     messageLong: 'Message must be 2,000 characters or fewer.',
     contactLong: 'Contact must be 200 characters or fewer.',
@@ -36,13 +36,13 @@
     reportFailed: 'Couldn’t send the report. Your message is still here — please try again.',
     verifyRetry: 'Try verification again',
     categories: [
-      ['wrong', 'Something is wrong'], ['unclear', "I don't understand this part"],
-      ['help', 'I need help'], ['ui', 'Site / UI problem'],
+      ['wrong', 'Possible error'], ['unclear', "I don't understand this part"],
+      ['help', 'I need help'], ['ui', 'Website issue'],
       ['suggestion', 'Suggestion'], ['other', 'Other'],
     ],
   } : {
     feedback: '反馈', privateFeedback: '私下反馈', report: '举报评论',
-    feedbackIntro: '如果你发现内容有误、表述不清，或网站使用上有问题，可以私下告诉我；这条反馈不会显示在讨论区。',
+    feedbackIntro: '攻略有误、哪里没说清楚，或网站用起来不方便，都可以私下告诉我。反馈不会显示在讨论区。',
     reportIntro: '请告诉我这条评论有什么问题。举报内容只会私下发送给维护者。',
     type: '类型', message: '内容', reason: '原因', contact: '联系方式（可选）',
     contactHelp: '仅在需要进一步确认反馈时使用。',
@@ -65,7 +65,7 @@
     verifyRetry: '重试验证',
     categories: [
       ['wrong', '内容可能有误'], ['unclear', '这部分我没看懂'],
-      ['help', '我需要帮助'], ['ui', '网站 / 界面问题'],
+      ['help', '我需要帮助'], ['ui', '网站使用问题'],
       ['suggestion', '建议'], ['other', '其他'],
     ],
   };

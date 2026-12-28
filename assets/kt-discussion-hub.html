@@ -9,108 +9,454 @@
   const mount = document.getElementById('kt-discussion-hub');
   if (!mount || !context || typeof runtime.transport?.readSummary !== 'function') return;
   const config = { site: context.site, locale: context.locale, guideVersion: context.guideVersion, publicHost: 'killigans-treasure.carambi.com' };
-  mount.innerHTML = "<h1 id=\"title\"></h1><p id=\"description\" class=\"muted\"></p><div class=\"filters\"><label><span class=\"filter-label\" id=\"scope-label\"></span><span class=\"filter-control\"><select id=\"scope\"><option value=\"all\" id=\"all-scopes\"></option><option value=\"current\" id=\"current\"></option><option value=\"historical\" id=\"historical\"></option><option value=\"persistent\" id=\"persistent\"></option></select></span></label><button id=\"refresh\" type=\"button\"><svg class=\"refresh-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M20 7v5h-5M4 17v-5h5M6.1 6.1a8 8 0 0 1 13.2 3.4M17.9 17.9A8 8 0 0 1 4.7 14.5\"></path></svg><span id=\"refresh-label\"></span></button></div><p id=\"state\" role=\"status\" aria-live=\"polite\"></p><div id=\"discussions\" aria-busy=\"false\"></div><button id=\"more\" type=\"button\" hidden></button>";
-  document.documentElement.lang = context.locale;
-  if (!config || !['password','demons-within','killigans-treasure'].includes(config.site)) return;
-  const en = config.locale === 'en';
-  const words = en ? {title:'All guide discussions',description:'Public discussions from all pages, in English and Chinese. Open a discussion to read or reply on its original page.',scope:'Guide version',all:'All discussions',current:'Current version',historical:'Earlier versions',persistent:'Persistent discussions',refresh:'Refresh',more:'Load more',loading:'Loading discussions…',empty:'No public discussions match these filters.',error:'Couldn’t load discussions. Try refreshing.',reply:n=>`${n} ${n===1?'reply':'replies'}`} : {title:'全站讨论',description:'汇集中英文各页面的公开讨论。打开讨论后，可在原页面阅读和回复。',scope:'攻略版本',all:'全部讨论',current:'当前版本',historical:'历史版本',persistent:'长期讨论',refresh:'刷新',more:'加载更多',loading:'正在加载讨论…',empty:'暂无符合筛选条件的公开讨论。',error:'无法加载讨论，请刷新重试。',reply:n=>`${n} 条回复`};
-  const el = id => document.getElementById(id);
-  for (const [id,text] of Object.entries({title:words.title,description:words.description,'scope-label':words.scope,'all-scopes':words.all,current:en?'Current':words.current,historical:en?'Earlier':words.historical,persistent:en?'Persistent':words.persistent,'refresh-label':words.refresh,more:words.more})) el(id).textContent=text;
+
+  const locale = config.locale, en = locale === 'en', separate = false;
   const community = runtime.community;
-  const filters = [['scope','all']];
+  const categories = runtime.categories;
+  const read = params => runtime.readList('readSummary',params);
+  const words = {
+    persistent:en ? 'Discussions kept across versions' : '长期讨论',
+    reply:n => en ? n + (n === 1 ? ' reply' : ' replies') : n + ' 条回复'
+  };
+  document.documentElement.lang = locale;
+  mount.innerHTML = '<h1 id="title"></h1><p id="description" class="muted"></p><p id="state" role="status" aria-live="polite"></p><div id="discussions"></div><button id="more" type="button" hidden></button>';
+  const state = mount.querySelector('#state'), list = mount.querySelector('#discussions'), more = mount.querySelector('#more');
+  mount.querySelector('#title').textContent = en ? 'All guide discussions' : '全站讨论';
+  mount.querySelector('#description').textContent = en ?
+    'Browse discussions in English and Chinese. Select a post to read or reply on the original guide page.' :
+    '这里汇集了中英文攻略页的讨论。点开一条发言，就能回到原页阅读和回复。';
+  const style = document.createElement('style');
+  style.textContent = `
+    #kt-discussion-hub {
+      .discussion-search {
+        container-type:inline-size; margin:1.2rem 0 .7rem; padding:clamp(.75rem,2.5vw,1.1rem);
+        background:var(--kt-surface-muted); border:1px solid var(--kt-border); border-radius:12px;
+        color:var(--kt-text); min-width:0; font-size:.93rem;
+      }
+      .ds-line,.ds-options { display:grid; gap:.6rem; grid-template-columns:minmax(0,1fr) auto auto; align-items:center }
+      .ds-options { margin-top:.65rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr)); }
+      .ds-options label { display:grid; gap:.25rem; font-size:.84rem; min-width:0 }
+      .ds-options .ds-safe { display:flex; align-items:center; gap:.5rem; grid-column:1/-1; cursor:pointer }
+      .ds-safe input { width:1.1rem; height:1.1rem; accent-color:var(--kt-link) }
+      .discussion-search :is(select,button,input:not([type=checkbox])), .ds-status button {
+        font:inherit; box-sizing:border-box; padding:.5rem .7rem; min-height:44px; color:inherit;
+        background:var(--kt-surface); border:1px solid var(--kt-border); border-radius:8px;
+      }
+      .discussion-search :is(select,input:not([type=checkbox])) { width:100%; min-width:0; text-overflow:ellipsis; font-size:1rem }
+      .discussion-search :is(button,select,summary), .ds-status button { cursor:pointer }
+      .discussion-search :focus-visible { outline:2px solid var(--kt-link); outline-offset:2px }
+      .discussion-search :disabled { opacity:.65; cursor:wait }
+      .discussion-search select[data-active],.discussion-search input[data-active] { border-color:var(--kt-link) }
+      #discussion-submit { background:var(--kt-link); border-color:transparent; color:var(--kt-surface); font-weight:650; padding-inline:1.15rem }
+      #discussion-clear,.discussion-search #refresh { background:transparent; border-color:transparent; color:var(--kt-link); padding:.4rem }
+      .discussion-search details { padding:0; margin:.4rem 0 0; border:0; background:none }
+      .discussion-search summary { font-size:.88rem; padding:.55rem 0; color:var(--kt-link); font-weight:550 }
+      .discussion-search details > summary { display:flex; align-items:center; gap:.45em; background:transparent; list-style:none; min-height:44px; box-sizing:border-box }
+      .discussion-search summary::-webkit-details-marker { display:none }
+      .discussion-search details > summary::before { content:""; display:block; width:.46em; height:.46em; margin-inline:.22em; border:solid currentColor; border-width:0 1.6px 1.6px 0; transform:rotate(-45deg) }
+      .discussion-search details[open] > summary::before { transform:rotate(45deg) translateY(-.15em) }
+      .discussion-search summary:hover,.discussion-search #refresh:hover,#discussion-clear:hover { text-decoration:underline }
+      .discussion-search .ds-meta { display:flex; align-items:baseline; justify-content:space-between; gap:.5rem }
+      .ds-meta details { flex:1; min-width:0 }
+      .ds-meta:has(details[open]) { display:block; position:relative }
+      .ds-meta:has(details[open]) #refresh { position:absolute; top:0; right:0 }
+      .ds-status { font-size:.9rem; overflow-wrap:anywhere }
+      .ds-status button { margin:.3rem .25rem; color:var(--kt-link) }
+      .summary mark { border-radius:.15rem; background:#ffe296; color:#39260c }
+      @container (max-width:32rem) {
+        .ds-line { grid-template-columns:1fr auto; gap:.4rem }
+        .ds-line input { grid-column:1/-1 }
+        .ds-options { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.45rem }
+        .ds-options > select:last-child:nth-child(odd),.ds-options label { grid-column:1/-1 }
+        .ds-meta summary { padding-inline-end:5rem }
+        .discussion-search :is(select,input:not([type=checkbox])) { padding-inline:.35rem }
+      }
+    }`;
+  document.head.append(style);
+  const t = (zh, english) => en ? english : zh;
+  const sources = [["help","回归、存档与解锁帮助","Help with saves, unlocks, and returning to the game"],["guide.redroot","红根镇与红根镇荒野","Redroot and Redroot Wilds"],["guide.aris","阿瑞斯（Aris）","Aris"],["guide.crystal-plains-shieldfall","水晶平原与盾落谷","Crystal Plains, ???, and Shieldfall Vale"],["guide.spiceport","斯派斯港（Spiceport）","Spiceport"],["guide.blueleaf-grove","蓝叶森林（Blueleaf Grove）","Blueleaf Grove"],["reference.relationships","关系发展","Relationships"],["reference.personality","性格与重要差分","Personality and local differences"],["reference.combat","战斗与 QTE","Combat & QTEs"],["collectibles.memories","Memories / CG 反查","Memories / CG lookup"],["collectibles.equipment","装备与补给","Equipment & Supplies"],["collectibles.dressing-room","Dressing Room：服装、表情与解锁","Dressing Room: outfits, expressions and unlocks"],["collectibles.codex","Codex 条目、更新与附页查漏","Codex entries, updates, and extra pages"]];
+  const node = (tag, text='', cls='') => {
+    const n = document.createElement(tag);
+    n.textContent = text;
+    if (cls) n.className = cls;
+    return n;
+  };
+  const search = node('form','','discussion-search');
+  search.setAttribute('role','search');
+  search.setAttribute('aria-label',t('讨论区搜索','Discussion search'));
+  search.autocomplete = 'off';
+  const line = node('div','','ds-line');
+  const quick = node('div','','ds-options');
+  const advanced = node('details'), toggle = node('summary');
+  const extra = node('div','','ds-options'), bottom = node('div','','ds-meta');
+  const fields = {};
+  function field(name, title, type, area) {
+    const f = node(type === 'select' ? 'select' : 'input');
+    if (type !== 'select') f.type = type;
+    f.name = name;
+    f.setAttribute('aria-label',title);
+    if (area === extra && type !== 'checkbox') {
+      const label = node('label',title);
+      label.append(f);
+      area.append(label);
+    } else area.append(f);
+    return fields[name] = f;
+  }
+  function select(name, title, choices, area=quick) {
+    const f = field(name, title, 'select', area);
+    for (const [value, label] of Object.entries(choices)) f.add(new Option(label,value));
+    return f;
+  }
+  function button(label, id, action) {
+    const b = node('button',label);
+    b.id = id;
+    b.type = action ? 'button' : 'submit';
+    if (action) b.onclick = action;
+    return b;
+  }
+  const clear = () => {
+    advanced.open = false;
+    load(true,{});
+  };
+  const refresh = button(t('刷新','Refresh'),'refresh',() => search.requestSubmit());
   if (community) {
-    const label = el('scope').closest('label').cloneNode(true);
-    label.querySelector('span').removeAttribute('id');
-    label.querySelector('span').textContent = en ? 'Topic' : '分类';
-    const category = label.querySelector('select');
+    const q = field('q',t('搜索评论和回复','Search comments and replies'),'search',line);
+    q.placeholder = q.getAttribute('aria-label');
+    q.maxLength = 64;
+    line.append(button(t('搜索','Search'),'discussion-submit'),
+      button(t('清空','Clear'),'discussion-clear',clear));
+    const category = select('category',t('讨论分类','Topic'),{
+      '':t('全部分类','All topics'),unresolved:t('待解答','Unanswered questions'),
+      ...categories,none:t('未分类','Uncategorized')});
     category.id = 'kt-hub-category';
-    category.replaceChildren(new Option(en ? 'All topics' : '全部分类',''));
-    for (const [value,text] of Object.entries(runtime.categories)) category.add(new Option(text,value));
-    category.add(new Option(en ? 'Uncategorized' : '未分类','none'));
-    const open = document.createElement('label');
-    open.className = 'kt-open-filter';
-    const check = document.createElement('input');
-    check.type = 'checkbox'; check.id = 'kt-unresolved';
-    open.append(check,en ? 'Unsolved questions' : '只看待解答');
-    el('refresh').before(label,open);
-    filters.push([category.id,'']);
-    category.onchange = () => {
-      if (category.value !== 'help') check.checked = false;
-      load(true);
-    };
-    check.onchange = () => {
-      category.value = check.checked ? 'help' : '';
-      load(true);
-    };
+    category.onchange = () => search.requestSubmit();
   }
-  const readFilters = () => ({scope:el('scope').value,category:el('kt-hub-category')?.value,open:el('kt-unresolved')?.checked});
-  function applyFilters(value) {
-    el('scope').value = value.scope;
-    if (community) {
-      el('kt-hub-category').value = value.category;
-      el('kt-unresolved').checked = value.open;
+  if (!separate) {
+    const scope = select('scope',t('攻略版本','Guide version'),{
+      all:t('全部版本','All versions'),current:t('当前版本','Current'),
+      historical:t('历史版本','Earlier'),persistent:t('长期讨论','Kept across versions')});
+    scope.id = 'scope';
+    scope.onchange = () => search.requestSubmit();
+  }
+  if (community) {
+    select('kind',t('发言类型','Post type'),{
+      '':t('全部发言','All posts'),root:t('只看主评论','Top-level comments only'),reply:t('只看回复','Replies only')}).onchange = () => search.requestSubmit();
+    const name = field('author',t('昵称','Nickname'),'text',extra);
+    name.maxLength = 32;
+    name.placeholder = t('可输入部分昵称','All or part of a nickname');
+    const from = select('source',t('攻略页面','Guide page'),{'':t('全部攻略页','All guide pages')},extra);
+    for (const [key, zh, english] of sources) {
+      if (t(zh,english)) from.add(new Option(t(zh,english), (separate ? t('zh.','en.') : '') + key));
     }
-    syncFilterAppearance();
+    if (!separate) select('lang',t('发言语言','Post language'),{
+      '':t('全部语言','All languages'),'zh-CN':'简体中文',en:'English'},extra);
+    field('since',t('起始日期','From'),'date',extra);
+    field('until',t('结束日期','To'),'date',extra);
+    const safe = node('label','','ds-safe');
+    const text = t('排除已标记剧透的发言','Exclude posts marked as spoilers');
+    field('safe',text,'checkbox',safe);
+    safe.append(text);
+    extra.append(safe);
+    advanced.append(toggle,extra);
+    bottom.append(advanced);
   }
-  function syncFilterAppearance() {
-    for (const [id, defaultValue] of filters)
-      el(id).parentElement.dataset.active = String(el(id).value !== defaultValue);
+  bottom.append(refresh);
+  search.append(line,quick,bottom);
+  state.classList.add('ds-status');
+  state.before(search);
+  function snapshot() {
+    const values = {};
+    for (const [key,f] of Object.entries(fields)) {
+      const value = f.type === 'checkbox' ? (f.checked ? '1' : '') : f.value.trim();
+      if (value && !(key === 'scope' && value === 'all')) values[key] = value;
+    }
+    return values;
   }
-  let cursor=null, generation=0, pending=false, displayed=readFilters();
-  const ids=new Set();
-  const node=(tag,text,cls)=>{const n=document.createElement(tag);n.textContent=text;if(cls)n.className=cls;return n;};
+  function appearance() {
+    const values = snapshot();
+    for (const [key,f] of Object.entries(fields)) f.toggleAttribute('data-active',!!values[key]);
+    const count = Object.keys(values).filter(k => extra.contains(fields[k])).length;
+    toggle.textContent = t('更多筛选','More filters') + (count ? ' · ' + count : '');
+    if (fields.until) fields.until.min = fields.since.value;
+  }
+  function apply(values) {
+    for (const [key,f] of Object.entries(fields)) {
+      if (f.type === 'checkbox') f.checked = !!values[key];
+      else f.value = values[key] || (key === 'scope' ? 'all' : '');
+    }
+    appearance();
+  }
+  search.oninput = appearance;
+  search.onsubmit = e => { e.preventDefault(); load(true, snapshot()); };
+  const hasSearch = values => Object.keys(values).some(k => k !== 'scope' && k !== 'category');
+  function paramsFor(values) {
+    const params = { locale, limit:hasSearch(values) ? '10' : separate ? '12' : '20' };
+    if (!separate) Object.assign(params,{guideVersion:config.guideVersion,scope:'all'});
+    Object.assign(params,values);
+    if (params.category === 'unresolved') Object.assign(params,{category:'help',unresolved:'1'});
+    for (const k of ['since','until']) if (params[k]) {
+      const d = new Date(params[k] + 'T00:00:00');
+      if (k === 'until') d.setDate(d.getDate()+1);
+      params[k] = d.toISOString();
+    }
+    return params;
+  }
+  function highlight(item, d) {
+    if (!d.matchId) return;
+    const summary = item.querySelector('.summary');
+    const meta = item.querySelector('.meta,.discussion-info');
+    const type = d.rootCommentId === d.matchId ? t('主评论','Comment') : t('回复','Reply');
+    meta.prepend(node('span',type + ' · ' + (d.displayName || t('访客','Guest'))));
+    if (d.spoiler || d.replySpoiler || !d.highlights?.length) return;
+    const s = summary.textContent;
+    let at = 0;
+    summary.replaceChildren();
+    for (const [a,b] of d.highlights) {
+      if (!Number.isInteger(a) || !Number.isInteger(b) || a < at || a >= b || b > s.length) continue;
+      summary.append(s.slice(at,a),node('mark',s.slice(a,b)));
+      at = b;
+    }
+    summary.append(s.slice(at));
+  }
   function card(d) {
     const article=node('article','','card');
     const title=node('h2',''); const link=node('a',d.pageTitle);
     const url=new URL(d.publicUrl); if (url.protocol!=='https:' || url.hostname!==config.publicHost) throw Error('INVALID_PUBLIC_LINK');
     if (['localhost','127.0.0.1','[::1]'].includes(location.hostname) && runtime.transport.localPublicOrigin === location.origin) url.protocol=location.protocol, url.host=location.host;
     link.href=url.href;title.append(link);
-    const meta=node('div','','meta');meta.append(node('span',d.locale==='en'?'English':'简体中文'),node('span',d.guideVersion),node('span',d.discussionScope==='persistent'?words.persistent:words.reply(d.replyCount)));
-    if(d.discussionScope==='persistent')meta.append(node('span',words.reply(d.replyCount)));
+    const meta=node('div','','meta');meta.append(node('span',d.locale==='en'?'English':'简体中文'),node('span',d.guideVersion));
+    if(d.discussionScope==='persistent')meta.append(node('span',words.persistent));
+    if(!d.matchId || d.matchId===d.rootCommentId)meta.append(node('span',words.reply(d.replyCount)));
     const time=node('time',new Intl.DateTimeFormat(en?'en':'zh-CN',{dateStyle:'medium',timeStyle:'short'}).format(new Date(d.lastActivityAt)));time.dateTime=d.lastActivityAt;
-    const share=window.__ktShare?.comment(d.rootCommentId,d.guideVersion,d.discussionScope==='persistent',false,url.pathname);
+    const share=window.__ktShare?.comment(d.matchId || d.rootCommentId,d.guideVersion,d.discussionScope==='persistent',!!d.matchId && d.matchId !== d.rootCommentId,url.pathname);
     if(share)meta.append(share);
     let summary = d.summary;
     if (community) {
       if (Object.hasOwn(runtime.categories,d.category)) meta.append(node('span',runtime.categories[d.category],'kt-category'));
-      if (d.category === 'help') meta.append(node('span',d.resolved ? (en ? 'Solved' : '已解决') : (en ? 'Awaiting an answer' : '待解答')));
+      if (d.category === 'help') meta.append(node('span',d.resolved ? (en ? 'Solved' : '已解决') : (en ? 'Unanswered' : '待解答')));
       if (d.spoiler || d.replySpoiler) summary = d.spoiler === 'ending'
-        ? (en ? 'Ending spoilers · Preview hidden' : '结局或重大剧透 · 摘要已隐藏')
-        : d.spoiler ? (en ? 'Story spoilers · Preview hidden' : '后续剧情 · 摘要已隐藏')
-        : (en ? 'Replies contain spoilers · Preview hidden' : '回复含剧透 · 摘要已隐藏');
+        ? (en ? 'Preview hidden to avoid ending spoilers' : '结局或重大剧透 · 摘要已隐藏')
+        : d.spoiler ? (en ? 'Preview hidden to avoid story spoilers' : '后续剧情 · 摘要已隐藏')
+        : (en ? 'Preview hidden because replies contain spoilers' : '回复含剧透 · 摘要已隐藏');
     }
-    article.append(meta,title,node('p',summary,'summary'),time);return article;
+    window.route19?.('card',meta,d,url.pathname);article.append(meta,title,node('p',summary,'summary'),time);return article;
   }
-  async function load(reset, selection=readFilters()) {
-    const {scope,category,open}=selection;
-    if(pending)return;pending=true;const run=++generation;
-    applyFilters(selection);
-    for(const control of mount.querySelectorAll('.filters select,.filters input,#refresh,#more'))control.disabled=true;
-    el('discussions').setAttribute('aria-busy','true');el('state').textContent=words.loading;
-    try {
-      const params=new URLSearchParams({guideVersion:config.guideVersion,scope,limit:'20'});
-      if(category)params.set('category',category);
-      if(open)params.set('unresolved','1');
-      params.set('locale',config.locale);if(!reset && cursor)params.set('cursor',cursor);
-      const data=await runtime.readList('readSummary',Object.fromEntries(params));
-      if(!data.ok||!Array.isArray(data.discussions))throw Error('DISCUSSION_READ_FAILED');if(run!==generation)return;
-      const cards=[];for(const d of data.discussions)if(reset || !ids.has(d.rootCommentId)){cards.push([d.rootCommentId,card(d)]);}
-      if(reset){displayed=selection;ids.clear();el('discussions').replaceChildren();}
-      for(const [id,article] of cards){ids.add(id);el('discussions').append(article);}
-      cursor=data.nextCursor;el('more').hidden=!cursor;el('state').textContent=ids.size?'':words.empty;
-    }catch(error){
-      applyFilters(displayed);
-      const timeout=en?'Loading discussions timed out.':'讨论列表加载超时。';
-      el('state').textContent=error?.name==='TimeoutError'?timeout:words.error;
-      const retry=node('button',en?'Try again':'重试');retry.type='button';
-      retry.addEventListener('click',()=>load(reset,selection));
-      el('state').append(' ',retry);
-    }
-    finally{pending=false;for(const control of mount.querySelectorAll('.filters select,.filters input,#refresh,#more'))control.disabled=false;el('discussions').setAttribute('aria-busy','false');}
+  let applied = {}, cursor = null, pending = false, pages = 0;
+  let seen = new Set();
+  function busy(value) {
+    pending = value;
+    for (const f of search.elements) f.disabled = value;
+    more.disabled = value;
+    list.setAttribute('aria-busy',String(value));
   }
-  el('refresh').addEventListener('click',()=>load(true));el('more').addEventListener('click',()=>load(false));
-  el('scope').addEventListener('change',()=>load(true));
-  load(true);
-})();
 
+  const returnList19 = list;
+  const returnStatus19 = document.createElement('div');
+  returnStatus19.className = 'return19-status';
+  returnStatus19.tabIndex = -1;
+  returnStatus19.setAttribute('role','status');
+  returnStatus19.hidden = true;
+  returnList19.before(returnStatus19);
+  let activeReturn19 = null;
+
+  function clearReturn19() {
+    activeReturn19 = null;
+    returnStatus19.hidden = true;
+    returnStatus19.replaceChildren();
+    returnList19.querySelector('[data-return19]')?.removeAttribute('data-return19');
+  }
+
+  function reveal19(back) {
+    const hit = [...returnList19.querySelectorAll('[data-match]')].find(n => n.dataset.match === back.id);
+    if (!hit) return false;
+    clearReturn19();
+    const group = hit.closest('details');
+    if (group) group.open = true;
+    hit.setAttribute('data-return19','');
+    const link = hit.querySelector('h2 a[href]') || hit.querySelector('a[href]');
+    link?.focus({preventScroll:true});
+    const offset = back.offset;
+    if (Number.isFinite(offset) && offset >= 96 && offset <= innerHeight-96) {
+      window.scrollBy({top:hit.getBoundingClientRect().top-offset,behavior:'instant'});
+    } else hit.scrollIntoView({block:'center',behavior:'instant'});
+    const box = link?.getBoundingClientRect();
+    if (box && (box.top < 80 || box.bottom > innerHeight))
+      link.scrollIntoView({block:'center',behavior:'instant'});
+    return true;
+  }
+
+  function prompt19(job) {
+    const canContinue = !!cursor && !job.stalled;
+    returnStatus19.textContent = job.stalled
+      ? (en ? 'The list has changed. Refresh it to start again.' : '当前列表已变化，请刷新后重试。')
+      : canContinue
+      ? (en ? 'That post hasn’t appeared in the results loaded so far.' : '当前结果里还没找到这条发言。')
+      : (en ? 'Couldn’t locate that post. It may have been removed or no longer match these filters.' : '没有找到刚才的发言，可能已移除或不再符合筛选条件。');
+    if (canContinue) {
+      const next = document.createElement('button');
+      next.type = 'button';
+      next.className = 'return19-more';
+      next.textContent = en ? 'Keep looking' : '继续查找';
+      next.onclick = () => {
+        if (pending || activeReturn19 !== job) return;
+        next.disabled = true;
+        job.remaining = 5;
+        return resume19(job,false);
+      };
+      returnStatus19.append(next);
+    }
+    const close = document.createElement('button');
+    close.type = 'button';
+    close.className = 'return19-dismiss';
+    close.textContent = en ? 'Dismiss' : '关闭';
+    close.onclick = clearReturn19;
+    returnStatus19.append(close);
+    returnStatus19.hidden = false;
+    returnStatus19.focus({preventScroll:true});
+    returnStatus19.scrollIntoView({block:'center',behavior:'instant'});
+  }
+
+  // Count reads, including skipped empty search batches. Never store a server cursor.
+  async function resume19(job, first) {
+    const limit = first ? Math.min(5,Math.max(1,Number(job.back.pages)||1)) : pages + 5;
+    while (activeReturn19 === job && !pending && job.remaining > 0 && (first || (cursor && pages < limit))) {
+      const before = first ? 0 : pages;
+      const previous = first ? null : cursor;
+      await load(first, first ? snapshot() : applied, job);
+      if (activeReturn19 !== job) return;
+      if (pending || pages !== before+1) {
+        clearReturn19(); // Leave the existing network error and retry controls intact.
+        return;
+      }
+      if (reveal19(job.back)) return;
+      if (cursor && cursor === previous) { job.stalled = true; break; }
+      first = false;
+    }
+    if (activeReturn19 === job) prompt19(job);
+  }
+
+  window.addEventListener('pageshow', event => {
+    const back = history.state?.discussionResults;
+    if (!event.persisted || !back) return;
+    history.replaceState({...history.state,discussionResults:null},'');
+    // A browser-cached history entry already holds its loaded list.
+    if (!reveal19(back) && !pending)
+      prompt19(activeReturn19 = {back});
+  });
+  async function load(reset, values, job19=null) {
+    if (pending) return;
+    if (!job19) clearReturn19();
+    const searching = hasSearch(values);
+    const focused = document.activeElement;
+    busy(true);
+    if (reset) list.before(state); else more.after(state);
+    state.textContent = t('正在加载讨论…','Loading discussions…');
+    try {
+      const params = paramsFor(values);
+      const batch = document.createDocumentFragment();
+      const nextSeen = reset ? new Set() : new Set(seen);
+      let next = reset ? null : cursor;
+      const started = performance.now();
+      for (let i=0;i<3;i++) {
+        if (job19 && !job19.remaining) break;
+        if (job19) job19.remaining--;
+        if (next) params.cursor = next;
+        const data = await read(params);
+        if (!data?.ok || !Array.isArray(data.discussions)) throw Error('DISCUSSION_READ_FAILED');
+        for (const d of data.discussions) {
+          const id = d.matchId || d.rootCommentId;
+          if (!id || nextSeen.has(id)) continue;
+          const item = card(d);
+          if (!item) continue;
+          item.dataset.match = id;
+          highlight(item,d);
+          batch.append(item);
+          nextSeen.add(id);
+        }
+        next = data.nextCursor || null;
+        if (!next || !searching || batch.childElementCount || performance.now()-started > 1500) break;
+      }
+      const incomplete = !!next && !batch.childElementCount;
+      if (reset) {
+        list.replaceChildren(batch);
+        pages = 0;
+        apply(values);
+        applied = values;
+      } else list.append(batch);
+      pages++;
+      seen = nextSeen;
+      cursor = next;
+      more.hidden = !next;
+      more.textContent = incomplete ? t('继续查找','Keep searching') : t('加载更多','Load more');
+      const n = seen.size;
+      if (incomplete) state.textContent = t('还可以继续搜索更早的发言。','You can keep searching older posts.');
+      else if (n) state.textContent = searching ?
+        t('已找到 ' + n + ' 条发言',n + (n === 1 ? ' match' : ' matches')) : '';
+      else if (!Object.keys(values).length) state.textContent = t('还没有公开讨论。','No public discussions yet.');
+      else {
+        state.textContent = values.category === 'unresolved' ?
+          t('当前筛选下没有待解答的求助。','No open questions match these filters.') :
+          t('没有找到匹配的发言。','No posts match these filters.');
+        state.append(' ',button(t('清除筛选','Clear filters'),'discussion-reset',clear));
+        if (values.author && !values.q && values.author.length <= 64)
+          state.append(button(t('改搜发言内容','Search the text instead'),'discussion-body',() => load(true,{q:values.author})));
+      }
+    } catch (error) {
+      if (reset) apply(searching ? values : applied);
+      if (error?.message === 'INVALID_CURSOR') {
+        state.textContent = t('列表已过期，请重新加载。','This list has expired. Reload it to continue.');
+        more.hidden = true;
+        state.append(' ',button(t('刷新列表','Reload list'),'retry',() => load(true,values)));
+        return false;
+      }
+      state.textContent = error?.name === 'TimeoutError' || error?.name === 'AbortError' ?
+        t('讨论加载超时。','The discussion took too long to load.') : searching ?
+        t('搜索暂时不可用。','Search is temporarily unavailable.') :
+        t('无法加载讨论。','Couldn’t load discussions.');
+      if (seen.size) state.append(t(' 已保留上次结果。',' Previous results are still shown.'));
+      state.append(' ',button(t('重试','Try again'),'retry',() => load(reset,values)));
+      if (searching) state.append(button(t('浏览全部讨论','Browse all discussions'),'discussion-browse',clear));
+      return false;
+    } finally {
+      busy(false);
+      if (focused && search.contains(focused)) focused.focus({preventScroll:true});
+      if (location.hash.startsWith('#discussion-search=')) queueMicrotask(receive);
+    }
+    return true;
+  }
+  more.onclick = () => load(false,applied);
+  // Keep only applied controls and a position in this history entry, never comment bodies.
+  list.addEventListener('click',e => {
+    const hit = e.target.closest('a[href]')?.closest('[data-match]');
+    if (!hit || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    history.replaceState({...history.state, discussionResults:{
+      values:applied, pages, open:advanced.open, id:hit.dataset.match, offset:hit.getBoundingClientRect().top
+    }},'');
+  });
+  function receive() {
+    if (pending || !community || !location.hash.startsWith('#discussion-search=')) return false;
+    const q = new URLSearchParams(location.hash.slice(1)).get('discussion-search')?.trim();
+    history.replaceState({...history.state,discussionResults:null},'',location.pathname+location.search);
+    if (!q || q.length > 64) return false;
+    advanced.open = false;
+    apply({q});
+    load(true,{q});
+    search.scrollIntoView({block:'center'});
+    return true;
+  }
+  window.addEventListener('hashchange', receive);
+  async function start() {
+    if (receive()) return;
+    const back = history.state?.discussionResults;
+    if (!back) {
+      apply({});
+      return load(true,{});
+    }
+    history.replaceState({...history.state,discussionResults:null},'');
+    apply(back.values);
+    advanced.open = back.open;
+    await resume19(activeReturn19 = {back,remaining:5},true);
+  }
+  start();
+})();
 </script>

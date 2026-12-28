@@ -325,3 +325,26 @@ body.nav-fixed #quarto-document-content {
     &[aria-selected="true"] { border-color: var(--kt-read-rule) !important; }
   }
 }
+
+#kt-search-dialog .guide-discussion-choice {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .45rem .8rem;
+  font-size: .9rem;
+  line-height: 1.55;
+  padding: 0 1.25rem 1rem;
+  overflow-wrap: anywhere;
+}
+#kt-search-dialog .guide-discussion-search {
+  border: 1px solid currentColor;
+  border-radius: .4rem;
+  padding: .5rem .85rem;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  background: transparent;
+  cursor: pointer;
+}
+#kt-search-dialog .guide-discussion-search:hover { text-decoration: underline; }
+#kt-search-dialog .guide-discussion-search:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }

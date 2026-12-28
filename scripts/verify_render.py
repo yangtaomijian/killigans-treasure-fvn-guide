@@ -44,6 +44,37 @@ PUBLIC_ASSETS.update(Path('assets/ai-beta') / name for name in (
 
 release_assets,release_json=public_paths(OUTPUT)
 PUBLIC_ASSETS.update(release_assets)
+
+# Only the enumerated runtime files are public. Match each to its source.
+from hashlib import sha256
+def verify_reader():
+    from reader.reader_assets import bundles
+    from reader import reader_upgrade, community
+    reader = SITE / 'scripts/reader'
+    for name, data in (*bundles(), *reader_upgrade.bundles(), *community.bundles()):
+        rel = Path('assets/reader') / name
+        if (OUTPUT / rel).read_bytes() != data:
+            raise ValueError(f'Mismatched reader asset {rel}')
+        (PUBLIC_JSON if rel.suffix == '.json' else PUBLIC_ASSETS).add(rel)
+    for stem in ('kt-page-toc', 'kt-mobile-header'):
+        source, = (reader / 'mobile/assets').glob(stem + '.*.js')
+        data = source.read_bytes()
+        rel = Path('assets') / f'{stem}.{sha256(data).hexdigest()[:12]}.js'
+        if source.name != rel.name or (OUTPUT / rel).read_bytes() != data:
+            raise ValueError(f'Mismatched navigation asset {rel}')
+        PUBLIC_ASSETS.add(rel)
+    for name in ('library.js','library.css','locate.js','navigation.js','search.js','search.css',
+                 'LICENSE','Apache-2.0.txt','THIRD_PARTY_LICENSES.txt','t2cn.5009384a6bdc.js'):
+        if (reader / name).is_file():
+            source = reader / name
+            digest = sha256(source.read_bytes()).hexdigest()[:12]
+            asset = Path('assets/reader') / f'{source.stem}.{digest}{source.suffix}'
+        else:
+            source = reader / 'opencc-js' / name
+            asset = Path('assets/vendor/opencc-js') / name
+        if (OUTPUT / asset).read_bytes() != source.read_bytes():
+            raise ValueError(f'Mismatched reader file {asset}')
+        PUBLIC_ASSETS.add(asset)
 PUBLIC_JSON.update(release_json)
 
 def is_native_theme_stylesheet(tag, values):
@@ -110,6 +141,7 @@ def source_contract(path):
 
 
 def main():
+    verify_reader()
     errors = []
     expected = {Path(f"{locale}{page}.html") for locale in ("", "en/") for page in PAGES}
     actual = {path.relative_to(OUTPUT) for path in OUTPUT.rglob("*.html") if "site_libs" not in path.parts and path.name != "404.html"} if OUTPUT.is_dir() else set()

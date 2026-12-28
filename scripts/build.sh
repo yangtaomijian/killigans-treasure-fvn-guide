@@ -58,6 +58,7 @@ python3 -B "$site_dir/scripts/verify_collection_finders.py"
 find "$site_dir/_site" -type f -name .DS_Store -exec rm -f {} +
 python3 -B "$site_dir/scripts/enhance_homepage.py"
 python3 -B "$site_dir/scripts/enhance_production.py"
+python3 -B "$site_dir/scripts/reader/build.py"
 python3 -B "$site_dir/scripts/verify_production.py"
 python3 -B "$site_dir/scripts/verify_theme.py"
 python3 -B "$site_dir/scripts/verify_render.py"
@@ -76,3 +77,4 @@ python3 -B "$site_dir/scripts/verify_mobile_header.py"
 python3 -B "$site_dir/scripts/verify_ask_guide.py"
 # Browser regressions remain separate: test_fragment_history_runtime.cjs,
 # test_search_runtime.cjs, and test_memories_runtime.cjs.
+python3 -B "$site_dir/scripts/compatible.py"

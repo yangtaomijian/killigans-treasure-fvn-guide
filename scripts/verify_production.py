@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Verify production-only metadata and verify public content checksums."""
 import hashlib
+import json
+from pathlib import Path
 import os
 import re
 import struct
@@ -50,6 +52,9 @@ def main():
         digest, relative = row.split('  ', 1)
         assert hashlib.sha256((SITE / relative).read_bytes()).hexdigest() == digest, relative + ': public content checksum drift'
     assert not any((OUTPUT / prefix / "about.html").exists() for prefix in ("", "en/")), "About pages must be absent"
+    # Reviewed page fields and optional share-only overrides, independent of generation.
+    previews = json.loads(Path(__file__).with_name('share-previews.json').read_text(encoding='utf-8'))
+    assert set(previews['pages']) == {prefix + p + '.html' for prefix in ('', 'en/') for p in PAGES}
     expected = set()
     seen_titles, seen_summaries = set(), set()
     for locale in ('', 'en/'):
@@ -71,7 +76,9 @@ def main():
                 if key in ('og:image', 'twitter:image'): assert values[0] == ORIGIN + '/' + SOCIAL_IMAGES['en' if locale else 'zh']
                 if key in ('og:image:type', 'og:image:width', 'og:image:height', 'twitter:card'):
                     assert values[0] == {'og:image:type':'image/png', 'og:image:width':'1200', 'og:image:height':'630', 'twitter:card':'summary_large_image'}[key], relative
-            title = unescape(re.search(r'<title>(.*?)</title>', source, re.S).group(1))
+            titles = re.findall(r'<title>(.*?)</title>', source, re.S)
+            assert len(titles) == 1, relative + ': expected one title'
+            title = unescape(titles[0])
             assert title not in seen_titles, relative + ': duplicate title'
             seen_titles.add(title)
             summary_value = next(x['content'] for x in h.meta if x.get('name') == 'description')
@@ -82,10 +89,21 @@ def main():
                 heading = unescape(re.sub(r'<[^>]+>', '', re.search(r'<h1\b[^>]*>(.*?)</h1>', source, re.S).group(1))).strip()
                 assert title.startswith(heading + ' · '), relative + ': title must describe the visible page'
                 summary = PAGE_DESCRIPTIONS[page][int(bool(locale))]
-                for key in ('description', 'og:description', 'twitter:description'):
-                    assert [x['content'] for x in h.meta if x.get('property', x.get('name')) == key] == [summary], relative + ': summary mismatch'
-            for key in ('og:title', 'twitter:title'):
-                assert [x['content'] for x in h.meta if x.get('property', x.get('name')) == key] == [title], relative + ': title mismatch'
+                assert summary_value == summary, relative + ': summary mismatch'
+            approved = previews['pages'][relative]
+            assert title == approved['title'], relative + ': title mismatch'
+            assert summary_value == approved['description'], relative + ': description mismatch'
+            alt = previews['image_alt']['en' if locale else 'zh']
+            share_title = approved.get('share_title', title)
+            share_summary = approved.get('share_description', summary_value)
+            for key, value in (
+                ('og:type', 'website'), ('og:site_name', 'Carambi'),
+                ('og:locale', 'en_US' if locale else 'zh_CN'),
+                ('og:title', share_title), ('twitter:title', share_title),
+                ('og:description', share_summary), ('twitter:description', share_summary),
+                ('og:image:alt', alt), ('twitter:image:alt', alt),
+            ):
+                assert [x['content'] for x in h.meta if x.get('property', x.get('name')) == key] == [value], relative + ': ' + key + ' mismatch'
             assert source.count('class="kt-publication-footer"') == 1, relative
             assert source.count('data-kt-analytics') == int(bool(os.environ.get('KT_CF_ANALYTICS_TOKEN'))), relative + ': analytics injection count'
             assert 'kt-discussion-environment' in source and 'kt-discussion-api' in source

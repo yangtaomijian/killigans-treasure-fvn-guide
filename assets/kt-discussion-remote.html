@@ -162,7 +162,7 @@
       const url = new URL(endpoint + '/summary');
       if (community && ['help','tip','story','other','none'].includes(request.category)) url.searchParams.set('category', request.category);
       if (community && request.unresolved === '1') url.searchParams.set('unresolved', '1');
-      for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit'])
+      for (const key of ['guideVersion', 'scope', 'locale', 'cursor', 'limit', ...(community ? ['q','author','kind','source','since','until','safe','lang'] : [])])
         if (request[key] !== null && request[key] !== undefined && request[key] !== '') url.searchParams.set(key, request[key]);
       const response = await fetch(url, { method: 'GET', signal, mode: 'cors', credentials: 'omit', referrerPolicy: 'no-referrer' });
       if (!response.ok) throw Error('DISCUSSION_READ_FAILED');

@@ -9,12 +9,27 @@
     script.onerror = reject;
     document.body.append(script);
   });
-  const start = () => setTimeout(async () => {
+  const map = document.querySelector('.kt-story-map');
+  if (!map) return;
+  let started = false, near;
+  const start = async () => {
+    if (started) return;
+    started = true;
+    near?.disconnect();
+    map.removeEventListener('focusin', start);
     try {
       await load('vendor/mermaid.min.js');
       await load('kt-story-map.js');
-    } catch (error) { console.error('KT map dependency unavailable', error); }
-  }, 0);
-  if (document.readyState === 'complete') start();
-  else addEventListener('load', start, {once:true});
+    } catch (error) {
+      map.querySelector('.kt-map-text-links')?.setAttribute('open', '');
+      console.error('KT map dependency unavailable', error);
+    }
+  };
+  if ('IntersectionObserver' in window) {
+    near = new IntersectionObserver(entries => {
+      if (entries.some(entry => entry.isIntersecting)) start();
+    }, {rootMargin:'650px 0px'});
+    near.observe(map);
+    map.addEventListener('focusin', start);
+  } else start();
 })();

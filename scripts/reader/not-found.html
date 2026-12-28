@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,follow"><meta name="referrer" content="no-referrer">
+<title>没找到这个页面 · Killigan’s Treasure</title>
+<script>
+(() => {
+  const root=document.documentElement;
+  if (/^\/en(?:\/|$)/.test(location.pathname)) {
+          root.lang='en';
+          document.title='Page not found · Killigan’s Treasure';
+        }
+  let dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  try {
+    const theme=localStorage.getItem('quarto-color-scheme');
+    if(theme==='alternate'||theme==='default') dark=theme==='alternate';
+  } catch {}
+  root.dataset.mode=dark?'dark':'light';
+})();
+</script>
+<style>
+:root{color-scheme:light;--bg:#fbfaf7;--ink:#30302c;--muted:#625e55;--paper:#fffdfa;--accent:#78552f;--line:#ded9d0;--edge:#9c9180}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#242321;--ink:#e6e3dc;--muted:#c1bcb0;--paper:#2b2926;--accent:#e2be88;--line:#514d45;--edge:#928b80}
+*{box-sizing:border-box}
+html:not([lang="en"]) [lang="en"],html[lang="en"] [lang="zh-CN"]{display:none}
+body{margin:0;padding:0 clamp(1rem,5vw,4rem);background:var(--bg);color:var(--ink);font:1.0625rem/1.65 system-ui,sans-serif}
+header,.brand,a,form{display:flex;align-items:center}
+header{justify-content:space-between;gap:.75rem;max-width:68rem;margin:auto;min-height:5rem;border-bottom:1px solid var(--line)}
+.brand,h1{font-family:Georgia,"Songti SC",serif;font-weight:700;line-height:1.25}
+.brand{font-size:clamp(1.1rem,3vw,1.4rem);gap:.65rem}
+svg{width:1.3em;height:1.3em;flex:none;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand svg,small,a{color:var(--accent)}
+a{min-height:44px;gap:.45rem;text-decoration:none;font-weight:550;font-size:.97rem}
+a:hover{text-decoration:underline;text-underline-offset:.24em}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+main{max-width:39rem;margin:clamp(3rem,13vh,8.5rem) auto 2rem}
+small{display:flex;align-items:center;gap:.8rem;font-weight:650;letter-spacing:.1em}
+small:after{content:"";width:3rem;height:1px;background:currentColor}
+h1{font-size:clamp(2rem,6vw,3rem);margin:.65rem 0}
+p{color:var(--muted);margin:0}
+form{gap:.8rem;margin:1.75rem 0 2rem}
+input,button{font:inherit;border-radius:.48rem;min-height:50px}
+input{flex:1;min-width:0;padding:.45rem .8rem;background:var(--paper);color:inherit;border:1px solid var(--edge)}
+input::placeholder{color:var(--muted);opacity:1}
+button{cursor:pointer;border:1px solid var(--accent);color:var(--bg);background:var(--accent);font-weight:650;padding:.45rem 1.25rem}
+button:hover{filter:brightness(1.1)}
+nav{border-top:1px solid var(--line);padding-top:1.25rem;display:flex;flex-wrap:wrap;gap:0 1.75rem}
+nav h2{width:100%;font-size:.88rem;font-weight:550;color:var(--muted);margin:0 0 .3rem}
+nav a:after{content:"";width:.38em;height:.38em;transform:rotate(45deg);border:solid currentColor;border-width:1.5px 1.5px 0 0}
+header a{white-space:nowrap}
+@media(max-width:34rem){header{min-height:4.2rem}.brand svg{display:none}nav{display:block}nav a{justify-content:space-between;padding-right:.35rem}button{padding-inline:.85rem}}
+</style><link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
+<link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+</head><body>
+<div lang="zh-CN">
+<header><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M16 5v7l2-2 2 2V4"/></svg>Killigan’s Treasure</span>
+<a href="/"><span aria-hidden="true">←</span>攻略首页</a></header>
+<main><small>404</small><h1>没找到这个页面</h1><p>链接可能已经失效。试试搜索攻略，或从下方的常用页面继续查找。</p>
+<form role="search" action="/" method="get"><input type="search" name="guideFind" maxlength="128" aria-label="输入攻略关键词" placeholder="输入攻略关键词" autocomplete="off"><button type="submit">搜索</button></form>
+<nav aria-label="常用攻略"><h2>常用攻略</h2><a href="/guide/redroot.html">红根镇与荒野</a><a href="/collectibles/codex.html">图鉴</a><a href="/collectibles/memories.html">回忆与 CG</a></nav></main>
+</div><div lang="en">
+<header><span class="brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M16 5v7l2-2 2 2V4"/></svg>Killigan’s Treasure</span>
+<a href="/en/"><span aria-hidden="true">←</span>Guide home</a></header>
+<main><small>404</small><h1>Page not found</h1><p>This link may be out of date. Search the guide or pick a topic below.</p>
+<form role="search" action="/en/" method="get"><input type="search" name="guideFind" maxlength="128" aria-label="Search the guide" placeholder="Search the guide" autocomplete="off"><button type="submit">Search</button></form>
+<nav aria-label="Popular topics"><h2>Popular topics</h2><a href="/en/guide/redroot.html">Redroot and Redroot Wilds</a><a href="/en/collectibles/codex.html">Codex</a><a href="/en/collectibles/memories.html">Memories and CGs</a></nav></main>
+</div>
+<script>
+document.addEventListener('submit',event=>{
+  event.preventDefault();
+  const url=new URL(event.target.action);
+  url.hash='guideFind='+encodeURIComponent(event.target.elements.guideFind.value.trim());
+  location.assign(url.href);
+});
+</script></body></html>

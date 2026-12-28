@@ -73,6 +73,7 @@
   tools.append(launcher);
 
   let corePromise;
+  const aliasesForPlaces = new Map();
   let dataPromise;
   let prepared;
   let generation = 0;
@@ -80,8 +81,35 @@
   tip.className = "kt-query-tip";
   tip.setAttribute("role", "note");
   tip.textContent = locale === "zh"
-    ? "试试地名和天数。保留会改变意思的版本、序号和否定词。"
-    : "Try the place and day together. Keep any version, number or “not” that changes the question.";
+    ? "试试把地名和天数一起搜。版本号、序号和「不」如果会影响结果，也记得保留。"
+    : "Try a place name and a day together. Keep details that matter, like the version, numbers or the word “not”.";
+  // Carry the query in a local fragment only after an explicit click.
+  const choice = document.createElement('div');
+  choice.className = 'guide-discussion-choice';
+  const ask = document.createElement('button');
+  ask.type = 'button';
+  ask.className = 'guide-discussion-search';
+  ask.textContent = locale === 'en' ? 'Search discussions' : '去讨论区搜索';
+  const note = locale === 'en' ? 'Player comments may contain spoilers.' : '玩家留言仅供参考，可能含剧透。';
+  const shorter = locale === 'en' ? 'Use 64 characters or fewer to search discussions.' : '想搜讨论区，请先把关键词缩短到 64 个字符以内。';
+  function showChoice(after, field) {
+    const query = field?.value.trim();
+    if (!after || !query) { choice.remove(); return; }
+    if (query.length > 64) {
+      if (choice.textContent !== shorter) choice.textContent = shorter;
+    } else if (choice.firstChild !== ask) {
+      choice.replaceChildren(ask, note);
+    }
+    ask.onclick = () => {
+      const term = field.value.trim();
+      if (!term || term.length > 64) return;
+      const url = new URL('discussions.html', root);
+      url.hash = 'discussion-search=' + encodeURIComponent(term);
+      dialog.close();
+      location.assign(url);
+    };
+    if (after.nextElementSibling !== choice) after.after(choice);
+  }
   const syncClearButton = () => { clearButton.hidden = !input.value.length; };
   const asset = name => new URL(`assets/${name}`, siteRoot);
 
@@ -90,17 +118,18 @@
     if (!corePromise) corePromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = asset("kt-search-core.js").href;
-      script.onload = () => window.KTSearchCore ? resolve(window.KTSearchCore) : reject(new Error("Search core unavailable"));
-      script.onerror = () => { script.remove(); reject(new Error("Search core unavailable")); };
+      const deadline = setTimeout(() => script.onerror(), 8000);
+      script.onload = () => { clearTimeout(deadline); return window.KTSearchCore ? resolve(window.KTSearchCore) : reject(new Error("Search core unavailable"));
+      };
+      script.onerror = () => { clearTimeout(deadline); script.remove(); reject(new Error("Search core unavailable")); };
       document.head.append(script);
     }).catch(error => { corePromise = null; throw error; });
     return corePromise;
   }
 
   async function loadJson(url) {
-    const response = await fetch(url);
-    if (!response.ok) throw new Error(`Search asset status ${response.status}`);
-    return response.json();
+    if (!window.guide7) await new Promise(resolve => document.addEventListener("DOMContentLoaded",resolve,{once:true}));
+    return window.guide7.json(url);
   }
 
   function loadData() {
@@ -108,6 +137,10 @@
       loadCore(), loadJson(asset("kt-search-aliases.json")), loadJson(new URL("kt-search.json", root))
     ]).then(([core, aliases, records]) => {
       if (!Array.isArray(aliases.groups) || !Array.isArray(records)) throw new Error("Invalid controlled search data");
+      for (const group of aliases.groups) {
+        if (group.id.startsWith("region:")) for (const form of group.forms)
+          aliasesForPlaces.set(form.toLowerCase(), group.id.slice(7));
+      }
       prepared = core.prepare(records, aliases, locale);
       return prepared;
     }).catch(error => { dataPromise = null; throw error; });
@@ -123,12 +156,18 @@
     return url.href;
   }
 
-  function showResults(query) {
+  function showResults(query, term) {
     results.replaceChildren();
     if (!query.trim()) { status.textContent = ""; return; }
-    const found = window.KTSearchCore.search(prepared, query, { limit: 24 });
+    const found = window.KTSearchCore.search(prepared, term, { limit: 24 });
+    // Place the actual region before equipment and memory indexes for standalone place names.
+    const region = aliasesForPlaces.get(term.toLowerCase());
+    if (region) {
+      const index = found.findIndex(r => r.href.startsWith("guide/") && r.href.endsWith("#" + region));
+      if (index > 0) found.unshift(...found.splice(index, 1));
+    }
     for (const record of found) {
-      const href = resultUrl(record.href, query);
+      const href = resultUrl(record.href, term);
       if (!href) continue;
       const link = document.createElement("a");
       link.className = "kt-search-result";
@@ -147,22 +186,35 @@
       results.append(link);
     }
     status.textContent = results.childElementCount ? words.count(results.childElementCount) : words.none;
-    if (!results.childElementCount && query.trim().length >= 6) status.after(tip);
+    if (query.trim().toLowerCase() !== term.toLowerCase()) status.append(locale === "en" ? " · Searching for “" + term + "”" : " · 按「" + term + "」查找");
+    if (!results.childElementCount && window.guide7.degraded(query)) {
+      status.textContent = window.guide7.dictionaryError;
+      window.guide7.retry(status, input, updateResults);
+      return;
+    }
+    if (!results.childElementCount) {
+      window.guideSuggest8?.empty(input, query, term, suggestion =>
+        window.KTSearchCore.search(prepared, window.guide7.query(suggestion), {limit:1}).length > 0);
+      if (query.trim().length >= 6) status.after(tip);
+      showChoice(tip.isConnected ? tip : status, input);
+    }
   }
 
   async function updateResults() {
     const current = ++generation;
+    window.guideSuggest8?.clear(input);
     tip.remove();
+    choice.remove();
     const query = input.value;
     syncClearButton();
     results.replaceChildren();
     if (!query.trim()) { status.textContent = ""; return; }
     status.textContent = words.loading;
     try {
-      await loadData();
-      if (dialog.open && current === generation) showResults(query);
+      const [,term] = await Promise.all([loadData(),window.guide7.resolveTerm(query)]);
+      if (dialog.open && current === generation) showResults(query,term);
     } catch (_) {
-      if (dialog.open && current === generation) { results.replaceChildren(); status.textContent = words.unavailable; }
+      if (dialog.open && current === generation) { results.replaceChildren(); status.textContent = words.unavailable; window.guide7.retry(status, input, updateResults); }
     }
   }
 

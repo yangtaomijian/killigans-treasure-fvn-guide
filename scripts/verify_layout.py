@@ -7,7 +7,9 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
-from verify_render import OUTPUT, PAGES, is_native_theme_stylesheet
+from verify_render import OUTPUT, PAGES, SITE, is_native_theme_stylesheet
+
+toc_script, = (SITE / "scripts/reader/mobile/assets").glob("kt-page-toc.*.js")
 
 
 class LayoutPage(HTMLParser):
@@ -104,7 +106,7 @@ def main():
                 if not parser.toc_links or any(not href.startswith("#") or unquote(href[1:]) not in ids for href in parser.toc_links):
                     errors.append(f"{page}: TOC fragment targets")
             links += len(parser.toc_links)
-            if not any(asset.endswith("assets/kt-layout.css") for asset in parser.assets) or not any(asset.endswith("assets/kt-page-toc.js") for asset in parser.assets):
+            if not any(asset.endswith("assets/kt-layout.css") for asset in parser.assets) or not any(asset.endswith("assets/" + toc_script.name) for asset in parser.assets):
                 errors.append(f"{page}: layout assets")
             if not any(asset.endswith("assets/kt-global-nav.js") for asset in parser.assets):
                 errors.append(f"{page}: global-navigation controller missing")

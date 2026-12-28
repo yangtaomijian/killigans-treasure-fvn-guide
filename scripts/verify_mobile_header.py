@@ -8,7 +8,8 @@ from verify_render import OUTPUT, PAGES, SITE
 
 
 def main():
-    script = (SITE / 'assets/kt-mobile-header.js').read_text()
+    mobile, = (SITE / 'scripts/reader/mobile/assets').glob('kt-mobile-header.*.js')
+    script = mobile.read_text()
     assert '(max-width: 991px)' in script
     assert '.kt-page-breadcrumb ol' in script
     assert not re.search(r'pushState|replaceState|location\s*\.|createElement\("(?:button|a)"\)', script)
@@ -16,7 +17,7 @@ def main():
         for route in PAGES:
             page = OUTPUT / prefix / f'{route}.html'
             text = page.read_text()
-            for asset in ('kt-mobile-header.css', 'kt-mobile-header.js'):
+            for asset in ('kt-mobile-header.css', mobile.name):
                 refs = re.findall(r'(?:href|src)="([^"]*assets/' + re.escape(asset) + ')"', text)
                 assert len(refs) == 1, (page, asset)
                 assert (page.parent / refs[0]).resolve().is_file(), (page, refs[0])

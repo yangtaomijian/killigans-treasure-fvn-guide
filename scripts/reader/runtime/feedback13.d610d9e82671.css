@@ -1,0 +1,16 @@
+body[data-gr-site] main p>button.gf13-launch{
+ position:fixed;z-index:4000;inset:auto;display:inline-flex;gap:7px;align-items:center;justify-content:center;
+ min-height:40px;padding:7px 14px;border:1px solid var(--gr-accent);border-radius:10px;
+ background:var(--gr-accent);color:var(--gr-surface);cursor:pointer;font:600 14px/1.45 system-ui,sans-serif;
+ box-shadow:0 4px 18px #1214172b;white-space:nowrap
+}
+.gf13-launch::before{content:"";width:15px;height:15px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 74%,47% 74%,16% 100%,16% 74%,0 74%,0 0,12% 12%,12% 62%,28% 62%,28% 75%,43% 62%,88% 62%,88% 12%,12% 12%)}
+.gf13-launch:focus-visible{outline:2px solid var(--gr-accent);outline-offset:3px}
+.gf13-card{border:1px solid var(--gr-line);background:var(--gr-tint);border-radius:11px;margin:0;padding:10px 15px 13px;color:var(--gr-text);font:14px/1.55 system-ui,sans-serif;min-width:0;overflow-wrap:anywhere}
+.gf13-row{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--gr-accent)}
+.gf13-change{border:0;background:transparent;color:inherit;padding:4px 0;min-height:34px;font:inherit;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.gf13-title{font-weight:600;margin-top:2px}
+.gf13-excerpt{border-inline-start:2px solid var(--gr-accent);padding-left:10px;margin:7px 0;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.gf13-hint{font-size:13px;margin-top:4px}
+.gf13-card [hidden],.gf13-card[hidden]{display:none!important}
+body.gf13-footer .position9{bottom:calc(7rem + env(safe-area-inset-bottom))}

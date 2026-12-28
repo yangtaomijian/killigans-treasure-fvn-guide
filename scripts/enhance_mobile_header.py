@@ -2,12 +2,13 @@
 """Opt into the reversible two-tier mobile header after the ordinary enhancers."""
 
 import os
+import re
 from pathlib import Path
 from verify_render import OUTPUT, PAGES
 
 
 def enhance(text, page):
-    if 'assets/kt-mobile-header.js' in text:
+    if re.search(r'src="[^"]*assets/kt-mobile-header(?:\.[0-9a-f]{12})?\.js"', text):
         return text
     base = Path(os.path.relpath(OUTPUT / 'assets', page.parent)).as_posix()
     text = text.replace('</head>', f'<link rel="stylesheet" href="{base}/kt-mobile-header.css">\n</head>', 1)
