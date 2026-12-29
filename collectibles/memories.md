@@ -4,9 +4,9 @@
 
 <details class="kt-memory-marker-help">
 <summary>标记说明</summary>
-<p>卡片上的 Macsen、Zhokhar 和单身标签对应游戏里 Memories 标题旁的图标。游戏里没有图标的条目，这里也不加标签。换了存档或伴侣，标签都不会变。</p>
+<p>卡片上的 Macsen、Zhokhar 和单身标签对应游戏里 Memories 标题旁的图标，没有图标的条目也就没有标签。即使换了存档或伴侣，标签也不会变。</p>
 <p>Macsen 和 Zhokhar 图标标出与他们有关的感情和亲密场景，有时两人还在试探，有时已经正式交往。游戏帮助把单身图标称为 <code>Killigan is single</code>，有些带这个图标的场景在有伴侣时也能看到。没标图标的场景也可能和恋爱有关。</p>
-<p>点击条目后分别查看游戏内标记、场景与取得条件。正式交往以剧情中的明确确认选择为准，详见<a href="../reference/relationships.md#single-status">关系说明</a>。</p>
+<p>是否正式交往取决于剧情中的确认选项，详见<a href="../reference/relationships.md#single-status">关系说明</a>。</p>
 </details>
 
 **下文有剧情与成人场景提示。**入口或锁定状态不清时，先看[回归与解锁帮助](../help.md#help-menu)；按进度查则回到[旅程总览](../index.md)。
@@ -99,7 +99,7 @@ Day 8 听到求救前先留普通存档，确认 **Belt 已穿好**。想收到 
 
 ### Day 4：为 Macsen 的报告当模特
 
-先看 Day 4 夜谈有没有出现 `Model for him?`。如果 Macsen 直接去完成报告，就要读回更早的普通存档，改变两人相处时的选择。可以这样安排：Day 1 选 `Sure, why not.`，Day 2 选 `Pay it.` 和 `Sure, let's hear 'em.`，Day 3 选 `Stand up for Mac`。详见[更多准备说明](../reference/relationships.md#prepare-macsen)。
+如果 Day 4 夜谈时没出现 `Model for him?`，Macsen 就直接去写报告了，可以读回更早的普通存档，改变两人相处时的选择。比如 Day 1 选 `Sure, why not.`，Day 2 选 `Pay it.` 和 `Sure, let's hear 'em.`，Day 3 选 `Stand up for Mac`。详见[更多准备说明](../reference/relationships.md#prepare-macsen)。
 
 想比较着装，在 `Model for him?` 前先存档。选 `Sure` 接受邀请，选 `Nah` 就会跳过。接受后可以选 langou 或 Summit Attire，`Nothing` 也要**当前可选**才能点。三种穿着对应**同一条** `Aris Day 4` Memories，只要看过其中一种就行。回看时可以看其他变化，这条也没有 NSFW 锁定。[性格档位说明](../reference/personality.md#aris-day4-personality)。
 

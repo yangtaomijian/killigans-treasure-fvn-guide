@@ -40,6 +40,7 @@ include-after-body:
 
 - 在[回忆](collectibles/memories.md)里点「标记锁格」，可以跨地区勾选还没解锁的回忆。选中的格子会一直亮着，打开待查清单就能逐条查看解锁条件。
 - 准备前往下一个地区时，到[装备页](collectibles/equipment.md)打开「离开前查漏」，按地区和日期查看还有哪些东西能补买、哪些机会错过后需要读档。
+- [手抄书查漏](collectibles/codex.md)列出了人物书签、普通笔记和附页各自的取得条件。只想看 Macsen 或 Zhokhar 的关系附页，也可以从 THE WAGON 的预设开局补看，不会改动原存档。
 
 ### <time datetime="2026-12-29">2026 年 12 月 29 日</time> {#reader-tools}
 

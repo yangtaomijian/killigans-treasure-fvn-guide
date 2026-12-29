@@ -33,12 +33,12 @@
     "site_libs/quarto-html/tabsets/tabsets.8cfbdbcd26b7.js": "8cfbdbcd26b78b84fe9672f42dc8404f8dc867f6548bc71ff79f7c125144bfef",
     "assets/reader/navigation.c1d0be8ae2a9.js": "c1d0be8ae2a98dafae33a421dae8fad1364b45144b172ee95637dc4d151755bd",
     "assets/reader/search.b233e3fab577.js": "b233e3fab5775550594cfbdd99fca384961739429bdfd36465da61cbc0fe9f4e",
-    "assets/reader/visits.d5c31da205c3.js": "d5c31da205c38ec6183f4353e916a171e0bc2b0d1e9c8e7250beeb1174f66383",
     "assets/reader/guide16.bbbf40ad8937.js": "bbbf40ad8937cb2f6baa374b7718ce5a48c086439a84ecb95e4ccc02a00d5c14",
     "assets/reader/library-home.91e65989215a.js": "91e65989215aef7f4f256b473bab1d135b62070cace1c520b9649de9dcda187d",
     "assets/reader/library.a9b0cb9281d9.js": "a9b0cb9281d911614a18543a429cf115e1c81e202f1ccd0717270643148710d1",
     "assets/reader/shelf.a442fd468df3.js": "a442fd468df365364de8a8af1a343e2c938990bce0e1abc75ebf166b5456c226",
-    "assets/reader/feedback13.2e51a28c90d9.js": "2e51a28c90d97b5c3be4a36a2e7c9ac6624129ca8d22f6fc2fa297450c57e5dc"
+    "assets/reader/feedback13.2e51a28c90d9.js": "2e51a28c90d97b5c3be4a36a2e7c9ac6624129ca8d22f6fc2fa297450c57e5dc",
+    "assets/reader/visits.b7d581a02fd1.js": "b7d581a02fd16bc0784966b3ba12e6ac14d439fc3f3582aa16d5ef072eb1021b"
   },
   "retained": {
     "assets/reader/navigation.1ab1453c8121.js": "1ab1453c812124c325d053f5e1a9addc4e258234a5c73d191038af928aac8641",
@@ -50,6 +50,7 @@
     "assets/reader/navigation.021cc37883bc.js": "021cc37883bc022fda1c9cf9b6f3c9f535bedf1d81ed73f9f387b5214c271a5a",
     "assets/reader/search.59d5f538c1a7.js": "59d5f538c1a7865f8c2c8a1553a6735678de20c65b24a83e5fcee3112d685aaa",
     "assets/reader/shelf.29ce356cfd8f.js": "29ce356cfd8fcdb907259001d56abac431e0ff13c76d56eb0dff368a06e6c0de",
-    "assets/reader/visits.f5743c7d7a42.js": "f5743c7d7a42a9ece8c477fae7f1052377a0b0adf7075ea29ddf62bcc9af22e8"
+    "assets/reader/visits.f5743c7d7a42.js": "f5743c7d7a42a9ece8c477fae7f1052377a0b0adf7075ea29ddf62bcc9af22e8",
+    "assets/reader/visits.d5c31da205c3.js": "d5c31da205c38ec6183f4353e916a171e0bc2b0d1e9c8e7250beeb1174f66383"
   }
 }

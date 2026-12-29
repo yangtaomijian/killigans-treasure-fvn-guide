@@ -1,12 +1,16 @@
 # Codex 条目、更新与附页查漏
 
-适用版本：**Killigan’s Treasure Public v0.58c**。下文有剧情剧透。Codex 的五个标签下共有 **56 个条目**，可按英文名查找。新增笔记和附页都收在原条目里，Day 13 补领研究附页也不会增加条目数。**Codex 随普通存档保存**，不同分支的笔记不会合并。[旅程总览](../index.md) · [Codex 与普通存档帮助](../help.md#help-codex)。
+**Killigan’s Treasure Public v0.58c** · **含剧情剧透**
+
+Codex 的五个标签下共有 **56 个条目**，可按英文名查找。新增笔记和附页都收在原条目里，Day 13 补领研究附页也不会增加条目数。**Codex 随普通存档保存**，不同分支的笔记不会合并。
+
+[旅程总览](../index.md) · [Codex 与普通存档帮助](../help.md#help-codex)
 
 **跳转：**[People（人物，16）](#codex-people) · [Species（种族，11）](#codex-species) · [Magic（魔法，13）](#codex-magic) · [History（历史，8）](#codex-history) · [World（地区，8）](#codex-world) · [可选页面与补看](#codex-special) · [当前版本边界](#codex-cutoff)。
 
-**怎么读表：**查不到书签时先看「首次出现」。标为「起始」的资料在新开普通流程时就有，游戏到**红根镇荒野（Redroot Wilds）Day 9** 才提示随身查看。已有书签却缺笔记、人物资料或附页时，查「后续更新」和「补充说明」。后者列出具体条件、书签别名和查漏提醒，条件只适用于格内指明的条目或页面。「—」表示没有补充说明，「本版无后续更新」表示本页未列出更晚的更新。
+「首次出现」标为「起始」的条目从新游戏开局就有，直到**红根镇荒野（Redroot Wilds）Day 9**，游戏才会提示可以随身查看 Codex。「补充说明」列出书签别名和查漏提示，其中的条件仅适用于该格指明的条目或附页。「—」表示没有补充说明，「本版无后续更新」表示本页未列出更晚的更新。
 
-**附页是什么：**普通笔记的页眉是 **Notes**，附页则各有英文标题，有些还需要特定选择。例如，按主线走，很早就能拿到 Macsen 的书签，但要在阳台选 `Yes`，之后才能在 **People → Macsen** 里翻到 **Cute Things He Does**。页码会随进度变化，按「标签 → 条目 → 附页标题」找更方便。
+普通笔记都在 **Notes** 里，附页各有英文标题，有些还需要特定选择。比如 Macsen 的书签很早就能拿到，但只有在阳台选了 `Yes`，之后才能在 **People → Macsen** 里翻到 **Cute Things He Does**。页码会随进度变化，按标题找更方便。
 
 <a id="codex-people"></a>
 
@@ -86,7 +90,7 @@
 
 ## 可选页面：取得条件与补看
 
-只想看 Macsen 或 Zhokhar 的关系附页，可以从 **Trailmarkers** 另开 `THE WAGON`。选好性格后，游戏会问 `Are you dating anyone?`。这时选谁做伴侣，就能在 **People** 里翻到谁的附页。要看两人的附页，就另开两次，各选一人。两次的记录不会合并，也不会给旧档补页。
+想直接看关系附页，可以从 **Trailmarkers** 另开 `THE WAGON`，选好性格后，在 `Are you dating anyone?` 选 Macsen 或 Zhokhar，就能在 **People** 里看到对方的附页。想看另一张就再开一次，改选另一人，两次进度不会合并，也不会补进旧档。
 
 <a id="codex-macsen-cute-things"></a>
 

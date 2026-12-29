@@ -28,7 +28,8 @@
 #quarto-document-content .kt-gallery-entry[aria-current="true"] { border-color:var(--kt-accent); background:var(--kt-accent-soft); box-shadow:inset 3px 0 var(--kt-accent); }
 #quarto-document-content .kt-gallery-detail { margin:1.2rem -.85rem -.85rem; padding:1rem .85rem; border-top:1px solid var(--kt-border-strong); background:var(--kt-surface); border-radius:0 0 .5rem .5rem; scroll-margin-top:6rem; }
 #quarto-document-content .kt-gallery-detail h3 { font-size:1.05rem; margin-top:0; }
-#quarto-document-content .kt-gallery-meta, #quarto-document-content .kt-gallery-prompt { color:var(--kt-text-muted); font-size:.88rem; }
+#quarto-document-content .kt-gallery-detail:empty { display:none; }
+#quarto-document-content .kt-gallery-meta { color:var(--kt-text-muted); font-size:.88rem; }
 #quarto-document-content .kt-gallery-source { display:inline-block; margin-top:.65rem; font-size:.88rem; }
 #quarto-document-content .kt-memory-gallery :is(button,a):focus-visible { outline:2px solid var(--kt-focus); outline-offset:2px; }
 #quarto-document-content .kt-memory-gallery :is(button,a):hover { border-color:var(--kt-accent); }

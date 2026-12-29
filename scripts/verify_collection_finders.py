@@ -11,6 +11,8 @@ for locale in ['', 'en/']:
     for page in ['equipment','codex']:
         html=(site/'_site'/locale/'collectibles'/f'{page}.html').read_text()
         assert f'data-kt-collection-finder="{page}"' in html
+        for ext in ['css', 'js']:
+            assert html.count(f'assets/kt-codex-extra.{ext}"') == (1 if page == 'codex' else 0)
         if page=='codex': assert len(re.findall('class="kt-codex-entry"',html))==56
 backroom={id for id,m in meta.items() if 'backroom' in m['ways']}
 assert len(backroom)==5 and 'equipment-item-custom-made-sandals' in backroom

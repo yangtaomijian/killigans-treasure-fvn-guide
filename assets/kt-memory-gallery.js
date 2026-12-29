@@ -7,13 +7,13 @@
   const en = document.documentElement.lang.startsWith('en');
   const words = en ? {
     title: 'Browse Memories / Gallery', category: 'Gallery categories', pages: 'Gallery pages',
-    prompt: 'Select an entry to view its scene and acquisition details.', previous: 'Previous page', next: 'Next page',
+    previous: 'Previous page', next: 'Next page',
     table: 'View this entry in the full table', page: (n,total) => `Page ${n} of ${total}`, entries: 'Memory entries', detail: 'Selected Memory',
     layout: 'Entries follow the in-game order in 4 columns × 3 rows. “—” means there is no entry in that slot.',
     empty: (row,col) => `Row ${row}, column ${col}: empty slot`
   } : {
     title: '浏览 Memories / Gallery', category: 'Gallery 分类', pages: 'Gallery 分页',
-    prompt: '选择一个条目，查看场景与取得方式。', previous: '上一页', next: '下一页',
+    previous: '上一页', next: '下一页',
     table: '在完整表格中查看这条', page: (n,total) => `第 ${n} / ${total} 页`, entries: 'Memory 条目', detail: '选中的 Memory',
     layout: '按游戏内顺序以 4 列 × 3 行显示。「—」表示该位置没有条目。',
     empty: (row,col) => `第 ${row} 行，第 ${col} 列：无条目`
@@ -143,7 +143,7 @@
   function clearDetail() {
     selected = '';
     grid.querySelectorAll('a[aria-current]').forEach(link => link.removeAttribute('aria-current'));
-    detail.replaceChildren(el('p', 'kt-gallery-prompt', words.prompt));
+    detail.replaceChildren();
   }
   function showPage(page) {
     if (currentPage === page) return;
@@ -415,7 +415,7 @@
       mark.textContent = active ? t('结束标记','Done marking') : t('标记锁格','Mark locked slots');
       mark.setAttribute('aria-pressed', String(active));
       hint.hidden = !active;
-      hint.textContent = t('按游戏里的页名和行列标记未解锁的格子，再点一次即可取消。部分画面也可能被内容过滤隐藏。','Match the page name and slot. Tap again to unmark. Filters can also hide scenes.');
+      hint.textContent = t('内容过滤也可能隐藏部分画面。','Content filters can also hide scenes.');
       syncGrid();
     }
     function syncGrid() {
@@ -476,10 +476,10 @@
       (row?.querySelector('.kt-round-read') || count).focus();
     }
     function renderList() {
-      privacy.textContent = (stored ? t('仅此标签页，中英文共用。','In this tab only, across both languages. ') :
-        t('仅本页有效，刷新后清除。','Unavailable after a reload. ')) +
-        (ordered.length ? t('点选格子可查看解锁条件，可能含剧透。','Select a slot for unlock details (spoilers).') :
-          t('点「标记锁格」即可添加待查的回忆。','No slots pending. Choose “Mark locked slots” to start.'));
+      privacy.textContent = (stored ? t('本标签页内中英文共用', 'Shared across languages in this tab only') :
+        t('刷新后清除', 'Cleared on reload')) +
+        (ordered.length ? t(' · 取得条件可能含剧透', ' · Unlock details may contain spoilers') :
+          t(' · 暂无待查回忆', ' · No pending slots'));
       undo.hidden = !lastRemoved;
       undo.textContent = lastRemoved ? t('撤销移除','Undo removal')+' · '+entries.get(lastRemoved).name : '';
       rows.replaceChildren();

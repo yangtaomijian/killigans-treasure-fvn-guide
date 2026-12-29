@@ -311,7 +311,7 @@ You get all 11 items as the story unfolds, even if you lose some later. Whether 
 
 Supplies are not part of the 35 optional wearable items or the 11 automatic equipment items.
 
-After a pickup, use the table to find the right page in **Supplies**. General, **Food** and keys/maps each have their own page.
+**Supplies** has separate pages for General, **Food** and keys/maps.
 
 ::: {.kt-adaptive-records}
 

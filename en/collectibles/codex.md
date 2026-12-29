@@ -1,12 +1,14 @@
 # Codex entries, updates, and extra pages
 
-For **Killigan’s Treasure Public v0.58c**. Story spoilers follow. The five Codex tabs hold **56 entries**. New notes and extra pages, including research pages you pick up on Day 13, go under existing entries. Each regular save keeps its own Codex, so notes from separate branches never merge. See the [journey overview](../index.md) or [Help with Codex and saves](../help.md#help-codex).
+**Killigan’s Treasure Public v0.58c** · **Story spoilers**
+
+The five Codex tabs hold **56 entries**. New notes and extra pages, including research pages you pick up on Day 13, go under existing entries. Each regular save keeps its own Codex, so notes from separate branches never merge. See the [journey overview](../index.md) or [Help with Codex and saves](../help.md#help-codex).
 
 **Jump to:** [People (16)](#codex-people) · [Species (11)](#codex-species) · [Magic (13)](#codex-magic) · [History (8)](#codex-history) · [World (8)](#codex-world) · [Optional pages and recovery](#codex-special) · [Current-version limits](#codex-cutoff).
 
-**Reading the tables** — If you’re missing a bookmark, check “First appears.” You have the “Starting” entries as soon as you begin a regular game, even though the prompt to check the portable Codex comes on **Redroot Wilds Day 9**. For a missing note, profile detail or page, check “Later updates” and “Extra note.” The last column gives bookmark aliases, tips and conditions for the specific entry or page named there. A dash (—) means there’s no extra note. “No later update in this version” means this guide lists no further updates for that entry.
+Entries marked “Starting” under “First appears” are available from the start of a regular game, even though the portable Codex prompt only appears on **Redroot Wilds Day 9**. “Extra note” lists bookmark aliases and tips. Any conditions apply only to the entry or page named there. A dash (—) means there’s no extra note, and “No later update in this version” means this guide lists no further updates for that entry.
 
-**What is an extra page?** For example, when you play through Aris, you get Macsen’s bookmark early on. Choose `Yes` on the balcony to get **Cute Things He Does** under **People → Macsen** later in the story. Ordinary notes appear under **Notes**, while extra pages have their own titles and may depend on specific choices. Page numbers can change as you play, so look up **tab → entry → page title**.
+Ordinary notes appear under **Notes**, while extra pages have their own titles and may depend on specific choices. You get Macsen’s bookmark early in Aris, but **Cute Things He Does** only appears under **People → Macsen** later if you chose `Yes` on the balcony. Page numbers can change as you play, so the title is a better guide.
 
 <a id="codex-people"></a>
 
@@ -86,7 +88,7 @@ For **Killigan’s Treasure Public v0.58c**. Story spoilers follow. The five Cod
 
 ## Optional pages: conditions and recovery
 
-To read either relationship page without replaying the story, start `THE WAGON` from **Trailmarkers**. After choosing a Personality, pick Macsen or Zhokhar when asked `Are you dating anyone?` You’ll find your partner’s page under **People**. To read both, start the chapter twice and pick a different partner each time. Each page stays with its own playthrough and won’t be added to your old save.
+To read a relationship page without replaying the story, start `THE WAGON` from **Trailmarkers**, choose a Personality and pick Macsen or Zhokhar when asked `Are you dating anyone?` Your partner’s page will be under **People**. For the other page, start the chapter again with the other partner. The two runs stay separate and neither adds a page to your old save.
 
 <a id="codex-macsen-cute-things"></a>
 

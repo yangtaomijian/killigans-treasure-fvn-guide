@@ -4,9 +4,9 @@ For Killigan’s Treasure Public v0.58c. There are **93** Memories, ten in Bluel
 
 <details class="kt-memory-marker-help">
 <summary>Icon guide</summary>
-<p>Macsen, Zhokhar and Single on the cards match the icons beside titles in Memories. Entries without an icon have no label here. The icons stay the same even when you load a save with a different partner.</p>
+<p>Macsen, Zhokhar and Single on the cards match the icons beside titles in Memories. Entries without icons have no labels, and changing saves or partners won’t change the icons.</p>
 <p>The Macsen and Zhokhar icons cover romantic and intimate scenes, from early flirting to an established relationship. The game calls the single icon <code>Killigan is single</code>, but you can see some of those scenes with a partner. Scenes without icons can also involve romance.</p>
-<p>Select an entry to view its in-game icon, scene, and acquisition conditions. Formal relationships depend on explicit story confirmation choices; see the <a href="../reference/relationships.md#single-status">relationship guide</a>.</p>
+<p>A relationship only becomes official when you confirm it in the story. See the <a href="../reference/relationships.md#single-status">relationship guide</a>.</p>
 </details>
 
 **Story and adult-scene hints follow.** For an absent menu or locked entry, start with [Help](../help.md#help-menu). To follow the story instead, use the [journey overview](../index.md).
@@ -99,7 +99,7 @@ During the argument with Elise, `Stand up for Mac` or `Let them sort it out.` sh
 
 ### Day 4: modelling for Macsen's report
 
-Look for `Model for him?` during the Day 4 evening talk. If Macsen goes straight to finishing his report, reload an earlier save to change how you spend time together. One route is to choose `Sure, why not.` on Day 1, `Pay it.` and `Sure, let's hear 'em.` on Day 2, then `Stand up for Mac` on Day 3. See [Macsen's preparation](../reference/relationships.md#prepare-macsen).
+If Macsen goes straight to finishing his report during the Day 4 evening talk without the `Model for him?` prompt, reload an earlier save to change how you spend time together. One route is to choose `Sure, why not.` on Day 1, `Pay it.` and `Sure, let's hear 'em.` on Day 2, then `Stand up for Mac` on Day 3. See [Macsen's preparation](../reference/relationships.md#prepare-macsen).
 
 Save before `Model for him?` to compare outfits. Pick `Sure` to accept or `Nah` to skip the scene. You can model in a langou, Summit Attire or, if the option is **unlocked**, `Nothing`. All three lead to **one** `Aris Day 4` Memory. Seeing one version is enough to replay the others, and the entry has no NSFW lock. See [Personality](../reference/personality.md#aris-day4-personality).
 

@@ -3,7 +3,7 @@
  'use strict';
  const host=document.querySelector('[data-kt-dressing-room]');if(!host)return;
  const loc=document.documentElement.lang.startsWith('en')?'en':'zh',en=loc==='en';
- const words=en?{group:'Group / region',character:'Character',pick:'Select an Outfit value to see its unlock reference.',empty:'This character has no switchable Outfit category in this release. Expressions use viewed history; see the reference below.',copy:'Copy entry link',copied:'Copied',failed:'Copy this URL',options:'Outfit values',availability:'Menu availability: ',setting:'Adult-content setting applies.'}:{group:'地区 / 团体',character:'人物',pick:'选择服装编号，查看取得方式。',empty:'本版本此人物没有可切换的服装部位。表情按观看历史开放，见下方说明。',copy:'复制此条目链接',copied:'已复制',failed:'复制此网址',options:'服装编号',availability:'入口开放：',setting:'此类受成人内容设置影响。'};
+ const words=en?{group:'Group / region',character:'Character',empty:'This character has no switchable Outfit category in this release. Expressions use viewed history; see the reference below.',copy:'Copy entry link',copied:'Copied',failed:'Copy this URL',options:'Outfit values',availability:'Menu availability: ',setting:'Adult-content setting applies.'}:{group:'地区 / 团体',character:'人物',empty:'本版本此人物没有可切换的服装部位。表情按观看历史开放，见下方说明。',copy:'复制此条目链接',copied:'已复制',failed:'复制此网址',options:'服装编号',availability:'入口开放：',setting:'此类受成人内容设置影响。'};
  const controls=host.querySelector('.kt-dressing-controls'),detail=host.querySelector('.kt-dressing-detail'),catalog=host.querySelector('.kt-dressing-catalog');
  const entries=new Map([...catalog.querySelectorAll('.kt-dressing-entry')].map(n=>[n.id,n]));
  const mobile=matchMedia('(max-width:899px)');
@@ -63,7 +63,7 @@
     try{await navigator.clipboard.writeText(u.href);if(share.isConnected){share.textContent=words.copied;setTimeout(()=>{if(share.isConnected)share.textContent=words.copy;},1800);}}
     catch{if(!share.isConnected)return;const input=el('input','kt-dressing-copy-url');input.value=u.href;input.readOnly=true;input.setAttribute('aria-label',words.failed);share.after(input);input.focus({preventScroll:true});input.select();}
    });detail.append(share);
-  }else if(ci.length)detail.append(el('p','kt-dressing-prompt',words.pick));
+  }
   mountDetail();window.dispatchEvent(new Event('kt:dressing-selection'));
  }
  function sync(){

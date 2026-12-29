@@ -311,7 +311,7 @@ Day 2 会随剧情到 Aris 的普通商店，Day 5、7、8、11 还能再去，D
 
 本节 Supplies 不计入 35 件可选穿戴装备或 11 件自动装备。
 
-领到补给后按下表查找。**Supplies** 里的 General、Food 和钥匙／地图各有一页。
+**Supplies** 里的 General、Food 和钥匙／地图各有一页。
 
 ::: {.kt-adaptive-records}
 

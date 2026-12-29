@@ -40,6 +40,7 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 - In [Memories](collectibles/memories.md), choose **Mark locked slots** to build a list across regions. Marked slots stay highlighted as you review each unlock requirement.
 - Open **Before you leave** on the [Equipment page](collectibles/equipment.md) and choose a region and day to see what you can still buy and when you’ll need an earlier save.
+- [Missing Codex entries and pages](collectibles/codex.md) covers character bookmarks, Notes and extra pages. You can read Macsen’s or Zhokhar’s relationship page by starting THE WAGON with the corresponding preset without changing your original save.
 
 ### <time datetime="2026-12-29">December 29, 2026</time> {#reader-tools}
 
