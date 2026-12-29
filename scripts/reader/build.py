@@ -104,3 +104,6 @@ community.apply(ROOT)
 
 import icon_fonts
 icon_fonts.apply(ROOT)
+
+import reading_peek
+reading_peek.apply(ROOT, script("reading-peek.js"))

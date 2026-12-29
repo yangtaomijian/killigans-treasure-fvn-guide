@@ -1,0 +1,528 @@
+{
+  "cards": {
+    "help-help-codex": [
+      "help.html#help-codex",
+      "攻略速查",
+      "有人物条目，为什么还缺页？",
+      "人物基本资料和条件附页分开解锁。先确认缺的是哪个小标题，再查对应的关系和剧情条件。"
+    ],
+    "collectibles-equipment-prime-attire": [
+      "collectibles/equipment.html#prime-attire",
+      "参赛服 · Aris",
+      "Prime Attire",
+      "听过传闻、帮忙处理护甲、获得当地支持，并和三位对手都切磋过就能领，不要求赢。Day 7 或 Day 8 当天第一次进 Coliseum 时领取，进场要留两格时间。"
+    ],
+    "help-help-trailmarkers": [
+      "help.html#help-trailmarkers",
+      "攻略速查",
+      "章节起点能代替旧档吗？",
+      "Trailmarkers 使用预设进度，无法还原你当时的装备和关系。想比较分支，优先找选择前的普通存档。"
+    ],
+    "collectibles-equipment-equipment-spiceport": [
+      "collectibles/equipment.html#equipment-spiceport",
+      "攻略速查",
+      "斯派斯港还有哪些能补买？",
+      "普通货有 9 件，Day 8 还能买。后仓另有 5 件，要在 Day 5 下午或 Day 6 自由探索时去。"
+    ],
+    "guide-spiceport-spiceport-day8": [
+      "guide/spiceport.html#spiceport-day8",
+      "攻略速查",
+      "离城当天还能购物吗？",
+      "剧情会带你再去一次 General Store，可以补普通商品。当天没有新的自由探索时间，也不能再进后仓。"
+    ],
+    "collectibles-equipment-spiceport-old-fashioned": [
+      "collectibles/equipment.html#spiceport-old-fashioned",
+      "攻略速查",
+      "怎样让店主拿出后仓货？",
+      "Day 5 下午或 Day 6 自由探索时，先买一件能穿的装备。结束购物后，检查带 Charm 提示的后仓选项是否可选。"
+    ],
+    "collectibles-equipment-aris-day2-garments": [
+      "collectibles/equipment.html#aris-day2-garments",
+      "衣物 · Aris Day 2",
+      "没遇到 Macsen 赠衣？",
+      "带着 Marchanide Langou 抵达就不会触发。赠衣时只能选一件，想比较两种结果，在提问前留档。"
+    ],
+    "help-help-memories-lock": [
+      "help.html#help-memories-lock",
+      "攻略速查",
+      "看过却仍然锁着？",
+      "先看设置里的 NSFW Images。关闭时，标有 NSFW 的回忆暂时无法回看。"
+    ],
+    "guide-spiceport-spiceport-day6": [
+      "guide/spiceport.html#spiceport-day6",
+      "攻略速查",
+      "邀请和钓鱼能兼顾吗？",
+      "接受邀请后就没有自由探索时间。想比较两种安排，在答复前另留普通存档。"
+    ],
+    "collectibles-memories-aris-day3-hug": [
+      "collectibles/memories.html#aris-day3-hug",
+      "回忆 · Aris 第 1 页",
+      "第 1 行，第 3、4 列",
+      "这两格同名。要补后一格，先找 Day 3 争执前的存档。具体选项在原条目里。"
+    ],
+    "collectibles-memories-aris-day4-model": [
+      "collectibles/memories.html#aris-day4-model",
+      "回忆 · Aris 第 1 页",
+      "第 2 行，第 1 列",
+      "Day 4 夜谈先看有没有收到邀请。如果根本没出现提问，需要回到更早的相处选择。"
+    ],
+    "collectibles-equipment-prime-attire-2": [
+      "collectibles/equipment.html#prime-attire",
+      "参赛服 · Aris",
+      "赛后去哪里找参赛服？",
+      "比赛结束后，穿去参赛的衣服会被收走。纪念物可以在 Supplies 里查看，已解锁的外观可以在 Dressing Room 里查看。"
+    ],
+    "guide-spiceport-spiceport-day8-2": [
+      "guide/spiceport.html#spiceport-day8",
+      "攻略速查",
+      "离城前什么时候能换装备？",
+      "连战中有一段喘息时间，等 Equipment 开放后就可以换上武器。想比较不同装备的效果，记得在第一场交手前存档。"
+    ],
+    "en-help-help-codex": [
+      "en/help.html#help-codex",
+      "Quick reference",
+      "Why is a Codex page missing?",
+      "Basic profiles and extra pages unlock separately. Check the missing heading before looking up the relationship or story requirement."
+    ],
+    "en-collectibles-equipment-prime-attire": [
+      "en/collectibles/equipment.html#prime-attire",
+      "Equipment · Aris",
+      "Prime Attire",
+      "Hear the rumor, help with the armor, gain local support and spar with all three opponents. You don’t have to win. Allow two time slots for your first visit to the Coliseum on Day 7 or 8 to collect the outfit."
+    ],
+    "en-help-help-trailmarkers": [
+      "en/help.html#help-trailmarkers",
+      "Quick reference",
+      "Can a Trailmarker replace my save?",
+      "Chapter starts use preset equipment and relationships. To compare branches with your own choices, use a regular save from before the decision."
+    ],
+    "en-collectibles-equipment-equipment-spiceport": [
+      "en/collectibles/equipment.html#equipment-spiceport",
+      "Quick reference",
+      "Still shopping in Spiceport?",
+      "Day 8 still offers nine regular items. For the five in the back, visit on Day 5 in the afternoon or during free exploration on Day 6."
+    ],
+    "en-guide-spiceport-spiceport-day8": [
+      "en/guide/spiceport.html#spiceport-day8",
+      "Quick reference",
+      "Last visit to the General Store",
+      "The story takes you back for regular stock. Day 8 has no free exploration and no second chance at the back room."
+    ],
+    "en-collectibles-equipment-spiceport-old-fashioned": [
+      "en/collectibles/equipment.html#spiceport-old-fashioned",
+      "Quick reference",
+      "How do I see the back stock?",
+      "During free time on Day 5 afternoon or Day 6, buy a wearable item. Finish shopping and check whether the Charm option for the back room is available."
+    ],
+    "en-collectibles-equipment-aris-day2-garments": [
+      "en/collectibles/equipment.html#aris-day2-garments",
+      "Clothing · Aris Day 2",
+      "No clothing offer from Macsen?",
+      "Arriving with the Marchanide Langou skips the offer. If he asks, you can only pick one item. Save before his question to compare both."
+    ],
+    "en-help-help-memories-lock": [
+      "en/help.html#help-memories-lock",
+      "Quick reference",
+      "Seen it but still locked?",
+      "Check NSFW Images first. With it off, memories marked NSFW are temporarily unavailable for replay."
+    ],
+    "en-guide-spiceport-spiceport-day6": [
+      "en/guide/spiceport.html#spiceport-day6",
+      "Quick reference",
+      "Park invitation or fishing?",
+      "Accepting the invitation takes up your free time. Keep a regular save before answering if you want to try both plans."
+    ],
+    "en-collectibles-memories-aris-day3-hug": [
+      "en/collectibles/memories.html#aris-day3-hug",
+      "Memories · Aris page 1",
+      "Row 1, columns 3 and 4",
+      "Both slots have the same title. For the second one, look for a save before the Day 3 argument. The linked entry lists the choices."
+    ],
+    "en-collectibles-memories-aris-day4-model": [
+      "en/collectibles/memories.html#aris-day4-model",
+      "Memories · Aris page 1",
+      "Row 2, column 1",
+      "Check whether you got the invitation on the night of Day 4. If the question never came up, revisit earlier interactions."
+    ],
+    "en-collectibles-equipment-prime-attire-2": [
+      "en/collectibles/equipment.html#prime-attire",
+      "Equipment · Aris",
+      "Where did my outfit go?",
+      "You lose the outfit you wore in the Summit. Check Supplies for the memento and the Dressing Room for any appearance you unlocked."
+    ],
+    "en-guide-spiceport-spiceport-day8-2": [
+      "en/guide/spiceport.html#spiceport-day8",
+      "Quick reference",
+      "When can I change weapons?",
+      "Open Equipment during the break between fights to equip a weapon. Save before the first fight if you want to compare different setups."
+    ]
+  },
+  "pages": {
+    "collectibles/codex.html": [
+      [
+        "codex-条目更新与附页查漏",
+        "Codex 与普通存档帮助",
+        "help-help-codex"
+      ],
+      [
+        "其他值得核对的变化",
+        "Prime 示例",
+        "collectibles-equipment-prime-attire"
+      ],
+      [
+        "当前版本边界",
+        "回归与解锁帮助",
+        "help-help-trailmarkers"
+      ]
+    ],
+    "collectibles/dressing-room.html": [
+      [
+        "dress-killigan-armor-5",
+        "普通库存与购买窗口",
+        "collectibles-equipment-equipment-spiceport"
+      ],
+      [
+        "dress-killigan-armor-5",
+        "第 8 天剧情商店",
+        "guide-spiceport-spiceport-day8"
+      ],
+      [
+        "dress-killigan-armor-6",
+        "普通库存与购买窗口",
+        "collectibles-equipment-equipment-spiceport"
+      ],
+      [
+        "dress-killigan-armor-6",
+        "第 8 天剧情商店",
+        "guide-spiceport-spiceport-day8"
+      ],
+      [
+        "dress-killigan-armor-7",
+        "装备取得说明",
+        "collectibles-equipment-spiceport-old-fashioned"
+      ],
+      [
+        "dress-killigan-belt-7",
+        "装备取得说明",
+        "collectibles-equipment-spiceport-old-fashioned"
+      ],
+      [
+        "dress-killigan-undies-3",
+        "装备取得说明",
+        "collectibles-equipment-prime-attire"
+      ],
+      [
+        "dress-killigan-undies-3-r",
+        "装备取得说明",
+        "collectibles-equipment-prime-attire"
+      ],
+      [
+        "dress-killigan-undies-4",
+        "装备取得说明",
+        "collectibles-equipment-aris-day2-garments"
+      ],
+      [
+        "列表缺项时按这个顺序核对",
+        "回归帮助",
+        "help-help-trailmarkers"
+      ]
+    ],
+    "collectibles/memories.html": [
+      [
+        "第四五条不同夜宿路径",
+        "帮助页",
+        "help-help-memories-lock"
+      ],
+      [
+        "斯派斯港spiceport-city",
+        "当日邀请",
+        "guide-spiceport-spiceport-day6"
+      ],
+      [
+        "两条独自-bareleaf-park-画面与补看",
+        "时间安排",
+        "guide-spiceport-spiceport-day6"
+      ],
+      [
+        "两条独自-bareleaf-park-画面与补看",
+        "帮助页",
+        "help-help-memories-lock"
+      ]
+    ],
+    "guide/aris.html": [
+      [
+        "本章怎么查",
+        "Prime Attire 获取条目",
+        "collectibles-equipment-prime-attire"
+      ],
+      [
+        "抵达与早期准备",
+        "装备与服装",
+        "collectibles-equipment-aris-day2-garments"
+      ],
+      [
+        "抵达与早期准备",
+        "同名条目辨认",
+        "collectibles-memories-aris-day3-hug"
+      ],
+      [
+        "抵达与早期准备",
+        "取得条件",
+        "collectibles-memories-aris-day4-model"
+      ],
+      [
+        "宴会阳台与离城前",
+        "回归帮助",
+        "help-help-trailmarkers"
+      ]
+    ],
+    "guide/redroot.html": [
+      [
+        "前往阿瑞斯",
+        "Trailmarkers 与旧档的区别",
+        "help-help-trailmarkers"
+      ]
+    ],
+    "guide/spiceport.html": [
+      [
+        "本章怎么查",
+        "装备页",
+        "collectibles-equipment-spiceport-old-fashioned"
+      ],
+      [
+        "day-5半天自由行动",
+        "装备页",
+        "collectibles-equipment-spiceport-old-fashioned"
+      ]
+    ],
+    "reference/combat.html": [
+      [
+        "day-58安排竞技场训练",
+        "四项准备",
+        "collectibles-equipment-prime-attire"
+      ],
+      [
+        "day-9-summit预赛-冠军轮-zhokhar",
+        "装备页",
+        "collectibles-equipment-prime-attire-2"
+      ],
+      [
+        "day-8banni-士兵-追逐",
+        "Day 8 与离城提醒",
+        "guide-spiceport-spiceport-day8-2"
+      ]
+    ],
+    "reference/personality.html": [
+      [
+        "阿瑞斯-day-4当模特时的着装",
+        "取得与回看说明",
+        "collectibles-memories-aris-day4-model"
+      ],
+      [
+        "斯派斯港公园选择与性格",
+        "公园日程与 Day 6 补看",
+        "guide-spiceport-spiceport-day6"
+      ]
+    ],
+    "reference/relationships.html": [
+      [
+        "阿瑞斯前半亲近与同床",
+        "两条 Memories 的区别",
+        "collectibles-memories-aris-day3-hug"
+      ],
+      [
+        "阿瑞斯前半亲近与同床",
+        "当模特画面的完整条件",
+        "collectibles-memories-aris-day4-model"
+      ],
+      [
+        "day-6-邀请与-day-7-正式决定",
+        "Day 6 时间竞争",
+        "guide-spiceport-spiceport-day6"
+      ]
+    ],
+    "en/collectibles/codex.html": [
+      [
+        "codex-entries-updates-and-extra-pages",
+        "Help with Codex and saves",
+        "en-help-help-codex"
+      ],
+      [
+        "other-changes-worth-checking",
+        "Prime example",
+        "en-collectibles-equipment-prime-attire"
+      ],
+      [
+        "current-version-limits",
+        "Help",
+        "en-help-help-trailmarkers"
+      ]
+    ],
+    "en/collectibles/dressing-room.html": [
+      [
+        "dress-killigan-armor-5",
+        "Regular stock and purchase windows",
+        "en-collectibles-equipment-equipment-spiceport"
+      ],
+      [
+        "dress-killigan-armor-5",
+        "Day 8 story shop",
+        "en-guide-spiceport-spiceport-day8"
+      ],
+      [
+        "dress-killigan-armor-6",
+        "Regular stock and purchase windows",
+        "en-collectibles-equipment-equipment-spiceport"
+      ],
+      [
+        "dress-killigan-armor-6",
+        "Day 8 story shop",
+        "en-guide-spiceport-spiceport-day8"
+      ],
+      [
+        "dress-killigan-armor-7",
+        "Equipment acquisition",
+        "en-collectibles-equipment-spiceport-old-fashioned"
+      ],
+      [
+        "dress-killigan-belt-7",
+        "Equipment acquisition",
+        "en-collectibles-equipment-spiceport-old-fashioned"
+      ],
+      [
+        "dress-killigan-undies-3",
+        "Equipment acquisition",
+        "en-collectibles-equipment-prime-attire"
+      ],
+      [
+        "dress-killigan-undies-3-r",
+        "Equipment acquisition",
+        "en-collectibles-equipment-prime-attire"
+      ],
+      [
+        "dress-killigan-undies-4",
+        "Equipment acquisition",
+        "en-collectibles-equipment-aris-day2-garments"
+      ],
+      [
+        "check-a-missing-option-in-this-order",
+        "returning-player Help",
+        "en-help-help-trailmarkers"
+      ]
+    ],
+    "en/collectibles/memories.html": [
+      [
+        "entries-4-and-5-two-places-to-sleep",
+        "Help",
+        "en-help-help-memories-lock"
+      ],
+      [
+        "spiceport-city",
+        "the invitation",
+        "en-guide-spiceport-spiceport-day6"
+      ],
+      [
+        "two-solo-bareleaf-park-images-and-recovery",
+        "time plan",
+        "en-guide-spiceport-spiceport-day6"
+      ],
+      [
+        "two-solo-bareleaf-park-images-and-recovery",
+        "Help",
+        "en-help-help-memories-lock"
+      ]
+    ],
+    "en/guide/aris.html": [
+      [
+        "how-to-use-this-volume",
+        "complete Prime Attire entry",
+        "en-collectibles-equipment-prime-attire"
+      ],
+      [
+        "arrival-and-early-preparation",
+        "clothing and Equipment",
+        "en-collectibles-equipment-aris-day2-garments"
+      ],
+      [
+        "arrival-and-early-preparation",
+        "the two same-title entries",
+        "en-collectibles-memories-aris-day3-hug"
+      ],
+      [
+        "arrival-and-early-preparation",
+        "modelling Memory",
+        "en-collectibles-memories-aris-day4-model"
+      ],
+      [
+        "banquet-balcony-and-departure",
+        "Help",
+        "en-help-help-trailmarkers"
+      ]
+    ],
+    "en/guide/redroot.html": [
+      [
+        "on-to-aris",
+        "Trailmarkers and old saves",
+        "en-help-help-trailmarkers"
+      ]
+    ],
+    "en/guide/spiceport.html": [
+      [
+        "how-to-use-this-volume",
+        "Equipment",
+        "en-collectibles-equipment-spiceport-old-fashioned"
+      ],
+      [
+        "day-5-half-a-day-free",
+        "the items and wearing restrictions",
+        "en-collectibles-equipment-spiceport-old-fashioned"
+      ]
+    ],
+    "en/reference/combat.html": [
+      [
+        "days-58-planning-arena-training",
+        "four prerequisites",
+        "en-collectibles-equipment-prime-attire"
+      ],
+      [
+        "day-9-summit-qualifiers-champion-rounds-zhokhar",
+        "Equipment",
+        "en-collectibles-equipment-prime-attire-2"
+      ],
+      [
+        "day-8-banni-soldiers-chase",
+        "Day 8 departure reminders",
+        "en-guide-spiceport-spiceport-day8-2"
+      ]
+    ],
+    "en/reference/personality.html": [
+      [
+        "aris-day-4-what-to-wear-while-modelling",
+        "acquisition and replay",
+        "en-collectibles-memories-aris-day4-model"
+      ],
+      [
+        "spiceport-park-choices-and-personality",
+        "park schedule and Day 6 recovery",
+        "en-guide-spiceport-spiceport-day6"
+      ]
+    ],
+    "en/reference/relationships.html": [
+      [
+        "early-aris-closeness-and-sharing-a-bed",
+        "the two Memories entries",
+        "en-collectibles-memories-aris-day3-hug"
+      ],
+      [
+        "early-aris-closeness-and-sharing-a-bed",
+        "modelling Memory",
+        "en-collectibles-memories-aris-day4-model"
+      ],
+      [
+        "day-6-invitation-and-day-7-decision",
+        "Day 6 trade-off",
+        "en-guide-spiceport-spiceport-day6"
+      ]
+    ]
+  }
+}
