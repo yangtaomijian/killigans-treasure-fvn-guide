@@ -3,12 +3,12 @@
 For Killigan’s Treasure Public v0.57a. This volume runs from arrival through departure on Spiceport Day 8; Day numbers are those displayed in the city. Mild story hints follow.
 
 ::: {.kt-read-answer}
-**Decide these two things first:**
+**Two timing decisions can change what you see in Spiceport.**
 
-- **Warehouse on Day 4 still completes the excursion, but is too late for its early use at Zhokhar's Day 3 talk.** [Days 2–4 plan](#spiceport-early-excursions).
-- **You cannot make up Fishing after accepting a Day 6 character invitation.** `Sure` goes straight to the scene with **no free exploration**. `Nah` / no invitation gives **two slots**. [Day 6 branch](#spiceport-day6).
+- **Visit the Warehouse by Day 3 if you want it to help you get Zhokhar’s private talk. Day 4 still counts for the excursion itself.** See the [Days 2–4 plan](#spiceport-early-excursions).
+- **To catch up on Fishing on Day 6, keep the afternoon free.** Choosing `Sure` takes you straight to the character scene with **no free exploration**. You get **two slots** if you pick `Nah` or receive no invitation. See the [Day 6 branch](#spiceport-day6).
 
-**Day 5's two-slot fishing and two-slot clutchmates outing cannot both fit. Save before that afternoon map, and again before answering the Day 6 invitation, to compare outcomes.**
+**Fishing and the clutchmates outing each take both slots on Day 5. To compare routes, save before the afternoon map and again before answering the Day 6 invitation.**
 :::
 
 ## How to use this volume
@@ -17,15 +17,15 @@ Free exploration comes in two stretches. On **Days 2–4**, fit in the three two
 
 ## Arrival and early choices
 
-On Day 1, a confirmed Macsen relationship from Aris means you automatically share a room with him. Otherwise, you may sleep alone or share with Zhokhar. Sharing with Zhokhar changes one Day 2 morning Memory and brings you closer; it is not a formal relationship. Killigan's own Day 2 resting image appears with all three lodging arrangements. Save before choosing rooms if you want to compare the same-title images.
+If you became Macsen’s partner in Aris, you’ll share a room with him automatically on Day 1. To change that, load a save from before the Aris balcony decision. If you aren’t dating Macsen, you can sleep alone or share with Zhokhar. You’ll see Killigan resting on Day 2 in all three cases. Sharing with Zhokhar adds a second Memory with the same title and brings you closer to him. You decide whether to become partners later.
 
-You also choose a meal plan. `Premium meal plan` is quoted at **1200 Ouros** and `Economy meal plan` at **400 Ouros**; the companions' contributions to the economy plan are handled in its payment conversation. Either plan allows the journey and images to continue. Meals display their stat gains: at the Day 4 dinner, for example, Premium shows **+6 each to Brawn, Charm, and Wits**, while Economy shows **+1 each**. The east-city map joins the map list during the early story.
+You’ll also choose a meal plan. The quoted prices are **1200 Ouros** for `Premium meal plan` and **400 Ouros** for `Economy meal plan`. If you choose Economy, the payment conversation covers your companions’ shares. You can follow the story and collect the images on either plan, but the stat bonuses differ. At dinner on Day 4, Premium displays **+6 each to Brawn, Charm and Wits** and Economy displays **+1 each**. The east-city map joins your map list early in the story.
 
 <a id="spiceport-early-excursions"></a>
 
 ## Days 2–4: companion excursions and return visits
 
-**Decide first:** all three excursions can fit through Day 4; Warehouse must be earlier if you want its help for the Day 3 talk.
+**You can fit in all three excursions by Day 4.** To build closeness with Zhokhar in time for the Day 3 talk, visit the Warehouse on Day 2 or 3.
 
 {{< include ../../_includes/spiceport-planning-en.md >}}
 
@@ -39,7 +39,7 @@ You also choose a meal plan. `Premium meal plan` is quoted at **1200 Ouros** and
 
 :::
 
-If you simply want **all three companion excursions**, take one on Day 2 and use one solo slot plus one excursion on each of Days 3 and 4. There is no single mandatory Day 2 choice. Complete the excursions by **Day 4** if they matter to you; do not rely on old map icons on Days 5–6 to make them up. Agreeing to look more closely at the Warehouse brings Zhokhar closer. Exploring with him can also change how his clothing is presented, but does not give Killigan equipment.
+For **all three companion excursions**, start anywhere on Day 2. On Days 3 and 4, spend one slot alone before each outing and you’ll finish by **Day 4**. Even if the locations still appear on the map on Days 5–6, you can no longer take those companion excursions. Agreeing to take a closer look at the Warehouse brings you closer to Zhokhar. Exploring together can also change what he wears without giving Killigan any new gear.
 
 
 
@@ -50,9 +50,9 @@ At the Residential Streets nursery, both `Help out` and `Leave` ultimately lead 
 
 </details>
 
- A first solo Bareleaf Park visit is a walk. A **second solo visit** brings up `Rub one out`, `Pour one out`, and `Nothing`; the first two give different Day 4-title Memories, and you choose only one per visit. A conditional solo return is possible on Day 6. See [recovery for those two images](../collectibles/memories.md#spiceport-bareleaf-solo).
+The first time you visit Bareleaf Park alone on Days 3–4, you go for a walk. On a **second solo visit**, choose between `Rub one out`, `Pour one out` and `Nothing`. The first two unlock different Memories labelled Day 4. Save before choosing and reload to see the other scene. If you’ve already visited twice by Day 4, you can’t go back alone on Day 6. If you missed an earlier visit, you may still get these choices during free exploration on Day 6. See [recovery for those two images](../collectibles/memories.md#spiceport-bareleaf-solo).
 
-For Zhokhar's private talk after the Day 3 dinner, the firm relationship prerequisite is **not having formally confirmed Macsen in Aris**. One workable preparation route is to choose `Help treat him` on Crystal Plains Day 5, share Zhokhar's room on Spiceport Day 1, and take the Warehouse excursion on Day 2 or 3 with `Sure` at `Get a closer look?`. These actions build closeness; **they are not all individually required**. If the private talk already appears after dinner, take it without replaying just to complete this example route. See [more preparation](../reference/relationships.md#prepare-zhokhar).
+To get the private talk after dinner on Day 3, you need to be close to Zhokhar and **Macsen can’t already be your partner**. One way to prepare is to choose `Help treat him` on Crystal Plains Day 5, share Zhokhar’s room on Spiceport Day 1, then visit the Warehouse on Day 2 or 3 and answer `Sure` at `Get a closer look?`. **You don’t need every step in this example.** If the talk already appears, go ahead. If it doesn’t, see [more preparation](../reference/relationships.md#prepare-zhokhar).
 
 During the talk, `Competition` begins a trial you can reconsider and gives two Day 3 images. `Support` brings you closer without starting that trial. Formal confirmation waits until Day 7. See the [full relationship chain](../reference/relationships.md#zhokhar-spiceport). The Day 4 evening Codex update may add the corresponding extra page for your relationship state; the [Codex lookup](../collectibles/codex.md#codex-special) has its title and condition.
 
@@ -68,7 +68,7 @@ The morning library, crew, and harbor events follow the story. In the afternoon 
 
 | Activity | Cost | Later chance? |
 |---|---:|---|
-| General Store | One slot | Can be revisited during Day 6 free exploration. You enter again on Day 8, but its special back-room topic is not on that menu. |
+| General Store | One slot | If you unlock the back room today, you can still buy its items during Day 6 free exploration. Day 8 has only ordinary stock. |
 | Fishing Pier return | Two slots | Available during Day 6 free exploration. |
 | Bareleaf Park with the three clutchmates | Two slots | This companion park activity is Day 5 only. A confirmed Macsen relationship removes its adult invitation. |
 | Residential Streets nursery | One slot | Reopens on Day 5 even if you helped on Day 3 or 4. If you skip it today, it can carry into Day 6 free exploration. |
@@ -76,43 +76,47 @@ The morning library, crew, and harbor events follow the story. In the afternoon 
 
 :::
 
-You cannot do the two-slot fishing trip and the two-slot clutchmates activity on the same Day 5. Fishing has a later opportunity **if Day 6 leads to free exploration**; the clutchmates outing does not. For their Day 5 Memory, reserve both slots for Bareleaf Park, have no confirmed Macsen relationship, and choose `Bond with them` once there. You need not have visited the park alone first. But if you went there alone on Day 3 and return with the clutchmates on Day 5, the solo park entry will be unavailable on the Day 6 free map, even if you did not choose `Bond with them`. Save before opening the afternoon map if you want to compare these two-slot plans.
+To fit in both outings, spend both slots at Bareleaf Park today and fish tomorrow **if you can explore freely on Day 6**. Day 5 is your only chance to visit the park with the clutchmates. You can go even if you’ve never visited alone. For their Memory, choose `Bond with them` while single. Starting a trial with Zhokhar on Day 3 still leaves this option open. If you went alone on Day 3 or 4 and go with the clutchmates on Day 5, you won’t be able to return alone on Day 6, even if you skip `Bond with them`. Save before the afternoon map to compare your options.
 
-For the old-fashioned shop collection, **successfully buy a wearable item** at General Store, then finish shopping. At `Any other business?`, choose the Charm-lock `Anything else in the back?` **when it is selectable**.
+To find the old-fashioned outfits, **buy a wearable item** at the General Store and finish shopping. At `Any other business?`, choose `Anything else in the back?` if your Charm is high enough to **unlock** it. The shopkeeper adds five special items to the shop. You still need to buy each one you want.
 
 <details class="kt-read-more">
 <summary>If the back-room topic is disabled or missing</summary>
 
-If the back-room option is visible but unavailable, reload from before the purchase, adjust worn gear, and check current Charm in Stats. Buying only Rations or Repair Hammers does not open `Any other business?`; buy a wearable item successfully, then finish shopping.
+If the back-room option is visible but unavailable, reload from before the purchase, change your gear and check your Charm in Stats. If you bought only Rations or Repair Hammers, you won’t see `Any other business?` at all. Buy a wearable item before you finish shopping.
 
 </details>
 
- Choosing the topic adds five special items to that shop session; you still have to buy each one. This also works on Day 6 if you reach free exploration. Ordinary stock needs no Charm preparation. See [the items and wearing restrictions](../collectibles/equipment.md#spiceport-old-fashioned).
+**If you asked about the back room on Day 5, the special items are still available during Day 6 free exploration.** You can buy them without buying another ordinary item or asking again. If you plan to ask for the first time on Day 6, leave at least one of the nine regular wearables in stock on Day 5. If you bought all nine without asking, reload a save from before you went shopping on Day 5. Selling one on Day 6 won’t put it back on the shelf during that visit. Ordinary stock has no Charm requirement. See [the items and wearing restrictions](../collectibles/equipment.md#spiceport-old-fashioned).
 
 <a id="spiceport-day6"></a>
 
 ## Day 6: park invitation or free exploration
 
-**Direct answer: after `Sure`, you cannot make up Fishing. It enters the character scene directly, with no free exploration. Choose `Nah`, or reach the no-invitation branch, for two slots. Save before answering.**
+**Save before answering the invitation. Choosing `Sure` takes you straight to the character scene, leaving no time for Fishing. You’ll have two free slots if you choose `Nah` or receive no invitation.**
 
-If Macsen is Killigan's confirmed partner, he invites Killigan to Bareleaf Park after the shipboard event. Without that relationship, Zhokhar invites him if they started the Day 3 trial. Accepting gives that character's Day 6 Memory. During free exploration, you can revisit Fishing Pier and General Store. The nursery carries over only if it reopened on Day 5 and you **did not do it then**; it does not refresh again on Day 6. Ship ends the remaining time early.
+After the shipboard event, Macsen invites you to Bareleaf Park if he’s your partner. Otherwise, Zhokhar invites you if you started the trial on Day 3. Accept to get the Day 6 Memory for whoever invited you. If you explore freely instead, you can visit Fishing Pier or the General Store. The nursery is still available if you **skipped it when it reopened on Day 5**, even if you helped there on Day 3 or 4. A Day 5 visit rules out going again today. Go to the Ship to end the afternoon early.
 
-The solo Bareleaf Park option on Day 6 requires its map entry still to be open. It can show the same pair of solo scenes as Day 4, even if you did not complete the Day 3–4 park sequence. A Day 5 visit with the clutchmates can also affect this entry; see the [solo park conditions](../collectibles/memories.md#spiceport-bareleaf-solo).
+Two visits to Bareleaf Park on Days 3–5 close the solo entrance on Day 6. The outing with the clutchmates counts as a visit. If the park is still open on the free-exploration map, you can choose between the two Day 4 solo scenes even if you missed the earlier visits. See the [solo park conditions](../collectibles/memories.md#spiceport-bareleaf-solo).
 
 <a id="spiceport-day7"></a>
 
 ## Day 7: beach and relationship decisions
 
-The beach does not use map time slots. You can spend time with the clutchmates, Macsen, and Zhokhar in succession; your order does not remove the other two. When helping Macsen with his towel, choose the Wits-lock `Use special method` **only when selectable**. It brings you closer to him; the ordinary method still leads to sunbathing. Succeeding at the later Wits reaction gives a second Day 7 beach image, plus a small Wits gain. Failure still continues the beach outing. Save before the sunbathing interaction if you want that image.
+At the beach you can spend time with the clutchmates, Macsen and Zhokhar in any order without using map slots. When you help Macsen with his towel, check whether your Wits are high enough to **unlock** `Use special method`. It brings you closer, but the ordinary method also leads to sunbathing. Save before the sunbathing interaction if you want the second Day 7 beach image. Passing the Wits reaction earns it and a small Wits increase. If you miss, the outing continues.
 
-With Zhokhar, the Brawn-lock `Let's race` must also be **selectable** to start the race. Its interaction changes the winner, nearby description, and stat growth, but is not a gate on the formal Day 7 relationship decision. A visible lock choice may still be unavailable. Check Stats and worn gear, and save before each question if you want to compare them.
+With Zhokhar, check that the option `Let's race` is **available**. The lock icon tells you it requires Brawn. Your performance affects the race result, dialogue and stat gains, but the Day 7 relationship decision is independent of the race. To compare options, check Stats and your gear, then save before each question.
 
-A confirmed Macsen relationship leads into his evening scene. Killigan can reconsider that morning's answer about sex in the evening. `I'll top` and `I'll bottom` give different Memories; the later shared-bed images do not require sex. Without a confirmed Macsen partner, `Pursue a romantic relationship with Zhokhar?` appears after the beach if Killigan started the Day 3 trial **or** grew close enough through earlier time together. `Yes` here is the formal choice; `Competition` is not required. Agreeing to sex and choosing a position come afterward, separately. Refusing sex still allows the embrace and kiss. To compare the two partners or Zhokhar's `Yes` / `No`, keep saves before the earlier relationship split. See [Relationships](../reference/relationships.md#zhokhar-spiceport) and [each Memory](../collectibles/memories.md#spiceport-memories).
+If Macsen is your partner and you agree to sex in the morning, you go straight to choosing a position that evening. If you turn him down in the morning, you can still change your mind that evening. In Memories under Spiceport City (p.2), `I'll top` unlocks entries 3 and 4, while `I'll bottom` unlocks entry 5. You’ll see the shared-bed images even if you skip sex.
+
+If you aren’t dating Macsen, either starting the Day 3 trial with Zhokhar **or** growing close enough to him will bring up `Pursue a romantic relationship with Zhokhar?` after the beach. Say `Yes` here to become partners even if you skipped `Competition`. You can then decide whether to have sex and, if you agree, choose a position. Declining still lets you see the embrace and kiss. To compare the two partners, save before the Aris balcony decision. For Zhokhar’s `Yes` and `No` branches alone, save just before he asks. See [Relationships](../reference/relationships.md#zhokhar-spiceport) and [each Memory](../collectibles/memories.md#spiceport-memories).
 
 <a id="spiceport-day8"></a>
 
 ## Day 8: before leaving
 
-This day follows a set story: another General Store visit, the harbor conflict, and combat or pursuit. There are no new free-exploration slots. Ordinary shop stock remains for sale; the Charm-lock back-room topic from Days 5–6 needs an earlier free-time save. Five Day 8 Memories appear in the latter part of the main story. You do not need to collect each with a different combat outcome. Winning, losing, and stat rewards can differ. Later, the story asks you to check Equipment and put on a weapon before continuing. Owning and wearing are different, and a Dressing Room appearance cannot stand in for battle gear.
+Day 8 takes you back to the General Store, but there’s no free exploration. **The shop now sells only ordinary stock, even if you unlocked the five back-room items earlier.** To buy them or retry the back-room conversation that requires Charm, load a save from free exploration on Day 5 or 6.
 
-Before departure, check that you completed the Day 2–4 excursions you wanted, chose a viable Day 5–6 park or shop branch, and made the Day 7 partner decision you intended. The east and west city maps are map-list records added by the story, not a separate inventory **Map** pickup. Macsen's `Can I keep it?` painting exchange is a character interaction, with no new memento pickup notification in this chapter. The next volume is [Blueleaf Grove](blueleaf-grove.md).
+The harbor conflict, combat and chase follow the shop visit. The five Day 8 Memories appear as the story unfolds, so there’s no need to replay the fights for different results. Stat rewards can vary. When the game asks you to check your gear, equip a weapon before continuing. Owning one or unlocking a Dressing Room appearance won’t do.
+
+Before leaving, check whether you want to revisit any Day 2–4 excursions, your Day 5–6 park or shop plans or the Day 7 relationship decision. The east and west city maps appear automatically in the map list, so you don’t need to hunt for a separate **Map** in town. Asking Macsen `Can I keep it?` about his painting changes the conversation without a new memento notification in this chapter. Continue with [Blueleaf Grove](blueleaf-grove.md).

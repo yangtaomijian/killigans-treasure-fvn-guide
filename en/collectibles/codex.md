@@ -1,12 +1,12 @@
 # Codex entries, updates, and extra pages
 
-For **Killigan’s Treasure Public v0.58c**. Look up an English entry name under the Codex's five in-game tabs. Story spoilers follow. This page covers **56 entries**; new notes and extra pages belong to their existing entries. Codex progress is stored in a regular save, so notes from different branches do not merge. See the [journey overview](../index.md) or [Help with Codex and saves](../help.md#help-codex).
+For **Killigan’s Treasure Public v0.58c**. Story spoilers follow. The five Codex tabs hold **56 entries**. New notes and extra pages, including research pages you pick up on Day 13, go under existing entries. Each regular save keeps its own Codex, so notes from separate branches never merge. See the [journey overview](../index.md) or [Help with Codex and saves](../help.md#help-codex).
 
 **Jump to:** [People (16)](#codex-people) · [Species (11)](#codex-species) · [Magic (13)](#codex-magic) · [History (8)](#codex-history) · [World (8)](#codex-world) · [Optional pages and recovery](#codex-special) · [Current-version limits](#codex-cutoff).
 
-**Reading the tables:** “First appears” refers to the base Codex entry. “Later updates” gives the later time for a note, profile detail, or page. If a row says “No later update in this version,” there is no further update point listed within this page’s v0.58c coverage. The final column carries individual conditions, bookmark aliases, and lookup tips; its conditions apply to the entry or page named there. “—” means no extra note. “Starting” means present in a new regular playthrough, though the game does not prompt you to inspect the portable Codex until **Redroot Wilds Day 9**.
+**Reading the tables** — If you’re missing a bookmark, check “First appears.” You have the “Starting” entries as soon as you begin a regular game, even though the prompt to check the portable Codex comes on **Redroot Wilds Day 9**. For a missing note, profile detail or page, check “Later updates” and “Extra note.” The last column gives bookmark aliases, tips and conditions for the specific entry or page named there. A dash (—) means there’s no extra note. “No later update in this version” means this guide lists no further updates for that entry.
 
-**What is an extra page?** It is a page within an existing Codex entry, such as **Cute Things He Does** under **People → Macsen**, not a new character bookmark. Macsen's base entry arrives at the time in the table; balcony `Yes` controls that extra page alone. Ordinary notes are labeled **Notes**. An extra page has its own English title and sometimes needs a particular choice. Page numbers may change with save progress, so look by **tab → entry → page title**.
+**What is an extra page?** For example, when you play through Aris, you get Macsen’s bookmark early on. Choose `Yes` on the balcony to get **Cute Things He Does** under **People → Macsen** later in the story. Ordinary notes appear under **Notes**, while extra pages have their own titles and may depend on specific choices. Page numbers can change as you play, so look up **tab → entry → page title**.
 
 <a id="codex-people"></a>
 
@@ -14,19 +14,19 @@ For **Killigan’s Treasure Public v0.58c**. Look up an English entry name under
 
 | In-game entry | First appears | Later updates | Extra note |
 |---|---|---|---|
-| Killigan | Starting | Aris Days 10 / 12; Blueleaf Grove Day 10; missed research pages may be recovered on Day 13 | Grove automatically adds **Enraged**. Choose `Join in` on Day 10 or check [Day 13 recovery](#codex-balls-research) for **Balls Research (by Mac)**. |
+| Killigan | Starting | Aris Days 10 / 12; Blueleaf Grove Day 10; missed research pages may be recovered on Day 13 | Grove automatically adds **Enraged**. Choose `Join in` in the wagon on Blueleaf Grove Day 10 for **Balls Research (by Mac)**. If you missed it, see [Day 13 recovery](#codex-balls-research). |
 | Riff; Sierra | Starting | No later update in this version | Bookmarks also display `Papa` and `Mama`. |
-| Cabotte | Starting | Note after optional Redroot Wilds Day 8 intimacy; Grove Day 10; missed research pages may be recovered on Day 13 | Choose `Join in` on Day 10 or check [Day 13 recovery](#codex-balls-research) for **Balls Research (by Mac)**. |
-| Macsen | Aris Day 1 evening; can fill in the base entry at the Day 2 opening if missing | Aris Days 2–3, Crystal Plains Day 10; another relationship note possible on Spiceport Day 4 | A confirmed partner save adds [**Cute Things He Does**](#codex-macsen-cute-things) at the Plains update. |
-| Taavi | Aris Day 2 evening if you complete Macsen's question; otherwise the later story can add a missing base entry | Aris Days 4 and 7–12; Spiceport Day 8 profile change | — |
-| Zhokhar | In the same batch as Taavi | Aris Days 4 / 12, Crystal Plains Day 10, Spiceport Day 8; research on Grove Day 10 or conditional Day 13 recovery | A Day 3 trial allows [**Things to Tease About**](#codex-zhokhar-tease) at Spiceport Day 4. For **Balls Research**, see [Day 10 / Day 13](#codex-balls-research); this page has been opened after Day 13 recovery. |
+| Cabotte | Starting | Note after optional Redroot Wilds Day 8 intimacy; Grove Day 10; missed research pages may be recovered on Day 13 | Choose `Join in` in the wagon on Blueleaf Grove Day 10 for **Balls Research (by Mac)**. If you missed it, see [Day 13 recovery](#codex-balls-research). |
+| Macsen | Aris Day 1 evening; can fill in the base entry at the Day 2 opening if missing | Aris Days 2–3, Crystal Plains Day 10; another relationship note possible on Spiceport Day 4 | If you agree to date Macsen on the balcony on Aris Day 11, [**Cute Things He Does**](#codex-macsen-cute-things) appears on Crystal Plains Day 10. |
+| Taavi | Automatically after you ask Macsen all four questions on the evening of Aris Day 2. A later update can add the entry if it’s missing from an older save. | Aris Days 4 and 7–12; Spiceport Day 8 profile change | — |
+| Zhokhar | Appears automatically alongside Taavi | Aris Days 4 / 12, Crystal Plains Day 10, Spiceport Day 8. Research pages are available on Grove Day 10 with another chance on Day 13. | Choose `Competition` during the private talk with Zhokhar on Spiceport Day 3 to unlock [**Things to Tease About**](#codex-zhokhar-tease) the following evening. For **Balls Research**, see [Day 10 / Day 13](#codex-balls-research). |
 | Elise | Aris Day 3 evening / Day 4 opening | No later update in this version | — |
-| The Clutchmates | Meet them at the Coliseum during Aris Days 5–8 free time; armor help can also add the entry | Career detail after helping with armor on Day 6 / 7 | The base bookmark itself depends on an optional action. A Day 5 training entry arrives a little later; see [below](#codex-clutchmates). |
+| The Clutchmates | In Aris, complete a Coliseum training session on Days 5–8 or help with their armor on Day 6 or 7 | Helping with armor on Day 6 or 7 updates their jobs. | You can miss the bookmark entirely. If you trained on Day 5, check again a little later. See [below](#codex-clutchmates). |
 | Komoli | Late Aris Day 6 / Day 7 opening | Aris Day 10 | — |
 | Binini | After the Aris Day 10 battle; can fill in a missing base entry on Day 11 | No later update in this version | — |
 | Archcenaire | Aris Day 12 departure | No later update in this version | — |
 | Sir Dion | Crystal Plains Day 10 | Blueleaf Grove Day 10 addition | — |
-| Cookie | Spiceport Day 4 evening | Blueleaf Grove Day 10; missed research pages may be recovered on Day 13 | Choose `Join in` on Day 10 or check [Day 13 recovery](#codex-balls-research) for **Balls Research (by Mac)**. |
+| Cookie | Spiceport Day 4 evening | Blueleaf Grove Day 10; missed research pages may be recovered on Day 13 | Choose `Join in` in the wagon on Blueleaf Grove Day 10 for **Balls Research (by Mac)**. If you missed it, see [Day 13 recovery](#codex-balls-research). |
 | Banni; Izashi | Spiceport Day 8; can fill in missing base entries on Blueleaf Grove Day 10 | Blueleaf Grove Day 10 update | Grove adds Banni's **Devotion to Va`Taur**; see below. |
 
 <a id="codex-species"></a>
@@ -61,7 +61,7 @@ For **Killigan’s Treasure Public v0.58c**. Look up an English entry name under
 
 | In-game entry | First appears | Later updates | Extra note |
 |---|---|---|---|
-| Timeline | Starting, possibly without the Timeline image at first | Timeline image added on Aris Day 7 / 8 | Special image presentation; do not count it as an ordinary Notes page. |
+| Timeline | Starting, sometimes without the image | Timeline image added on Aris Day 7 / 8 | Look for the image itself. It doesn’t count as a regular Notes page. |
 | Va'Taur Covenant | Starting | Aris Days 2 and 12 | — |
 | Echohunters Guild; Church of Maira | Starting | No later update in this version | — |
 | The Arcane Academy | Aris Day 1 evening / Day 2 opening | Aris Day 4 and Day 10 / 11 | Bookmark displays `Arcane Academy`. |
@@ -86,47 +86,51 @@ For **Killigan’s Treasure Public v0.58c**. Look up an English entry name under
 
 ## Optional pages: conditions and recovery
 
+To read either relationship page without replaying the story, start `THE WAGON` from **Trailmarkers**. After choosing a Personality, pick Macsen or Zhokhar when asked `Are you dating anyone?` You’ll find your partner’s page under **People**. To read both, start the chapter twice and pick a different partner each time. Each page stays with its own playthrough and won’t be added to your old save.
+
 <a id="codex-macsen-cute-things"></a>
 
 ### Macsen · Cute Things He Does
 
-Choose `Yes` at the [Aris Day 11 banquet balcony](../reference/relationships.md#macsen-balcony) to formally confirm Macsen. The normal Crystal Plains Day 10 Codex update then adds this page under **People → Macsen**. Day 8 `Romantic` or sharing a bed cannot replace the balcony decision. If you chose `No`, reload from **before that balcony question**; if you simply have not reached the Plains update, continue the story. A save already past the update is not guaranteed to fill in a missed extra page automatically.
+Choose `Yes` on the [Aris Day 11 banquet balcony](../reference/relationships.md#macsen-balcony) to start dating Macsen, then continue to Crystal Plains Day 10. That’s when the page appears under **People → Macsen**. If you chose `No` and want the page on this route, reload **before that balcony question**, even if you chose `Romantic` on Day 8 or shared a bed. An older save past the Plains update may still be missing this page.
 
 <a id="codex-zhokhar-tease"></a>
 
 ### Zhokhar · Things to Tease About
 
-Do **not** formally confirm Macsen at the Aris balcony. Enter Zhokhar's private talk after Spiceport Day 3 dinner and choose `Competition` to record the trial that you can later reconsider. The Spiceport Day 4 evening Codex update adds this page under **People → Zhokhar**. Formal relationship confirmation is on Day 7; you do not have to wait until then to look for this page. If you chose `Support`, reload no later than **before the Day 3 private-talk choice**. If the talk never appeared, you need an earlier companionship save and possibly a different Aris balcony branch. See [Relationships](../reference/relationships.md#zhokhar-spiceport). The Macsen and Zhokhar relationship pages cannot both be acquired in one continuous playthrough.
+Zhokhar can speak to you privately after dinner on Spiceport Day 3 if you’re close enough to him and **didn’t commit to Macsen on the Aris balcony**. Pick `Competition`. The new page appears under **People → Zhokhar** on the evening of Day 4. You still have until Day 7 to decide whether to date him.
+
+If you picked `Support`, reload **before the Day 3 private-talk choice**. If you never got the talk, check [Relationships](../reference/relationships.md#zhokhar-spiceport) and go back far enough to change your time with Zhokhar or your answer on the Aris balcony. You can’t get both characters’ relationship pages in one continuous playthrough.
 
 <a id="codex-balls-research"></a>
 
 ### Four characters · Balls Research (by Mac)
 
-**Obtain them on Day 10:** Choose `Join in` during the travel interaction. Before nightfall, that day's update adds a same-title page under **People → Killigan, Zhokhar, Cookie, and Cabotte**. `Cool things down` skips this group that day. Talking with Macsen at camp or later filling in a missing base entry does not replace the research pages. See the [Day 10 journey](../guide/blueleaf-grove.md#blueleaf-day10).
+**Day 10** — Pick `Join in` during the wagon ride. By nightfall you’ll find a page with this title under each of **People → Killigan, Zhokhar, Cookie, and Cabotte**. If you pick `Cool things down`, you’ll have to wait for another chance, even if you talk to Macsen at camp or fill in a missing character bookmark later. See the [Day 10 journey](../guide/blueleaf-grove.md#blueleaf-day10).
 
-**A Day 13 recovery opportunity:** If you missed the pages on Day 10 and actually reach the conversation before the shared swim, Macsen has a chance to give you the notes. Turn the pages under those four characters afterward. The text stays readable with adult images off, even if the illustrations are hidden. They remain pages under existing characters, so the Codex still has **56 entries**. See the [shared swim](../guide/blueleaf-grove.md#blueleaf-day13-swim).
+**Day 13** — If you missed the pages on Day 10, watch for Macsen to hand over the notes just before the [shared swim](../guide/blueleaf-grove.md#blueleaf-day13-swim). Look under the same four characters afterward. The Codex still has **56 entries**, and you can read the notes even when adult images are hidden.
 
-To pick up the pages the original way, reload before the Day 10 travel choice. If you’re already on Day 13, check the conversation before the swim first.
+If you want to get the pages in the wagon instead, reload before the Day 10 choice.
 
 #### Finding the pages after skipping rocks {#rock-skipping-version-limits}
 
-Missing a throw still leads to the shared swim. If you missed the pages earlier, look for Macsen’s conversation before you get into the water.
+You can still join the swim after a missed throw, so there’s no need to retry just for the notes.
 
-See the [conversation before the swim](../guide/blueleaf-grove.md#blueleaf-day13-swim).
+Watch for Macsen to hand you the notes during the [conversation before the swim](../guide/blueleaf-grove.md#blueleaf-day13-swim).
 
 ### Other changes worth checking
 
-- **People → Cabotte:** Completing the optional intimate encounter on Redroot Wilds Day 8 adds an ordinary character note, not a separate page. You need the win and Belt still worn after combat for an invitation, then must accept and enter the scene. See [Relationships](../reference/relationships.md#cabotte-wilds). If there was no invitation, reload before the fight; if it appeared and you only want to compare acceptance or later choices, a save before the local choice is enough.
-- <a id="codex-clutchmates"></a>**People → The Clutchmates:** First-visit training at the Coliseum during Aris Days 5–8 can add the base entry. If you train on **Day 5**, the bookmark is filled in at that evening's / Day 6 opening information update; continue there before assuming it is missing. Helping with armor on Day 6 or 7 can also fill in a missing base entry, then update the job field. If only that job field is missing, reload no later than **before Day 7 free exploration**. If the bookmark itself is absent, return to a save **before Day 8 free exploration**, while the Coliseum is still accessible. See the [Aris journey](../guide/aris.md).
-- <a id="codex-aris-tax"></a>**World → Aris:** At **Bestial Alleys** on Day 6, choose `Sure` at `Check out the Bestial Alleys?` and finish the tax conversation. It uses **one slot** and adds an ordinary note to the existing Aris entry, not a new entry or extra page. If missed, return to before that day's free exploration. Day 6 has only three slots; the existing [Prime example](equipment.md#prime-attire) uses one at Commons and two at the Coliseum. Rearrange training if you also want the tax note. Prime still has its Day 8 recovery conditions.
-- **Magic → Echoes / People → Banni / People → Killigan:** **Varieties** is added automatically on Crystal Plains Day 10. **Devotion to Va`Taur** and **Enraged** are added on Blueleaf Grove Day 10. Check Banni's Spiceport Day 8 base entry separately from his Grove Day 10 special page.
+- **People → Cabotte** — Win the Redroot Wilds Day 8 fight with your Belt still on to get an invitation. Accept it and finish the intimate scene for an ordinary character note. See [Relationships](../reference/relationships.md#cabotte-wilds). If you missed the invitation, reload a save from before the cry for help, while you can still change gear. If you got it, you only need a save before the answer you want to change.
+- <a id="codex-clutchmates"></a>**People → The Clutchmates** — Complete your first Coliseum training session on Aris Days 5–8 for the bookmark. If you train on **Day 5**, wait until that evening’s update or the start of Day 6 to check. Helping with armor on Day 6 or 7 adds a missing bookmark and updates their jobs. For the job details, go back to a save **before Day 7 free exploration** at the latest. If you only need the bookmark, a save **before Day 8 free exploration** still leaves time to train. See the [Aris journey](../guide/aris.md).
+- <a id="codex-aris-tax"></a>**World → Aris** — On Day 6, visit **Bestial Alleys**, choose `Sure` at `Check out the Bestial Alleys?` and finish the tax conversation. This costs **one slot** and adds an ordinary note to Aris. If you missed it, reload before free exploration that day. The [Prime example](equipment.md#prime-attire) uses all three slots, one at Commons and two at the Coliseum. To fit in the note, move some training to another day. You can still claim Prime on Day 8 if you meet its requirements.
+- **Magic → Echoes / People → Banni / People → Killigan** — The game adds **Varieties** on Crystal Plains Day 10, then **Devotion to Va`Taur** and **Enraged** on Blueleaf Grove Day 10. Banni’s bookmark first appears on Spiceport Day 8, but his extra page comes later on Grove Day 10.
 
 <a id="codex-cutoff"></a>
 
 ## Current-version limits
 
-Spiceport has Codex updates on **Day 4 evening** and **Day 8**. Day 8 adds or checks Banni, Izashi, Seascale, and Banni's "Pirates", along with several character details. If those base entries are missing, Grove Day 10 offers another chance to fill them in.
+The Codex updates on the **evening of Day 4** and again on **Day 8** in Spiceport. The second update adds any missing entries for Banni, Izashi, Seascale and Banni's "Pirates" and revises several profiles. If any of those entries are still missing, check again on Blueleaf Grove Day 10.
 
-The extra chance to get the research pages is before the Day 13 swim. The game ends that night; the next day’s contest isn’t playable yet.
+You can still collect the research pages before the Day 13 swim. This release ends at bedtime that night, before you can play the next day’s contest.
 
 Find pages by the in-game tab, entry name and extra-page title. For saves and chapter starts, see [Help](../help.md#help-trailmarkers).

@@ -6,19 +6,19 @@
 
 ## 战斗速查
 
-**完成 QTE 后，看对手的闪避或格挡反馈，再决定下一招。**下方按地区和 Day 查战斗。
+**即使 QTE 成功，对手仍可能躲开或挡住攻击。**看过对手的反应再决定下一招，具体打法可以按地区和 Day 往下查。
 
 <a id="combat-equipment"></a>
 
 ### 战前准备
 
-在 **Equipment** 核对穿着、在 **Stats** 查看属性；比较分支前留普通存档。[夜营修理](../collectibles/equipment.md#practical-items)后核对穿着。
+开战前，先在 **Equipment** 确认身上的装备，再到 **Stats** 查看属性。想试不同打法，可以在这里留个普通存档。[夜营修理](../collectibles/equipment.md#practical-items)后也要看看装备有没有穿回去。
 
 <a id="combat-qte"></a>
 
 ### QTE 操作速查
 
-**QTEs** 设置：连按吃力选 `No Rapids`；`None` 自动完成标准 QTE。[设备操作与完整设置](../help.md#help-qte)。
+如果连按吃力，可以在 **QTEs** 里选 `No Rapids`，把连按改为长按。选 `None` 则会自动通过标准 QTE，具体见[设备操作与完整设置](../help.md#help-qte)。
 
 <details class="kt-read-more">
 <summary>展开五种常见 QTE 的操作</summary>
@@ -47,15 +47,15 @@
 
 ### Day 2 → Day 5：路上的怪物
 
-两场都可以选 `Attack it`，完成蓄力出拳，再处理敌方回合的反应操作。出拳会削弱怪物；低血量时出现的逃跑机会也可继续旅程。**获胜、逃离或战败都会回到主线**，胜利另有 Ouros 收益。夜间检查损坏装备并修理，想比较战斗结果可读战前存档。[荒野行程](../guide/redroot.md#redroot-wilds)。
+两场都可以选 `Attack it`，蓄力出拳削弱怪物。轮到敌方行动时，按提示完成反应操作。血量低时如果出现逃跑机会，也可以直接走。**获胜、逃离或战败都能继续主线**，打赢还能多拿 Ouros。想比较结果可以读战前存档，否则记得在夜营时检查并修理受损装备，详见[荒野行程](../guide/redroot.md#redroot-wilds)。
 
 <a id="combat-bijouk"></a>
 
 ### Day 8：Bijouk 与 Cabotte 的邀约
 
-**听到求救前留普通存档，并穿好 `Belt`。**想取得 Cabotte 当晚的邀约，需要战胜 Bijouk，且战后仍穿着 Belt。战斗中按当前动作和 QTE 提示处理，结束后重点核对 Belt 的穿着状态。
+**听到求救前留普通存档，并穿好 `Belt`。**想收到 Cabotte 当晚的邀约，既要战胜 Bijouk，也要在战后仍穿着 Belt。按画面提示完成 QTE 时留意装备损坏情况，Belt 一旦损坏就会自动卸下。
 
-战败，或获胜时 Belt 已脱下，会得到并穿上 Marchanide Langou，随后继续故事；获胜且 Belt 仍穿着，可在旅店收到邀约，再选 `Sure` 进入场景。比较装备与邀约结果，从求救前的存档重试；比较场景分支，则在邀约后另存档。[当地条件与两条场景](../guide/redroot.md#redroot-wilds-day8)。
+如果战败，或是打赢时 Belt 已经脱落，Killigan 就会拿到并穿上 Marchanide Langou。想换装备再挑战，请读求救前的档。如果打赢后仍穿着 Belt，就能在旅店收到邀约。想比较两条场景，可以在收到邀约后再存一次，选 `Sure` 进入场景，详见[当地条件与两条场景](../guide/redroot.md#redroot-wilds-day8)。
 
 <a id="combat-aris"></a>
 
@@ -67,13 +67,13 @@
 
 ### Day 2：初遇 Zhokhar
 
-出现 `Attack him`、`Talk to him`、`Defend` 时，选动作继续这段冲突。随后按剧情处理 Macsen 介入后的选择，逃回学院。这里先按当下叙述推进；之后的关系决定在[关系页](relationships.md#zhokhar-spiceport)。想比较这次回应，可在交手前留档。
+遇到 Zhokhar 时，可以选 `Attack him`、`Talk to him` 或 `Defend`。等 Macsen 介入，再按提示做选择，逃回学院。以后的关系决定见[关系页](relationships.md#zhokhar-spiceport)，想比较这次交手中的不同回应，可以在交手前存档。
 
 <a id="combat-elise"></a>
 
 ### Day 3：Elise 的三回合切磋
 
-这场切磋介绍回合得分：你命中而对手未命中时得分；双方都命中，或双方都挡住时平手。选 `Punch to the gut` 做蓄力、`Elbow in the side` 做时机点击，或 `Shoulder against her` 做反应操作；三种成功进攻都能命中，之后还要完成力量防守。
+每回合要命中 Elise 并挡住她的攻击才能得分，双方都命中或都挡住则平手。三种进攻只要操作成功都能命中。选 `Punch to the gut` 要蓄力，选 `Elbow in the side` 要看准时机点击，选 `Shoulder against her` 则考验反应。出招后别忘了完成力量防守。
 
 结束后看属性结算和 Elise 给的 Ouros，接着继续当地剧情。想比较动作、得分或奖励，从切磋前普通档重试。[阿瑞斯早期行程](../guide/aris.md)。
 
@@ -81,29 +81,29 @@
 
 ### Day 5–8：安排竞技场训练
 
-**一次进 Coliseum 花两格，最多切磋两场。**第一场后可以重赛或换人，第二场后离开。准备 Prime Attire 时，与 Matagoffe、Tofi、Atama 各完成一场即可，胜负不限；至少安排两次进场。其他准备与 Day 7–8 的当天首次进场领奖窗口，见[四项准备](../collectibles/equipment.md#prime-attire)。
+**每次进 Coliseum 花两格，最多切磋两场。**第一场后可以重赛或换人，第二场结束就要离开。想拿 Prime Attire，至少得安排两次训练，和 Matagoffe、Tofi、Atama 各切磋一次，胜负不限。其余条件和 Day 7–8 当天首次进场的领奖时机见[四项准备](../collectibles/equipment.md#prime-attire)。
 
-下注是可选项：胜利赚取下注额，失败损失下注额，平手不增不减；提高赌注也会让切磋更难。以练习或补对手为目标时，可以先不下注，把钱留给补给。战后看结算，第一次切磋后优先换到尚未完成的对手；比较策略或日程，从进场前存档重试。
+只想练习或补齐对手，可以不下注，把钱留给补给。下注越多，切磋越难。打赢能赚到和赌注等额的钱，输了就损失这笔钱，平手则不增不减。第一场结算后优先换到还没交过手的对手，想换个打法或调整日程就读进场前的档。
 
 <a id="combat-matagoffe"></a>
 
 ### Matagoffe：先用对话分散注意
 
-训练时先选 `Talk to him`，第一次回答选 `Handsome`，让他分神；接着选 `Punch to his gut` 并完成蓄力，成功出拳即可命中。每回合仍要做好防守。战后看得分与属性；这次切磋完成后便计入 Prime Attire 的 Matagoffe 准备。想比较对话回应，从本场开始前的存档重试。
+训练时先选 `Talk to him`，第一次回答选 `Handsome` 让 Matagoffe 分神，再选 `Punch to his gut` 蓄力出拳，操作成功就能打中他。每回合出拳后还要防守，打完再查看得分和属性。为了拿 Prime Attire，和 Matagoffe 打完这场就算数。想比较不同回答的效果，可以读本场开始前的存档。
 
 <a id="combat-tofi"></a>
 
 ### Tofi：连续成功出拳，接着防守
 
-训练时选 `Punch to his gut` 并完成 QTE。第一次成功出拳可能被格挡；看到这段叙述后继续使用这招，后续成功出拳可以命中。每回合进攻后都要防守：你命中并挡住他，才能拿下该回合。
+选 `Punch to his gut`，即使 QTE 成功，第一拳也可能被 Tofi 挡住。这时继续用同一招，后面操作成功就能打中。每次进攻后还要防守，只有打中他又挡住他的回击，才能赢下这个回合。
 
-战后核对得分与属性。为 Prime Attire 补 Tofi 时，完成切磋即可，随后安排其他活动；想练习或比较结果，从本场前存档重试。[阿瑞斯行程](../guide/aris.md#day-58-自由行动)。
+战后可以核对得分和属性，想练习或比较结果就读本场开始前的存档。和 Tofi 切磋一次就算完成 Prime Attire 中关于他的要求，输了也不用重赛。其余准备见[阿瑞斯行程](../guide/aris.md#day-58-自由行动)。
 
 <a id="combat-atama"></a>
 
 ### Atama：先打乱视线，再出拳
 
-训练时先选 `Outsmart him`。扬起尘土让他视线受扰后，改选 `Punch to his gut` 并完成蓄力；成功出拳可以命中。每回合接着完成防守。结束后看得分与属性；完成本场便计入 Prime Attire 的 Atama 准备。想比较动作，可从本场前存档重试。
+先选 `Outsmart him` 扬起尘土挡住 Atama 的视线，再选 `Punch to his gut` 蓄力出拳，操作成功就能命中。每回合出拳后要防守，结束后可以查看得分和属性。打完这场就满足了 Prime Attire 对 Atama 的切磋要求，想试试其他招式可以读本场开始前的档。
 
 <a id="combat-summit"></a>
 
@@ -113,19 +113,19 @@
 
 预赛先打三场切磋，再参加投木与跳跃。切磋可选 `Punch`、`Dodge`、`Counter`：直接出拳后接防守，或先躲避／防住，再完成反击蓄力。分数影响排名与对白，剧情随后进入冠军挑战；投木失败时有一次重试选择。
 
-冠军轮按 **Tofi → Atama → Matagoffe** 推进，失利时会提前结束这段对手序列，接着进入 Zhokhar 挑战。这里的动作换成 `Gutpunch`、`Risky Strike`、`Timed Bash`，应对也随对手改变：
+冠军轮的顺序是 **Tofi → Atama → Matagoffe**。中途输了就会跳过余下的对手，直接进入 Zhokhar 的挑战。可用的招式换成了 `Gutpunch`、`Risky Strike` 和 `Timed Bash`，要根据对手调整打法。
 
 - **Tofi：**先用 `Timed Bash` 完成反应操作，看到他被打乱节奏后，再用 `Gutpunch` 完成蓄力；每回合接着防守。
 - **Atama：**先用 `Risky Strike` 完成时机点击，突破防守后，改用 `Gutpunch`；接着处理他的回击。
 - **Matagoffe：**第一次成功的 `Gutpunch` 可以命中，之后他会适应这招。重点完成各回合的时机躲避，按得分走完比赛。
 
-Zhokhar 挑战及随后的剧情交手继续主线。按当前动作与 QTE 提示推进，赛后查相关 Memories；想比较分数或表现，从对应比赛前存档重试。[Summit 与 Day 10](../guide/aris.md#day-9athlima-summit-与赛后)。
+Zhokhar 的挑战和随后的交手都是主线剧情，跟着动作和 QTE 提示走就能看到相关 Memories，详见[Summit 与 Day 10](../guide/aris.md#day-9athlima-summit-与赛后)。想比较不同的分数和表现，可以读相应比赛开始前的存档。
 
 <a id="combat-aris-day10"></a>
 
 ### Day 10：守住现场，接上 Binini 的计划
 
-毕业事件后的怪物战中，可选 `Dodge` 做时机躲避，或 `Defend` 调节防守条，撑过它的攻击。看到 Binini 提出计划后，按提示完成反应、蓄力和时机操作，剧情接着继续。战后看属性结算与装备状态；本段画面随主线呈现，想比较操作表现可在战前留档。[当地行程](../guide/aris.md#day-9athlima-summit-与赛后)。
+毕业事件后遇到怪物，选 `Dodge` 就要抓准时机躲避，选 `Defend` 则要稳住防守条。撑到 Binini 提出计划，再依次按提示完成反应、蓄力和时机操作。画面会随主线出现，想比较操作结果可以在战前存档，战后再看属性和装备的变化。详见[当地行程](../guide/aris.md#day-9athlima-summit-与赛后)。
 
 <a id="combat-crystal"></a>
 
@@ -137,7 +137,7 @@ Zhokhar 挑战及随后的剧情交手继续主线。按当前动作与 QTE 提�
 
 ### Day 2、4、7：Echo 战斗参考
 
-Day 2、Day 4 会遇到不同种类的 Echo；Day 7 是 Arcanics Echo。普通选项有 `Attack`、`Evade`、`Defend`。看清对手特点和敌方回合提示，再按对应操作应对。
+Day 2 和 Day 4 可能遇到不同种类的 Echo，Day 7 则是 Arcanics Echo。常用的动作有 `Attack`、`Evade` 和 `Defend`，可以根据对手的特点和回击时的提示，按下表选择应对方法。
 
 ::: {.kt-adaptive-records}
 
@@ -151,7 +151,7 @@ Day 2、Day 4 会遇到不同种类的 Echo；Day 7 是 Arcanics Echo。普通�
 
 :::
 
-**胜利另有 Ouros 收益；战败后同伴接应，旅程仍继续。**战后检查损坏装备，在夜营修理并重新核对穿着。想练习当前 Echo，可从战前存档重试。[水晶平原行程](../guide/crystal-plains-shieldfall.md#crystal-plains)。
+**打赢能多拿 Ouros，输了也有同伴接应，可以继续赶路。**想再练一次就读战前存档。继续走的话，记得在夜营时修好受损装备，检查有没有重新穿上。详见[水晶平原行程](../guide/crystal-plains-shieldfall.md#crystal-plains)。
 
 <a id="combat-dion"></a>
 
@@ -177,9 +177,9 @@ Day 2、Day 4 会遇到不同种类的 Echo；Day 7 是 Arcanics Echo。普通�
 
 ### Day 8：Banni → 士兵 → 追逐
 
-先与 Banni 交手，再在街道面对士兵，动作有 `Attack`、`Evade`、`Defend`；跟随进攻与防守提示撑过遭遇，同伴会介入并接上逃离剧情。接着追逐段按画面完成连按、时机点击与反应操作。
+先和 Banni 交手，再到街上迎战士兵。可用的动作有 `Attack`、`Evade` 和 `Defend`，按提示进攻和防守，撑到同伴赶来接应。接下来的追逐中，按画面提示连按、看准时机点击或完成反应操作。
 
-**开放 Equipment 的喘息点，先检查装备并穿上武器，再确认继续。**战后查看属性结算，并检查装备状态；Day 8 的主线 Memories 随离城剧情呈现。想比较动作或装备结果，在这一串遭遇前留普通存档。[Day 8 与离城提醒](../guide/spiceport.md#spiceport-day8)。
+**中途能打开 Equipment 时，先检查装备，装上武器再确认继续。**想比较不同打法对属性和装备的影响，可以在这几场战斗开始前留个普通存档，战后再对照。Day 8 的主线 Memories 会在离城途中出现，详见[Day 8 与离城提醒](../guide/spiceport.md#spiceport-day8)。
 
 <a id="combat-spiceport-dion"></a>
 
@@ -193,4 +193,4 @@ Day 2、Day 4 会遇到不同种类的 Echo；Day 7 是 Arcanics Echo。普通�
 
 **切磋前留普通存档。**与 Zhokhar 的三回合切磋中，武器会暂时收起。想争取进攻命中，可选 `Frontal Assault` 或 `Sucker Punch`，完成对应互动，再处理防守；`Weighty Wallop` 的进攻会被躲开，最后一回合防守仍使用 Wits。
 
-胜、负、平都继续旅程：主角赢显示 Zhokhar 倒地的 Memory，Zhokhar 赢显示主角倒地，**平局同时出现两条**。想比较两种画面，从切磋前存档重试；切磋后的关系场景另按当地选择处理。[完整操作与后续选择](../guide/blueleaf-grove.md#blueleaf-day11)。
+三种结果都能继续赶路。谁输了，Memories 里就会出现谁倒地的画面，**平局同时出现两条**。想比较结果可以读切磋前的档，之后的关系场景另有条件，详见[完整操作与后续选择](../guide/blueleaf-grove.md#blueleaf-day11)。

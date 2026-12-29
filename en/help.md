@@ -1,44 +1,52 @@
 # Help with saves, unlocks, and returning to the game
 
-For Killigan’s Treasure Public v0.58c; the older-start table below is separately labeled as a v0.57a record. Start with the problem you can see; the [journey overview](index.md) and target pages give the steps for individual scenes, items, and relationships.
+This guide covers Killigan’s Treasure Public v0.58c, though the chapter starting points listed below come from v0.57a. To find out how to unlock a scene, obtain an item or pursue a relationship, start with the [journey overview](index.md).
 
-**Find your symptom:** [No Gallery or Memories menu](#help-menu) · [A Memory is locked](#help-memories-lock) · [An obtained item is missing](#help-item-status) · [Stat icons beside a choice](#help-choice-icons) · [No old save](#help-trailmarkers) · [A Codex page is missing](#help-codex) · [QTE trouble](#help-qte). The [state table](#help-state-table) separates the different kinds of progress.
+[No Gallery or Memories menu](#help-menu) · [A Memory is locked](#help-memories-lock) · [An obtained item is missing](#help-item-status) · [Stat icons beside a choice](#help-choice-icons) · [No old save](#help-trailmarkers) · [A Codex page is missing](#help-codex) · [QTE trouble](#help-qte)
+
+The [state table](#help-state-table) shows which kinds of progress the game tracks separately.
 
 <a id="help-menu"></a>
 
 ## No Gallery or Memories menu?
 
-The Gallery menu opens when you first reach **Redroot Wilds** through normal play. Memories is available from there. If you are already there and still have no menu entry, check your game version and progress; when using an old save, go by its current menu. If needed, keep the old save and start a new game to compare the menu entry through normal play. If you can see the categories but one entry is locked, use the [next section](#help-memories-lock).
+The **Gallery** option appears in the menu when you first reach **Redroot Wilds**. You can also unlock it as you leave Aris for the Crystal Plains. Starting later in the story, for instance at `THE WAGON`, skips both opportunities.
+
+If Gallery is missing, save your current game in a separate slot. From **Trailmarkers**, pick `THE SPARK` to enter Redroot Wilds or `THE PURSUIT` to enter the Crystal Plains. Once Gallery appears in the menu, load the save you just made. The menu stays unlocked across saves on the same profile, but individual Memories still have their own requirements. If you can see the categories but an entry is locked, skip to the [next section](#help-memories-lock).
 
 <a id="help-memories-lock"></a>
 
 ## I saw the scene. Why is its Memory locked?
 
-Check **NSFW Images** first. At `Off`, Memories marked NSFW cannot be replayed. Switch it back to `On` and check the entry again. If it is still locked, use the [Memories / CG lookup](collectibles/memories.md) to check the conditions, then replay from a regular save before the relevant choice. Older viewing records may not fill in automatically. Several images under one entry still count as one Memory.
+Setting **NSFW Images** to `Off` prevents you from replaying Memories marked NSFW, so switch it back to `On` before checking the entry again.
 
-**Missing an outfit or expression option?** Check [Dressing Room characters, parts and recovery](collectibles/dressing-room.md#dressing-room-recovery). A single expression can be normal.
+Loading an old save doesn’t guarantee that every scene you remember will appear in Memories. If the entry is still locked, check the [Memories / CG lookup](collectibles/memories.md) for the requirements, then replay the scene from a regular save made before the relevant choice.
+
+All variations of a single Memory share one slot.
+
+Seeing just one expression doesn’t necessarily mean you’re missing any. If an outfit or expression seems to be missing, see [Dressing Room characters, parts and recovery](collectibles/dressing-room.md#dressing-room-recovery).
 
 <a id="help-item-status"></a>
 
 ## I got an item notification, but where is it?
 
-Check by item type. In **Equipment**, look for ownership, equipped status, and damage. Look in **Supplies** for consumables and mementos; later, you can also check the shared trunk. A notification may instead unlock a Dressing Room appearance. The region map list is separate from a **Map** in the inventory. **Check what you are wearing again after a manual repair.** Story rewards are sometimes equipped automatically, so trust the current Equipment screen. Only worn equipment supplies its bonuses. [Look up the specific item](collectibles/equipment.md).
+Open **Equipment** to see whether you own the item, whether it’s damaged and whether Killigan is wearing it. Some story rewards go straight on, but **check again after a manual repair.** Only gear you wear grants bonuses. For consumables and mementos, check **Supplies** or, later on, the shared trunk. If the item is still missing, the notification may have unlocked a Dressing Room appearance. The game also tracks the region map list separately from the **Map** in your inventory. [Look up the specific item](collectibles/equipment.md).
 
 <a id="help-stats"></a>
 
 ## Stats, choice icons, and QTEs
 
-**Current stats and equipment:** **Stats** shows the current displayed Brawn, Charm, and Wits values. Worn equipment can affect them; owning an item or unlocking its Dressing Room appearance is not the same as wearing it. Check Stats after changing gear. Some scenes temporarily put equipment away, including the [Blueleaf Grove Day 11 spar](guide/blueleaf-grove.md#blueleaf-day11).
+**Current stats and equipment:** After changing gear, open **Stats** to check Brawn, Charm and Wits. Equipment can affect these values only while you wear it. Owning the item or unlocking its Dressing Room appearance won’t change your stats. For example, Killigan puts away his weapon for the [Blueleaf Grove Day 11 spar](guide/blueleaf-grove.md#blueleaf-day11), so its Brawn bonus won’t apply.
 
 For gear that raises Charm or another stat, go straight to the [Equipment Stats column](collectibles/equipment.md#equipment-quick-find).
 
-**Camp supplies:** On nights when the game checks camp supplies, skipping dinner may give Brawn −1, an empty waterskin may give Charm −1, and lacking a usable Bedroll may give Wits −1. Check food, water, and your Bedroll before sleeping. Not every story meal has this check.
+**Camp supplies:** Check your food, water and Bedroll before you sleep. On nights when the game checks supplies, you risk Brawn −1 for missing dinner, Charm −1 for an empty waterskin and Wits −1 for lacking a usable Bedroll. Only some story meals involve this check.
 
 <a id="help-choice-icons"></a>
 
-**Icons beside choices:** A Brawn, Charm, or Wits **+** icon indicates an increase to that stat. If a notification such as `Brawn +3` appears, use the value shown on screen. A lock-shaped stat icon marks a stat condition; the game screen tells you whether the choice is currently selectable. The **+** icon alone does not tell you the size of the gain or the number needed to unlock a choice.
+**Icons beside choices:** A **+** beside Brawn, Charm or Wits means that stat will go up. Look for a notification like `Brawn +3` to see by how much. A lock means you need a certain stat to pick that option. Check the menu to see whether it’s available, since the **+** alone won’t tell you the requirement.
 
-**Personality is separate:** The Noble, Neutral, and Barbaric direction icons are distinct from those three stats. The same displayed tier does not guarantee the same local choices. See [Personality](reference/personality.md).
+**Personality is separate:** The Noble, Neutral and Barbaric icons show which way your Personality will shift. Even within the same displayed tier, you may see different choices in some scenes. See [Personality](reference/personality.md).
 
 <a id="help-qte"></a>
 
@@ -47,11 +55,11 @@ For gear that raises Charm or another stat, go straight to the [Equipment Stats 
 | Setting | What to expect |
 |---|---|
 | `All` | Standard interactions can all appear. |
-| `No Rapids` | Rapid tapping is removed; the corresponding `Tap rapidly!` becomes `Hold till Fully Charged!`. |
-| `Random` | Standard interaction outcomes are decided from stats. |
+| `No Rapids` | When you would normally see `Tap rapidly!`, you’ll see `Hold till Fully Charged!` instead. |
+| `Random` | Most standard interactions combine a random roll with the relevant stat. |
 | `None` | Standard interactions succeed automatically. |
 
-These settings do not meet an event's relationship, equipment, or date requirements for you. **Fishing is an exception:** it may still fail on `None`, and `Random` still enters manual fishing. See the [official FAQ](https://itch.io/t/1320696/faq-updated-11302025) for the basic settings. For the consequences of a particular interaction, use its journey section, such as [Spiceport's Day 7 beach and race](guide/spiceport.md#spiceport-day7) or the [Blueleaf Grove Day 11 spar](guide/blueleaf-grove.md#blueleaf-day11). Results vary by event.
+**Fishing is an exception.** Fish can still get away on `None`, and you still fish manually on `Random`. Whatever setting you choose, you need to meet the event’s relationship, equipment and date requirements. The [official FAQ](https://itch.io/t/1320696/faq-updated-11302025) covers the settings. To see what happens if you succeed or fail, look up the event, such as [Spiceport's Day 7 beach and race](guide/spiceport.md#spiceport-day7) or the [Blueleaf Grove Day 11 spar](guide/blueleaf-grove.md#blueleaf-day11).
 
 If an input succeeds but the action fails, see [Combat & QTEs](reference/combat.md#combat-result). Missing a throw on Day 13 still leads to the [shared swim](guide/blueleaf-grove.md#blueleaf-day13-charge-issue).
 
@@ -59,29 +67,31 @@ If an input succeeds but the action fails, see [Combat & QTEs](reference/combat.
 
 ## No old save? Where can I continue?
 
-Start with Eddio's [official guide for returning players and new devices](https://itch.io/t/2741741/returning-player-new-device-click-here), then look at the game's **Trailmarkers** chapter starts. Their preset state lets you continue from a chapter, but **does not rebuild your original items, relationships, or exploration choices**. Memories viewing history and Dressing Room appearances are stored separately, so a Trailmarker does not tell you what those records contain. To compare old branches, use a regular save you made before the choice. Without one, check whether the preset for your chosen start can meet the target page's prerequisites.
+If you’ve lost your save, you can start a chapter from **Trailmarkers**. If Trailmarkers is missing from the title screen on a new device, choose **New Game** and return to the title screen once the prologue starts. You should now see Trailmarkers. See Eddio’s [official guide for returning players and new devices](https://itch.io/t/2741741/returning-player-new-device-click-here) for help getting started.
+
+Check the requirements for the scene you want before picking a starting point. Each chapter has a preset that **does not restore your original items, relationships or exploration choices**. The game stores your Memories viewing history and Dressing Room unlocks separately. If you still have a regular save from just before a choice, use it to compare the branches.
 
 <a id="help-wagon"></a>
 
 ### New in 0.58: THE WAGON
 
-`THE WAGON` starts **after leaving Spiceport**, with the departure transition and earlier Grove days still ahead. **It does not jump straight to the Day 13 lake.** You can choose Personality and Macsen, Zhokhar, or single status. These are presets for a new playthrough, not a restoration of all your old items, relationships, exploration choices, or Codex pages.
+`THE WAGON` starts with the interlude **just after you leave Spiceport**. You’ll still play through the first few days in Blueleaf Grove **before you reach the lake on Day 13**. Choose a Personality, then pick Macsen or Zhokhar as your partner or stay single. Picking Zhokhar here assumes you’re already partners and have been intimate. To make those decisions yourself, pick him at THE THRUST instead. You’ll start with the trial underway and get the choices after the beach. Neither preset restores all the items, relationships, exploration choices or Codex pages from your old save.
 
-Use the single preset if you want to help Cabotte on Day 13. See [his invitation choices](reference/relationships.md#cabotte-grove-day13).
+To help Cabotte on Day 13, start with the single preset and see [his invitation choices](reference/relationships.md#cabotte-grove-day13).
 
-For the Day 13 fishing attempts and payout, see [fishing payouts](guide/blueleaf-grove.md#blueleaf-day13-fishing-issue).
+To see how many times you can fish on Day 13 and what you can earn, see [fishing payouts](guide/blueleaf-grove.md#blueleaf-day13-fishing-issue).
 
 
 
-Day 13 is **Friday**. If an older save or a different Trailmarker shows another weekday, use the Day number and current scene to find your place in the guide. [Author’s notice](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release).
+Day 13 is **Friday**. If your save or another Trailmarker shows a different weekday, follow the Day number and the scene in the guide. See [Author’s notice](https://eddio.itch.io/killigans-treasure/devlog/1821384/v058c-release) for details.
 
 ### Existing Public v0.57a start records
 
-The table below covers the **nine chapter starts in 0.57a**. For `THE WAGON`, added in 0.58, see above.
+The table covers the **nine chapter starts in 0.57a**. You’ll find `THE WAGON`, added in 0.58, just above it. In 0.58c you can pick a Personality (Noble, Regular or Barbaric) from THE LESSONS onward and choose whether you’re dating Macsen from THE PURSUIT onward.
 
-These are **the preset states the game provides when you use a Trailmarker**, rather than a target state for a normal playthrough. Memories viewing history and Dressing Room unlocks can differ on an existing profile, and chapter starts may leave gaps in earlier Codex history.
+These are **the presets you get when you choose a Trailmarker**. If you play through from the beginning, your gear, stats and relationships may differ. Memories and Dressing Room unlocks depend on what you’ve already seen or collected, and a chapter start may leave gaps in your earlier Codex entries.
 
-“Adventurer’s three pieces” below means **Adventurer's Armor, Adventurer's Belt, and Adventurer's Boots**. At starts where you can open the Stats / Personality panel, the Personality indicator is centered, corresponding to a **Neutral tendency**. These panels are unavailable at the opening of PROLOGUE and `???`; the table omits Personality and uses `—` for values that are not displayed.
+“Adventurer’s three pieces” refers to **Adventurer's Armor, Adventurer's Belt and Adventurer's Boots**. In these older records, each start with an accessible Stats / Personality panel showed the pointer in the middle, indicating a **Neutral tendency**. The panels were unavailable at the start of PROLOGUE and `???`, so those rows omit Personality and use `—` for values the game didn’t display.
 
 ::: {.kt-adaptive-records .kt-trailmarker-baselines}
 
@@ -103,9 +113,9 @@ These are **the preset states the game provides when you use a Trailmarker**, ra
 
 ## I have a Codex character entry. Why is a page missing?
 
-A base character or region entry and its **conditional extra pages** are different things. Macsen's **Cute Things He Does** depends on the formal Aris balcony choice; Zhokhar's **Things to Tease About** depends on the Spiceport trial.
+Unlocking a character or region in the Codex doesn’t give you all its **conditional extra pages**. Macsen’s **Cute Things He Does** depends on becoming his partner on the Aris balcony, while Zhokhar’s **Things to Tease About** depends on the trial in Spiceport.
 
-Choose `Join in` on Day 10 to get **Balls Research (by Mac)**. If you missed it, look for Macsen’s conversation before the swim on Day 13. Once he gives you the notes, find them under Killigan, Cabotte, Cookie, and Zhokhar. The text is readable with adult images off. See the [Day 10 / Day 13 page guide](collectibles/codex.md#codex-balls-research).
+Choose `Join in` on Day 10 for **Balls Research (by Mac)**. If you miss the notes, watch for a conversation with Macsen before the swim on Day 13. Once he hands them over, turn to the extra page under each of Killigan, Cabotte, Cookie and Zhokhar. You can read the text even with adult images off. See the [Day 10 / Day 13 page guide](collectibles/codex.md#codex-balls-research).
 
 <a id="help-state-table"></a>
 
@@ -114,17 +124,19 @@ Choose `Join in` on Day 10 to get **Balls Research (by Mac)**. If you missed it,
 | State | What it means |
 |---|---|
 | Regular save | Current story, relationships, items, and actions. Reload a save before a choice to compare that branch. |
-| Memories viewing history | Persistent viewing history used to unlock Memories entries; scene variations belong to their corresponding entries. |
-| Dressing Room unlock | Persistent outfit appearance; it does not mean the current save owns the physical item. |
+| Memories viewing history | The game remembers which scenes you’ve seen across saves to unlock Memories. Variations share an entry. |
+| Dressing Room unlock | An appearance you keep across saves, even if you no longer own the item in your current save. |
 | Equipment owned | A physical item in the current save. Check whether it is actually worn. |
 | Equipped / currently worn | Gear on Killigan now, affecting equipment bonuses and some event conditions. |
 | Supplies memento | A record of having received something, not wearable equipment with the same name. |
-| Shared trunk | Shared storage available later, not a general recovery point during Aris. |
+| Shared trunk | Shared storage opens later in the story. You can’t use it to retrieve items in Aris. |
 | Trailmarkers | Preset chapter starts, rather than saved progress from your own playthrough. |
 
 ## What about a game update?
 
-After an update or device change, check your game version and use the [official returning-player / new-device guide](https://itch.io/t/2741741/returning-player-new-device-click-here). **0.58c ends on Day 13 that night; the next day’s contest is not playable.**
+**Saves from v0.1 and v0.2 won’t work in 0.58c.** You’ll need to start a new game. If you have a save from another version, try loading it first. If it works, keep the original and save your progress in a different slot. Otherwise, you can start from one of the chapters above. See the [official returning-player / new-device guide](https://itch.io/t/2741741/returning-player-new-device-click-here).
+
+**0.58c ends on the night of Day 13, before you can play the next day’s contest.**
 
 <a id="ui-details"></a>
 

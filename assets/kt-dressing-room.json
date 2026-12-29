@@ -624,16 +624,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。",
-        "en": "On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually."
+        "zh": "斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。",
+        "en": "Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats."
       },
       "earliest": {
         "zh": "斯派斯港第 5 天；或第 6 天自由探索",
         "en": "Spiceport Day 5, or Day 6 free exploration"
       },
       "recovery": {
-        "zh": "回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。",
-        "en": "Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped."
+        "zh": "第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。",
+        "en": "If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first."
       },
       "links": [
         {
@@ -924,16 +924,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。",
-        "en": "On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually."
+        "zh": "斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。",
+        "en": "Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats."
       },
       "earliest": {
         "zh": "斯派斯港第 5 天；或第 6 天自由探索",
         "en": "Spiceport Day 5, or Day 6 free exploration"
       },
       "recovery": {
-        "zh": "回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。",
-        "en": "Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped."
+        "zh": "第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。",
+        "en": "If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first."
       },
       "links": [
         {
@@ -1195,16 +1195,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。",
-        "en": "On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually."
+        "zh": "斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。",
+        "en": "Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats."
       },
       "earliest": {
         "zh": "斯派斯港第 5 天；或第 6 天自由探索",
         "en": "Spiceport Day 5, or Day 6 free exploration"
       },
       "recovery": {
-        "zh": "回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。",
-        "en": "Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped."
+        "zh": "第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。",
+        "en": "If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first."
       },
       "links": [
         {
@@ -1611,16 +1611,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。",
-        "en": "On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually."
+        "zh": "斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。",
+        "en": "Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats."
       },
       "earliest": {
         "zh": "斯派斯港第 5 天；或第 6 天自由探索",
         "en": "Spiceport Day 5, or Day 6 free exploration"
       },
       "recovery": {
-        "zh": "回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。",
-        "en": "Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped."
+        "zh": "第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。",
+        "en": "If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first."
       },
       "links": [
         {
@@ -1873,16 +1873,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "完成四项参赛服准备后，在阿瑞斯第 7 或第 8 天当天第一次进入竞技场（Coliseum）时，领取特制参赛服（Prime Attire）。",
-        "en": "Complete the four Prime preparations and receive Prime Attire in the first-entry Coliseum reward window on Day 7 or Day 8."
+        "zh": "在阿瑞斯第 7 天或第 8 天，赶在当天第一次进入竞技场（Coliseum）前完成四项准备，入场就能领到特制参赛服（Prime Attire）。",
+        "en": "Finish all four preparations before your first Coliseum visit of Aris Day 7 or Day 8 to claim Prime Attire on entry."
       },
       "earliest": {
         "zh": "阿瑞斯第 7 天；第 8 天还有最后机会",
         "en": "Aris Day 7; Day 8 has the last window"
       },
       "recovery": {
-        "zh": "遗漏准备或错过当天首次入场的领取机会时，回到能补足准备的普通存档；四项准备和完整步骤见装备页。",
-        "en": "Return to a regular save early enough to complete missing preparations or the first-entry window; Equipment has the full chain."
+        "zh": "第 7 天没领到，第 8 天第一次进场时还有机会。传闻和护甲帮助最迟要在第 7 天完成，其他准备也得在第 8 天首次进场前补齐。错过相应期限才需要读回早些时候的普通存档。四项准备见装备页。",
+        "en": "Missed the reward on Day 7? You can still claim it on your first visit on Day 8. You need to hear the rumor and help with the armor by the end of Day 7, then finish any remaining tasks before your first visit on Day 8. Reload an earlier save if you missed either deadline. See Equipment for all four tasks."
       },
       "links": [
         {
@@ -1951,16 +1951,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "编号 4 对应 Spare Langou 或商店 Aris Langou 的换装选项。没有 Marchanide Langou 时，Macsen 在阿瑞斯第 2 天赠衣时可给 Spare Langou；当地杂货店也可购入 Aris Langou。",
-        "en": "Value 4 is shared by Spare Langou and the shop’s Aris Langou appearance option. Without Marchanide Langou, Macsen’s Day 2 gift can be Spare Langou; Aris Langou can also be bought at Aris General Store."
+        "zh": "取得 Spare Langou 或 Aris Langou 任意一件就能开放编号 4。没有 Marchanide Langou 时，阿瑞斯第 2 天可向 Macsen 要 Spare Langou。即使有 Marchanide Langou，也能在杂货店买 Aris Langou。",
+        "en": "Either Spare Langou or Aris Langou unlocks option 4. Macsen offers Spare Langou on Aris Day 2 only if you don’t have Marchanide Langou. You can buy Aris Langou at the General Store even if you have Marchanide Langou."
       },
       "earliest": {
         "zh": "阿瑞斯第 2 天赠衣／商店",
         "en": "Aris Day 2 gift / shop"
       },
       "recovery": {
-        "zh": "在赠衣提问前分档，或成功购买 Aris Langou；物品名称不同，但对应同一个换装编号。",
-        "en": "Revisit the gift question or buy Aris Langou successfully; the item names differ while the appearance value is shared."
+        "zh": "错过赠衣可以直接到杂货店买 Aris Langou，不必重走荒野。已有 Spare Langou 就不必再买，商店也不会列出 Aris Langou。",
+        "en": "Missed the gift? Buy Aris Langou at the General Store without replaying the Wilds. If you already have Spare Langou, the shop hides Aris Langou but you already have the appearance."
       },
       "links": [
         {
@@ -2076,16 +2076,16 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。",
-        "en": "On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually."
+        "zh": "斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。",
+        "en": "Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats."
       },
       "earliest": {
         "zh": "斯派斯港第 5 天；或第 6 天自由探索",
         "en": "Spiceport Day 5, or Day 6 free exploration"
       },
       "recovery": {
-        "zh": "回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。",
-        "en": "Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped."
+        "zh": "第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。",
+        "en": "If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first."
       },
       "links": [
         {

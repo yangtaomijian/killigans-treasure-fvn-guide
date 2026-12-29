@@ -4,37 +4,37 @@
 
 ## 本章怎么查
 
-若只想继续主线，按 Day 9–13 往下读即可。想拿三件夜营赠礼，**先看 Day 10 晚间的提醒**，再到[装备页查完整安排](../collectibles/equipment.md#blueleaf-gifts)。湖边内容从 [Day 13](#blueleaf-day13) 开始。十条同名／近同名画面见[蓝叶森林 Memories](../collectibles/memories.md#blueleaf-memories)；Zhokhar 的早期正式关系决定见[关系页](../reference/relationships.md#zhokhar-spiceport)。
+只走主线可以从 Day 9 按顺序往下读。想收集三件夜营赠礼，**先看 Day 10 晚间的提醒**，再到[装备页查完整安排](../collectibles/equipment.md#blueleaf-gifts)。湖边活动从 [Day 13](#blueleaf-day13) 开始。十条标题相同或相近的画面见[蓝叶森林 Memories](../collectibles/memories.md#blueleaf-memories)，和 Zhokhar 正式交往的条件见[关系页](../reference/relationships.md#zhokhar-spiceport)。
 
 ## 抵达与装备
 
-离开斯派斯港后的转场会让原本装备栏中的普通装备受损，武器也被卸下。剧情会交付或取回 **Marchanide Langou** 并使它可用；此前的其他物品仍可能持有，Special 类物品可能需要重新装备。能打开 Equipment 时，检查穿着、损坏状态和武器。夜营修理须有可修物品，并有免费修理机会或 **Repair Hammer**；修好后再核对是否穿着。
+离开斯派斯港时，装备栏里的普通装备会受损，武器也会卸下。等能打开 Equipment 时，先看看哪些装备还穿在身上、哪些需要修理。剧情会给你或帮你取回能穿的 **Marchanide Langou**，原来的其他物品可能还在，Special 类物品可能要重新装备。营地里有可修的装备时，可以用免费修理机会或 **Repair Hammer** 修好，修完记得检查穿着。
 
-Day 10 Macsen 会介绍同行共享的 trunk；这次试用后，之后的营地仍可使用。若当时 **Arcanics Scroll** 的库存少于五份，他还会交付五份补给。[Repair Hammer 与卷轴的核对位置](../collectibles/equipment.md#practical-items)见实用补给表。
+Day 10 Macsen 会介绍大家共用的 trunk，试用后在接下来的营地也能打开。如果当时的 **Arcanics Scroll** 少于五份，他还会给你五份卷轴。[Repair Hammer 与卷轴的核对位置](../collectibles/equipment.md#practical-items)见实用补给表。
 
 ## Day 9：第一晚可逐一交谈
 
-抵达后的开场画面随剧情出现，对应一条 `Blueleaf Grove Day 9` Memories。第一晚在营地可分别与 **Macsen、Cabotte、Zhokhar** 完整交谈，三人并不互相排斥。点开人物后退出、看 Taavi 的短互动，或到 Cookie 处等晚餐，都不会推进后面三件赠礼所用的晚谈次数。若选择等餐／用餐会结束这一晚；想看三人的本地谈话，先与他们说完再去 Cookie。
+抵达时的画面会自动出现，对应 `Blueleaf Grove Day 9` 这条 Memories。第一晚可以和 **Macsen、Cabotte、Zhokhar** 三人一一谈完再去找 Cookie，因为一旦选择等餐或用餐，这一晚就结束了。今晚的谈话不计入后面的赠礼次数，点开人物再退出、看 Taavi 的短互动或找 Cookie 等餐也不算。
 
 <a id="blueleaf-day10"></a>
 
 ## Day 10：赠礼路线从今晚分开
 
-白天的同行剧情中，`Join in` 会在当天的 Codex 更新时额外加入 **Balls Research (by Mac)** 人物附页；更新后到 **Killigan、Zhokhar、Cookie、Cabotte** 四人的 Codex 条目下查找。普通的 **Blueleaf Grove** 地区条目也会随剧情更新。若想当天取得附页，在白天选项前留普通存档；当晚在营地和 Macsen 说话不会代替这次选择。**Day 13 共同泳湖段有附页补领机会**，前提是此前漏领，并且这次确实走到该段。四个人物的附页位置见 [Codex 附页说明](../collectibles/codex.md#codex-balls-research)。前后两组回应也会改变 Personality 和当前穿着，见[性格倾向与穿着变化](../reference/personality.md#blueleaf-personality)。
+白天同行时选 `Join in`，当天更新 Codex 时就能拿到 **Balls Research (by Mac)**。这份笔记在 **Killigan、Zhokhar、Cookie、Cabotte** 四人的条目下各占一页，**Blueleaf Grove** 地区条目则不管选什么都会更新。想当天拿到笔记，建议在白天做选择前存档，晚上在营地找 Macsen 谈话不能补领。如果错过，可以等到 **Day 13 大家一起下湖游泳前**，届时还有一次补领机会。四个人物的附页位置见 [Codex 附页说明](../collectibles/codex.md#codex-balls-research)，这段对话里影响 Personality 和穿着的选项见[性格倾向与穿着变化](../reference/personality.md#blueleaf-personality)。
 
-**今晚是三件赠礼的最早分叉。** 晚营只有时间与 Macsen、Cabotte、Zhokhar **其中一人完整交谈**。先点击某人再选 `Nevermind` 可返回，不算用掉机会；选 `Talk` 并读完才推进该人的连续晚谈。想在当前存档拿某件赠礼，须 **Day 10、11、12 三晚都选同一人**。今晚改找别人、或先去 Cookie 处等餐而结束夜晚，当前版本就没有足够晚数补齐目标。建议在 **Day 10 晚间第一次选 `Talk` 之前**另存普通存档，用不同存档比较三条路线。三件物品不要求与赠礼人物正式交往。[每件物品的名称与核对位置](../collectibles/equipment.md#blueleaf-gifts)。
+**三件赠礼从今晚开始分支。** 想拿谁的赠礼，就要在 **Day 10、11、12 连续三晚找同一个人**，不用和对方正式交往。每晚只能和 Macsen、Cabotte、Zhokhar **其中一人完整交谈**。点开人物后选 `Nevermind` 可以退回去重选，选 `Talk` 并读完才算一次。若找了别人谈完，或先去 Cookie 处等餐结束这晚，余下的时间就不够了。想分别收集三件赠礼，建议在 **Day 10 晚间第一次选 `Talk` 之前**另存普通存档。详见[每件物品的名称与核对位置](../collectibles/equipment.md#blueleaf-gifts)。
 
 <a id="blueleaf-day11"></a>
 
 ## Day 11：Zhokhar 切磋与后续选择
 
-与 **Zhokhar** 的三回合切磋是主线的一部分。可选 `Frontal Assault`、`Sucker Punch`、`Weighty Wallop`，分别关联 Brawn、Charm、Wits 的互动。这场切磋中，`Weighty Wallop` 即使完成互动，进攻仍会被 Zhokhar 躲开；想争取进攻命中，可选 `Frontal Assault` 或 `Sucker Punch`。之后的防守仍会影响每回合结果，**Wits 也用于最后一回合的防守互动**；选过一次 `Weighty Wallop` 不等于整场必败。
+主线会安排一场与 **Zhokhar** 的三回合切磋。`Frontal Assault`、`Sucker Punch` 和 `Weighty Wallop` 分别考验 Brawn、Charm 和 Wits。即使操作成功，Zhokhar 也会躲开 `Weighty Wallop`，所以想打中他，可以选 `Frontal Assault` 或 `Sucker Punch`。每回合的得分还要看防守，**最后一回合的防守也会用到 Wits**，即使选过一次 `Weighty Wallop`，仍有机会赢下整场切磋。
 
-切磋前若穿着武器，武器会暂时收起，其加成不计入这场切磋的有效 Brawn。成功使出 `Frontal Assault` 时的表现和本场 Brawn 成长收益可能随当前属性而不同；这不妨碍继续剧情或取得切磋画面。胜、负、平都会继续同一段旅程；结果决定两条切磋的 Day 11 Memories 如何出现：主角赢可见 Zhokhar 倒地画面，Zhokhar 赢可见主角倒地画面，**平局会同时出现两条**。想比较结果，在切磋前留存档。[逐条辨认](../collectibles/memories.md#blueleaf-memories)。 战斗目标、操作与重试另见[战斗参考](../reference/combat.md#combat-blueleaf)。
+想一次看到两条 Day 11 切磋画面，可以在切磋前存档，争取打平。Killigan 获胜会看到 Zhokhar 倒地，Zhokhar 获胜会看到 Killigan 倒地，**平局会同时出现两条**，三种结果都能继续剧情。切磋前会暂时收起已装备的武器，Brawn 也就少了武器加成。成功使出 `Frontal Assault` 时的表现和 Brawn 增幅可能随当前属性变化，不影响收图。画面见[逐条辨认](../collectibles/memories.md#blueleaf-memories)，操作和重试见[战斗参考](../reference/combat.md#combat-blueleaf)。
 
-切磋后另有 `Find the round boys`／`Undress the dragon`。前者可以选择是否尝试 Cookie 的食材，改变当晚餐食的描述与属性收益；后者若此前已在斯派斯港 **Day 7 正式与 Zhokhar 确认关系**，会呈现一条标题旁带有 Zhokhar 关系图标的 Day 11 Memories。此前是否在斯派斯港与他发生性爱，会改变该段的对话和画面变化，**不决定这条画面的基本取得**；切磋胜负也不决定它。想比较两边，在这道后续选择前另存普通存档。[关系条件](../reference/relationships.md#blueleaf-zhokhar)与[画面条目](../collectibles/memories.md#blueleaf-memories)。
+想比较两条分支，切磋结束后先存档再选。选 `Find the round boys` 后，可以决定要不要尝尝 Cookie 的食材，这会影响当晚的餐食描述和属性奖励。想拿带 Zhokhar 关系图标的 Day 11 Memories，要先在斯派斯港 **Day 7 正式与 Zhokhar 确认关系**，再在切磋后选 `Undress the dragon`。此前在斯派斯港是否与他发生性爱会改变对白和画面，但**两种情况都能拿到这条 Memories**，切磋结果也不影响收图。详见[关系条件](../reference/relationships.md#blueleaf-zhokhar)与[画面条目](../collectibles/memories.md#blueleaf-memories)。
 
-今晚仍只有一次完整晚谈。若在追 Day 12 赠礼，请继续找 Day 10 的同一人；换人之后，余下夜晚已不足以补齐任何一人的三次。Taavi 的短互动和 Cookie 的晚餐都不代替那次晚谈。
+今晚仍然只能和一人谈完。想拿 Day 12 的赠礼，记得找 Day 10 选的那个人，今晚一旦换人，余下的时间就不够和任何人谈满三次。和 Taavi 简短交谈或找 Cookie 吃晚餐都不能代替这次晚谈。
 
 <a id="day-12-final-evening"></a>
 <a id="day-12最后一晚"></a>
@@ -42,17 +42,17 @@ Day 10 Macsen 会介绍同行共享的 trunk；这次试用后，之后的营地
 
 ## Day 12：赠礼第三晚
 
-白天沿主线前进，没有新增自由探索地图或必须获胜的战斗。三件 Grove 赠礼仍按 **Day 10–12 三晚的完整交谈**安排；Day 13 湖边活动不补算缺少的晚谈。连续三晚选择同一人物，这次对话就会出现相应物品的 **Obtained** 提示。若装备栏的 Special 位置已满，可在共享 trunk 中核对实体物品；穿着仍须到 Equipment 检查。[取得提示与穿着的区别](../help.md#help-item-status)。一条普通顺序存档最多取得三件赠礼中的一件。
+白天跟着主线走就行，没有新的自由探索地图，也没有必须打赢的战斗。今晚是拿赠礼的最后机会。若 **Day 10–12 连续三晚都和同一个人完整交谈**，这次就会看到相应物品的 **Obtained** 提示。Special 栏已满时可以到共享 trunk 找物品，想确认是否戴上则要看 Equipment，详见[取得提示与穿着的区别](../help.md#help-item-status)。一路玩下来最多拿到一件赠礼，Day 13 的湖边活动不能补晚谈次数。
 
 <a id="blueleaf-day13"></a>
 
 ## Day 13：湖边休息日
 
-0.58 可从 Day 12 晚营后继续到湖边。先在下水前按画面提示调整穿着；若提示收起武器、护甲、靴子或地图，回 Equipment 调整，再在 `Am I satisfied with this?` 选 `Yes`。选 `No` 会回到准备步骤。
+0.58 起，Day 12 夜营后就能继续前往湖边。下水前如果提示你收起武器、护甲、靴子或地图，就回 Equipment 调整穿着。准备好了，在 `Am I satisfied with this?` 选 `Yes`，想再调整则选 `No`。
 
 ### 日光浴与打水漂
 
-岸边先见到 Macsen、Zhokhar 晒太阳。`Bask with the boys` 会让 Killigan 一起晒一会儿，并有一幅他的日光浴画面；`I'll pass` 则直接与 Zhokhar 去打水漂。岸边两人日光浴的开场画面在这道选择之前，别把它与加入日光浴后的一条 Memories 混在一起。
+在岸边看到 Macsen 和 Zhokhar 晒太阳后，选 `Bask with the boys` 加入他们，就能再看到 Killigan 晒太阳的那条 Memories，选 `I'll pass` 则直接和 Zhokhar 去打水漂。
 
 打水漂先蓄力两次，第二次蓄力成功后再瞄准。用 0.58c 时，第二次提前松手或之后瞄准失败，都可以继续去湖里游泳，不必为此读档。想看不同回应，可以在第二次蓄力前存档。
 
@@ -60,7 +60,7 @@ Day 10 Macsen 会介绍同行共享的 trunk；这次试用后，之后的营地
 
 ### 能进入共同泳湖段时：查漏研究附页
 
-走到共同泳湖前的谈话时，若 Day 10 漏领了 **Balls Research (by Mac)**，Macsen 有机会把笔记交给你。补领的是既有角色条目下的附页，不会新增四个人物条目。
+如果 Day 10 漏领了 **Balls Research (by Mac)**，在大家一起下水前的谈话中，Macsen 还有机会把笔记交给你。收到后要翻到已有角色条目下的附页，人物列表里不会多出四个新条目。
 
 拿到笔记后，到 **People → Killigan、Cabotte、Cookie、Zhokhar** 各翻到研究附页。关闭成人图片时，插图会被遮挡，但文字仍能读。详见 [Codex](../collectibles/codex.md#codex-balls-research)。
 
@@ -74,20 +74,20 @@ Day 10 Macsen 会介绍同行共享的 trunk；这次试用后，之后的营地
 |---|---|
 | `Practically` | 接过 Cookie 的钓具去钓鱼，共有 12 次尝试，之后按当次鱼获[结算报酬](#blueleaf-day13-fishing-issue)，再回营地。 |
 | `Magically` | 和 Macsen 一起去湖里。遇到 `Take a look?` 时，`Sure` 会查看远处的沐浴者，`Nah` 则跳过。 |
-| `Cabottically` | 单身时可以去帮 Cabotte。若已与 Macsen 或 Zhokhar 确认关系，通常不会看到这个选项。 |
+| `Cabottically` | 单身时可以去帮 Cabotte。已和 Macsen 或 Zhokhar 正式交往就不会出现这一项。 |
 
-到马车后，选 `Sure, I'm down` 接受 Cabotte 的邀请，或选 `Nah, rather not` 拒绝。拒绝后会继续整理货物，再回去吃晚餐。这次邀约与 Day 8 的战斗和 Belt 条件无关。见[关系页](../reference/relationships.md#cabotte-grove-day13)。
+选了 `Cabottically` 才会到马车旁。选 `Sure, I'm down` 接受 Cabotte 的邀请，或选 `Nah, rather not` 拒绝。拒绝后会继续整理货物，再回去吃晚餐。这次邀约与 Day 8 的战斗和 Belt 条件无关，详见[关系页](../reference/relationships.md#cabotte-grove-day13)。
 
 <a id="blueleaf-day13-dinner"></a>
 
 ### 晚餐与是否参赛
 
-下午的活动过后，大家回到营地吃 Cookie 准备的晚餐。席间会谈到次日的比赛，以及 **First of Thirst**（Thirst 的第一天）。
+下午活动结束后，大家回到营地吃 Cookie 准备的晚餐，席间会谈到次日的比赛和 **First of Thirst**（Thirst 的第一天）。
 
-在 `Compete in the First of Thirst contest?`：
+晚餐时会问你 `Compete in the First of Thirst contest?`
 
-- `I'm still in`：继续表示要参赛。睡前 Zhokhar 会再谈比赛，希望你考虑退出或让他获胜；**本版此处还没有让你当场答应／拒绝放水的选择**。
-- `Actually, nah`：改为观赛。若已正式与 Zhokhar 交往，夜间另有感谢与拥抱；没有这段正式关系时，走普通的睡前收束。
+- `I'm still in` 表示仍要参赛。睡前 Zhokhar 会再谈比赛，希望你考虑退出或让他获胜。**本版还不能当场答应或拒绝放水。**
+- `Actually, nah` 改为观赛。如果你和 Zhokhar 已经正式交往，他会在睡前向你道谢并拥抱你，否则照常就寝。
 
 想看不同的睡前对话，可以在参赛提问前另存一份。
 
@@ -109,7 +109,7 @@ Day 10 Macsen 会介绍同行共享的 trunk；这次试用后，之后的营地
 
 #### 失手后怎么走 {#c同档三组对照已通过}
 
-第二次蓄力提前松手、蓄力成功但瞄准失败，或两步都成功，都会继续到共同泳湖和下午选择。如果 Day 10 漏领研究附页，泳湖前可以留意 Macsen 的谈话。
+第二次蓄力时提前松手，或蓄力成功后瞄准失手，都和两步全成功一样，能继续游泳并选择下午的活动。Day 10 漏领研究附页的话，下水前记得留意 Macsen 的谈话。
 
 <a id="blueleaf-day13-fishing-issue"></a>
 

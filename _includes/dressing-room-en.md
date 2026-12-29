@@ -71,9 +71,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Old-Fashioned Vest</dd>
-<dt>How to unlock</dt><dd>On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually.</dd>
+<dt>How to unlock</dt><dd>Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats.</dd>
 <dt>Earliest opportunity</dt><dd>Spiceport Day 5, or Day 6 free exploration</dd>
-<dt>Recovery</dt><dd>Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped.</dd>
+<dt>Recovery</dt><dd>If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first.</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">Equipment acquisition</a></p>
 </section>
@@ -156,9 +156,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Old-Fashioned Suspenders</dd>
-<dt>How to unlock</dt><dd>On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually.</dd>
+<dt>How to unlock</dt><dd>Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats.</dd>
 <dt>Earliest opportunity</dt><dd>Spiceport Day 5, or Day 6 free exploration</dd>
-<dt>Recovery</dt><dd>Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped.</dd>
+<dt>Recovery</dt><dd>If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first.</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">Equipment acquisition</a></p>
 </section>
@@ -231,9 +231,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Custom-Made Sandals</dd>
-<dt>How to unlock</dt><dd>On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually.</dd>
+<dt>How to unlock</dt><dd>Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats.</dd>
 <dt>Earliest opportunity</dt><dd>Spiceport Day 5, or Day 6 free exploration</dd>
-<dt>Recovery</dt><dd>Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped.</dd>
+<dt>Recovery</dt><dd>If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first.</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">Equipment acquisition</a></p>
 </section>
@@ -347,9 +347,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Old-Fashioned Loinwear</dd>
-<dt>How to unlock</dt><dd>On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually.</dd>
+<dt>How to unlock</dt><dd>Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats.</dd>
 <dt>Earliest opportunity</dt><dd>Spiceport Day 5, or Day 6 free exploration</dd>
-<dt>Recovery</dt><dd>Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped.</dd>
+<dt>Recovery</dt><dd>If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first.</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">Equipment acquisition</a></p>
 </section>
@@ -422,9 +422,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Prime Attire</dd>
-<dt>How to unlock</dt><dd>Complete the four Prime preparations and receive Prime Attire in the first-entry Coliseum reward window on Day 7 or Day 8.</dd>
+<dt>How to unlock</dt><dd>Finish all four preparations before your first Coliseum visit of Aris Day 7 or Day 8 to claim Prime Attire on entry.</dd>
 <dt>Earliest opportunity</dt><dd>Aris Day 7; Day 8 has the last window</dd>
-<dt>Recovery</dt><dd>Return to a regular save early enough to complete missing preparations or the first-entry window; Equipment has the full chain.</dd>
+<dt>Recovery</dt><dd>Missed the reward on Day 7? You can still claim it on your first visit on Day 8. You need to hear the rumor and help with the armor by the end of Day 7, then finish any remaining tasks before your first visit on Day 8. Reload an earlier save if you missed either deadline. See Equipment for all four tasks.</dd>
 <dt>Appearance note</dt><dd>Neither option displays its garment in this release, even with every other clothing part set to 0. 3_r opens when you receive Prime Attire; 3_h opens after the competition. They are not two separate clothing appearances to collect.</dd>
 </dl>
 <p><a href="equipment.html#prime-attire">Equipment acquisition</a></p>
@@ -445,9 +445,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Spare Langou / Aris Langou</dd>
-<dt>How to unlock</dt><dd>Value 4 is shared by Spare Langou and the shop’s Aris Langou appearance option. Without Marchanide Langou, Macsen’s Day 2 gift can be Spare Langou; Aris Langou can also be bought at Aris General Store.</dd>
+<dt>How to unlock</dt><dd>Either Spare Langou or Aris Langou unlocks option 4. Macsen offers Spare Langou on Aris Day 2 only if you don’t have Marchanide Langou. You can buy Aris Langou at the General Store even if you have Marchanide Langou.</dd>
 <dt>Earliest opportunity</dt><dd>Aris Day 2 gift / shop</dd>
-<dt>Recovery</dt><dd>Revisit the gift question or buy Aris Langou successfully; the item names differ while the appearance value is shared.</dd>
+<dt>Recovery</dt><dd>Missed the gift? Buy Aris Langou at the General Store without replaying the Wilds. If you already have Spare Langou, the shop hides Aris Langou but you already have the appearance.</dd>
 </dl>
 <p><a href="equipment.html#aris-day2-garments">Equipment acquisition</a></p>
 </section>
@@ -478,9 +478,9 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Old-Fashioned Langou</dd>
-<dt>How to unlock</dt><dd>On Spiceport Day 5 afternoon or Day 6 free exploration, successfully buy a wearable item at General Store and finish shopping. At Any other business?, choose Anything else in the back? when selectable, then buy the five back-room garments individually.</dd>
+<dt>How to unlock</dt><dd>Visit the General Store on the afternoon of Spiceport Day 5 or during Day 6 free exploration. Buy a wearable item and finish shopping. Rations or Repair Hammers alone won’t trigger the conversation. At “Any other business?” choose “Anything else in the back?” and buy this item from the five on offer. If the option is locked, reload before buying, change your outfit and check Charm in Stats.</dd>
 <dt>Earliest opportunity</dt><dd>Spiceport Day 5, or Day 6 free exploration</dd>
-<dt>Recovery</dt><dd>Return to Day 5 afternoon or Day 6 free exploration. Buying only Rations or Repair Hammers does not open the post-shopping conversation; Day 8 has no back-room topic. Adjust worn gear and check current Charm in Stats before buying. Wearing the Suspenders also requires the Vest and Loinwear equipped.</dd>
+<dt>Recovery</dt><dd>If you asked about the back room on Day 5, you can buy its items during Day 6 free exploration without another purchase or Charm check. If you wait until Day 6 to ask, leave one regular wearable in stock. Bought all nine without asking? Reload a save from before you shopped on Day 5. Day 8 only offers regular stock. To wear the Old-Fashioned Suspenders, equip both the Old-Fashioned Vest and Old-Fashioned Loinwear first.</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">Equipment acquisition</a></p>
 </section>

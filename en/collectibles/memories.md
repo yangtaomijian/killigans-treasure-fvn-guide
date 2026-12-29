@@ -4,8 +4,8 @@ For Killigan’s Treasure Public v0.58c. There are **93** Memories, ten in Bluel
 
 <details class="kt-memory-marker-help">
 <summary>Icon guide</summary>
-<p>The Macsen, Zhokhar, and Single labels on cards correspond to the original icons beside Memories titles. Entries without an icon have no label. These are fixed entry categories; they do not change with your current save's partner status.</p>
-<p>Macsen and Zhokhar relationship icons mark relationship and intimate content involving that character, including trial or confirmed relationships. The single icon is called <code>Killigan is single</code> in the game's help, but not every such scene requires no partner. No icon does not mean no romantic relationship.</p>
+<p>Macsen, Zhokhar and Single on the cards match the icons beside titles in Memories. Entries without an icon have no label here. The icons stay the same even when you load a save with a different partner.</p>
+<p>The Macsen and Zhokhar icons cover romantic and intimate scenes, from early flirting to an established relationship. The game calls the single icon <code>Killigan is single</code>, but you can see some of those scenes with a partner. Scenes without icons can also involve romance.</p>
 <p>Select an entry to view its in-game icon, scene, and acquisition conditions. Formal relationships depend on explicit story confirmation choices; see the <a href="../reference/relationships.md#single-status">relationship guide</a>.</p>
 </details>
 
@@ -21,7 +21,7 @@ For Killigan’s Treasure Public v0.58c. There are **93** Memories, ten in Bluel
 
 ## Redroot
 
-These are the first ten entries in the native order. Apart from the bedroom scene, the opening Redroot story shows them without a separate route for each image.
+Of these ten entries, only the bedroom scene depends on a choice. The other nine appear as you play through the opening in Redroot.
 
 | No. | In-game title | Scene and acquisition |
 |---|---|---|
@@ -40,7 +40,7 @@ These are the first ten entries in the native order. Apart from the bedroom scen
 
 ### Entry 5: alone before bed
 
-In Killigan's Redroot bedroom, choose `Yeah, screw it` at `Jerk off?` and continue through the scene. `Nah, sleep it off` skips it. Save before the question if you may return. This is the only Redroot entry marked NSFW: with **NSFW Images** at `Off`, you cannot replay it in Memories even if you previously saw the scene. Switch back to `On` and check again. Entry 10 may have story masking in SFW mode, but is **not** marked as an NSFW-locked Memory.
+Save at `Jerk off?` in Killigan’s bedroom. Pick `Yeah, screw it` to watch the scene or `Nah, sleep it off` to skip it. This is the only Redroot entry marked NSFW. With **NSFW Images** set to `Off`, even a scene you’ve seen stays locked for replay until you switch back to `On`. SFW mode may obscure parts of entry 10 in the story, but it doesn’t lock that Memory.
 
 <a id="redroot-wilds-memories"></a>
 
@@ -59,14 +59,14 @@ In Killigan's Redroot bedroom, choose `Yeah, screw it` at `Jerk off?` and contin
 
 ### Two Day 8 entries: Cabotte's positions
 
-Save before the cry for help on Day 8 and check that the **Belt is equipped**. Cabotte's invitation that night also requires beating Bijouk and **still wearing the Belt at the post-fight check**. It comes off automatically if broken in combat; a repaired Belt must have been re-equipped while gear changes were possible. Losing, or winning after the Belt has come off, continues the story without the invitation. Both outcomes give Marchanide Langou. At the inn, either drinking or eating continues its own version of the scene. Choose `Sure` if the invitation appears.
+Save before the cry for help on Day 8 and check that the **Belt is equipped**. For Cabotte to invite you that night, you have to beat Bijouk and **still be wearing the Belt after the fight**. It comes off if it breaks, and you have to put it back on after repairs. If you lose or win without the Belt on, you get Marchanide Langou and the story continues without the invitation. At the inn, you can drink or eat. Choose `Sure` when invited.
 
-**From acceptance to the final choice:** If Killigan is sober and **NSFW Images** is `On`, `Sure` starts a clickable interaction before the position menu. Continue until `Move on?`, then choose `Yes, please.` to advance. `Nah, not yet.` delays it; you can still follow later prompts to continue. The drunk branch has its own outhouse question and transition before the final position choice, so do not look for the sober branch's `Move on?` there. At `Off`, the sober branch skips the clickable interaction, while both Memories remain temporarily locked under the NSFW replay rule.
+**Before the position choice** — If Killigan is sober and **NSFW Images** is `On`, `Sure` starts a sequence of clicks. At `Move on?`, pick `Yes, please.` to advance. You can also pick `Nah, not yet.` and follow a later prompt to continue. If he’s drunk, follow the outhouse question and the scene that follows to reach the choice of positions. You won’t get the sober `Move on?` prompt. Switching to `Off` skips the clicks on the sober route and temporarily locks both Memories for replay.
 
 - For the **earlier entry**, choose `I'll top.` while sober or `I'll give.` while drunk.
 - For the **later entry**, choose `I'll bottom.` while sober or `I'll receive.` while drunk.
 
-`You choose.` picks a position at random. One run through the scene takes only one; reload a regular save and choose the other to collect both deliberately. Both are marked NSFW. If **NSFW Images** is `Off`, they remain locked for replay even after their scenes have appeared; check again at `On`. Unlocking an entry does not mean every sober, drunk, or replay variation has been seen. See [Redroot Wilds Day 8](../guide/redroot.md#redroot-wilds-day8) for the equipment and relationship route.
+`You choose.` picks a position at random. To get both entries, save before choosing and reload for the other position. Both are marked NSFW. If **NSFW Images** is `Off`, switch it back to `On` to check them. Unlocking either entry doesn’t mean you’ve seen all its sober, drunk or replay variations. For equipment and relationship consequences, see [Redroot Wilds Day 8](../guide/redroot.md#redroot-wilds-day8).
 
 <a id="aris-memories"></a>
 
@@ -99,9 +99,9 @@ During the argument with Elise, `Stand up for Mac` or `Let them sort it out.` sh
 
 ### Day 4: modelling for Macsen's report
 
-First, you need Macsen's invitation. One early preparation route is `Sure, why not.` on Day 1; `Pay it.` and `Sure, let's hear 'em.` on Day 2; and `Stand up for Mac` on Day 3. Check for `Model for him?` in the Day 4 evening talk. If it does not appear, the conversation moves on to finishing his report; reload a regular save early enough to change time together. See [Macsen's preparation](../reference/relationships.md#prepare-macsen).
+Look for `Model for him?` during the Day 4 evening talk. If Macsen goes straight to finishing his report, reload an earlier save to change how you spend time together. One route is to choose `Sure, why not.` on Day 1, `Pay it.` and `Sure, let's hear 'em.` on Day 2, then `Stand up for Mac` on Day 3. See [Macsen's preparation](../reference/relationships.md#prepare-macsen).
 
-Choose `Sure` when invited; `Nah` skips this entry. Then choose a langou or Summit Attire. `Nothing` may be visible but is only usable when **currently selectable**; it never replaces the invitation condition. All three outfits lead to **one** `Aris Day 4` Memory, changing its presentation. This entry is not marked NSFW-locked, and you need not see every replay image in the story. Save before `Model for him?` to compare outfits. See [Personality](../reference/personality.md#aris-day4-personality).
+Save before `Model for him?` to compare outfits. Pick `Sure` to accept or `Nah` to skip the scene. You can model in a langou, Summit Attire or, if the option is **unlocked**, `Nothing`. All three lead to **one** `Aris Day 4` Memory. Seeing one version is enough to replay the others, and the entry has no NSFW lock. See [Personality](../reference/personality.md#aris-day4-personality).
 
 <a id="aris-day7-morning"></a>
 
@@ -109,25 +109,25 @@ Choose `Sure` when invited; `Nah` skips this entry. Then choose a langou or Summ
 
 Save before the Tavern's morning outhouse question:
 
-- Waiting returns Killigan to the room and shows the first image of **entry 6**. `Sure, why not` at `Should I jack off?` shows the rest of that entry; `Nah, not now` skips that continuation. This path does not also show the two entries from inside the Tavern's outhouse.
-- `I need to get in there` first shows **entry 7**, the image from inside the Tavern's outhouse, whether or not you later accept the stranger's invitation. Choose `Sure` at that invitation for **entry 8**, covered below.
+- If you wait, Killigan returns to his room and you see the first image of **entry 6**. At `Should I jack off?`, pick `Sure, why not` for the rest of the scene or `Nah, not now` to skip it. You’ll miss both outhouse entries on this path.
+- Choose `I need to get in there` for **entry 7**. You’ll see it as soon as you enter the outhouse, even if you turn down the stranger afterward. Accept his invitation with `Sure` for **entry 8**, as described below.
 
-Entries 6–8 are each marked NSFW. With **NSFW Images** at `Off`, you cannot replay them in Memories. Save before the morning split and use `On` to check acquisition. Entries 6 and 7 are on exclusive paths; variations within each still belong to the same entry.
+Entries 6 and 7 take different answers to the morning question, so reload before that choice to get both. All three entries (6–8) are marked NSFW. With **NSFW Images** set to `Off`, you can’t replay them. Switch back to `On` to check them. Each entry can hold several images.
 
 <a id="aris-mac-bedhug"></a>
 
 ### The final Day 7-title entry: Macsen's bed embrace
 
-Entry 10 is still titled `Aris Day 7`. All four natural chances below lead to **the same** bed-embrace Memory. The first two evenings can follow the [Day 1–4 companionship preparation](#aris-day4-model), including accepting the Day 4 modelling invitation. The later two chances do not require a successful invitation to bed on those earlier evenings.
+Entry 10 is called `Aris Day 7`, but there are four chances to see **the same** hug in bed. For the first two, follow the [Day 1–4 companionship preparation](#aris-day4-model) and accept the Day 4 modelling invitation. You can still get the later two chances even if you never shared a bed on those earlier nights.
 
 | Opportunity | How to see it this time |
 |---|---|
-| Day 7 evening | Follow [early preparation](../reference/relationships.md#prepare-macsen). If `Invite him to my bed` appears under `Should I act on it?`, choose it, and make sure Killigan is no longer dirty from the morning. The **Bathhouse** can clean him up during Day 7 free time for two slots. |
-| Day 8 evening | If `Should I ask him?` appears, choose `Sure` to share a bed. Then choose `Romantic` at `What are my feelings toward Mac?` to see the target image that night. `Friendly` does not show it here, even after agreeing to share a bed. |
-| Day 10 evening | A Day 8 `Romantic` answer opens Macsen's massage. Complete clicks on four different areas; any outcome shows this same image. A successful Day 7 or 8 invitation to bed is not required. See the [interaction guide](../reference/relationships.md#macsen-day10-massage). |
-| Day 11 evening | Formally confirm Macsen with `Yes` on the banquet balcony and continue to the bedtime scene. The confession and kiss alone come before this image. |
+| Day 7 evening | Follow [early preparation](../reference/relationships.md#prepare-macsen). If Killigan got dirty that morning, spend two slots at the **Bathhouse** during Day 7 free time to wash up first. When `Should I act on it?` comes up that night, pick `Invite him to my bed`. |
+| Day 8 evening | At `Should I ask him?` choose `Sure` to share a bed, then answer `Romantic` at `What are my feelings toward Mac?` for the hug. If you choose `Friendly`, you’ll miss the image that night even if you agreed to share a bed. |
+| Day 10 evening | Choosing `Romantic` on Day 8 lets you give Macsen a massage. Click four different areas to finish. You’ll see the hug however the massage goes, even if you didn’t share a bed on Day 7 or 8. See the [interaction guide](../reference/relationships.md#macsen-day10-massage). |
+| Day 11 evening | Say `Yes` to Macsen on the balcony at the banquet. Keep going past the confession and kiss until you see the hug at bedtime. |
 
-If there was no invitation on the first two evenings, Day 8 `Romantic` can still lead to the Day 10 massage opportunity. Formal confirmation remains at the Day 11 balcony. Even if you chose `Friendly` on Day 8, you can choose `Yes` there and get the image that evening. Save before the relevant question or interaction to compare outcomes. See [relationship stages](../reference/relationships.md#macsen-early).
+If you missed both early invitations, you can still get the image after the Day 10 massage by choosing `Romantic` on Day 8. If you chose `Friendly` on Day 8 instead, you can still say `Yes` on the Day 11 balcony, but this time you’re committing to a relationship. Save before the choice or interaction you want to try again. See [relationship stages](../reference/relationships.md#macsen-early).
 
 <a id="aris-day7-outhouse"></a>
 
@@ -135,9 +135,9 @@ If there was no invitation on the first two evenings, Day 8 `Romantic` can still
 
 **In-game location:** Memories → **Aris**, title **Aris Day 7**, without a relationship icon. Of the five consecutive entries with that title, this is the third: the stranger's invitation inside the Tavern's outhouse.
 
-**How to get it:** On Day 7 morning, save before the outhouse question at the Tavern. Choose `I need to get in there` to enter, then `Sure` when the stranger invites Killigan. Continue through the optional adult scene. If `Put something on?` came up earlier, either answer still allows entry. Nearby Personality-dependent thoughts do not gate it. There is no required Personality tier, stat, relationship, outfit, or earlier intimate experience. Waiting for the outhouse, or refusing the stranger, skips this entry on that branch.
+**How to get it** — Save before the outhouse question at the Tavern on the morning of Day 7. Pick `I need to get in there`, then `Sure` when the stranger invites Killigan. Watch the optional adult scene. Waiting or turning the stranger down skips it. Either answer to `Put something on?` works. Personality affects some of Killigan’s thoughts here, but there’s no required Personality tier, stat, relationship, outfit or previous intimate experience.
 
-**SFW and replay:** With **NSFW Images** at `Off`, the story continues behind a black screen, but this Memory remains locked for replay under that setting. Set it to `On` to check the image. If it still does not appear, replay from the save above. Several replay variations belong to this one entry; you need not see each during the story. See [Personality](../reference/personality.md#aris-day7-personality) for local dialogue differences.
+**SFW and replay** — With **NSFW Images** set to `Off`, the scene plays behind a black screen and the Memory stays locked. Switch to `On` and check again before replaying from your save. You only need to see one version to unlock the entry. For dialogue changes, see [Personality](../reference/personality.md#aris-day7-personality).
 
 <a id="aris-summit-memories"></a>
 
@@ -160,9 +160,11 @@ If there was no invitation on the first two evenings, Day 8 `Romantic` can still
 
 ### Day 11: optional adult scene at the Bathhouse
 
-Before entering the banquet through Purescale Entryway, reserve two slots for the **Bathhouse** with Tofi, Matagoffe, and Atama. If you helped the three of them with armor on Day 6 or 7, you need not rely on the bath questions for the invitation. Otherwise, answer **any two of the three** correctly: for Mat, select `A better job for Mat`; for Atama, select `Cooking`; for Tofi's strongest trait, select `His strength`. When `Partake in a ‘bonding session' with the clutchmates?` appears, choose `Sure` for the image. `Nah`, or missing both the armor help and the two correct answers, skips it.
+Before entering the banquet through Purescale Entryway, leave two slots for the **Bathhouse** with Tofi, Matagoffe and Atama. Helping with their armor on Day 6 or 7 earns you the invitation. If you missed that chance, answer **any two of the three** bath questions correctly. Pick `A better job for Mat` for the purpose of Mat’s trip, `Cooking` for Atama’s skill and `His strength` for Tofi.
 
-This is entry 7, marked NSFW. At **NSFW Images** `Off`, it cannot be replayed in Memories; several variations still belong to one entry. Save before entering the Bathhouse to compare accepting and refusing. Once the banquet starts, you cannot return to this free-time activity. See the [Day 11 schedule](../guide/aris.md).
+Either way, when you see `Partake in a ‘bonding session' with the clutchmates?`, choose `Sure` to see the scene or `Nah` to skip it.
+
+Entry 7 has several variations and is marked NSFW, so you can’t replay it with **NSFW Images** set to `Off`. Save before entering the Bathhouse to compare both answers, since you can’t return once the banquet starts. See the [Day 11 schedule](../guide/aris.md).
 
 <a id="macsen-memories"></a>
 
@@ -176,17 +178,17 @@ The image appears as Killigan begins confessing to Macsen on the balcony.
 
 #### Later entry: balcony kiss
 
-Macsen kisses Killigan afterward. These are **two separate Memories entries** that appear in order during one complete `Yes` branch. There is no choice between them or need for two routes.
+Macsen then kisses Killigan. These are **two separate Memories entries**, and you get both in order by watching the `Yes` branch through to the kiss. There’s no further choice between them.
 
 #### How to get them
 
-**Save and know the cost first:** Enter the Day 11 banquet through Purescale Entryway and make a separate regular save before the balcony decision. `Yes` formally confirms Macsen. It also rules out Zhokhar's later formal relationship, Ray's nest, and some other content for an unpartnered Killigan; see the [full balcony consequences](../reference/relationships.md#macsen-balcony). Reload that save for another relationship outcome.
+**Keep a save before you commit.** After entering the Day 11 banquet through Purescale Entryway, save before the balcony decision so you can try a different relationship later. Saying `Yes` to Macsen rules out dating Zhokhar, sharing Ray’s nest and some other scenes that require Killigan to be single. See the [full balcony consequences](../reference/relationships.md#macsen-balcony).
 
-Choose `Yes` when Killigan can no longer change his mind, then finish the confession and kiss to encounter both images in order. Day 8 `Romantic` is **not required**; there is no extra affection, Personality, stat, or particular armor requirement. `No` leaves Macsen unconfirmed and skips both images, but does not by itself guarantee Zhokhar's private event.
+At the final balcony question, choose `Yes` and watch the confession and kiss to see both images in order. Day 8’s `Romantic` answer is **optional**, and there are no extra affection, Personality, stat or armor requirements. Choosing `No` skips both images and leaves Killigan single, but you’ll still need to meet the other conditions for Zhokhar’s private talk.
 
 #### SFW and replay
 
-Neither balcony entry is SFW-locked. Turning on SFW does not skip the corresponding story images. Each entry has replay variations; collecting it does not require viewing every variation in the story. This SFW note applies to these two entries only.
+Both balcony scenes still play in SFW mode, and both Memories remain available for replay. Each has several variations. You don’t need to see them all in the story.
 
 See [Relationships](../reference/relationships.md#macsen-balcony) for the decision and the [Aris journey](../guide/aris.md) for the pre-banquet schedule.
 
@@ -194,7 +196,7 @@ See [Relationships](../reference/relationships.md#macsen-balcony) for the decisi
 
 ## Crystal Plains
 
-These four entries follow the native order and appear along the shared main story. Nearby dates can describe consecutive images from the same sequence; separate combat outcomes are not needed just for replay variations.
+All four entries appear in the main story. Scenes on nearby dates can be part of the same sequence, so there’s no need to replay fights for different outcomes just to see the variations.
 
 | No. | In-game title | Scene and acquisition |
 |---|---|---|
@@ -209,7 +211,7 @@ None of these four is marked NSFW-locked in Memories. Multiple replay images for
 
 ## ???
 
-**???** is both the game's category name and the title of every entry below. These descriptions identify their positions in the native order. The section is part of the Crystal Plains journey but separate in Memories.
+Part of the Crystal Plains journey has its own category in Memories. The category and all eight entries are called **???**, so use the scenes below to tell them apart in the game’s order.
 
 | No. | In-game title | Scene and acquisition |
 |---|---|---|
@@ -228,14 +230,16 @@ None of these four is marked NSFW-locked in Memories. Multiple replay images for
 
 Ray's invitation requires that Killigan **did not formally confirm Macsen at the Aris balcony**. Use either of these activity plans. Save before the faith question, then check for the invitation at bedtime:
 
-- Answer `Yes` to the faith question. Do `Bugs on a stick` and make them for `Ray`; then finish either dancing or ring toss. That last interaction can fail and the invitation can still appear.
+- If you answered `Yes`, make `Bugs on a stick` for `Ray` and try either dancing or ring toss. It doesn’t matter if you fail. If you didn’t give Ray the bugs, you need to try both activities and succeed at least once.
 - Answer `No` to the faith question. Complete **all three** night activities—dancing, ring toss, and bugs made for `Ray`—and succeed at dancing or ring toss at least once. Both parts of ring toss must succeed for that activity to count as a success. If both dancing and ring toss fail, this plan does not bring the invitation.
 
-**Getting them that night:** You can continue to activities you have not done or end the night early. Ending too soon may prevent the invitation without stopping the main story. Both plans still depend on the Aris balcony relationship choice. Choose `Yes` when Ray invites you for **entry 4**. Choose `No`, or receive no invitation, and return to your own nest; there, choose `Sure` at the adult-scene question for **entry 5**.
+**That night** — Say `Yes` to Ray for **entry 4**. If you say `No` or get no invitation, you’ll return to your own nest. Choose `Sure` there to see **entry 5**. You can try any activities you’ve missed before ending the night. Ending early may cost you the invitation, but the main story continues.
 
-**Compare or recover:** If Ray invites you, save before answering and reload for both `Yes` and `No`. Before ending the activities, you can do more if enough are left to meet a plan. Once the night is over without an invitation, return to an activity save; to change the faith answer, return to the earlier question. A save with Macsen confirmed at the Aris balcony will not get Ray's invitation: branch from before that decision. Ray's nest and Macsen's Shieldfall Vale scene cannot be collected in one continuous playthrough. See the [section route and save points](../guide/crystal-plains-shieldfall.md#question-mark-sequence).
+**Which save to use** — Save before answering Ray so you can try both `Yes` and `No`. If you still have enough activities left, you can meet the requirements that night. If the night ended without an invitation, reload before the activities began, or before the faith question if you need to change that answer.
 
-**SFW and replay:** Entries 4 and 5 each have multiple replay images and are both marked NSFW. With **NSFW Images** at `Off`, you cannot replay them in Memories even if the story scene occurred. Switch back to `On` and check again. The other six entries do not have that gallery lock. See [Help](../help.md#help-memories-lock) for settings questions.
+If you’re already dating Macsen, you need a save before the Aris balcony decision. Ray’s nest and Macsen’s Shieldfall Vale scene require opposite choices there. See the [section route and save points](../guide/crystal-plains-shieldfall.md#question-mark-sequence).
+
+**SFW and replay** — Entries 4 and 5 each have several images and are both marked NSFW. If you’ve seen either scene but **NSFW Images** is set to `Off`, switch back to `On` to check the entry. The other six entries have no such lock. See [Help](../help.md#help-memories-lock) for settings.
 
 <a id="shieldfall-memories"></a>
 
@@ -250,9 +254,11 @@ Ray's invitation requires that Killigan **did not formally confirm Macsen at the
 
 ### Macsen's entry: a choice after three Vale talks
 
-You must have **formally confirmed Macsen with `Yes` at the Aris Day 11 balcony**. During the five Shieldfall Vale evenings on Days 2–6, talks with Macsen advance his Vale conversation. Earlier Crystal Plains camp talks do not count. On the third Vale talk, choose `Ask him` rather than `Hold off` for the image. The simplest schedule is Macsen on Days 2, 3, and 4, giving the earliest image on Day 4. If you spoke to others first, the **evening of Day 6** can still be the third talk. `Hold off` advances that conversation anyway; reload a regular save before the choice to compare or collect the image.
+Start by **saying `Yes` to Macsen on the Aris Day 11 balcony**. Talk to him at camp on three evenings between Shieldfall Vale Days 2 and 6. Earlier talks in Crystal Plains don’t count. On the third Vale talk, choose `Ask him` over `Hold off` for the image. Choosing `Hold off` still uses up that talk, so reload before the choice if you missed the scene.
 
-This entry has five replay variations. Its acquisition starts with the first image shown in that scene. It is marked NSFW, so **NSFW Images** at `Off` temporarily locks replay; the Day 1 sunset entry is unaffected. These talks continue an established relationship and do not establish one on their own. See the [Vale journey](../guide/crystal-plains-shieldfall.md#shieldfall-vale) and [relationship distinction](../reference/relationships.md#macsen-shieldfall).
+Talking to him on Days 2, 3 and 4 gets you the image as early as Day 4. If you spent an evening with someone else, your third talk can be as late as **the evening of Day 6**.
+
+The first image in the scene unlocks all five variations for replay. This Memory is marked NSFW, so turning **NSFW Images** `Off` locks it temporarily without affecting the Day 1 sunset. These talks only continue a relationship you started in Aris. See the [Vale journey](../guide/crystal-plains-shieldfall.md#shieldfall-vale) and [relationship distinction](../reference/relationships.md#macsen-shieldfall).
 
 <a id="spiceport-memories"></a>
 
@@ -279,21 +285,23 @@ This entry has five replay variations. Its acquisition starts with the first ima
 
 ### Day 3: two images from Zhokhar's private talk
 
-Entries 3 and 4 both come from the private talk **after the Day 3 dinner**; Macsen must not already be a confirmed partner. If you need to prepare early, one workable plan for growing closer is `Help treat him` on Crystal Plains Day 5, sharing a room with Zhokhar on Spiceport Day 1, and visiting the Warehouse on Day 2 or 3 with `Sure` at `Get a closer look?`. These are **not individually mandatory prerequisites**. If the talk already appears, choose `Competition` without replaying to complete the example plan. Both entries have Zhokhar relationship icons, but this is still the trial stage; formal confirmation is a separate Day 7 choice. See [more preparation](../reference/relationships.md#prepare-zhokhar).
+If you get Zhokhar’s private talk **after dinner on Day 3**, choose `Competition` for entries 3 and 4. Both carry his icon, but you’re still flirting. You decide whether to date him on Day 7.
 
-If no talk appears, return to a save where earlier companionship or excursion choices can still change; a Day 4 Warehouse visit is too late for this talk. See the [later relationship steps](../reference/relationships.md#zhokhar-spiceport).
+To get the talk, you can’t already be dating Macsen. One way to get closer to Zhokhar is to choose `Help treat him` on Crystal Plains Day 5, share his room on Spiceport Day 1, then go to the Warehouse on Day 2 or 3 and answer `Sure` at `Get a closer look?`. These steps are **one example**. If you already got the talk, there’s no need to go back. See [more preparation](../reference/relationships.md#prepare-zhokhar).
+
+If the talk never comes up, reload early enough to spend more time with Zhokhar or change your excursion plans. A Day 4 Warehouse visit comes too late for this conversation. See the [later relationship steps](../reference/relationships.md#zhokhar-spiceport).
 
 <a id="spiceport-bareleaf-solo"></a>
 
 ### Two solo Bareleaf Park images and recovery
 
-Although both entries have the single icon, you do not need to choose a single route first. A confirmed Macsen relationship or Zhokhar trial does not rule out the solo visit. Access depends on the schedule and previous park visits below.
+Both entries have the single icon, but you can visit alone even if you’re dating Macsen or have flirted with Zhokhar. Check which days still allow a solo visit.
 
-**How to get them:** You can first visit the park alone for a walk on Day 3. A **second solo visit** on Day 4 offers `Rub one out`, `Pour one out`, and `Nothing`; the first two give entries 6 and 5 respectively. On Day 6, this is also possible if you reach the two-slot free-exploration map—either because no companion invites you or because you decline—and the solo park entrance is still available. That Day 6 entry uses the optional scene even if you did not finish the Day 3–4 park sequence.
+**How to get them** — If you walk through the park alone on Day 3, a **second solo visit** on Day 4 offers `Rub one out`, `Pour one out` and `Nothing`. The first two give entries 6 and 5 respectively. If you missed either visit, check for the solo park icon during your two free slots on Day 6. It leads to the same choices.
 
-**What Day 6 can recover:** A Day 3 solo first visit followed by a Day 4 solo return leaves no Day 6 solo park entry. A Day 3 solo visit followed by the Day 5 clutchmates outing also removes that Day 6 chance, whether or not you chose `Bond with them`. Check the Day 6 free map for the solo park entry first. Accepting a character's park invitation goes directly to their scene, without free exploration, and cannot replace either solo scene. See the [time plan](../guide/spiceport.md#spiceport-day6).
+**Day 6** — Two visits on Days 3–5 close the solo entrance on Day 6. Two solo trips on Days 3 and 4 count, as does a solo trip on either day followed by the Day 5 outing with the clutchmates. It makes no difference whether you chose `Bond with them`. If someone invites you on Day 6, decline to reach the free-exploration map. Accepting takes you straight to their scene and skips both solo options. See the [time plan](../guide/spiceport.md#spiceport-day6).
 
-**How to compare them:** Save before the `Rub one out` / `Pour one out` choice and reload for the other answer. Do not plan on getting both in one continuous run by combining Day 4 and Day 6. Clothing and Personality change some lines or stat gains, not the gate for these two choices. Both entries are NSFW-locked; see [Help](../help.md#help-memories-lock) for replay settings.
+**To see both** — Save before choosing between `Rub one out` and `Pour one out`, then reload to try the other. You can’t get one on Day 4 and the other on Day 6 in a single run. Clothing and Personality affect some dialogue or stat gains, but both options remain available. Both entries are NSFW-locked. See [Help](../help.md#help-memories-lock) for replay settings.
 
 <a id="spiceport-p2-memories"></a>
 
@@ -316,19 +324,19 @@ These Day 7 images follow the game's order on this page. “NSFW-locked” means
 | 11 | `Spiceport City Day 7`, Zhokhar relationship icon | Follow-up to `I'll bottom`, exclusive with entry 10. See [evening choices](../reference/relationships.md#zhokhar-spiceport). NSFW-locked. |
 | 12 | `Spiceport City Day 7`, Zhokhar relationship icon | Kiss that night, including after `Nah` to sex; also appears on the sex route. See [evening choices](../reference/relationships.md#zhokhar-spiceport). NSFW-locked. |
 
-Entries 3–7 belong to Macsen's Day 7 evening branch **after formal confirmation in Aris**. Entries 8–12 need Zhokhar's **final Day 7 `Yes`**; Day 3 `Competition` is not required. See [the two relationship paths](../reference/relationships.md#zhokhar-spiceport).
+Entries 3–7 belong to Macsen's Day 7 evening branch **after formal confirmation in Aris**. For entries 8–12, use a save where **you aren’t dating Macsen**. If you pick `Competition` on Day 3 or grow close enough to Zhokhar, you can say **`Yes` to dating him** after the beach on Day 7. See [the two relationship paths](../reference/relationships.md#zhokhar-spiceport).
 
 <a id="spiceport-macsen-night"></a>
 
 ### Day 7: Macsen's evening branch
 
-You must have **formally confirmed Macsen on the Aris balcony** to enter this section. Killigan can reconsider his Day 7 morning answer in the evening. Save before choosing a position to compare entries 4 and 5. Entry 3's unlock image is on the **top** route, so choose that position to collect it. Entry 6 also appears in the intimate follow-up without sex, but remains replay-locked at **NSFW Images Off**.
+If you **committed to Macsen on the Aris balcony**, turning him down on the morning of Day 7 still lets you change your mind that evening. Agreeing in the morning takes you straight to the choice of position that evening. Save before choosing a position and try both to get entries 4 and 5. Choosing to **top** also gives you entry 3. You can see entry 6 even without sex, but replay stays locked with **NSFW Images Off**.
 
 <a id="spiceport-beach"></a>
 
 ### Day 7: the second beach sunbathing image
 
-Succeed at the reaction interaction for the second sunbathing image. Save before it. Set **NSFW Images** to `On` when checking; at `Off`, this entry cannot be replayed. If it is still missing after switching back to `On`, use the earlier save to replay the interaction.
+Save before the reaction prompt during sunbathing. You need to succeed to see the second image. Set **NSFW Images** to `On` to check it. If you had it set to `Off`, the entry stays locked until you switch back to `On`. If it’s still missing, reload and try the prompt again.
 
 <a id="spiceport-p3-memories"></a>
 
@@ -350,9 +358,9 @@ The first two relate to Zhokhar's Day 7 evening; the remaining five follow the D
 
 ### Day 7: Zhokhar's recognition image and evening aftermath
 
-**Earlier prerequisite for entry 1:** On Aris Tavern Day 7, choose `I need to get in there`, then `Sure` at the stranger's invitation. Merely entering the Tavern's outhouse is not enough; Killigan needs the experience that lets him recognize Zhokhar later. You must also formally confirm Zhokhar in Spiceport and accept sex on Day 7 evening. If you missed the Aris scene, return to an Aris save, not just the Spiceport evening. See the [relationship decision](../reference/relationships.md#zhokhar-spiceport).
+**Entry 1** — For Killigan to recognize Zhokhar here, he must have chosen `I need to get in there` at the Tavern on Aris Day 7 and accepted the stranger’s invitation with `Sure`. If you only went inside, you’ll need an Aris save. In Spiceport, commit to Zhokhar and agree to sex on the evening of Day 7. See the [relationship decision](../reference/relationships.md#zhokhar-spiceport).
 
-**Entry 2 and replay:** After confirming Zhokhar, continue through the kiss and aftermath that night, then check both the kiss entry on the previous page and entry 2 here in Memories. No separate choice is needed to unlock the second entry. The aftermath image varies with whether sex happened and which position was chosen; these are **three replay images under one Memory**, not three entries to unlock on three routes. Both entries are NSFW-locked. The five Day 8 entries are not marked NSFW-locked.
+**Entry 2** — After committing to Zhokhar, watch the kiss and the rest of the evening. The kiss appears on the previous page and the aftermath appears here as entry 2, with no further choice required. Whether you have sex and which position you choose affect the image you see. All **three replay images share one Memory**. Entries 1 and 2 are NSFW-locked. The five Day 8 entries have no such lock.
 
 <a id="blueleaf-grove-four-images"></a>
 <a id="蓝叶森林blueleaf-grove四条画面"></a>
@@ -360,7 +368,7 @@ The first two relate to Zhokhar's Day 7 evening; the remaining five follow the D
 
 ## Blueleaf Grove: ten images
 
-The native **Blueleaf Grove** category has **ten entries**, in the order below. The original first four keep their order and are not marked NSFW. New entries 5–10 all use `Blueleaf Grove Day 13` with no relationship icon; distinguish them by scene. Several replay images still occupy one entry.
+**Blueleaf Grove** has **ten entries**. The first four keep their original order and have no NSFW lock. Entries 5–10 all share the title `Blueleaf Grove Day 13` and have no relationship icon, so use the scenes to tell them apart. Each entry can hold several images.
 
 | No. | In-game title | Scene and acquisition |
 |---|---|---|
@@ -371,17 +379,17 @@ The native **Blueleaf Grove** category has **ten entries**, in the order below. 
 | 5 | `Blueleaf Grove Day 13`, no relationship icon | **Macsen and Zhokhar sunbathing on shore, NSFW.** Appears before `Bask with the boys` / `I'll pass`; joining them is not required. Eight variations occupy one entry. |
 | 6 | `Blueleaf Grove Day 13`, no relationship icon | **Killigan joins the sunbathing, not marked NSFW.** Choose `Bask with the boys` and continue the scene; `I'll pass` skips his joining-in image. |
 | 7 | `Blueleaf Grove Day 13`, no relationship icon | **Splashing during the shared swim, not marked NSFW.** You must reach the [shared lake sequence](../guide/blueleaf-grove.md#blueleaf-day13-swim). |
-| 8 | `Blueleaf Grove Day 13`, no relationship icon | **Cookie's adult close-up during the shared swim, NSFW.** It belongs to the shared sequence rather than using an afternoon activity choice. |
-| 9 | `Blueleaf Grove Day 13`, no relationship icon | **Looking at distant bathers in Macsen's scene, NSFW.** At `Take a look?`, choose `Sure`; `Nah` skips the look. Two variations occupy one entry. |
-| 10 | `Blueleaf Grove Day 13`, no relationship icon | **Cabotte's intimate wagon scene, NSFW.** On a single save, choose `Cabottically`, then `Sure, I'm down`; `Nah, rather not` declines intimacy. Two variations occupy one entry. |
+| 8 | `Blueleaf Grove Day 13`, no relationship icon | **Cookie's adult close-up during the shared swim, NSFW.** The splash is the unlock condition for both this entry and the previous one. It doesn’t use up your afternoon activity. |
+| 9 | `Blueleaf Grove Day 13`, no relationship icon | **Distant bathers during Macsen’s swim, NSFW.** Swim with Macsen in the afternoon, then answer `Sure` at `Take a look?` to see the scene or `Nah` to skip it. Both variations share one entry. |
+| 10 | `Blueleaf Grove Day 13`, no relationship icon | **Cabotte's intimate wagon scene, NSFW.** If Killigan is single, choose `Cabottically` in the afternoon, then `Sure, I'm down`. Choosing `Nah, rather not` turns down the invitation. Both variations share one entry. |
 
 Entries 5, 8, 9, and 10 are marked NSFW. Enable **NSFW Images** to view them in the Gallery. Entries 6 and 7 aren’t marked NSFW. An entry without a relationship icon can still depend on a story choice.
 
-See the [Day 13 itinerary](../guide/blueleaf-grove.md#blueleaf-day13) for these six scenes and choices.
+To see both of the last two scenes, use a save where Killigan is single. Save again before choosing an afternoon activity, then try Macsen’s and Cabotte’s branches separately. See the [Day 13 itinerary](../guide/blueleaf-grove.md#blueleaf-day13) for all six scenes and choices.
 
-The table tells you where to find each scene. If you’re collecting Memories, check the Gallery for the entry afterward.
+After each scene, check the corresponding entry in the Gallery.
 
 
 A worn weapon is temporarily put away during the spar, so its bonus does not count toward Brawn there. The presentation and reward for a successful frontal attack can vary with current stats, but this does not decide entries 2 or 3. Zhokhar's response after `Weighty Wallop` indicates that it does not work against him in this spar; defense can still affect the result. See the [Day 11 guide](../guide/blueleaf-grove.md#blueleaf-day11). A win, loss, or tie all continue the story; save before the spar to compare them.
 
-Entry 4 instead depends on **the post-spar choice** and earlier formal relationship, not on winning the spar or having accepted sex with Zhokhar in Spiceport. That earlier experience changes only the presentation here. If you never confirmed him, return to a save before his Spiceport Day 7 decision; replaying a Day 11 save cannot add that relationship. See [Relationships](../reference/relationships.md#zhokhar-spiceport).
+For entry 4, what matters is **your choice after the spar** and whether you committed to Zhokhar on Spiceport Day 7. You can lose the spar and still get this scene. Having sex with him in Spiceport only changes how it plays out. If you didn’t commit to him, reload before that Day 7 decision. A Day 11 save is too late. See [Relationships](../reference/relationships.md#zhokhar-spiceport).

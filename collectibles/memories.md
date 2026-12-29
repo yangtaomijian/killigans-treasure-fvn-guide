@@ -4,8 +4,8 @@
 
 <details class="kt-memory-marker-help">
 <summary>标记说明</summary>
-<p>卡片中的 Macsen、Zhokhar、单身标签对应游戏 Memories 标题旁的原生图标；没有图标的条目不显示标签。标签是固定的条目分类，不会随当前存档的伴侣状态变化。</p>
-<p>Macsen／Zhokhar 关系图标标注对应人物的关系与亲密内容，可能涉及试探或正式交往。单身图标在游戏帮助中称为 <code>Killigan is single</code>，但不等于每条场景都要求无伴侣；无图标也不表示没有恋爱关系。</p>
+<p>卡片上的 Macsen、Zhokhar 和单身标签对应游戏里 Memories 标题旁的图标。游戏里没有图标的条目，这里也不加标签。换了存档或伴侣，标签都不会变。</p>
+<p>Macsen 和 Zhokhar 图标标出与他们有关的感情和亲密场景，有时两人还在试探，有时已经正式交往。游戏帮助把单身图标称为 <code>Killigan is single</code>，有些带这个图标的场景在有伴侣时也能看到。没标图标的场景也可能和恋爱有关。</p>
 <p>点击条目后分别查看游戏内标记、场景与取得条件。正式交往以剧情中的明确确认选择为准，详见<a href="../reference/relationships.md#single-status">关系说明</a>。</p>
 </details>
 
@@ -21,7 +21,7 @@
 
 ## 红根镇：Redroot 分类
 
-这一分类的前十条按原生列表顺序如下。除寝室一条外，正常看完红根镇开场即可遇到对应画面；不必为每幅剧情图分别选择一条路线。
+除了卧室里的第五条，其余九条都会在红根镇开场剧情中出现。下表按游戏里的顺序排列。
 
 | 顺序 | 游戏内标题 | 辨认场景与取得方式 |
 |---|---|---|
@@ -40,7 +40,7 @@
 
 ### 第五条：睡前独处
 
-在红根镇卧室出现 `Jerk off?` 时选 `Yeah, screw it`，继续观看场景；`Nah, sleep it off` 会跳过。想补看就在提问前留一个普通存档。它是本分类唯一标为 NSFW 锁定的条目：**NSFW Images** 设为 `Off` 时，Memories 暂不允许回看，即使此前看过相应画面；设回 `On` 后再检查。第十条在 SFW 下可能有剧情遮挡，但并未被标成 NSFW Memories 锁定。
+在卧室里问到 `Jerk off?` 时先存档。选 `Yeah, screw it` 继续看，选 `Nah, sleep it off` 跳过。只有这一条标了 NSFW，即使已经看过，**NSFW Images** 设为 `Off` 时也不能回看，调回 `On` 再查。第十条在 SFW 下可能有部分遮挡，但仍可在 Memories 回看。
 
 <a id="redroot-wilds-memories"></a>
 
@@ -59,14 +59,14 @@
 
 ### 两条 Day 8：Cabotte 的不同体位
 
-在 Day 8 听到求救前留普通存档，检查 **Belt 已穿好**。要收到 Cabotte 当晚的邀约，还须战胜 Bijouk，并让 **Belt 在战后检查时仍穿着**；战斗中若被打坏会自动卸下。修好过的 Belt 也须在可调整装备时重新穿上。战败或获胜时 Belt 已不在身上，故事仍继续，但没有邀约；这两种结果会收到 Marchanide Langou。旅店里选喝酒或吃饭都可继续各自叙述，邀约出现后选 `Sure`。
+Day 8 听到求救前先留普通存档，确认 **Belt 已穿好**。想收到 Cabotte 当晚的邀约，得打赢 Bijouk，**战后检查时还得穿着 Belt**。Belt 在战斗中损坏会自动卸下，之前修好的也得重新穿上。战败或赢了却没穿 Belt，剧情照常继续，你会拿到 Marchanide Langou，但收不到邀约。进旅店后喝酒、吃饭都可以，等邀约出现时选 `Sure`。
 
-**从接受邀约到最终选项：**清醒且 **NSFW Images** 为 `On` 时，`Sure` 后会进入点击互动，而非直接出现体位菜单。继续互动至 `Move on?`，选 `Yes, please.` 前进；`Nah, not yet.` 只是暂缓，之后仍可按继续提示前进。醉酒分支先有自己的如厕提问与过渡，按当前画面继续至最终体位选项；不要套用清醒分支的 `Move on?`。**NSFW Images** 为 `Off` 时，清醒分支会跳过这段点击互动，但下面两条 Memories 仍按 NSFW 规则暂时锁定。
+**从接受邀约到最终选项：**清醒时，如果 **NSFW Images** 设为 `On`，选 `Sure` 后要先完成一段点击互动。看到 `Move on?` 时选 `Yes, please.` 就能继续，选 `Nah, not yet.` 只是暂缓，稍后仍可继续。醉酒时则要先回答如厕问题，跟着剧情走到体位选择即可，不会出现清醒时的 `Move on?`。设为 `Off` 会跳过清醒时的点击互动，两条 Memories 也会暂时锁定。
 
 - 想看列表中的**前一条**，清醒时选 `I'll top.`，醉酒时选 `I'll give.`。
 - 想看**后一条**，清醒时选 `I'll bottom.`，醉酒时选 `I'll receive.`。
 
-`You choose.` 会随机决定其中一种。一次剧情只能走一种体位；重读普通存档选另一项，才能定向补齐两条。两条都标为 NSFW：**NSFW Images** 设为 `Off` 时即使画面曾出现也会在 Memories 暂时锁定；设回 `On` 再检查。解锁某条不表示该条所有清醒、醉酒或回看变化都已看过。路线上的装备及关系结果见[红根镇荒野 Day 8](../guide/redroot.md#redroot-wilds-day8)。
+`You choose.` 会随机决定体位。想收齐两条，最好在选择前存档，看完一种后读档选另一种。两条都标有 NSFW，即使看过，**NSFW Images** 设为 `Off` 时也不能回看，调回 `On` 再查。解锁其中一条并不代表看过它所有的清醒、醉酒和回看画面。装备和关系的后续影响见[红根镇荒野 Day 8](../guide/redroot.md#redroot-wilds-day8)。
 
 <a id="aris-memories"></a>
 
@@ -93,15 +93,15 @@
 
 ### Day 3：两条拥抱画面
 
-与 Elise 争执时，选 `Stand up for Mac` 或 `Let them sort it out.`，当晚都会按顺序出现两条拥抱画面。选 `Calm down Elise` 仍会看到前一条，但不会从该分支看到后一条。想比较三种相处方式，在争执前留普通存档；两条均不受 NSFW 锁定。
+与 Elise 争执时，选 `Stand up for Mac` 或 `Let them sort it out.`，当晚就能依次看到两幅拥抱画面。选 `Calm down Elise` 只能看到前一幅，想补后一幅就读回争执前的普通存档重选。两条都没有 NSFW 锁定。
 
 <a id="aris-day4-model"></a>
 
 ### Day 4：为 Macsen 的报告当模特
 
-这条先要收到 Macsen 的邀请：一套早期准备是 Day 1 选 `Sure, why not.`，Day 2 选 `Pay it.` 和 `Sure, let's hear 'em.`，Day 3 选 `Stand up for Mac`；Day 4 夜谈核对是否出现 `Model for him?`。若没有出现，谈话会转去完成报告，应读回更早、仍能改变相处选择的普通存档。[更多准备说明](../reference/relationships.md#prepare-macsen)。
+先看 Day 4 夜谈有没有出现 `Model for him?`。如果 Macsen 直接去完成报告，就要读回更早的普通存档，改变两人相处时的选择。可以这样安排：Day 1 选 `Sure, why not.`，Day 2 选 `Pay it.` 和 `Sure, let's hear 'em.`，Day 3 选 `Stand up for Mac`。详见[更多准备说明](../reference/relationships.md#prepare-macsen)。
 
-收到邀请后选 `Sure`；`Nah` 跳过这一条。接着可选 langou 或 Summit Attire；`Nothing` 即使显示，也须**当前可选**才能点选，且不取代邀请前置。三种着装都进入**同一条** `Aris Day 4` Memories，改变的是呈现方式。该条未标为 NSFW 锁定；回看列出的多种画面也不要求你在剧情中逐幅看过。若要比较着装，在 `Model for him?` 前留普通存档。[性格档位说明](../reference/personality.md#aris-day4-personality)。
+想比较着装，在 `Model for him?` 前先存档。选 `Sure` 接受邀请，选 `Nah` 就会跳过。接受后可以选 langou 或 Summit Attire，`Nothing` 也要**当前可选**才能点。三种穿着对应**同一条** `Aris Day 4` Memories，只要看过其中一种就行。回看时可以看其他变化，这条也没有 NSFW 锁定。[性格档位说明](../reference/personality.md#aris-day4-personality)。
 
 <a id="aris-day7-morning"></a>
 
@@ -109,25 +109,25 @@
 
 在 Tavern 早晨的厕所提问前留普通存档：
 
-- 选择等待，会返回房间，先看到列表**第六条**的第一幅画面；随后 `Should I jack off?` 的 `Sure, why not` 继续看该条余下画面，`Nah, not now` 只略过后续。不会同时走室内厕所的两条。
-- 选 `I need to get in there`，会先看到列表**第七条**室内入厕画面；无论稍后是否接受陌生人邀约，这幅画面已经在路径中出现。若再选 `Sure`，才会继续看到列表**第八条**，操作详见下一节。
+- 选择等待，主角就会回房，画面切到**第六条**的第一幅。接下来问到 `Should I jack off?` 时，选 `Sure, why not` 继续看余下的画面，选 `Nah, not now` 跳过后续。这条路看不到室内厕所里的两条回忆。
+- 选 `I need to get in there` 进入室内厕所，就能看到**第七条**。接下来即使拒绝陌生人的邀约也不影响这条回忆，想看**第八条**则要选 `Sure`，详见下一节。
 
-第六至第八条各自标为 NSFW：**NSFW Images** 设为 `Off` 时暂不能在 Memories 中回看。想确认取得，建议在早晨选项前留档，查看时设为 `On`。第六、七条分属互斥路径；每条内的多幅回看画面仍归在原条目下。
+第六条和第七条需要在早晨做出不同选择，想收齐就读回提问前重选。第六至第八条都标了 NSFW，**NSFW Images** 设为 `Off` 时不能回看，调回 `On` 再查。每条里的多幅变化只占一格。
 
 <a id="aris-mac-bedhug"></a>
 
 ### Day 7 标题的最后一条：Macsen 同床
 
-列表第十条的标题仍是 `Aris Day 7`。下面四次自然出现机会都指向**同一条**同床拥抱 Memories；前两晚可沿用[上面的 Day 1–4 相处准备](#aris-day4-model)，并在 Day 4 接受模特邀请。后两次不要求前两晚成功邀他同床。
+第十条虽然叫 `Aris Day 7`，但从这晚起共有四次机会看到**同一条**同床拥抱画面。想在前两晚看到，可以照[上面的 Day 1–4 相处准备](#aris-day4-model)走，并在 Day 4 接受模特邀请。即使前两晚没能同床，后两次仍有机会。
 
 | 机会 | 这一次怎样看到画面 |
 |---|---|
-| Day 7 晚间 | 按[早期相处准备](../reference/relationships.md#prepare-macsen)推进；出现 `Should I act on it?` 的 `Invite him to my bed` 时选它，并且当晚没有保留早晨留下的弄脏状态。Day 7 自由行动去 **Bathhouse** 可清理，需两格。 |
-| Day 8 晚间 | 若出现 `Should I ask him?`，选 `Sure` 与他同床；稍后的 `What are my feelings toward Mac?` 还须选 `Romantic`，这晚才呈现目标画面。选 `Friendly` 不会在此处呈现画面，即使已答应同床。 |
-| Day 10 晚间 | Day 8 曾选 `Romantic` 即可进入与 Macsen 的按摩段。完成四次不同部位的点击互动后，不论结果好坏都会呈现同一画面；不要求 Day 7／8 曾成功邀他同床。[互动说明](../reference/relationships.md#macsen-day10-massage)。 |
-| Day 11 晚间 | 在宴会阳台选 `Yes` 正式确认 Macsen，并继续看至当晚就寝时呈现此图；只看完阳台告白与亲吻还没有到这幅图。 |
+| Day 7 晚间 | 按[早期相处准备](../reference/relationships.md#prepare-macsen)推进。如果早晨弄脏了身体，Day 7 自由行动时先花两格去 **Bathhouse** 清洗。晚上出现 `Should I act on it?` 时，选 `Invite him to my bed`。 |
+| Day 8 晚间 | 出现 `Should I ask him?` 时选 `Sure` 同床，稍后在 `What are my feelings toward Mac?` 选 `Romantic` 才能看到拥抱画面。即使已经答应同床，选 `Friendly` 也会错过这一次。 |
+| Day 10 晚间 | Day 8 选过 `Romantic` 就能为 Macsen 按摩。依次点击四个不同部位，无论按摩结果如何都能看到拥抱画面，Day 7／8 没能同床也不影响。详见[互动说明](../reference/relationships.md#macsen-day10-massage)。 |
+| Day 11 晚间 | 在宴会阳台选 `Yes` 确认与 Macsen 交往。告白和亲吻之后还要继续到就寝时，才会看到拥抱画面。 |
 
-若前两晚没有出现邀请选项，仍可在 Day 8 的感情提问选 `Romantic`，走 Day 10 的按摩补看路径。正式关系留待 Day 11 阳台决定；即使 Day 8 选 `Friendly`，届时仍可选 `Yes` 取得那一晚的画面。想比较各次结果，在相应提问或互动前留普通存档。[关系阶段说明](../reference/relationships.md#macsen-early)。
+前两晚没有出现邀请选项，只要 Day 8 选了 `Romantic`，仍可在 Day 10 按摩后补看。如果 Day 8 选的是 `Friendly`，也可以在 Day 11 阳台选 `Yes`，但这次会正式确认伴侣关系。想比较不同结果，先在相应的提问或互动前留普通存档，详见[关系阶段说明](../reference/relationships.md#macsen-early)。
 
 <a id="aris-day7-outhouse"></a>
 
@@ -135,9 +135,9 @@
 
 **游戏内位置：**Memories → **Aris**，标题 **Aris Day 7**，无关系图标。五条连续同名条目中，这里指第三条：室内厕所里陌生人的邀约。
 
-**怎样取得：**Day 7 早晨在 Tavern，建议先于室内厕所的提问另存一个普通存档。选 `I need to get in there`，进入室内厕所；陌生人发出邀约后选 `Sure`，继续观看这段可选成人场景。此前若出现 `Put something on?`，选哪一项都不影响进入；附近随 Personality 改变的想法台词也不是画面的门槛。无需特定性格档位、属性、关系、穿着或先前亲密经历。选择等待使用厕所，或在邀约时拒绝，就不会从该分支看到这条画面。
+**怎样取得：**Day 7 早晨在 Tavern 的厕所提问前存档，选 `I need to get in there` 进去，等陌生人发出邀约时选 `Sure`，继续看完这段成人场景。选择等待或拒绝邀约都会错过这一条。此前若问过 `Put something on?`，两种回答都行。Personality 会改变附近的内心独白，但进入场景不限性格档位、属性、关系、穿着或先前亲密经历。
 
-**SFW 与回看：**将 **NSFW Images** 设为 `Off` 时，剧情以黑屏遮挡继续，但这条 Memories 在该设置下保持锁定，不能进入回看。想查看画面时可将 **NSFW Images** 设为 `On`；若切换后仍未显示，可用上述存档重看场景。本条有多幅回看变化画面，取得条目不要求在剧情中逐张经历。性格档位与局部台词的区别见[性格与重要差分](../reference/personality.md#aris-day7-personality)。
+**SFW 与回看：**将 **NSFW Images** 设为 `Off` 时，剧情会在黑屏下继续，这条回忆也会暂时锁定。先调回 `On` 再查，如果仍没显示，就读回上面提到的存档重看。解锁这一条无须在剧情中逐一看完所有变化。性格对这段台词的影响见[性格与重要差分](../reference/personality.md#aris-day7-personality)。
 
 <a id="aris-summit-memories"></a>
 
@@ -160,9 +160,11 @@
 
 ### Day 11：Bathhouse 的可选场景（成人内容）
 
-在前往 Purescale Entryway 参加宴会前，留两格到 **Bathhouse** 和 Tofi、Matagoffe、Atama 共浴。若 Day 6／7 已完成三人的护甲帮助，便无需靠浴池答题取得邀约；未帮过，也可在浴池谈话中答对三题里的任意两题：Mat 此行是为了 `A better job for Mat`，Atama 擅长 `Cooking`，Tofi 的强项是 `His strength`。出现 `Partake in a ‘bonding session' with the clutchmates?` 后选 `Sure` 才看该条画面；选 `Nah`，或既未完成三人的护甲帮助、也未答对三题中的任意两题，都不会进入。
+去 Purescale Entryway 参加宴会前，先留两格到 **Bathhouse** 和 Tofi、Matagoffe、Atama 共浴。Day 6 或 Day 7 已帮三人处理过护甲，就能收到邀约。没帮过也可以在浴池答对三题中的任意两题。Mat 此行的目的是 `A better job for Mat`，Atama 擅长 `Cooking`，Tofi 的强项是 `His strength`。
 
-这是列表第七条，标为 NSFW。**NSFW Images** 设为 `Off` 时不能进入该条回看；多幅变化画面归在同一条。想比较邀约与拒绝，请在进 Bathhouse 前留普通存档；宴会开始后不能再返回这次自由行动。[Day 11 行程](../guide/aris.md)。
+两项条件满足其一，就会问 `Partake in a ‘bonding session' with the clutchmates?`。选 `Sure` 看这条画面，选 `Nah` 跳过。
+
+列表第七条包含多幅变化，标有 NSFW，**NSFW Images** 设为 `Off` 时不能回看。宴会开始后就不能返回这次自由行动，想比较接受和拒绝的结果，请在进入 Bathhouse 前留普通存档。详见[Day 11 行程](../guide/aris.md)。
 
 <a id="macsen-memories"></a>
 
@@ -176,17 +178,17 @@
 
 #### 后一条：阳台亲吻
 
-Macsen 随后主动亲吻主角时出现的画面，对应后一条。两条是**独立的 Memories 条目**，在同一次完整的 `Yes` 剧情中依次出现；中间没有新的玩家选择，不必分别走两条路线。
+接着 Macsen 主动亲吻主角，就是后一条。两幅画面各占**独立的 Memories 条目**，选一次 `Yes` 并看完这段剧情就能依次看到，中间无须再选。
 
 #### 怎样取得
 
-**先存档并了解影响：**Day 11 从 Purescale Entryway 进入宴会，在与 Macsen 的阳台决定前另存一个普通存档。选 `Yes` 会正式确认 Macsen，也会排除 Zhokhar 后续正式关系、Ray 同巢及部分其他单身可选内容；具体范围见[阳台决定的后续影响](../reference/relationships.md#macsen-balcony)。若想保留另一种关系结果，可从这档重选。
+**先留一个能重选伴侣的存档。** Day 11 从 Purescale Entryway 进入宴会，在阳台做决定前另存普通存档。选 `Yes` 就正式和 Macsen 交往，之后无法和 Zhokhar 正式交往、与 Ray 同巢，也会错过部分单身时可选的内容。详见[阳台决定的后续影响](../reference/relationships.md#macsen-balcony)。
 
-在阳台不能再改主意的提问选 `Yes`，继续看完告白与亲吻，就会按上述顺序遇到两条画面。Day 8 **不需要**先选 `Romantic`；没有额外的好感、性格、属性或特定护甲门槛。选 `No` 不确认 Macsen，也会跳过这两条画面；但 `No` 本身不保证 Zhokhar 的那处事件出现。
+在阳台问到不能再改主意的那一题时选 `Yes`，看完告白和亲吻即可。Day 8 **不需要**先选 `Romantic`，也没有额外的好感、性格、属性或护甲要求。选 `No` 就不会和 Macsen 交往，两幅画面都会跳过。即使选了 `No`，之后能否触发 Zhokhar 的私谈也要看其他条件。
 
 #### SFW 与回看
 
-这两条均不受 SFW 锁定；开启 SFW 不会跳过阳台的对应画面。各条目都有回看变化画面，取得条目不要求先在剧情里看遍每一种变化。这里的 SFW 说明只适用于这两条。
+这两条在 SFW 下照常出现，也能回看。每条都有多幅变化，无须在剧情里逐一看完。
 
 阳台决定的关系含义见[关系发展](../reference/relationships.md#macsen-balcony)；宴会前的行程提醒见[阿瑞斯](../guide/aris.md)。
 
@@ -194,7 +196,7 @@ Macsen 随后主动亲吻主角时出现的画面，对应后一条。两条是*
 
 ## 水晶平原：Crystal Plains 分类
 
-以下是游戏原生顺序。四条都在共同主线中出现；相近日期指同一段连续画面，不必为不同回看变化分别选战斗结果。
+四条都会在主线出现。相近日期的画面可能来自同一段连续剧情，无须为了回看不同画面重打战斗。
 
 | 顺序 | 游戏内标题 | 辨认场景与取得方式 |
 |---|---|---|
@@ -209,7 +211,7 @@ Macsen 随后主动亲吻主角时出现的画面，对应后一条。两条是*
 
 ## ??? 分类
 
-**???** 是游戏中的分类和以下各项的标题；相同标题后的说明仅用于按游戏内排列顺序辨认。它位于水晶平原旅程中，但在 Memories 里单独列出。
+水晶平原途中有一段剧情在 Memories 里单列为 **???**。这里每一条也都叫这个名字，按下表的顺序和场景辨认即可。
 
 | 顺序 | 游戏内标题 | 辨认场景与取得方式 |
 |---|---|---|
@@ -226,14 +228,16 @@ Macsen 随后主动亲吻主角时出现的画面，对应后一条。两条是*
 
 ### 第四、五条：不同夜宿路径
 
-Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴侣**；夜间活动可按下面两种安排准备。建议在信仰提问前留档，夜宿时核对邀请是否出现：
+要收到 Ray 的邀请，先确认自己**没有在阿瑞斯阳台与 Macsen 正式交往**。建议在信仰提问前留档，按回答选择一种夜间安排，等到夜宿时看邀请有没有出现。
 
-- 信仰提问选 `Yes`；夜间做 `Bugs on a stick`，制作对象选 `Ray`；再完成跳舞或投环之一。后一项的互动即使失败，也可收到同巢邀请。
+- 信仰提问选 `Yes` 后，把 `Bugs on a stick` 给 `Ray`，再参加跳舞或投环，输了也能收到邀请。没给 Ray 虫串也有机会，但跳舞和投环都要参加，至少成功一项。
 - 信仰提问选 `No`；夜间完成跳舞、投环、虫串**全部三项**，虫串为 `Ray` 制作，并在跳舞或投环中至少成功一项。投环须连续通过两次互动才算成功；若跳舞和投环都失败，这套安排不会触发同巢邀请。
 
-**当晚怎样取得：**活动可按未做过的项目继续，也可提前结束；过早结束可能使邀请不出现，但不妨碍共同主线继续。两种安排都仍受阿瑞斯阳台的正式关系条件限制。收到邀请后选 `Yes`，进入本分类**第四条**。若选 `No`，或没收到邀请，则回自己的巢；在那里还须对成人场景提问选 `Sure`，才进入**第五条**。
+**当晚怎样取得：**收到邀请后选 `Yes`，就能看到**第四条**。选 `No` 或没收到邀请都会回自己的巢，在那里还要选 `Sure` 才能看到**第五条**。夜间可以继续做没玩过的活动，提前结束也不影响主线，但可能会错过邀请。
 
-**怎样比较或补救：**邀请已经出现时，在回答前留普通存档，分别读回选 `Yes` 和 `No`。夜间活动尚未结束、且剩余项目足以补足条件时，可以继续活动；若已结束却没有邀请，须回到活动前的存档；要比较信仰回答则回到信仰提问前。已在阿瑞斯阳台确认 Macsen 的存档不会出现 Ray 邀请，须从阳台选择前的普通存档改走另一关系分支；Ray 同巢与 Macsen 的山谷场景不能在同一次顺序游玩中同时取得。[段落路线与存档位置](../guide/crystal-plains-shieldfall.md#question-mark-sequence)。
+**怎样比较或补救：**已收到邀请就先存档，分别选 `Yes` 和 `No`。如果活动还没结束，剩下的项目又足以满足条件，就可以当晚补做。活动结束后仍没收到邀请，要读回活动前的存档，想改信仰回答则要再往前读到信仰提问前。
+
+若已和 Macsen 正式交往，得回到阿瑞斯阳台选择前重新决定。Ray 同巢和 Macsen 的山谷场景无法在同一条普通流程里同时取得。[段落路线与存档位置](../guide/crystal-plains-shieldfall.md#question-mark-sequence)。
 
 **SFW 与回看：**第四、五条各自有多幅回看画面，均标为 NSFW；**NSFW Images** 为 `Off` 时不能进入相应 Memories 回看，即使剧情已走过，设回 `On` 后再检查。其余六条没有这项画廊锁；设置疑难见[帮助页](../help.md#help-memories-lock)。
 
@@ -250,9 +254,11 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 
 ### Macsen 条目：三次山谷晚谈后的选择
 
-先前须已在**阿瑞斯 Day 11 阳台选 `Yes` 正式确认 Macsen**。盾落谷 Day 2–6 的五个夜晚，夜营与 Macsen 谈话会逐次推进他的山谷对话；此前水晶平原的晚谈不占这里的次数。第三次与他谈话时出现 `Ask him`／`Hold off`，选 `Ask him` 才看到画面。最直接的安排是 Day 2、3、4 三晚都找 Macsen，最早 Day 4 取得；若先找了别人，**Day 6 当晚**仍可作为第三次。第三次选 `Hold off` 后当次对话已推进，想比较或补图须回到该选择前的普通存档。
+**先在阿瑞斯 Day 11 阳台选 `Yes` 确认与 Macsen 交往**，再从盾落谷 Day 2–6 的五个晚上里选三晚，在营地找他谈话。水晶平原的夜谈不计入这三次。第三次谈话才会出现 `Ask him` 和 `Hold off`，选 `Ask him` 就能看到画面。
 
-本条有五幅回看变化，取得入口是当次首先呈现的画面；它标为 NSFW，**NSFW Images** 为 `Off` 时暂时锁定回看。第一条夕阳画面不受此锁定。山谷晚谈是已经确认的关系后续，不会独自确立伴侣。[盾落谷行程](../guide/crystal-plains-shieldfall.md#shieldfall-vale)与[关系区分](../reference/relationships.md#macsen-shieldfall)。
+连续在 Day 2、3、4 找他，最早 Day 4 就能看到。之前找过别人也没关系，第三次最晚可以留到 **Day 6 当晚**。选 `Hold off` 仍会用掉第三次谈话，想补图就得读回这道选择前。
+
+看到场景的第一幅画面就能解锁这一条，回看时有五幅变化。**NSFW Images** 设为 `Off` 时会暂时锁定这条 NSFW 回忆，第一条夕阳画面不受影响。山谷夜谈只能延续已经确认的关系，无法在这里开始交往。详见[盾落谷行程](../guide/crystal-plains-shieldfall.md#shieldfall-vale)与[关系区分](../reference/relationships.md#macsen-shieldfall)。
 
 <a id="spiceport-memories"></a>
 
@@ -279,19 +285,21 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 
 ### Day 3：Zhokhar 私谈的两条画面
 
-第三、四条都来自 **Day 3 晚餐后**的 Zhokhar 私谈：此前不能已正式确认 Macsen。若需要提前准备，可用这套安排增加相处：水晶平原 Day 5 选 `Help treat him`，斯派斯港 Day 1 与 Zhokhar 同房，Day 2 或 Day 3 去 Warehouse 并在 `Get a closer look?` 选 `Sure`。这些不是私谈逐项必需的前置；若私谈已出现，直接选 `Competition`，不必为了补齐示例回头重玩。两条虽带 Zhokhar 关系图标，此时仍是试探阶段；正式交往要到 Day 7 另行确认。[更多准备说明](../reference/relationships.md#prepare-zhokhar)。若私谈没出现，应回到更早能改变相处或远足选择的存档；Warehouse 若留到 Day 4，赶不上这次私谈。[关系步骤](../reference/relationships.md#zhokhar-spiceport)说明之后的选择。
+第三、四条都在 **Day 3 晚餐后**与 Zhokhar 的私谈中。私谈已经出现就直接选 `Competition`。两条虽都有 Zhokhar 的关系图标，此时双方还在试探，Day 7 才决定是否正式交往。
+
+如果没出现私谈，先确认自己没有和 Macsen 正式交往，再读回能改变相处或远足选择的存档。可以在水晶平原 Day 5 选 `Help treat him`，斯派斯港 Day 1 和 Zhokhar 同房，Day 2 或 Day 3 去 Warehouse，在 `Get a closer look?` 选 `Sure`。这只是一种安排，不必逐项照做，但 Day 4 才去 Warehouse 就赶不上私谈了。见[更多准备说明](../reference/relationships.md#prepare-zhokhar)和后续[关系步骤](../reference/relationships.md#zhokhar-spiceport)。
 
 <a id="spiceport-bareleaf-solo"></a>
 
 ### 两条独自 Bareleaf Park 画面与补看
 
-这两条虽然带单身图标，但不要求先选择单身路线；已有 Macsen 正式关系或 Zhokhar 试探也不会排除独自到访。实际入口取决于下面的日程与公园访问情况。
+两条都有单身图标，但和 Macsen 正式交往或与 Zhokhar 互相试探后仍能独自去公园。先看哪天还有独自入园的机会。
 
-**怎样取得：**Day 3 可第一次独自去公园散步；Day 4 **再次独自去**时会出现 `Rub one out`、`Pour one out`、`Nothing`，前两项分别对应列表第六、第五条。Day 6 若没有接受人物公园邀请、进入两格自由探索，且公园图标仍开放，也可在独自公园场景选这两项；即使此前没有走完 Day 3–4 的公园顺序，Day 6 的入口仍使用可选场景。
+**怎样取得：**Day 3 独自去公园散步，Day 4 **再次独自去**就会出现 `Rub one out`、`Pour one out` 和 `Nothing`，前两项分别对应第六条和第五条。没走完 Day 3–4 的顺序也有机会。只要 Day 6 没有接受公园邀请，进入两格自由探索后地图上还留着独自入园的图标，进去就能做同样的选择。
 
-**Day 6 的补看范围：**如果 Day 3 独自初访、Day 4 已独自重访，Day 6 就不能再用独自公园入口；Day 3 初访后 Day 5 与 clutchmates 去公园，也会失去这次 Day 6 独自补看机会，不取决于是否选 `Bond with them`。Day 6 先看自由探索地图上是否仍有独自公园入口；接受人物公园邀请会直接进入人物场景，不进入自由探索，也不能替代独自场景。[时间安排](../guide/spiceport.md#spiceport-day6)。
+**Day 6 的补看范围：**Day 3–5 累计入园两次，Day 6 就不能再独自入园。无论是 Day 3 和 Day 4 各去一次，还是其中一天独自去过、Day 5 又跟 clutchmates 同行，都算两次，和他们同行时有没有选 `Bond with them` 也不影响。若 Day 6 接受人物邀请，就会直接进入对方的场景，既没有自由探索，也看不到独自入园的两条画面。详见[时间安排](../guide/spiceport.md#spiceport-day6)。
 
-**怎样比较：**在 `Rub one out`／`Pour one out` 这组选择前留普通存档，分别读回重选；不要计划在同一普通顺序游玩中靠 Day 4 加 Day 6 拿齐。穿着与当前 Personality 会改变部分台词或属性增益，不是这两项的解锁门槛。两条均标为成人锁定，回看设置见[帮助页](../help.md#help-memories-lock)。
+**怎样比较：**在 `Rub one out` 和 `Pour one out` 这组选择前存档，看完一条后读档选另一条。Day 4 和 Day 6 无法各拿一条。穿着和 Personality 会改变部分台词或属性收益，不影响这两项能否选择。两条均有成人锁定，回看设置见[帮助页](../help.md#help-memories-lock)。
 
 <a id="spiceport-p2-memories"></a>
 
@@ -314,19 +322,19 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 | 11 | `Spiceport City Day 7`，Zhokhar 关系图标 | `I'll bottom` 的后续；见[晚间选择](../reference/relationships.md#zhokhar-spiceport)，与第十条体位二选一，成人锁定。 |
 | 12 | `Spiceport City Day 7`，Zhokhar 关系图标 | 当晚亲吻：选 `Nah` 不进行性爱仍会出现，性爱路线也会出现；见[晚间选择](../reference/relationships.md#zhokhar-spiceport)，成人锁定。 |
 
-第三至第七条属于**此前在阿瑞斯已正式确认 Macsen** 的 Day 7 晚间分支；第八至第十二条须走 Zhokhar 的 Day 7 **最终 `Yes`** 分支，Day 3 的 `Competition` 并非必需。[两条关系的入口与分叉](../reference/relationships.md#zhokhar-spiceport)。
+第三至第七条出现在 Macsen 的 Day 7 晚间剧情中，前提是**已在阿瑞斯确认与 Macsen 交往**。第八至第十二条都要求**没有和 Macsen 正式交往**。在这样的存档中，Day 3 选过 `Competition` 或与 Zhokhar 足够亲近，Day 7 海滩后就能在**最终决定时选 `Yes`**，正式和他交往。详见[两条关系的入口与分叉](../reference/relationships.md#zhokhar-spiceport)。
 
 <a id="spiceport-macsen-night"></a>
 
 ### Day 7：Macsen 晚间分支
 
-这一段要求此前已在**阿瑞斯阳台正式确认 Macsen**。Day 7 早晨的回答可以在晚上重新考虑。晚间选体位前留档，可分别比较第四／第五条；第三条的解锁画面在**上位**段，想补它须选上位。第六条在无性爱的亲密后续也会出现，但 **NSFW Images Off** 时仍锁定回看。
+**已在阿瑞斯阳台确认与 Macsen 交往**的玩家，Day 7 早晨即使拒绝了 Macsen，晚上也能改主意。如果早晨已经答应发生性爱，晚上就会直接选体位。想收齐第四、五条，先在选择体位前存档，分别选一次上位和下位，其中**上位**还会解锁第三条。即使没有发生性爱，也能在后续的亲密场景中看到第六条，但 **NSFW Images Off** 时仍不能回看。
 
 <a id="spiceport-beach"></a>
 
 ### Day 7：海滩日光浴的第二幅画面
 
-想取得海滩日光浴的第二幅画面，须在反应互动中成功；建议在互动前另存普通存档，查看时把 **NSFW Images** 设为 `On`。设为 `Off` 时这条不能回看；若切回 `On` 后仍未显示，可用先前的存档重看这段互动。
+海滩日光浴的第二幅画面需要反应互动成功，建议在互动前存档。查看时把 **NSFW Images** 设为 `On`。如果原来设的是 `Off`，这一条会暂时锁定，调回 `On` 后仍没看到再读档重做互动。
 
 <a id="spiceport-p3-memories"></a>
 
@@ -348,9 +356,9 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 
 ### Day 7：Zhokhar 的旧识画面与晚间余韵
 
-**第一条的早期前置：**阿瑞斯 Tavern Day 7 选 `I need to get in there`，并在陌生人邀约时选 `Sure`，才会留下后来认出他的经历；单纯到过室内厕所不足。还须在斯派斯港正式确认 Zhokhar，并接受 Day 7 晚间性爱。若早期没做，须回到阿瑞斯的存档，而非只重读斯派斯港晚间。[关系入口与正式选择](../reference/relationships.md#zhokhar-spiceport)。
+**第一条的早期前置：**想让主角在这里认出 Zhokhar，阿瑞斯 Day 7 早晨就要在 Tavern 选 `I need to get in there`，再选 `Sure` 接受陌生人的邀请。只进过室内厕所还不够，漏掉邀约得读回阿瑞斯的存档。到了斯派斯港，还要正式和 Zhokhar 交往，并在 Day 7 晚接受性爱。[关系入口与正式选择](../reference/relationships.md#zhokhar-spiceport)。
 
-**第二条与回看：**正式确认 Zhokhar 后，继续看完当晚的亲吻与余韵，再到 Memories 分别核对上一页的亲吻条目和本页第二条；无需另找一道选择。晚间余韵呈现哪种画面，取决于是否发生性爱及体位；这**一条** Memories 可回看三种画面，无需分别完成三种路线来解锁三个条目。两条均标为成人锁定；Day 8 五条均未标为 NSFW 锁定。
+**第二条与回看：**确认与 Zhokhar 交往后，继续看完当晚的亲吻和余韵，无须再选一次。亲吻在上一页，余韵在本页第二条。是否发生性爱和选择的体位会改变余韵画面，三种画面都归在**同一条** Memories 下。这里的第一、二条都有成人锁定，Day 8 的五条都没有。
 
 <a id="blueleaf-grove-four-images"></a>
 <a id="蓝叶森林blueleaf-grove四条画面"></a>
@@ -358,7 +366,7 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 
 ## 蓝叶森林（Blueleaf Grove）：十条画面
 
-游戏的原生 **Blueleaf Grove** 分类共有 **十条**，按原生列表顺序如下。原有前四条顺序不变，均未标为 NSFW；新增第 5–10 条标题都是 `Blueleaf Grove Day 13`，均没有关系图标，须按场景辨认。多幅回看变化仍只占一格。
+**Blueleaf Grove** 共 **十条**。前四条顺序不变，也都没有 NSFW 标记。新增的第 5–10 条都叫 `Blueleaf Grove Day 13`，没有关系图标，按场景辨认即可。一格里可能有多幅回看画面。
 
 | 顺序 | 游戏内标题 | 辨认与取得 |
 |---|---|---|
@@ -369,14 +377,16 @@ Ray 的邀请还要求此前**没有在阿瑞斯阳台与 Macsen 正式确认伴
 | 5 | `Blueleaf Grove Day 13`，无关系图标 | **岸边 Macsen、Zhokhar 日光浴，NSFW。**开场早于 `Bask with the boys`／`I'll pass`，无需选择加入日光浴。八幅变化归在一格。 |
 | 6 | `Blueleaf Grove Day 13`，无关系图标 | **Killigan 加入日光浴，未标 NSFW。**选择 `Bask with the boys` 并继续该段；`I'll pass` 跳过这幅加入后的画面。 |
 | 7 | `Blueleaf Grove Day 13`，无关系图标 | **共同泳湖的泼水画面，未标 NSFW。**须实际走到[共同泳湖段](../guide/blueleaf-grove.md#blueleaf-day13-swim)。 |
-| 8 | `Blueleaf Grove Day 13`，无关系图标 | **共同泳湖时 Cookie 的成人近景，NSFW。**对应画面位于共同段；不另占下午活动选择。 |
-| 9 | `Blueleaf Grove Day 13`，无关系图标 | **Macsen 段查看远处沐浴者，NSFW。**进入该段后，在 `Take a look?` 选 `Sure`；`Nah` 跳过查看。两幅变化归在一格。 |
+| 8 | `Blueleaf Grove Day 13`，无关系图标 | **共同泳湖时 Cookie 的成人近景，NSFW。**这一格和上一格都以泼水画面为解锁条件，不占用下午的活动机会。 |
+| 9 | `Blueleaf Grove Day 13`，无关系图标 | **Macsen 段查看远处沐浴者，NSFW。**下午和 Macsen 一起下水，在 `Take a look?` 选 `Sure`，选 `Nah` 则跳过。两幅变化归在一格。 |
 | 10 | `Blueleaf Grove Day 13`，无关系图标 | **Cabotte 的马车亲密场景，NSFW。**单身档到下午菜单选 `Cabottically`，之后选 `Sure, I'm down`；`Nah, rather not` 拒绝亲密。两幅变化归在一格。 |
 
-第 5、8、9、10 条标为 NSFW。想在 Gallery 回看这几格，请开启 **NSFW Images**。第 6、7 条未标 NSFW。无关系图标的条目也可能要选特定剧情选项。
+第 5、8、9、10 条标有 NSFW，开启 **NSFW Images** 才能在 Gallery 回看。第 6、7 条不受这项设置限制。没有关系图标的条目也可能要求特定选择。
 
-六条的场景与选择见 [Day 13 行程](../guide/blueleaf-grove.md#blueleaf-day13)。
+想收齐最后两条，可以用单身存档，在下午选择活动前另存一份，分别走 Macsen 和 Cabotte 的分支。六条新回忆的具体选择见 [Day 13 行程](../guide/blueleaf-grove.md#blueleaf-day13)。
 
-上表标的是画面在剧情里的位置；收集时记得到 Gallery 确认对应条目。
+看完场景后再到 Gallery 核对相应条目。
 
-切磋时若穿着武器，它会暂时收起，其加成不计入有效 Brawn；正面攻击成功时的表现和本场收益可能随当前属性有所不同，但这不决定第二、三条画面的取得。使用 `Weighty Wallop` 后，Zhokhar 的回应会提示这招对他不起作用；防守仍可影响胜负，详见[Day 11 行程](../guide/blueleaf-grove.md#blueleaf-day11)。输、赢、平都会继续剧情；想比较结果，在切磋前留普通存档。第四条由**切磋后的选择**和早前正式关系决定，不要求切磋获胜，也**不要求**先前在斯派斯港接受 Zhokhar 性爱；那段经历只改变此处的后续呈现。若早前没有确认关系，须回到斯派斯港 Day 7 的决定前重选；只读 Day 11 的存档无法补上。[关系入口](../reference/relationships.md#zhokhar-spiceport)。
+切磋前可以留档比较胜负。穿着的武器会暂时收起，加成不计入有效 Brawn。当前属性可能改变正面攻击成功时的表现和收益，第二、三条看的是最终胜负。用 `Weighty Wallop` 后，Zhokhar 会告诉你这招对他没用，防守仍能影响胜负，见[Day 11 行程](../guide/blueleaf-grove.md#blueleaf-day11)。
+
+无论输、赢还是平局，剧情都会继续。第四条取决于早前是否正式交往和**切磋后的选择**，既不用打赢，也**不要求**在斯派斯港接受过 Zhokhar 的性爱邀请，那段经历只会改变后续画面。如果当时没确认关系，就要读回斯派斯港 Day 7 的决定前重选，只读 Day 11 的存档已经来不及了。详见[关系入口](../reference/relationships.md#zhokhar-spiceport)。

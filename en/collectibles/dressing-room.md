@@ -1,12 +1,14 @@
 # Dressing Room: outfits, expressions and unlocks
 
-For Killigan’s Treasure Public v0.57a. **Dressing Room** brings together selectable expressions and clothing appearances, arranged as **Character → Expressions / Outfit**. Item acquisition, stats and wearing restrictions are covered in [Equipment](equipment.md); menu and migration help is in [Help](../help.md#help-item-status).
+For Killigan’s Treasure Public v0.57a. Once you pick a **Character** in the **Dressing Room**, you can change their Expressions and Outfit independently. See [Equipment](equipment.md) for item locations, stats and wearing requirements, or [Help](../help.md#help-item-status) for menus and transferring saves.
 
 ## Dressing Room locator {#dressing-room-locator}
 
-Match **Character → Outfit category → the value in the circular control** in your game, then select a missing value to see how it opens. The numbers match the game, including `3_r` / `3_h`; gaps do not imply missing options. **The number of options is not a count of different garments.** `3_r` opens when you receive the special competition garment, Prime Attire; `3_h` opens after the competition. In this release, selecting either option does not display its garment, so do not treat them as two separate clothing appearances to collect.
+Choose a **Character** and **Outfit category**, then look up the **value in the circular control** to see how to unlock it. The values match the game, including `3_r` and `3_h`. Gaps in the numbering are normal.
 
-Category names below help identify the game’s part icons. **A category with only one option normally has no switching icon.** These are the targets reachable through ordinary play in this release; region availability and adult-content settings also affect your menu. See [Expressions below](#dressing-room-expressions) for how viewing history opens expressions.
+**Two values don’t always mean two outfits.** Receiving Prime Attire unlocks `3_r`, and the story unlocks `3_h` after the competition. Neither value displays the garment in this release, so you don’t need to collect two separate outfits.
+
+Use the category names to identify the icons in the game. **A category with only one option normally has no switching icon.** The locator covers outfits available through regular play, but what you see in the game depends on your progress and adult-content settings. For expressions, see [Expressions below](#dressing-room-expressions).
 
 {{< include ../../_includes/dressing-room-en.md >}}
 
@@ -14,25 +16,25 @@ Category names below help identify the game’s part icons. **A category with on
 
 ## Dressing Room structure {#choose-a-character-then-adjust-expressions-and-outfit-parts}
 
-The entrance is **Gallery → Dressing Room**. The side arrows switch region or group, and a character entry opens that character's Expressions and Outfit. Starting groups include **Treasure Crew, Redroot, Redroot Wilds, Aris, Arcane Academy, Athlima Summit, Aris (contd.)**. **Crystal Plains** and **???** join later in the journey, and Zhokhar joins Treasure Crew. Expressions and outfit options expand as their individual unlock conditions are met.
+Open **Gallery → Dressing Room**, use the side arrows to switch regions or groups, then pick a character. You start with **Treasure Crew, Redroot, Redroot Wilds, Aris, Arcane Academy, Athlima Summit, Aris (contd.)**. When you return to the plains from **???**, the game adds **Crystal Plains** and **???**. Zhokhar joins Treasure Crew at the end of your first day in Shieldfall Vale.
 
-- **Expressions is on the left:** expand the list to choose an expression, independently of outfit parts.
-- **Outfit is on the right:** part icons switch category; the up and down arrows cycle that part's available options. Unlocked parts can be freely combined.
-- **Parts vary by character:** Killigan can change upper-body clothing, belt, footwear, map display, bottoms, underwear, and weapons once there are alternatives. Some characters also have accessories, colour or character-specific appearance changes. Adult presentation also depends on content settings. These descriptions identify the parts represented by icons; a switching icon appears when that part has multiple available appearances.
+- **Expressions** — Open the list on the left to change a character’s expression without changing their clothes.
+- **Outfit** — On the right, choose a part by its icon and use the up and down arrows to cycle through the options. Mix and match unlocked parts freely.
+- **Parts vary by character.** Killigan can change his upper-body clothing, belt, footwear, map display, bottoms, underwear and, once unlocked, weapons. Other characters may have accessories, colors or unique looks. Your content settings also affect which adult options appear.
 
 <a id="dressing-room-expressions"></a>
 
 ## Expressions {#expressions-viewed-appearances-are-not-a-completion-total}
 
-**Selectable expressions grow as those expressions appear during regular story play.** The list generally follows viewing history on this device, so counts vary by character and progress; some characters have a starting expression. Killigan's expressions also unlock through his story appearances. Expressions are independent of equipment ownership, partner confirmation and outfit collection.
+**You can usually select expressions you’ve seen in the story.** Some characters start with an expression already available. The rest of each list, including Killigan’s, depends on viewing history on this device. Equipment, relationships and outfit unlocks don’t determine which expressions you can select.
 
-To revisit an expression, load a regular save from before its scene, see the character's appearance, then return to Dressing Room. This reference follows selectable expressions and appearances; outfit combinations and image variations are not counted as separate collectibles.
+To add a missing expression, load a regular save before the scene, watch for the expression, then return to the Dressing Room. Outfit combinations and variations of a single image don’t count as separate collectibles.
 
 <a id="dressing-room-unlocks"></a>
 
 ## Outfit: default, automatic and optional unlocks {#outfit-default-automatic-and-optional-unlocks}
 
-Default appearances come with a character; story appearances join at their journey points; optional garments unlock through rewards or purchases. **Acquired appearance unlocks persist across saves, while physical items in a story save follow that save's acquisition record.** Missed rewards and choices can be revisited from regular saves before the relevant windows.
+**Unlocked appearances carry across saves, but you can only wear gear you’ve obtained in the current story save.** Each character starts with a set of default looks and may gain others as the story unfolds. Check the table below for optional outfits you can earn or buy and how to get them if you missed them.
 
 ::: {.kt-adaptive-records}
 
@@ -48,19 +50,19 @@ Default appearances come with a character; story appearances join at their journ
 
 | State | Record |
 |---|---|
-| Equipment ownership | Items in the current story save, shown in **Equipment**; later this also includes the shared trunk. |
-| Wearing | The equipped state in **Equipment**, which determines current stats or combat use. |
-| Dressing Room appearance unlock | Persistent character, part and appearance options on this device, independent of the current story save's equipped state. |
-| Post-Summit memento | The memento record in **Supplies**, for unwearable items. |
+| Equipment ownership | Look for items in the current save under **Equipment**. Later in the story, check the shared trunk as well. |
+| Wearing | Check **Equipment** to see which items you’re wearing for stat bonuses or combat effects. |
+| Dressing Room appearance unlock | Characters, parts and appearances stay unlocked on this device even if you don’t own the corresponding gear in this save. |
+| Post-Summit memento | Look under mementos in **Supplies**. You can’t wear these keepsakes. |
 
 :::
 
-The three Blueleaf Grove evening gifts use [Equipment's three-consecutive-night steps](equipment.md#blueleaf-gifts). Equipment acquisition and new selectable appearances do not have a one-to-one correspondence. Backpack Map ownership / wearing and region map lists are also distinct records. See the [Help state table](../help.md#help-state-table).
+All three Blueleaf Grove gifts are Special equipment, a category that doesn’t appear in Killigan’s Dressing Room. To collect them, follow [Equipment's three-consecutive-night steps](equipment.md#blueleaf-gifts). The Map in your pack and its place on your belt are also separate from the list of regional maps. See the [Help state table](../help.md#help-state-table).
 
 <a id="dressing-room-recovery"></a>
 
 ## Recovery and older saves {#check-a-missing-option-in-this-order}
 
-Expressions can be revisited from regular saves before their scenes; optional garments from before reward, purchase or branch windows; automatic appearances at their story points. Trailmarkers return to story positions, while viewing and outfit records follow actual appearances and acquisitions.
+To add an expression, replay the scene where it appears. For a story outfit, check whether you’ve reached the point where it unlocks. If you missed a purchase, see whether you can still visit the shop. If you’ve left the area or missed a one-time reward, reload a regular save before the purchase or choice.
 
-Lists after loading older saves or changing devices may differ with the viewing and appearance records retained. Save and migration details are in [returning-player Help](../help.md#help-trailmarkers).
+Trailmarkers start you at a chapter preset without recreating your earlier choices. After loading an old save or moving devices, your lists still depend on which viewing and outfit records you kept. See [returning-player Help](../help.md#help-trailmarkers) for details.

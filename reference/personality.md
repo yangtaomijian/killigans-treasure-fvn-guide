@@ -4,17 +4,17 @@
 
 ## Noble / Neutral / Barbaric 是什么
 
-平时可看性格图标和 **Stats** 中的指针，了解当前显示为 **Noble、Neutral** 还是 **Barbaric**。Stats 显示大致倾向：两个存档即使显示同一档位，局部场景里的对白或可选回应也可能不同。选择旁的方向图标提示倾向往哪边变化，后续选择可继续调整倾向。下面分别说明性格带来的差分，以及会改变倾向的旅途选择。
+看性格图标或 **Stats** 里的指针，就能知道 Killigan 目前偏向 **Noble、Neutral** 还是 **Barbaric**。这三个档位只表示大致倾向，即使两个存档显示相同，到了某些场景也可能听到不同的对白，或有不同的回答可选。选项旁的方向图标会告诉你，选了这一项，性格会往哪边变。
 
 ## Neutral 有独特内容吗？
 
-**有独特的局部动作。**[斯派斯港 Day 2 的 Zhokhar 房间早晨](#spiceport-day2-personality)有三种明显不同的处理方式，中间倾向也有自己的动作。想比较差分，应保留足够早、能走到不同倾向的普通存档。
+**有些场景里，Neutral 有自己独特的动作。**例如[斯派斯港 Day 2 的 Zhokhar 房间早晨](#spiceport-day2-personality)，同一件事就有三种处理方式。想比较这三种反应，得从更早的普通存档开始，留出调整性格的时间。
 
 ## 按地区查差分
 
 ### 红根镇荒野 Day 1：当前倾向
 
-`Someone noble.`／`Someone barbaric.` 会使当前倾向分别向对应方向移动；`I'm not sure...` 不做这次移动。开场灵魂的 `Truth`／`Ideals`、`Betray`／`Uphold` 属于另一组价值取向回答。Day 8 Cabotte 场景的进入方式见[战斗与 Belt 条件](../guide/redroot.md#redroot-wilds-day8)，无需特定 Personality 档位。
+选 `Someone noble.` 会偏向 Noble，选 `Someone barbaric.` 会偏向 Barbaric，选 `I'm not sure...` 则维持原来的倾向。开场灵魂问的 `Truth`／`Ideals`、`Betray`／`Uphold` 是另一组价值取向问题。想看 Day 8 的 Cabotte 场景，满足[战斗与 Belt 条件](../guide/redroot.md#redroot-wilds-day8)即可，性格不限。
 
 <a id="aris-bathhouse-personality"></a>
 
@@ -26,23 +26,23 @@
 - **中间倾向**：脱下下身外衣，保留内衣。
 - 更偏 **Barbaric**：连内衣也脱下。
 
-具体呈现取决于进入时实际穿着的衣物。差分集中在入场着装，之后共浴的内容照常进行。
+Killigan 进浴池时究竟会脱掉哪些衣物，还要看他原本穿了什么，之后一起泡澡的情节都一样。
 
 <a id="aris-day4-personality"></a>
 
 ### 阿瑞斯 Day 4：当模特时的着装
 
-先按 [Macsen 的早期准备](relationships.md#prepare-macsen)争取 Day 4 夜谈的 `Model for him?`；出现后选 `Sure` 才进入当模特场景。可直接选 langou 或 Summit Attire；`Nothing` 是 **更偏 Barbaric** 时开放的选项，即使显示，也须**当前可选**才能点选。三种着装都指向同一条 Memories，改变的是呈现方式。若想比较着装，在邀请前留普通存档；若需改变性格倾向，还要用更早的存档。[取得与回看说明](../collectibles/memories.md#aris-day4-model)。
+先按 [Macsen 的早期准备](relationships.md#prepare-macsen)安排前几天的选择，Day 4 夜谈时遇到 `Model for him?` 就选 `Sure`。可以直接穿 langou 或 Summit Attire，想选 `Nothing` 则要**更偏 Barbaric**。这个选项即使显示出来也可能锁着，要确认它**当前可选**。三种穿法都收在同一条 Memories 里。想换衣服看效果，读邀请前的存档即可，想调整性格则要读更早的档，详见[取得与回看说明](../collectibles/memories.md#aris-day4-model)。
 
 <a id="aris-komoli-personality"></a>
 
 ### 阿瑞斯 Day 6：Komoli 的询问
 
-足够偏 **Noble** 时，面对 Komoli 可以选择带 Noble 图标的 `Defend myself`，接着说明自己为何在学院里；两种解释会带来不同的现场询问反应。另有一个同样写作 `Defend myself` 的激进回应，可从选项旁的图标辨认。想比较这次回应，在遇见 Komoli 前留普通存档。
+性格足够偏向 **Noble** 时，两项 `Defend myself` 中有一项会带 Noble 图标。选这一项就能解释自己为什么在学院里，两种解释会让 Komoli 作出不同的反应。另一个 `Defend myself` 则是更激进的回应。想比较结果，建议在遇见 Komoli 前留个普通存档。
 
 ### 阿瑞斯 Day 7 早晨：是否询问着装
 
-Tavern 早晨出门前，更偏 **Noble** 会自动穿衣，更偏 **Barbaric** 会直接不穿衣服出门；中间倾向会出现 `Put something on?`：
+早晨离开 Tavern 房间时，偏 **Noble** 的 Killigan 会自动穿好衣服，偏 **Barbaric** 则会直接裸身出门。只有性格居中时才会问 `Put something on?`
 
 - `It'd be rude not to`：穿衣，并向 **Noble** 移动。
 - `Who cares`：不穿衣服出门，并向 **Barbaric** 移动。
@@ -53,9 +53,9 @@ Tavern 早晨出门前，更偏 **Noble** 会自动穿衣，更偏 **Barbaric** 
 
 ### 阿瑞斯 Day 7：Purescale Entryway 的短暂进入
 
-足够偏 **Noble** 时，`Question their reasoning` 可以选择，随后会让你声称谁是自己的护送人。选 `The Beastslayer` 能骗过守卫，短暂进入 Purescale；声称 `Headwizard Komoli` 会失败。完成相关护甲帮助后，还可能出现 `Matagoffe`，这个说法也会失败。
+足够偏 **Noble** 时，可以选 `Question their reasoning`。守卫接着会问谁护送你，答 `The Beastslayer` 就能蒙混过关，短暂进入 Purescale。答 `Headwizard Komoli` 会失败。帮忙处理过护甲后，还可能看到 `Matagoffe`，这个回答也骗不过守卫。
 
-**每次尝试都花一格自由行动，包括最后选择离开；之后当天的入口关闭。**成功后也只是短暂到访，离开时不会取得长期通行许可或独有收集条目。想比较守卫回应，在花掉这一格前留普通存档。
+**即使最后选择离开，也会花掉一格自由行动，当天不能再来。**想试试守卫对不同回答的反应，记得在进场前存档。即使成功进去，也只能短暂停留，拿不到长期通行许可或独有收集品。
 
 <a id="aris-day7-personality"></a>
 
@@ -69,30 +69,30 @@ Tavern 早晨出门前，更偏 **Noble** 会自动穿衣，更偏 **Barbaric** 
 
 ### 阿瑞斯 Day 8：Macsen 面前的早晨反应
 
-遇见 Macsen 时，更偏 **Barbaric** 的主角会自然地应对裸体状态，其他倾向则会遮住身体并道歉。之前的住宿与同床选择决定早晨出现哪个版本；性格改变当下动作和回应，后面的早晨行程相同。
+见到 Macsen 时，偏 **Barbaric** 的 Killigan 即使没穿衣服也会表现得很自然，其他性格的 Killigan 则会遮住身体并道歉。之前的住宿和同床选择决定早晨会看到哪段剧情，之后的行程都一样。
 
 <a id="aris-banquet-personality"></a>
 
 ### 阿瑞斯 Day 11：宴会赠金
 
-宴会上的 **2000 Ouros** 可用 `Take it` 收下。两种谢绝回答分别随当前倾向开放，即使看得到，也须**当前可选**才能点选：
+宴会上的 **2000 Ouros** 可以选 `Take it` 收下。若想谢绝，先看下面的回答是否**当前可选**。性格居中时，两项都会锁住，只能收下钱。
 
 - 更偏 **Barbaric**：`Cast it aside`，挥开钱袋后要求帮助阿瑞斯的居民。
 - 更偏 **Noble**：`Give it to the beasts of Aris`，礼貌地请对方把钱分给阿瑞斯的居民。
 
-两种谢绝都不会取得这笔钱，差别在回应方式。宴会赠金提问前的存档可比较当下已经可选的回答；若要改变性格倾向，须用更早的存档。[宴会行程](../guide/aris.md)。
+两种谢绝只是说法不同，都拿不到钱。想比较目前能选的回答，可以读赠金提问前的档。想换一种性格再来，就要从更早的存档开始。详见[宴会行程](../guide/aris.md)。
 
 <a id="crystal-stargazing-personality"></a>
 
 ### 水晶平原：Macsen 夜营观星
 
-已正式确认 Macsen 关系时，水晶平原夜营中第三次与他进行浪漫谈话会进入观星场景。更偏 **Noble** 会保留下身衣物，中间倾向会脱下下身外衣，更偏 **Barbaric** 还会脱下内衣，具体取决于当时穿着。三种呈现都会继续观星。这是水晶平原的夜营谈话；盾落谷后来第三次谈话的成人画面见 [Macsen 的后续事件](relationships.md#macsen-shieldfall)。
+如果 Macsen 已是你的伴侣，在水晶平原夜营时第三次找他进行浪漫谈话，就能一起观星。根据当时的穿着，偏 **Noble** 的 Killigan 会保留下身衣物，中间倾向会脱掉下身外衣，偏 **Barbaric** 则连内衣也会脱掉。三种情况都能继续观星。盾落谷的夜谈另算次数，第三次谈话的成人画面见 [Macsen 的后续事件](relationships.md#macsen-shieldfall)。
 
 <a id="crystal-day5-personality"></a>
 
 ### 水晶平原 Day 5：救治选择
 
-发现 Zhokhar 后，`Help treat him` 使 Personality 向 **Noble** 移动，并增加与他的亲近度；`Leave him be` 则向 **Barbaric** 移动。救治提问前的对白会随当前倾向变化，两个回答都能选择；Macsen 也会在两种结果中继续救治。若想比较这次差异，在提问前留普通存档即可，不必为了单幅 Day 5 Memories 调整显示档位。[水晶平原行程](../guide/crystal-plains-shieldfall.md#crystal-plains)。
+发现 Zhokhar 后，选 `Help treat him` 会让 Personality 偏向 **Noble**，也会拉近两人的关系，选 `Leave him be` 则会偏向 **Barbaric**。当前性格只影响提问前的对白，两种回答都能选，Macsen 也都会继续救治 Zhokhar。想比较两种回答，可以在提问前存档。如果只想收录 Day 5 的这条 Memories，就不用调整性格，详见[水晶平原行程](../guide/crystal-plains-shieldfall.md#crystal-plains)。
 
 <a id="spiceport-day2-personality"></a>
 
@@ -104,33 +104,33 @@ Day 1 住进 Zhokhar 的房间后，第二天早晨的一场突发状况有三�
 - **中间倾向**：拿起桶接住溅出的液体。
 - 更偏 **Barbaric**：等状况结束，再清理现场。
 
-中间倾向有自己的处理动作。三种版本都接回同一段早晨行程。
+三种处理方式都会回到同一段早晨行程。
 
 <a id="spiceport-personality"></a>
 
 ### 斯派斯港：公园选择与性格
 
-以下是会改变倾向的选择。Residential Streets 托儿所在 Day 3／4 早期可做一次，Day 5 会重新开放，Day 6 若进入自由探索且 Day 5 未做仍可进入。每次可选 `Help out` 或 `Leave`，会让性格分别向 Noble／Barbaric 移动，但**两项最终都会帮忙完成任务**；结算时可见 50／25 Ouros 两种报酬，差别与当时穿着装备后的 Wits 有关，不取决于性格图标。
+Residential Streets 的托儿所在 Day 3 或 Day 4 可以去一次，Day 5 重新开放。如果 Day 5 没去，Day 6 又有自由探索时间，还能再去。每次选 `Help out` 会偏向 Noble，选 `Leave` 会偏向 Barbaric，不过**最后都会留下来帮忙**。能拿到 50 还是 25 Ouros，要看计入装备加成后的 Wits，和性格图标无关。
 
-独自游览 Bareleaf Park 时，是否脱衣也是可直接选择的倾向变化；再次造访的两条成人场景由 `Rub one out`／`Pour one out` 决定，**不要求先达到某个 Noble、Neutral 或 Barbaric 档位**。在 Day 4／Day 6 的独自公园场景，脱衣行走会得到 **Charm +5**，保持穿着会得到 **Wits +5**。这是局部属性差异，并不把两幅画面锁在某种性格下。[公园日程与 Day 6 补看](../guide/spiceport.md#spiceport-day6)。
+Day 3 独自去过 Bareleaf Park，Day 4 再独自入园就能选择是否脱衣。Day 6 若还能独自入园，也有同样的选择。脱衣行走能得 **Charm +5**，穿着衣服则得 **Wits +5**。想看两条成人场景，在选项出现时存档，选过 `Rub one out` 后读档改选 `Pour one out`，**不用先达到某个 Noble、Neutral 或 Barbaric 档位**。详见[公园日程与 Day 6 补看](../guide/spiceport.md#spiceport-day6)。
 
 <a id="spiceport-day5-personality"></a>
 
 ### 斯派斯港 Day 5：Library 中回到正题
 
-与 Komoli 谈话时，更偏 **Noble** 会礼貌地请她回到正题，中间倾向会直接提出要求，更偏 **Barbaric** 则会激烈地打断她。三种回应之后，都能继续同一组讨论话题。
+和 Komoli 谈话时，偏 **Noble** 的 Killigan 会礼貌地请她回到正题，性格居中时会直接提出要求，偏 **Barbaric** 时则会粗暴地打断她。之后能讨论的话题都一样。
 
 <a id="spiceport-day7-personality"></a>
 
 ### 斯派斯港 Day 7：出门时不穿衣服
 
-准备出门时，已经遮好身体便可照常继续。若还没穿好，足够偏 **Barbaric** 的主角可以选择不穿衣服继续出发，其他倾向则需要先回去遮好身体。之后接入同一段海滩行程。
+如果准备出门时已遮好身体，就能照常出发。否则，只有足够偏 **Barbaric** 才能选择裸身出门，其他倾向都得先回去遮好身体，之后再去海滩。
 
 <a id="blueleaf-personality"></a>
 
 ### 蓝叶森林（Blueleaf Grove）Day 10：同行时的回应
 
-这组同行选择会改变倾向，提问措辞先按当时是否穿着 **Undies** 或 **Belt** 区分。穿着时，`"It feels better"` 向 **Noble** 移动；`"True...but this feels better"` 向 **Barbaric** 移动，并卸下衣物。未穿着时，`"You're right..."` 向 **Noble** 移动并穿上 **Marchanide Langou**；`"You're damn right."` 向 **Barbaric** 移动。随后两种状态都能遇到 `Cool things down`／`Join in`：前者继续向 **Noble** 移动，后者开启当天的可选 Codex 人物附页 **Balls Research (by Mac)**。这组选择不决定夜营三件赠礼；若想比较 Codex 与性格／穿着，在相应选择前留普通存档。[Day 10 行程](../guide/blueleaf-grove.md#blueleaf-day10)。 Day 10 漏领的研究附页可再查 [Day 13 有条件补领](../collectibles/codex.md#codex-balls-research)，不改变这道选择原有的性格效果。
+先看 Killigan 有没有穿 **Undies** 或 **Belt**。穿着时，选 `"It feels better"` 会偏向 **Noble**，选 `"True...but this feels better"` 则偏向 **Barbaric** 并脱掉衣物。两件都没穿时，选 `"You're right..."` 会偏向 **Noble** 并穿上 **Marchanide Langou**，选 `"You're damn right."` 则偏向 **Barbaric**。接下来无论穿没穿，都可以选 `Cool things down` 继续偏向 **Noble**，或选 `Join in` 在当天更新 Codex 时取得 **Balls Research (by Mac)** 人物附页。想比较穿着、性格或附页的差别，可以在各自的选项前存档。这几项都不影响夜营赠礼，详见[Day 10 行程](../guide/blueleaf-grove.md#blueleaf-day10)。错过附页还可以查 [Day 13 有条件补领](../collectibles/codex.md#codex-balls-research)，补领不会改变 Day 10 选项对性格的影响。
 
 <details class="kt-read-more">
 <summary>更多局部 Personality 差分</summary>

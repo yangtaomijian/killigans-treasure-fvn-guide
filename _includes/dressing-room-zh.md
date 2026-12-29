@@ -71,9 +71,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Old-Fashioned Vest</dd>
-<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。</dd>
+<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。</dd>
 <dt>最早机会</dt><dd>斯派斯港第 5 天；或第 6 天自由探索</dd>
-<dt>错过后 / 补收</dt><dd>回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。</dd>
+<dt>错过后 / 补收</dt><dd>第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">装备取得说明</a></p>
 </section>
@@ -156,9 +156,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Old-Fashioned Suspenders</dd>
-<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。</dd>
+<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。</dd>
 <dt>最早机会</dt><dd>斯派斯港第 5 天；或第 6 天自由探索</dd>
-<dt>错过后 / 补收</dt><dd>回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。</dd>
+<dt>错过后 / 补收</dt><dd>第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">装备取得说明</a></p>
 </section>
@@ -231,9 +231,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Custom-Made Sandals</dd>
-<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。</dd>
+<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。</dd>
 <dt>最早机会</dt><dd>斯派斯港第 5 天；或第 6 天自由探索</dd>
-<dt>错过后 / 补收</dt><dd>回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。</dd>
+<dt>错过后 / 补收</dt><dd>第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">装备取得说明</a></p>
 </section>
@@ -347,9 +347,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Old-Fashioned Loinwear</dd>
-<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。</dd>
+<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。</dd>
 <dt>最早机会</dt><dd>斯派斯港第 5 天；或第 6 天自由探索</dd>
-<dt>错过后 / 补收</dt><dd>回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。</dd>
+<dt>错过后 / 补收</dt><dd>第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">装备取得说明</a></p>
 </section>
@@ -422,9 +422,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>特制参赛服（Prime Attire）</dd>
-<dt>开放方式</dt><dd>完成四项参赛服准备后，在阿瑞斯第 7 或第 8 天当天第一次进入竞技场（Coliseum）时，领取特制参赛服（Prime Attire）。</dd>
+<dt>开放方式</dt><dd>在阿瑞斯第 7 天或第 8 天，赶在当天第一次进入竞技场（Coliseum）前完成四项准备，入场就能领到特制参赛服（Prime Attire）。</dd>
 <dt>最早机会</dt><dd>阿瑞斯第 7 天；第 8 天还有最后机会</dd>
-<dt>错过后 / 补收</dt><dd>遗漏准备或错过当天首次入场的领取机会时，回到能补足准备的普通存档；四项准备和完整步骤见装备页。</dd>
+<dt>错过后 / 补收</dt><dd>第 7 天没领到，第 8 天第一次进场时还有机会。传闻和护甲帮助最迟要在第 7 天完成，其他准备也得在第 8 天首次进场前补齐。错过相应期限才需要读回早些时候的普通存档。四项准备见装备页。</dd>
 <dt>外观说明</dt><dd>本版本这两项不会显示对应衣物；即使其他服装部位全部选 0，也不会因此穿上参赛服。3_r 随取得特制参赛服（Prime Attire）开放，3_h 随赛后剧情开放，不是两套需要分别补齐的服装外观。</dd>
 </dl>
 <p><a href="equipment.html#prime-attire">装备取得说明</a></p>
@@ -445,9 +445,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Spare Langou / Aris Langou</dd>
-<dt>开放方式</dt><dd>编号 4 对应 Spare Langou 或商店 Aris Langou 的换装选项。没有 Marchanide Langou 时，Macsen 在阿瑞斯第 2 天赠衣时可给 Spare Langou；当地杂货店也可购入 Aris Langou。</dd>
+<dt>开放方式</dt><dd>取得 Spare Langou 或 Aris Langou 任意一件就能开放编号 4。没有 Marchanide Langou 时，阿瑞斯第 2 天可向 Macsen 要 Spare Langou。即使有 Marchanide Langou，也能在杂货店买 Aris Langou。</dd>
 <dt>最早机会</dt><dd>阿瑞斯第 2 天赠衣／商店</dd>
-<dt>错过后 / 补收</dt><dd>在赠衣提问前分档，或成功购买 Aris Langou；物品名称不同，但对应同一个换装编号。</dd>
+<dt>错过后 / 补收</dt><dd>错过赠衣可以直接到杂货店买 Aris Langou，不必重走荒野。已有 Spare Langou 就不必再买，商店也不会列出 Aris Langou。</dd>
 </dl>
 <p><a href="equipment.html#aris-day2-garments">装备取得说明</a></p>
 </section>
@@ -478,9 +478,9 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Old-Fashioned Langou</dd>
-<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索，在 General Store 成功购买一件可穿装备并结束购物；在 Any other business? 中选择当前可选的 Anything else in the back?，再逐件购买后仓五件衣物。</dd>
+<dt>开放方式</dt><dd>斯派斯港第 5 天下午或第 6 天自由探索时，到 General Store 买一件可穿装备再结束购物，只买口粮或修理锤不会触发对话。店主问 Any other business? 时，选 Anything else in the back?，再从后仓五件衣物里买下这一件。若选项仍锁着，读回购买前的存档，调整穿着后到 Stats 检查 Charm。</dd>
 <dt>最早机会</dt><dd>斯派斯港第 5 天；或第 6 天自由探索</dd>
-<dt>错过后 / 补收</dt><dd>回到第 5 天下午或能自由探索的第 6 天；只购买口粮或修理锤不会开启购买后的对话，第 8 天店内没有后仓话题。购买前调整已穿装备并在 Stats 核对当前 Charm。Old-Fashioned Suspenders 的实际穿戴还须同时穿上 Old-Fashioned Vest 与 Old-Fashioned Loinwear。</dd>
+<dt>错过后 / 补收</dt><dd>第 5 天已问过后仓，第 6 天自由探索时可直接补买，不用再买普通装备或再过 Charm 检查。若要到第 6 天才问，至少留一件普通装备到当天买。已买齐九件却没问，就读回第 5 天购物前的存档。第 8 天只卖普通商品。要穿 Old-Fashioned Suspenders，须先穿上 Old-Fashioned Vest 和 Old-Fashioned Loinwear。</dd>
 </dl>
 <p><a href="equipment.html#spiceport-old-fashioned">装备取得说明</a></p>
 </section>

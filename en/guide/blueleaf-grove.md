@@ -1,6 +1,6 @@
 # Blueleaf Grove
 
-For Killigan’s Treasure Public v0.58c. Coverage ends on **Day 13 that night**; the following day’s contest is not playable yet. Day 13 is Friday. If a save shows a different weekday, use the Day number and the scene to find your place.
+Killigan’s Treasure Public v0.58c ends **on the night of Day 13**, before you can play the next day’s contest. Day 13 is Friday. If your save shows a different weekday, follow the Day number and the scene.
 
 ## How to use this volume
 
@@ -8,37 +8,37 @@ For the main story, read forward from Day 9. For one of the three camp gifts, **
 
 ## Arrival and equipment
 
-The transition out of Spiceport damages ordinary gear in the equipment slots and unequips Killigan's weapon. The story gives or returns **Marchanide Langou** and makes it usable. He may still own other earlier items; **Special** items may need equipping again. When Equipment becomes available, check worn gear, damage, and the weapon. A camp repair requires an item that can be repaired and either a free repair opportunity or a **Repair Hammer**. Check whether the item is worn afterward.
+As you leave Spiceport, ordinary gear in Equipment takes damage and Killigan puts away his weapon. Once you can open Equipment, check what he’s wearing and what needs repair. The story gives you a usable **Marchanide Langou** or returns yours. You may still own your other items, though you may have to put **Special** items back on. At camp, use a free repair opportunity or a **Repair Hammer** on a repairable item, then check whether it’s equipped.
 
-On Day 10, Macsen introduces the shared trunk. You can keep using it at later camps after this first try. If the **Arcanics Scroll** stock is below five at that point, he also gives five scrolls. The [useful supplies table](../collectibles/equipment.md#practical-items) tells you where to check the hammer and scrolls.
+On Day 10, Macsen shows you the shared trunk, which you can keep using at later camps. If you have fewer than five copies of **Arcanics Scroll** at that point, he gives you five more. The [useful supplies table](../collectibles/equipment.md#practical-items) shows where to check your hammer and scrolls.
 
 ## Day 9: talk to everyone on the first evening
 
-The arrival image appears with the story as one `Blueleaf Grove Day 9` Memory. At camp that first night, you can finish conversations with **Macsen, Cabotte, and Zhokhar** separately; they do not exclude one another. Opening a character's conversation and backing out, seeing Taavi's short exchange, or waiting for dinner with Cookie does not advance the later gift-related evening-talk count. Waiting for or eating dinner ends the night, so finish any talks you want before going to Cookie.
+The arrival scene gives you the `Blueleaf Grove Day 9` Memory. On your first night at camp you can talk to **Macsen, Cabotte and Zhokhar** in turn. Finish those conversations before going to Cookie, since waiting for dinner or eating ends the night. Tonight’s talks don’t count toward the camp gifts. Neither do backing out of a conversation, seeing Taavi’s short exchange or waiting with Cookie.
 
 <a id="blueleaf-day10"></a>
 
 ## Day 10: choose a gift route tonight
 
-During the daytime travel scene, `Join in` adds **Balls Research (by Mac)** extra Codex pages at that day's update. Afterward, look under **Killigan, Zhokhar, Cookie, and Cabotte**; all four get a page. The ordinary **Blueleaf Grove** region entry also updates with the story. Save before the daytime choice if you want the optional pages. Talking with Macsen at camp later does not add them retroactively.
+Choose `Join in` while travelling to get the **Balls Research (by Mac)** pages in that day’s Codex update. Look under **Killigan, Zhokhar, Cookie and Cabotte** for one page each. The **Blueleaf Grove** region entry updates either way. Save before the daytime choice if you want the notes that day, since talking to Macsen at camp that evening won’t get you the pages.
 
-You have another chance to get the pages during the **Day 13 shared lake sequence**, provided you missed them on Day 10 and actually reach that sequence. See [where to find the pages in the Codex](../collectibles/codex.md#codex-balls-research). Answers around the Day 10 choice also change Personality and what Killigan wears; see [tendency and clothing](../reference/personality.md#blueleaf-personality).
+If you missed the notes on Day 10, you’ll have another chance when you reach the **Day 13 conversation before the shared swim**. See [where to find the pages in the Codex](../collectibles/codex.md#codex-balls-research). For the Day 10 choices that affect Personality and what Killigan wears, see [tendency and clothing](../reference/personality.md#blueleaf-personality).
 
-**Tonight is the first split for the three gifts.** There is time for one full talk with **Macsen, Cabotte, or Zhokhar**. You can click a character and choose `Nevermind` to return without using the opportunity. Choosing `Talk` and finishing the conversation advances that person's series.
+**Tonight you choose which gift to pursue.** You have time for a full conversation with just one of **Macsen, Cabotte or Zhokhar**. If you click someone and change your mind, choose `Nevermind` to go back. Only choosing `Talk` and finishing the conversation uses your chance.
 
-To receive a gift in the current save, complete a full conversation with **the same person on each of Days 10, 11, and 12**. Talk to someone else tonight, or end the evening with Cookie's dinner first, and there are too few nights left for that target in this release. Make a separate regular save **before your first `Talk` on Day 10 evening** to compare the three routes. You do not have to date the person giving the gift. See [gift names and where to check them](../collectibles/equipment.md#blueleaf-gifts).
+For a gift, talk to **the same person on each of Days 10, 11 and 12**. If you finish a conversation with someone else tonight or go straight to Cookie for dinner, you’ll run out of nights. Save **before your first `Talk` on the evening of Day 10** to try all three branches separately. You don’t need to date anyone to get their gift. See [gift names and where to check them](../collectibles/equipment.md#blueleaf-gifts).
 
 <a id="blueleaf-day11"></a>
 
 ## Day 11: spar with Zhokhar, then choose
 
-The three-round spar with **Zhokhar** is part of the main story. `Frontal Assault`, `Sucker Punch`, and `Weighty Wallop` lead to Brawn, Charm, and Wits interactions respectively. In this spar, Zhokhar dodges a `Weighty Wallop` attack even if you complete its interaction. Try `Frontal Assault` or `Sucker Punch` if you want an attack to connect. Defense still affects each round, and **Wits also comes up in the last round's defensive interaction**. Choosing `Weighty Wallop` once does not mean you must lose the whole spar.
+You’ll spar with **Zhokhar** for three rounds as part of the story. `Frontal Assault`, `Sucker Punch` and `Weighty Wallop` test Brawn, Charm and Wits respectively. Zhokhar dodges `Weighty Wallop` even if you pass the QTE, so use `Frontal Assault` or `Sucker Punch` to land a hit. Defense counts toward each round’s score, and **you’ll need Wits to defend in the last round**. You can still win the spar if you used `Weighty Wallop` once.
 
-A worn weapon is temporarily put away before the spar; its bonus does not count toward the Brawn used here. The presentation and Brawn growth from a successful `Frontal Assault` can vary with current stats, but neither affects story progress or access to the spar images. A win, loss, or tie all continue the journey. The result determines which of the two Day 11 Memories you see: Killigan's win shows Zhokhar falling, Zhokhar's win shows Killigan falling, and **a tie shows both**. Save before the spar to compare. See [the individual entries](../collectibles/memories.md#blueleaf-memories). For fight goals, inputs, and retries, see the [combat reference](../reference/combat.md#combat-blueleaf).
+Save before the spar to compare the Day 11 Memories. If Killigan wins, you’ll see Zhokhar fall. If Zhokhar wins, you’ll see Killigan fall. **A tie shows both**, and the story continues in all three cases. Killigan puts away his weapon before the spar, so its bonus doesn’t count toward Brawn. Your current stats can change how a successful `Frontal Assault` looks and how much Brawn you gain without affecting access to either image. See [the individual entries](../collectibles/memories.md#blueleaf-memories) or the [combat reference](../reference/combat.md#combat-blueleaf) for controls and retries.
 
-Afterward, choose between `Find the round boys` and `Undress the dragon`. The first can lead to trying Cookie's ingredients, changing dinner description and stat rewards. The second gives a Day 11 Memory **with Zhokhar's relationship icon** if you **formally confirmed him on Spiceport Day 7**. Whether you had sex with him there changes dialogue and image variations, **not the basic acquisition of this entry**. The spar result does not gate it either. Save before these two post-spar choices to compare. See the [relationship condition](../reference/relationships.md#blueleaf-zhokhar) and [Memory entry](../collectibles/memories.md#blueleaf-memories).
+Save after the spar if you want to try both options. With `Find the round boys`, you decide whether to try Cookie’s ingredients, which affects the dinner description and stat rewards. For the Day 11 Memory **with Zhokhar’s relationship icon**, you must have **become his partner on Spiceport Day 7**. If you did, choose `Undress the dragon` after the spar. Whether you had sex with him in Spiceport changes the dialogue and images, but **you can get the Memory either way**, regardless of the spar result. See the [relationship condition](../reference/relationships.md#blueleaf-zhokhar) and [Memory entry](../collectibles/memories.md#blueleaf-memories).
 
-There is still only one full evening talk tonight. If you are pursuing a Day 12 gift, return to the person you chose on Day 10. Switching now leaves too few nights for any person's three talks. Taavi's short exchange and Cookie's dinner do not replace that talk.
+You have time for just one full conversation tonight. For a Day 12 gift, stick with the person you chose on Day 10. If you switch now, you can’t finish three talks with anyone. Neither the quick chat with Taavi nor dinner with Cookie counts.
 
 <a id="day-12-final-evening"></a>
 <a id="day-12最后一晚"></a>
@@ -46,7 +46,7 @@ There is still only one full evening talk tonight. If you are pursuing a Day 12 
 
 ## Day 12: the third gift evening
 
-The daytime story continues without a new free-exploration map or a battle you must win. The three Grove gifts still require full talks on **Days 10–12**; Day 13 lake activities do not make up a missed evening talk. Talk to the same person for a third consecutive night and the relevant item gets an **Obtained** notification. If Equipment's **Special** slot is full, check for the physical item in the shared trunk; use Equipment to confirm what is worn. See [notifications versus equipped gear](../help.md#help-item-status). One continuous playthrough can get at most one of the three gifts.
+Follow the story during the day. There’s no new exploration map or fight you need to win. Tonight is your last chance for a gift. Finish a full conversation with the same person on all three nights of **Days 10–12** and you’ll see an **Obtained** notification during the third talk. If your **Special** slot is full, check the shared trunk for the item. Use Equipment to see whether you’re wearing it. See [notifications versus equipped gear](../help.md#help-item-status). You can get just one gift per run, since the Day 13 lake activities can’t replace a missed conversation.
 
 <a id="blueleaf-day13"></a>
 
@@ -56,9 +56,9 @@ Version 0.58 continues beyond the Day 12 camp to the lake. Adjust your outfit be
 
 ### Sunbathing and skipping rocks
 
-Macsen and Zhokhar are already sunbathing on shore. `Bask with the boys` has Killigan join them and shows his sunbathing image; `I'll pass` goes straight to skipping rocks with Zhokhar. The opening image of the two on shore appears before this choice, separately from Killigan's joining-in Memory.
+You’ll see Macsen and Zhokhar sunbathing on shore before the choice appears. Choose `Bask with the boys` to get a separate Memory of Killigan joining them, or `I'll pass` to go straight to skipping rocks with Zhokhar.
 
-You charge twice, then aim if you pass the second charge. In 0.58c, releasing early on the second charge or missing the aim still leads to the shared swim. No need to reload just for that. If you want to see the different reactions, save before the second charge.
+Charge twice to skip a rock. If you pass the second charge, you’ll get to aim. In 0.58c you can still go swimming even if you release the second charge early or miss your aim. To compare the different reactions, save before the second charge.
 
 <a id="blueleaf-day13-swim"></a>
 
@@ -68,7 +68,7 @@ If you missed **Balls Research (by Mac)** on Day 10, Macsen has a chance to give
 
 Once you get the notes, turn to the research page under each character in **People → Killigan, Cabotte, Cookie, and Zhokhar**. With adult images off, you can still read the text even if the illustrations are hidden. See [Codex](../collectibles/codex.md#codex-balls-research).
 
-Everyone goes swimming and splashing, then you choose whom to help that afternoon.
+After everyone finishes swimming and splashing around, you choose whom to help that afternoon.
 
 <a id="blueleaf-day13-afternoon"></a>
 
@@ -78,9 +78,9 @@ Everyone goes swimming and splashing, then you choose whom to help that afternoo
 |---|---|
 | `Practically` | Take Cookie’s fishing gear and fish for 12 attempts. You’re [paid for the current catch](#blueleaf-day13-fishing-issue) before returning to camp. |
 | `Magically` | Join Macsen at the lake. At `Take a look?`, choose `Sure` to look at the distant bathers or `Nah` to skip the look. |
-| `Cabottically` | Help Cabotte if single. You normally won’t see this option if you’ve confirmed a relationship with Macsen or Zhokhar. |
+| `Cabottically` | Help Cabotte at the wagon. This option is unavailable if you’re dating Macsen or Zhokhar. |
 
-At the wagon, choose `Sure, I'm down` to accept Cabotte’s invitation or `Nah, rather not` to decline. If you decline, you’ll finish sorting goods and head to dinner. This invitation is separate from the Day 8 fight and Belt requirements. See [Relationships](../reference/relationships.md#cabotte-grove-day13).
+If you chose `Cabottically`, choose `Sure, I'm down` at the wagon to accept Cabotte’s invitation or `Nah, rather not` to decline. If you decline, you’ll finish sorting goods and head to dinner. This invitation is separate from the Day 8 fight and Belt requirements. See [Relationships](../reference/relationships.md#cabotte-grove-day13).
 
 <a id="blueleaf-day13-dinner"></a>
 
@@ -88,10 +88,10 @@ At the wagon, choose `Sure, I'm down` to accept Cabotte’s invitation or `Nah, 
 
 The afternoon activities lead back to camp for Cookie’s dinner. The conversation turns to tomorrow’s contest and the **First of Thirst**, the first day of Thirst.
 
-At `Compete in the First of Thirst contest?`:
+At dinner you’ll be asked `Compete in the First of Thirst contest?`
 
-- `I'm still in`: keep your intention to compete. Before bed, Zhokhar asks you to consider withdrawing or letting him win. **This release does not yet offer a choice to agree or refuse to throw the contest.**
-- `Actually, nah`: decide to watch. A formally confirmed Zhokhar relationship adds thanks and an embrace that night; otherwise, the ordinary bedtime ending follows.
+- `I'm still in` means you plan to compete. Before bed, Zhokhar asks you to consider dropping out or letting him win. **You can’t give him an answer in this release.**
+- `Actually, nah` means you’ll watch instead. If Zhokhar is your partner, he’ll thank you and hug you before bed. Otherwise, the evening ends as usual.
 
 Save before the contest question if you want to see the different bedtime conversations.
 
@@ -113,7 +113,7 @@ There is no separate inventory **Map** or new memento pickup to seek in this Gro
 
 #### What happens if you miss {#c-three-outcomes-checked-from-the-same-save}
 
-Releasing the second charge early, passing the charge but missing the aim, and passing both all lead to the shared swim and afternoon choices. If you missed the research pages on Day 10, look out for Macsen’s conversation before the swim.
+Whether you release the second charge early, miss your aim or succeed at both steps, you’ll still swim with everyone and choose an afternoon activity. If you missed the research pages on Day 10, look out for Macsen’s conversation before the swim.
 
 <a id="blueleaf-day13-fishing-issue"></a>
 

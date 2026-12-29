@@ -2,13 +2,13 @@
 
 <span id="equipment-outfits-and-useful-items"></span>
 
-For Killigan’s Treasure Public v0.57a. Follow the journey through **all 35 optional wearable items**, including ordinary shop stock, then **11 automatic story items**. Simple purchases take one row; conditional rewards have detailed steps.
+For Killigan’s Treasure Public v0.57a. The tables list **all 35 optional wearable items** in travel order, including regular shop stock, followed by **11 automatic story items**. Check the tables for purchases and the steps below them for conditional rewards.
 
-This covers normal acquisition opportunities. Branch gifts can be mutually exclusive, and early garments may be removed by the story. Supplies, mementos, regional map lists and appearance-only unlocks are separate.
+You can only pick one gift on some branches, and the story takes away some early clothes. Supplies, mementos, regional maps and cosmetic unlocks are counted separately.
 
 For appearance values and Expressions, use [Dressing Room](dressing-room.md). If an obtained item seems missing, check [Help](../help.md#help-item-status) and [equipment care](#equipment-state-care).
 
-**Stats column:** This summarizes the Brawn, Charm, and Wits values shown in the native Equipment UI. `+` is guide shorthand for an equipment bonus; three visible zeros are summarized as “No stat bonus.” Map does not display stat values; `—` distinguishes it from equipment that displays zeros. [Only currently worn equipment changes the displayed Stats value](../help.md#help-stats).
+**Stats** shows Brawn, Charm and Wits as listed in Equipment. A `+` marks a bonus. “No stat bonus” means the game shows zero for all three stats. The Map shows no numbers at all, so its row uses `—`. [Only currently worn equipment changes the displayed Stats value](../help.md#help-stats).
 
 <span id="equipment-quick-find"></span>
 <span id="equipment-simple-acquisitions"></span>
@@ -34,9 +34,9 @@ For appearance values and Expressions, use [Dressing Room](dressing-room.md). If
 
 ### Silvatto's three garments
 
-After cutting wood in Redroot, deliver the armor order to Silvatto to reach his reward screen. To obtain **Silvatto Vest**, **Silvatto Loinwrap**, and **Silvatto Anklets**, select each one and answer `Yep.` at `Get it?`. The screen returns after each item, so keep choosing until you have all three. `Nah.` only returns without taking that garment. Finish the conversation once the set is complete.
+After cutting wood in Redroot, deliver the armor order to Silvatto. You can take all three rewards, **Silvatto Vest**, **Silvatto Loinwrap** and **Silvatto Anklets**. Pick one and confirm with `Yep.` at `Get it?` to return to the same menu. If you pick `Nah.`, you can still select that garment again. Finish the conversation once you have all three.
 
-The physical garments are removed during the later escape. Their **Dressing Room** appearances can remain in the outfit list across saves. To recover a missed appearance, load a regular save from before the reward screen. See the [Redroot journey](../guide/redroot.md#redroot).
+You lose the garments when you escape, but their **Dressing Room** appearances can carry over to other saves. For a missing appearance, reload a regular save before the reward screen. See the [Redroot journey](../guide/redroot.md#redroot).
 
 <span id="redroot-wilds-day-8-post-fight-equipment"></span>
 
@@ -56,11 +56,13 @@ The physical garments are removed during the later escape. Their **Dressing Room
 
 ### Marchanide Langou: getting and wearing it
 
-On Redroot Wilds Day 8, Cabotte gives Killigan a Marchanide Langou and equips it automatically **if you lose the fight, or if the Belt is no longer worn at the post-win check**. You see `Obtained Marchanide Langou`. Win while still wearing the Belt instead and you do not get the langou at this point, but can receive Cabotte's invitation that evening. Wearing the Belt before the fight is not enough if it breaks and comes off during combat. Re-equip a repaired Belt before going out. Save before the Day 8 cry for help, while you can still change equipment, to compare the branches. See the [scene and two Memories](../guide/redroot.md#redroot-wilds-day8).
+On Redroot Wilds Day 8, Cabotte gives Killigan a Marchanide Langou **if you lose the fight or win without the Belt still on**. Killigan equips it automatically by the time you see `Obtained Marchanide Langou`. If you win with the Belt still on, you can get Cabotte’s invitation that night instead.
 
-Check the physical langou under **Equipment → Undies** in the current save. A **Dressing Room** appearance unlock is a separate, persistent state.
+To compare the branches, save before the cry for help while you can still change gear. The game checks the Belt after the fight, so make sure you’ve put it back on after repairs and watch for it breaking and coming off in combat. See the [scene and two Memories](../guide/redroot.md#redroot-wilds-day8).
 
-If you miss the early branch, the story gives you Marchanide Langou when leaving Spiceport for Blueleaf Grove if you still do not own it. This later acquisition does not restore the early branch or change the Aris gift you already received.
+Look under **Equipment → Undies** for the langou in this save. Its **Dressing Room** appearance carries over to other saves.
+
+If you still don’t own a Marchanide Langou when you leave Spiceport for Blueleaf Grove, you’ll get one then. This won’t change what happened in the Wilds or which gift you received in Aris.
 
 <span id="aris-days-212"></span>
 
@@ -76,7 +78,7 @@ All Aris optional equipment is listed below. The ordinary shop opens during the 
 | <span id="equipment-item-spare-langou">**Spare Langou**</span> | Undies | Charm +1 · Wits +5 | Day 2, without Marchanide: `A langou.` | Gift branch; pre-question save. No later shop stock. | [Steps](#aris-day2-garments) |
 | <span id="equipment-item-viscount-robe">**Viscount Robe**</span> | Armor | Brawn +3 · Charm +7 · Wits +5 | Day 2 onward, General Store: 200 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
 | <span id="equipment-item-fiendish-harness">**Fiendish Harness**</span> | Armor | Brawn +7 · Charm +5 · Wits +3 | Day 2 onward, General Store: 150 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
-| <span id="equipment-item-hand-me-down-loincloth">**Hand-me-down Loincloth**</span> | Bottoms | Brawn +2 · Charm +2 · Wits +2 | Day 2 gift: `Something looser.`; or shop: 40 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | [Steps](#aris-day2-garments) |
+| <span id="equipment-item-hand-me-down-loincloth">**Hand-me-down Loincloth**</span> | Bottoms | Brawn +2 · Charm +2 · Wits +2 | Without Marchanide Langou, choose `Something looser.` for the Day 2 gift. The shop sells the loincloth for 40 Ouros either way. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | [Steps](#aris-day2-garments) |
 | <span id="equipment-item-viscount-kilt">**Viscount Kilt**</span> | Bottoms | Brawn +2 · Charm +5 · Wits +3 | Day 2 onward, General Store: 80 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
 | <span id="equipment-item-fiendish-garb">**Fiendish Garb**</span> | Bottoms | Brawn +5 · Charm +3 · Wits +1 | Day 2 onward, General Store: 70 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
 | <span id="equipment-item-aris-langou">**Aris Langou**</span> | Undies | Charm +1 · Wits +5 | Day 2 onward, General Store: 25 Ouros. | Hidden while Spare is owned; sell it unworn, then return on another shop day. | [Steps](#aris-day2-garments) |
@@ -86,7 +88,7 @@ All Aris optional equipment is listed below. The ordinary shop opens during the 
 | <span id="equipment-item-fiendish-belt">**Fiendish Belt**</span> | Belt | Brawn +5 · Charm +3 · Wits +2 | Day 2 onward, General Store: 80 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
 | <span id="equipment-item-viscount-anklets">**Viscount Anklets**</span> | Boots | Brawn +1 · Charm +4 · Wits +3 | Day 2 onward, General Store: 100 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
 | <span id="equipment-item-fiendish-greaves">**Fiendish Greaves**</span> | Boots | Brawn +3 · Charm +2 · Wits +1 | Day 2 onward, General Store: 60 Ouros. | Return Days 5 / 7 / 8 / 11; earlier save after departure. | — |
-| <span id="equipment-item-prime-attire">**Prime Attire**</span> | Undies | Brawn +10 | First Day 7 / 8 Coliseum entry, after preparation. | Day 8 can recover claim, not expired prerequisites. | [Steps](#prime-attire) |
+| <span id="equipment-item-prime-attire">**Prime Attire**</span> | Undies | Brawn +10 | Finish all four tasks before your first Coliseum visit of Day 7 or Day 8 to claim it on entry. | Day 8 is your last chance to claim it. The rumor and armor tasks both close after Day 7. | [Steps](#prime-attire) |
 
 :::
 
@@ -106,23 +108,23 @@ If Killigan reaches Aris **without Marchanide Langou**, Macsen asks which garmen
 
 :::
 
-You can choose only one on this visit; save before the question to keep both acquisition outcomes. The gift choice does not appear if you already have Marchanide Langou. The shop's **Aris Langou** is different from Macsen's Spare Langou; do not identify them by appearance or category alone. Borrowing a langou to model for Macsen's report on Day 4 is part of that scene, not a new physical equipment award. See the [early Aris journey](../guide/aris.md).
+If you already have Marchanide Langou, Macsen skips the question. Otherwise, you can only take one gift, so save before answering to try both. The shop’s **Aris Langou** and Macsen’s Spare Langou share a Dressing Room number but are separate items. If you borrow a langou to model for Macsen’s report on Day 4, you won’t get to keep it. See the [early Aris journey](../guide/aris.md).
 
-**Spare versus Aris Langou:** the shop hides Aris Langou while you own Spare Langou, including in the trunk. To obtain Aris Langou directly, arrive with Marchanide or choose `Something looser.` at the Day 2 gift question; buy it on a listed shop visit. If you chose Spare, unequip and sell it via `Sell`, then re-enter the shop on a later listed shop day to buy Aris Langou; storing Spare in the trunk does not restore the stock. Keep a pre-question save for the alternate gift outcome. Choosing Spare does not prevent buying Hand-me-down Loincloth later.
+**Looking for Aris Langou?** If you arrived with Marchanide or chose `Something looser.` on Day 2, you can buy it on a shop day. Owning Spare Langou hides Aris Langou from the shop, even if Spare is in the trunk. Take Spare off, sell it through `Sell`, then come back on a later shop day. Choosing Spare still lets you buy Hand-me-down Loincloth later.
 
 ### Days 5–8: Prime Attire {#prime-attire}
 
-**Prime Attire is the special competition garment awarded after completing the preparations below.** The ordinary competition garment is called Summit Attire.
+**Prime Attire is the special competition garment**, while the ordinary one you get earlier is called Summit Attire.
 
-**Where and when:** The Coliseum in Aris. Complete the preparation, then claim Prime on your **first Coliseum entry of Day 7 or Day 8**. Each entry costs two time slots. Day 8 is a recovery chance for the reward, not a new chance at the earlier rumor or armor help.
+Complete all four preparations before your **first Coliseum entry of Day 7 or Day 8** in Aris to claim Prime Attire on arrival. Day 8 gives you another chance to claim it, but by then it’s too late to hear the rumor or help with armor.
 
-Each Coliseum entry costs two slots and allows at most two spars. Covering Matagoffe, Tofi and Atama takes at least two entries. **Finish each spar; you need not win or use a fixed order.** After the first, rematch or change opponents; leave after the second.
+Each visit costs two slots and gives you at most two bouts, so you’ll need at least two visits to face Matagoffe, Tofi and Atama. **Finish a bout with each of them in any order. You don’t have to win.** After the first bout, pick a rematch or a new opponent. You leave after the second.
 
 #### Already partway there? Check four things
 
 1. **Old attire rumor:** Hear `Listen in on a conversation about summit attire` once at Skrilzi Commons on Days 5–7. This option is unavailable on Day 8.
-2. **Armor help:** Choose `Help out the hardscale trio` at Skrilzi Commons on Day 6 or 7 and finish the event with Tofi and the others. On Day 6, you can hear the rumor and help on the same visit. The Wits icon beside this choice does not add a separate stat gate. Finishing the help also supplies the needed skrilzi support.
-3. **Local support:** On Day 5, choose `Help someone move crates` at Bestial Alleys, or `Donate to a beggar` if you have at least **5 Ouros**. On Day 7, choose `Inspire fellow beasts`, or `Donate to a beggar` if you have at least **5 Ouros**; `Help someone clean up a wrecked stall` does not provide the support Prime needs. Before your first Day 8 Coliseum entry, that day's Bestial Alleys or Skrilzi Commons activity can also supply it. These are alternatives; you need not do them all.
+2. **Armor help** — Pick `Help out the hardscale trio` at Skrilzi Commons on Day 6 or 7 and finish helping Tofi and the others. This also earns the skrilzi support you need. On Day 6 you can hear the rumor first and help on the same visit. The Wits icon doesn’t impose a separate stat requirement.
+3. **Local support** — You only need to earn it once. In Bestial Alleys, pick `Help someone move crates` on Day 5 or `Inspire fellow beasts` on Day 7. On either day you can choose `Donate to a beggar` instead. Only the donation requires at least **5 Ouros**. The Day 7 option `Help someone clean up a wrecked stall` won’t count. On Day 8 you can still do the day’s activity at Bestial Alleys or Skrilzi Commons before entering the Coliseum for the first time that day.
 4. **Three opponents:** Complete a Coliseum spar with each of Matagoffe, Tofi, and Atama. If one is still missing, pick that opponent after your first bout. Once all three are covered, the remaining second bout may be a repeat.
 
 The ordinary **Summit Attire** arrives earlier in the story; it does not replace these four preparations.
@@ -134,19 +136,23 @@ The ordinary **Summit Attire** arrives earlier in the story; it does not replace
 <details>
 <summary>Show one Day 5–7 example plan</summary>
 
-Day 5: choose `Help someone move crates` at Bestial Alleys (one slot), then spar with Matagoffe and Tofi at the Coliseum (two slots; four today). Day 6: hear the old attire rumor and finish the armor help at Skrilzi Commons in one visit (one slot), then spar with Atama and any available second opponent, such as Matagoffe (two slots; three today). Day 7: reserve two slots for your first Coliseum entry to claim the garment. Once all three opponents are covered, the second bout need not match this example. See the [Aris journey](../guide/aris.md) for conflicts with other goals.
+Of your four slots on **Day 5**, spend one at Bestial Alleys on `Help someone move crates` and two at the Coliseum sparring with Matagoffe and Tofi.
+
+On **Day 6**, use one of your three slots at Skrilzi Commons to hear the rumor and help with armor in the same visit. Spend the other two at the Coliseum, facing Atama first and then any available opponent, such as Matagoffe.
+
+**Day 7** — Reserve two slots to claim Prime Attire on your first Coliseum visit. See the [Aris journey](../guide/aris.md) for conflicts with other goals.
 
 </details>
 
 #### Missed Day 7: can you claim it on Day 8?
 
-Yes, if **everything is ready before your first Day 8 Coliseum entry** and you have two slots left. If your first Day 7 entry still lacks the last opponent, you can finish that spar then and claim Prime on your first Day 8 entry. If only local support is missing on Day 8, first do the day's Bestial Alleys or Skrilzi Commons activity. The Commons activity that day cannot recover the older rumor or armor help.
+Yes, as long as you keep two slots free and finish **everything before your first Day 8 Coliseum visit**. If you still need to face one opponent when you enter on Day 7, finish that bout then and come back on Day 8 to claim Prime. If you only need local support, visit Bestial Alleys or Skrilzi Commons first on Day 8. The Commons activity that day won’t let you catch up on the rumor or armor help.
 
-Finishing a condition after your first Day 8 entry will not trigger the reward on a second visit. If the rumor or armor help is gone, or both claim days have passed, return to an earlier regular save where you can complete what is missing. Day 7 Shipyard leads into the evening event; resting at the Tavern ends free exploration. Plan the Coliseum before either one.
+If you finish the last requirement after entering on Day 8, going back that day won’t trigger the reward. If you missed the rumor, the armor help or both claim days, reload a save early enough to catch up. On Day 7 visit the Coliseum before the Shipyard, which starts the evening event. On Day 8 claim Prime before resting at the Tavern, since resting ends free exploration.
 
 #### Check the outfit and the post-Summit records
 
-The reward shows **Obtained Prime Attire**. Before the Summit, check **Equipment → Undies** for the physical Prime Attire and whether it is worn. The game may equip it automatically in some acquisition situations; use its actual worn state if you intend to compete in it.
+Look for **Obtained Prime Attire** when you claim the reward. The game sometimes equips it for you, so check **Equipment → Undies** before the Summit if you plan to wear it.
 
 ::: {.kt-adaptive-records}
 
@@ -169,18 +175,18 @@ Community credit: In [Summit attire steps](https://itch.io/post/4549066), 牛獸
 
 <span id="crystal-plains-and-shieldfall-vale-appearances"></span>
 
-There are no new optional physical equipment acquisitions in these sections. The [Crystal Plains return](../guide/crystal-plains-shieldfall.md#crystal-return) and [first day in Shieldfall Vale](../guide/crystal-plains-shieldfall.md#shieldfall-vale) describe the story unlock points. Use the [Dressing Room locator](dressing-room.md#dressing-room-locator) for characters, categories and values. Camp supplies are listed under [Supplies & travel](#practical-items).
+There’s no new optional gear in these sections. For looks that unlock as you play, see the [Crystal Plains return](../guide/crystal-plains-shieldfall.md#crystal-return) and [first day in Shieldfall Vale](../guide/crystal-plains-shieldfall.md#shieldfall-vale). Find characters, categories and values in the [Dressing Room locator](dressing-room.md#dressing-room-locator). For camp supplies, see [Supplies & travel](#practical-items).
 
 ## Shieldfall Vale {#equipment-shieldfall-vale}
 
-No new optional physical equipment here either. Appearances open with the [first-day story in Shieldfall Vale](../guide/crystal-plains-shieldfall.md#shieldfall-vale); check specific options in the [Dressing Room locator](dressing-room.md#dressing-room-locator), and use [equipment care](#equipment-state-care) for repairs.
+Shieldfall Vale has no new optional gear either. The [first-day story in Shieldfall Vale](../guide/crystal-plains-shieldfall.md#shieldfall-vale) unlocks new looks. Check the [Dressing Room locator](dressing-room.md#dressing-room-locator) for options and [equipment care](#equipment-state-care) for repairs.
 
 
 <span id="spiceport-days-56-old-fashioned-clothing"></span>
 
 ## Spiceport — complete optional equipment {#equipment-spiceport}
 
-Spiceport equipment includes nine ordinary shop items and five back-room items. Visit General Store on Day 5 afternoon or Day 6 free exploration (one slot). The Day 8 story visit sells the nine ordinary items, but not the back-room stock. Reserve both money and category space; accepting a Day 6 park invitation removes that afternoon’s free shopping.
+Spiceport sells nine regular items and five in the back room. For the back room, save one slot for the General Store on the afternoon of Day 5 or during free exploration on Day 6. Accepting a Day 6 park invitation costs you that afternoon’s shopping time. Take enough money and leave room in each category. The Day 8 story visit only offers the nine regular items.
 
 
 ::: {.kt-adaptive-records .kt-equipment-completion}
@@ -209,7 +215,9 @@ Spiceport equipment includes nine ordinary shop items and five back-room items. 
 
 ### Spiceport: old-fashioned clothing at General Store
 
-Spend one slot at General Store on Day 5 afternoon or during **Day 6 free exploration**. Successfully buy a **wearable item**, then finish shopping. At `Any other business?`, choose the Charm-lock `Anything else in the back?` **when it is selectable** to open the five special items below. If the option is unavailable, reload from before the purchase, adjust worn gear, and check current Charm in Stats. Buying only Rations or Repair Hammers does not open this conversation. Buy the back-room garments individually to own them in this story save.
+**Already asked about the back room on Day 5?** On the same save, spend one slot during Day 6 free exploration to return to the General Store. You can buy the remaining items straight away without another regular purchase or Charm check.
+
+**Asking for the first time?** Spend one slot at the General Store on the afternoon of Day 5 or during Day 6 free exploration. If you’re waiting until Day 6 to ask, leave at least one regular wearable in stock on Day 5. If you bought all nine without asking, reload a save from before you shopped on Day 5. Buy a **wearable item** before you finish shopping. Rations or Repair Hammers alone won’t prompt the conversation. When the shopkeeper asks `Any other business?`, select `Anything else in the back?` beside the Charm lock, then buy whichever of the five items below you want. If the option is locked, reload before the purchase, change your outfit and check Charm in Stats.
 
 ::: {.kt-adaptive-records .kt-inline-category}
 
@@ -223,9 +231,11 @@ Spend one slot at General Store on Day 5 afternoon or during **Day 6 free explor
 
 :::
 
-To wear **Old-Fashioned Suspenders**, Killigan must already be **wearing both Old-Fashioned Vest and Old-Fashioned Loinwear**. Merely owning all three is not enough. The story brings you back to the shop on Day 8 with ordinary stock only; that visit cannot reopen the back-room conversation. Accepting Macsen's or Zhokhar's Day 6 park invitation takes you directly into their scene and costs that afternoon's free shop visit. Save before the invitation to compare the two plans. See the [Day 5–6 schedule](../guide/spiceport.md#spiceport-day5).
+To wear **Old-Fashioned Suspenders**, put on **both Old-Fashioned Vest and Old-Fashioned Loinwear** first. Keeping them in your inventory won’t work.
 
-Spiceport's east and west city maps are added to the **map list** with the story. Check an inventory **Map** worn on the Belt separately. You can answer `Can I keep it?` about Macsen's painting on Day 7, but this chapter gives no corresponding wearable equipment or memento pickup.
+Accepting Macsen’s or Zhokhar’s park invitation on Day 6 takes you straight to their scene, leaving no time to shop. Since the Day 8 visit only offers regular stock, save before answering if you want to try both plans. See the [Day 5–6 schedule](../guide/spiceport.md#spiceport-day5).
+
+The story adds Spiceport’s east and west city maps to the **map list**. Check your inventory separately for the **Map** you can attach to your Belt. Choosing `Can I keep it?` when Macsen shows you his painting on Day 7 doesn’t give you a wearable item or a memento in this chapter.
 
 
 <span id="blueleaf-grove-days-1012-three-night-gifts"></span>
@@ -248,7 +258,9 @@ Spiceport's east and west city maps are added to the **map list** with the story
 
 ### Blueleaf Grove: gifts from three consecutive talks
 
-**Save before your first `Talk` on Day 10 evening.** On Day 9, you can speak to all three characters; that night does not count for gifts. On each of Days 10, 11, and 12, you have time for one full evening talk with **Macsen, Cabotte, or Zhokhar**. Opening a talk and choosing `Nevermind` does not count. Waiting for or eating dinner with Cookie ends the night. Choose **the same person all three nights** to receive their gift on the third. Miss a night or switch people, and this release has no fourth night to recover it. One continuous playthrough can get at most one gift. Neither a formal relationship nor a Day 11 spar win is required. See the [daily plan](../guide/blueleaf-grove.md#blueleaf-day10).
+**Save before your first `Talk` on the evening of Day 10.** On Days 10, 11 and 12, you have time for one full evening talk with **Macsen, Cabotte or Zhokhar**. Pick **the same person all three nights** for a gift on the third night. You can talk to all three on Day 9, but that night doesn’t count. Backing out with `Nevermind` lets you choose again, while waiting for dinner or eating with Cookie ends the night.
+
+There’s no fourth night to make up for a missed talk or a change of company, so you can only get one gift per playthrough. You don’t need to be dating anyone or win the Day 11 spar. See the [daily plan](../guide/blueleaf-grove.md#blueleaf-day10).
 
 ::: {.kt-adaptive-records}
 
@@ -260,9 +272,9 @@ Spiceport's east and west city maps are added to the **map list** with the story
 
 :::
 
-The third complete talk shows an **Obtained** notification. The item goes into Equipment first. If its category slot is full, acquisition may put it in the shared trunk instead, so check there too. It must actually be equipped to use it; the notification alone does not show that. One line of dialogue calls Macsen's gift `Focusing Wristband`, but its item name and pickup notification say **Focusing Wriststrap**.
+After the third talk, look for the **Obtained** message and check Equipment for your gift. If that category was full, check the shared trunk. You still need to equip the gift to use it. One line calls Macsen’s gift `Focusing Wristband`, but the message and item list both say **Focusing Wriststrap**.
 
-All three gifts are physical **Special** equipment. Killigan's current Dressing Room category list does not show **Special**; check Equipment or the shared trunk instead.
+All three gifts are **Special** equipment. Killigan’s Dressing Room has no **Special** category.
 
 
 <a id="aris-story-equipment"></a>
@@ -271,7 +283,7 @@ All three gifts are physical **Special** equipment. Killigan's current Dressing 
 
 ## Automatic / story equipment {#equipment-automatic}
 
-These 11 items arrive through the normal story without an optional acquisition task. A later removal does not mean you missed the original delivery. Marchanide’s optional early branch and later fallback are counted once, in the Redroot Wilds table above.
+You get all 11 items as the story unfolds, even if you lose some later. Whether you get Marchanide Langou early or on leaving Spiceport, it counts once in the Redroot Wilds table above.
 
 ::: {.kt-adaptive-records .kt-equipment-automatic}
 
@@ -299,39 +311,41 @@ These 11 items arrive through the normal story without an optional acquisition t
 
 Supplies are not part of the 35 optional wearable items or the 11 automatic equipment items.
 
-This table focuses on supplies you may use up or need to replenish, and items easily confused with another kind of state. **Supplies → General**, **Food**, and the keys/maps page are different locations; check the relevant one after an obtained notification.
+After a pickup, use the table to find the right page in **Supplies**. General, **Food** and keys/maps each have their own page.
 
 ::: {.kt-adaptive-records}
 
 | Where to get it and check it | Item | Use and recovery |
 |---|---|---|
 | Three from the Redroot Wilds Day 9 story; restock at Aris and Spiceport shops. Count under **Supplies → Food**. | **Rations** | Choose one as dinner on nights when the game checks camp supplies; one ration is used each time. Skipping dinner may give Brawn −1. Check what you selected before sleep. |
-| Given by Macsen earlier in Aris. On Blueleaf Grove Day 10, if stock is below five, he gives five more and shows a pickup notice. Check quantity under **Supplies → General**. | **Arcanics Scroll** | A story-use rune scroll. The General page shows the count, but you cannot click to use it yourself. Macsen provides the Grove refill. |
-| Ordinary shops in Aris and Spiceport; count under **Supplies → General**. | **Repair Hammer** | At camp, use the night's one free repair on damaged equipment or a Bedroll first. A further repair costs one hammer. Once that camp night's hammer repair opportunity is used, you cannot use a second hammer there. Check whether repaired equipment is worn. |
+| Macsen gives you some early in Aris. On Blueleaf Grove Day 10, if you have fewer than five, he gives you five more and you’ll see a pickup notice. Check **Supplies → General** for your total. | **Arcanics Scroll** | The story uses these rune scrolls automatically. You can check the count in General but can’t use one manually. |
+| Buy these at regular shops in Aris and Spiceport. Check **Supplies → General** for your total. | **Repair Hammer** | At camp, use your free repair on damaged gear or a Bedroll first. You can then spend one hammer on one more repair that night. Check whether the repaired gear is equipped. |
 | Buy at the Aris shop on Day 11; if you still lack one on departure, Macsen gives it on Day 12 with `Obtained a Bedroll`. Check the keys/maps page in **Supplies**. | **Bedroll** | Not consumed nightly. On nights when the game checks camp supplies, missing or damaged bedding may give Wits −1. Repair damage at camp under the usual rule. |
 | Use the gathering option at a Crystal Plains or Shieldfall Vale camp when the food bag is empty; check under **Supplies → Food**. | **Foragemeal** | This gathers one and sets it as that night's meal. If the waterskin is low, the camp fills it before gathering food. You need not fill it in advance; Foragemeal is not part of regular shop stock. |
 
 :::
 
-**Supply states and where to check them:** Water in the waterskin and food-bag capacity are supply states, not `Water` or capacity items to find under General or Food. Some camps refill water during gathering. **Equipment → Map** shows a physical Map owned or attached in this save; attaching it also requires a worn Belt. Regional Redroot, Aris, and Spiceport maps on the **Supplies** keys/maps page are a story-progress map list. Prime / Summit **Supplies mementos**, physical equipment, and cross-save **Dressing Room** appearances also have separate lookup places; see [Prime's post-Summit records](#prime-attire).
+**Water and food** — Check the waterskin level and food-bag capacity directly. You won’t find separate `Water` or capacity items in General or Food. Some camps refill your waterskin when you gather food.
+
+Check **Equipment → Map** to see if you have the Map and whether it’s attached. Put on a Belt before attaching it. Regional maps for Redroot, Aris and Spiceport appear on the **Supplies** keys/maps page as you play. For Prime and Summit Attire, check **Supplies mementos**, wearable gear and cross-save **Dressing Room** appearances separately. See [Prime's post-Summit records](#prime-attire).
 
 ## Equipment state and care {#equipment-state-care}
 
-1. In **Equipment**, check the item name and category in this save, then whether it is worn. Only worn gear provides wearing bonuses.
+1. Find the item by name and category in **Equipment**, then check whether it’s equipped. Only gear you’re wearing gives you a stat bonus.
 2. Later, also check the shared trunk if the category slot is full. Appearance unlocks and Supplies mementos are not wearable gear. See [state differences](../help.md#help-state-table).
-3. Repair damage at a camp that offers repairs. Free and hammer opportunities are explained under [Repair Hammer](#practical-items). **Check worn state again after repair**, especially before comparing a Belt-dependent fight.
+3. Repair damaged gear at a camp that offers repairs. See [Repair Hammer](#practical-items) for the nightly limits. **Check that you’re wearing the gear again after repairs**, especially before a fight that checks your Belt.
 
-4. Shops require free space in the relevant Equipment category. Move gear to the trunk where available, or use `Sell` to free space. Story gifts can fall back to the trunk when a category is full; shop purchases have a separate capacity check.
+4. Before you shop, make space in the right Equipment category. Move items to the shared trunk if available, or use `Sell`. Story gifts can go to the trunk when a category is full, but shops still require space in your pack.
 
 <a id="equipment-ouros"></a>
 
 ## Ouros & Shopping
 
-**Reserve money for travel supplies and target items before wagering.** Check the income opportunities and shopping windows for your current location below.
+**Set aside enough for supplies and the gear you want before placing bets.**
 
 ### Aris: training, competition preparation and the banquet
 
-- **Day 3:** Elise gives Ouros after the spar, with the amount depending on the result. Complete the story encounter and check what you receive.
+- **Day 3** — Elise pays you Ouros after the spar. The amount depends on the outcome.
 - **Days 5–8:** arena wagering is optional. A win earns the stake, a loss costs it, and a tie changes nothing; higher wagers also make the spar harder. Each entry costs two slots for at most two bouts. Plan around supplies and the [four Prime Attire prerequisites](#prime-attire). [Combat and retries](../reference/combat.md#combat-goal).
 - **Day 11 banquet:** choose `Take it` for 2000 Ouros, then check your [Repair Hammers / Rations / Bedroll](#practical-items) for departure. [Aris journey](../guide/aris.md).
 
@@ -341,8 +355,8 @@ Winning Echo fights on Crystal Plains Days 2, 4 and 7 or Shieldfall Vale Day 5 g
 
 ### Spiceport: plan activity and shopping time first
 
-Helping at the Nursery pays, and Fishing rewards depend on the catch. Plan the one-slot solo activities on Days 3–4, the two-slot Day 5 afternoon and Day 6 free exploration with the [regional guide](../guide/spiceport.md#spiceport-early-excursions), leaving room for early events and shopping. A repeat fishing session costs two slots. After the Nursery reopens on Day 5, that visit can remain available on Day 6 if you have yet to complete it.
+Helping at the Nursery pays, and your Fishing earnings depend on what you catch. Use the [regional guide](../guide/spiceport.md#spiceport-early-excursions) to fit the one-slot solo trips on Days 3–4, the two-slot afternoon on Day 5 and Day 6 free exploration around early events and shopping. Fishing again takes two slots. When the Nursery reopens on Day 5, you can leave that visit until Day 6 if you haven’t done it yet.
 
-**Accepting a character invitation on Day 6 takes you into their scene; choosing `Nah` or having no invitation leaves two free-exploration slots.** Save before answering if you want to compare income activities or shopping. The old-fashioned stock’s shop and back-room window is Day 5 afternoon or Day 6 free exploration; see [old-fashioned clothes](#spiceport-old-fashioned). The ordinary Day 8 shop visit lets you buy more supplies.
+**On Day 6, accepting an invitation takes you straight to that character’s scene. If you choose `Nah` or get no invitation, you have two slots to explore.** Save before answering if you want to earn money or shop. Day 6 free exploration is your last chance to buy [old-fashioned clothes](#spiceport-old-fashioned). If you asked about the back room on Day 5, you can buy them straight away. Supplies can wait until Day 8.
 
 Each shop’s `Sell` page lists saleable items and offered prices. Keep enough supplies for the next part of the journey, then choose what to sell.
