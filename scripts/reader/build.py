@@ -40,6 +40,13 @@ for name in registry:
     if not (ROOT / name).is_file():
         raise ValueError(f'Missing registered page {name}')
 
+reading_actions = style('reading-actions.css') + script('reading-actions.js')
+# Core text and navigation styles are available before the reader is opened.
+controls_css = style("controls.css")
+controls_js, panel_css = publish("controls.js"), publish("controls-panel.css")
+appearance_js = publish("appearance.js")
+original_css = reader["library.css"]
+reader["library.css"] = publish("controls-article.css")
 for page in ROOT.rglob('*.html'):
     rel = page.relative_to(ROOT)
     if (page.name.startswith('google') or page.name == '404.html' or
@@ -60,6 +67,13 @@ for page in ROOT.rglob('*.html'):
     reading = f'<link rel="stylesheet" href="{reader[bundle + ".css"]}">'
     library = f'<script src="{reader[bundle + ".js"]}" data-guide="{SITE}"></script>'
     head = (reading if article else '') + common
+    if article and not home:
+        head += reading_actions
+    head += controls_css
+    if article:
+        head += f'<script defer src="{controls_js}" data-panel="{panel_css}" data-fallback="{original_css}"></script>'
+    else:
+        head += f'<script defer src="{appearance_js}"></script>'
     tail = (navigation if routes else '') + (library if article else '') + locate
     text = text.replace('</head>', head + '</head>', 1).replace('</body>', tail + '</body>', 1)
     if head not in text or tail not in text or (routes and routes not in text):

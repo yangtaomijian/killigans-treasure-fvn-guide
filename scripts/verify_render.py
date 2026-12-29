@@ -63,7 +63,7 @@ def verify_reader():
         if source.name != rel.name or (OUTPUT / rel).read_bytes() != data:
             raise ValueError(f'Mismatched navigation asset {rel}')
         PUBLIC_ASSETS.add(rel)
-    for name in ('library.js','library.css','locate.js','navigation.js','search.js','search.css',
+    for name in ('library.js','library.css','reading-actions.js','reading-actions.css','controls.js','appearance.js','controls.css','controls-panel.css','controls-article.css','locate.js','navigation.js','search.js','search.css',
                  'LICENSE','Apache-2.0.txt','THIRD_PARTY_LICENSES.txt','t2cn.5009384a6bdc.js'):
         if (reader / name).is_file():
             source = reader / name

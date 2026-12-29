@@ -174,6 +174,10 @@
   }
   function appearance() {
     const values = snapshot();
+    const dirty = Object.keys(fields).some(key => values[key] !== applied[key]);
+    search.toggleAttribute('data-edited', dirty);
+    const action = dirty ? t('应用并刷新','Apply changes') : t('刷新','Refresh');
+    if (refresh.textContent !== action) refresh.textContent = action;
     for (const [key,f] of Object.entries(fields)) f.toggleAttribute('data-active',!!values[key]);
     const count = Object.keys(values).filter(k => extra.contains(fields[k])).length;
     toggle.textContent = t('更多筛选','More filters') + (count ? ' · ' + count : '');
@@ -380,8 +384,8 @@
       if (reset) {
         list.replaceChildren(batch);
         pages = 0;
-        apply(values);
         applied = values;
+        apply(values);
       } else list.append(batch);
       pages++;
       seen = nextSeen;
@@ -402,7 +406,7 @@
           state.append(button(t('改搜发言内容','Search the text instead'),'discussion-body',() => load(true,{q:values.author})));
       }
     } catch (error) {
-      if (reset) apply(searching ? values : applied);
+      if (reset) apply(values);
       if (error?.message === 'INVALID_CURSOR') {
         state.textContent = t('列表已过期，请重新加载。','This list has expired. Reload it to continue.');
         more.hidden = true;

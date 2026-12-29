@@ -15,6 +15,9 @@ This page tracks additions and corrections to the guide. For changes to the game
 
 ### <time datetime="2026-12-29">December 29, 2026</time> {#discussion-search}
 
+- **Comment formatting**　Select text in a comment or reply to make it bold, strike it out or hide it with Spoiler. Tap a black bar to read the hidden text and tap again to hide it. Hidden words stay out of search results and reply quotes.
+- **Replies**　Replies to the thread starter link back to the original post. Replies to other comments also show a short quote. The share and bookmark icons sit beside each post.
+- **Filters**　If you edit a search or remove a filter, **Pending changes** means the list still shows the previous results. Choose **Apply changes** or **Search** to update it.
 - If you select **Remember my nickname on this device**, this browser will save your nickname after you post a comment or reply and fill it in next time. To remove it, select **Forget nickname**. Your nickname carries over when you switch languages on this site.
 - **Discussion search**: Find comments and replies by keyword, then filter by nickname, guide page or date. Posts marked as spoilers stay hidden until you open them. You can also leave them out of the results.
 - **My discussions**: Save a thread or a reply, revisit posts you wrote in this browser or pick up an unfinished draft. As you browse, **New replies** flags new activity anywhere in a thread, including replies to other people.
@@ -36,11 +39,11 @@ This page tracks additions and corrections to the guide. For changes to the game
 
 ### <time datetime="2026-12-29">December 29, 2026</time> {#reader-tools}
 
-- **Reading**: Bookmark a section or paragraph and pick up where you left off from the homepage. In **Reading settings**, adjust the text size, line spacing and, on desktop, column width. **Quiet reading** hides the buttons beside paragraphs.
-- **Backups**: Find bookmarks by title or note. To move your reading history, bookmarks and notes to another device, export a backup. Open the same guide in the same language on the other device to review and import the file. You can undo the import until you leave the panel or make another change.
-- **Guide search**: Results are grouped by page. Filter by category or expand a page to see other matches. You can search using common aliases and Traditional Chinese characters. If nothing matches, you may see suggestions.
-- **Sharing**: Copy a link with or without the title. On supported touchscreens, you can also choose an app from the share menu.
-- **On this device**: Open **Library** and select **Manage** to review drafts or hide **Continue reading** on the homepage. Hiding the shortcut won’t pause your reading history. Backups don’t include drafts.
+- **Reading and navigation**　On your phone, tap the gear to switch between light, dark and system themes. On a guide page you can also adjust text size and line spacing. On desktop you can change the column width. The page contents now show which sections belong together.
+- **Bookmarks and search**　To save or share a paragraph on your phone, open **Library**, choose **Bookmark or share a passage**, then tap the icon beside the paragraph. You can copy the link with or without its title or use your device’s share menu if available.
+- Guide search recognises common aliases and Traditional Chinese characters. Results are grouped by page. Expand a result to see other matches or use **Filter** to narrow the list. If nothing matches, try one of the suggested terms.
+- **On device**　Open **Library** to search bookmarks by title or note. Under **On device**, you can review drafts or hide **Continue reading** on the homepage without pausing your reading history.
+- To move your history, bookmarks and notes, export a backup and open the same guide in the same language on the other device. Preview the file before importing it. You can undo the import until you close the panel or make another change. Drafts stay on this device.
 - **Corrections**: Select a passage and choose **Give feedback here** to send the maintainer a private message with a link to that passage. You can remove the link to the passage before sending.
 - Long pages such as the memories guide scroll more smoothly on mobile.
 

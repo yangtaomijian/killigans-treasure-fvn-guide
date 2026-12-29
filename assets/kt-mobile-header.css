@@ -119,3 +119,23 @@
 @media (prefers-reduced-motion: reduce) {
   html.kt-two-tier-mobile #quarto-header { transition: none; }
 }
+
+/* Extend both layers beneath floating mobile browser controls. Equal padding
+   keeps the panel's last item above the controls at the end of the scroll. */
+@media (max-width: 991px) and (hover: none) {
+  :root { --drawer-bleed: max(96px, 100lvh - 100dvh); }
+  html.kt-two-tier-mobile #quarto-header #navbarCollapse,
+  html.kt-two-tier-mobile #quarto-content.page-columns > #kt-page-toc-panel,
+  #quarto-header #kt-global-nav-backdrop,
+  #quarto-content.page-columns > #kt-page-toc-backdrop {
+    bottom: calc(-1 * var(--drawer-bleed)) !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+  html.kt-two-tier-mobile #quarto-header #navbarCollapse {
+    padding-bottom: calc(var(--drawer-bleed) + 1rem) !important;
+  }
+  html.kt-two-tier-mobile #quarto-content.page-columns > #kt-page-toc-panel {
+    padding-bottom: calc(var(--drawer-bleed) + 1.5rem) !important;
+  }
+}

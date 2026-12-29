@@ -63,6 +63,17 @@
 #quarto-document-content :is(section.update-group, .update-group section.level3) {
   scroll-margin-top: calc(var(--kt-mobile-header-height, 68px) + .65rem);
 }
+
+/* A touch anywhere on the label belongs to the native disclosure. */
+@media (hover: none), (pointer: coarse) {
+  #quarto-document-content .update-group > details > summary h2 {
+    pointer-events: none;
+    text-decoration: none !important;
+  }
+  #quarto-document-content .update-group > details > summary .anchorjs-link {
+    display: none !important;
+  }
+}
 </style>
 <script>
 (() => {

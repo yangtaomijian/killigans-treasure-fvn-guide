@@ -107,6 +107,8 @@ def apply(root):
     urls = {}
     for name, data in bundles():
         (assets / name).write_bytes(data)
+        if name in ('guide16.1e5718107b6d.css', 'guide16.bbbf40ad8937.js'):
+            continue
         urls[name.split('.')[0] + Path(name).suffix] = '/assets/reader/' + name
     tags = (f'<link rel="stylesheet" href="{urls["guide16.css"]}">'
             f'<script defer src="{urls["guide16.js"]}" data-guide="{SITE}"></script>')
