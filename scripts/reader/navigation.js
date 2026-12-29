@@ -19,7 +19,7 @@
   const en=location.pathname.startsWith('/en/');
   const t=(a,b)=>en?b:a;
   const main=document.querySelector('main');
-  const selector='.pw-language-switch,.kt-language-utility,.dw-language-switch,.et-edition9';
+  const selector='.pw-language-switch,.kt-language-utility,.dw-language-switch';
   const idNow=()=>{try{return decodeURIComponent(location.hash.slice(1))}catch{return ''}};
   const special=id=>/^(?:pw|kt|jd|et|dw|etheria)-(?:public-discussion|comment-|discussion-|feedback)|^(?:gallery-(?:memories|trauma)-r|medal-|tabset-|discussion-search=|jd-search=)/i.test(id);
   const langHome=en?'/en/':'/';
@@ -129,20 +129,29 @@
     box.addEventListener('close',()=>box.remove(),{once:true});
     box.append(title,p,stay,go);document.body.append(box);box.showModal();
   }
+  // The reader creates the shelf after parsing. Move the same button so
+  // keyboard order follows the desktop layout and the mobile gear stays intact.
+  function alignShelf(){
+    const theme=document.getElementById('kt-theme-controls');
+    const tools=document.querySelector('#quarto-header .quarto-navbar-tools');
+    if(!theme || !tools || !document.querySelector('script[src*="/reader/library"]'))return;
+    const narrow=matchMedia('(max-width: 991px)');
+    const ready=()=>{
+      const shelf=tools.querySelector('.gr-launch');
+      if(!shelf)return;
+      observer.disconnect();
+      const place=()=>narrow.matches ? tools.prepend(shelf) : theme.before(shelf);
+      narrow.addEventListener('change',place);
+      place();
+    };
+    const observer=new MutationObserver(ready);
+    observer.observe(tools,{childList:true});
+    ready();
+  }
   function init(){
-    if(site==='et'&&!location.pathname.endsWith('/discussions.html')){
-      const list=document.querySelector('#navbarCollapse ul.navbar-nav');
-      if(list){
-        const li=document.createElement('li'),link=document.createElement('a');
-        li.className='nav-item';
-        link.className='nav-link et-edition9';
-        link.textContent=t('EN · FINAL','中文 · 全汉化版');
-        link.hreflang=en?'zh-CN':'en';
-        link.title=t('切换到英文原版攻略','Open the Chinese edition guide');
-        li.append(link);list.append(li);
-      }
-    }
-    if(site!=='jd'){
+    alignShelf();
+    // Etheria covers different game editions. Do not link them as translations.
+    if(site!=='jd' && site!=='et'){
       const sync=()=>document.querySelectorAll(selector).forEach(update);
       // Run after the native link updater, including keyboard and new-tab paths.
       for(const type of ['focusin','pointerdown','contextmenu','auxclick','click']){

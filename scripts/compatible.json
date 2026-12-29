@@ -31,7 +31,7 @@
     "site_libs/bootstrap/bootstrap-icons.fa27b7d55327.css": "fa27b7d553272aa5de675eb66e5f5ab8df40ae9fac5c2e917ccd44b07b332a57",
     "site_libs/quarto-html/quarto.e87f667fc8ec.js": "e87f667fc8ece34e3c6d6e07adce20ffefbc64f5e4419c29b90612c31a4db3a1",
     "site_libs/quarto-html/tabsets/tabsets.8cfbdbcd26b7.js": "8cfbdbcd26b78b84fe9672f42dc8404f8dc867f6548bc71ff79f7c125144bfef",
-    "assets/reader/navigation.1ab1453c8121.js": "1ab1453c812124c325d053f5e1a9addc4e258234a5c73d191038af928aac8641",
+    "assets/reader/navigation.c1d0be8ae2a9.js": "c1d0be8ae2a98dafae33a421dae8fad1364b45144b172ee95637dc4d151755bd",
     "assets/reader/search.b233e3fab577.js": "b233e3fab5775550594cfbdd99fca384961739429bdfd36465da61cbc0fe9f4e",
     "assets/reader/visits.d5c31da205c3.js": "d5c31da205c38ec6183f4353e916a171e0bc2b0d1e9c8e7250beeb1174f66383",
     "assets/reader/guide16.bbbf40ad8937.js": "bbbf40ad8937cb2f6baa374b7718ce5a48c086439a84ecb95e4ccc02a00d5c14",
@@ -41,6 +41,7 @@
     "assets/reader/feedback13.2e51a28c90d9.js": "2e51a28c90d97b5c3be4a36a2e7c9ac6624129ca8d22f6fc2fa297450c57e5dc"
   },
   "retained": {
+    "assets/reader/navigation.1ab1453c8121.js": "1ab1453c812124c325d053f5e1a9addc4e258234a5c73d191038af928aac8641",
     "assets/reader/feedback13.4a09bcf52873.js": "4a09bcf52873aca0d0a62a82315ed4a14722b1a7d0a04c6b8dd6e71372da9eb8",
     "assets/reader/guide16.d8d50ac3a22a.js": "d8d50ac3a22ae686a3f6111be56c53b637d3b1778597603676120859d3763739",
     "assets/reader/library-home.3cb699341581.js": "3cb699341581563689332f91f91fe78fea4f45f0ab88139af8c1c37da164dcbc",
