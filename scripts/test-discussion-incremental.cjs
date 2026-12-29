@@ -124,7 +124,7 @@ async function run(name, type, options) {
       await page.locator(sel('composer')).screenshot({ path: `${process.env.DISCUSSION_EVIDENCE_DIR || '/tmp'}/${name}-${locale}-${width}-uncertain.png` });
       assert.equal(await page.locator(sel('submit')).isDisabled(), true);
       assert.equal(await page.locator('#kt-discussion-new-body').inputValue(), 'Saved synthetic draft');
-      assert.equal(await page.evaluate(() => window.discussionPosts[0].pageHash), '#sample-paragraph');
+      assert.equal(await page.evaluate(() => window.discussionPosts[0].pageHash), '', 'A stale paragraph fragment must not be submitted.');
       await page.evaluate(() => document.querySelector('.kt-discussion-composer').requestSubmit());
       assert.equal(await page.evaluate(() => window.discussionPosts.length), 1);
       await page.locator(sel('refresh')).click(); await settled(page);

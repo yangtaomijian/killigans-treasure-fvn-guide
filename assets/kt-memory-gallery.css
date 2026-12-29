@@ -50,3 +50,61 @@
 .kt-gallery-return[hidden] { display:none; }
 .kt-gallery-return:hover { background:var(--kt-surface-muted); border-color:var(--kt-accent); }
 .kt-gallery-return:focus-visible { outline:2px solid var(--kt-focus); outline-offset:3px; }
+
+/* Session-only list of locked slots. */
+#kt-memory-gallery .kt-round { margin:.8rem 0;scroll-margin-top:8rem }
+#kt-memory-gallery :is(.kt-round-tools,.kt-round-actions,.kt-round-group) {
+  display:flex;align-items:center;flex-wrap:wrap;gap:.45rem;
+}
+#kt-memory-gallery .kt-round-hint {font-size:.86rem;color:var(--kt-text-muted);margin-top:.35rem;line-height:1.5}
+#kt-memory-gallery .kt-round-list {padding:.5rem .8rem;margin-top:.6rem;background:var(--kt-surface-muted);border-radius:.5rem;border:1px solid var(--kt-border)}
+#kt-memory-gallery .kt-round-rows {margin:.45rem 0 0;padding:0;list-style:none}
+#kt-memory-gallery .kt-round-group {border-top:1px solid var(--kt-border);padding:.6rem 0;margin:0}
+#kt-memory-gallery .kt-round-label {flex:0 0 100%;font-size:.93rem;overflow-wrap:anywhere}
+#kt-memory-gallery .kt-round-item {display:inline-flex;max-width:100%}
+#quarto-document-content #kt-memory-gallery .kt-round-read {border-radius:.4rem 0 0 .4rem;color:var(--kt-link)}
+#quarto-document-content #kt-memory-gallery .kt-round-item .kt-round-remove {border-radius:0 .4rem .4rem 0;border-left:0;min-width:44px;font-size:1.05rem}
+#kt-memory-gallery .kt-round-actions {margin-top:1rem;border-top:1px solid var(--kt-border);padding-top:.8rem}
+#kt-memory-gallery .kt-round-progress {flex-basis:100%;font-size:.9rem}
+#kt-memory-gallery :is(.kt-round-review,.kt-round-undo) {margin-top:.65rem}
+#kt-memory-gallery .kt-round-review {width:100%;min-height:44px}
+#quarto-document-content #kt-memory-gallery.kt-round-marking :is(.kt-gallery-entry,.kt-gallery-detail) {display:none}
+#quarto-document-content #kt-memory-gallery .kt-round-slot {font-size:.85rem;width:100%;height:100%;padding:.4rem .08rem;min-height:3.5rem;line-height:1.45;font-variant-numeric:tabular-nums}
+#quarto-document-content #kt-memory-gallery :is(.kt-round-count[aria-expanded=true],.kt-round-next,.kt-round-review:enabled,.kt-round-slot[aria-pressed=true]) {border-color:var(--kt-accent);background:var(--kt-accent-soft);font-weight:650}
+#quarto-document-content #kt-memory-gallery :is(.kt-round,.kt-round-actions,.kt-gallery-grid) button {scroll-margin-block:8rem;min-height:44px}
+#quarto-document-content #kt-memory-gallery :is(.kt-round,.kt-round-actions,.kt-gallery-grid) button:focus-visible {outline:2px solid var(--kt-accent);outline-offset:2px}
+@media (max-width:575px) {
+  #quarto-document-content #kt-memory-gallery .kt-round-slot {font-size:.74rem;min-height:3rem}
+  #quarto-document-content #kt-memory-gallery :is(.kt-round,.kt-round-actions) button {font-size:.82rem;padding:.4rem}
+}
+
+#quarto-document-content #kt-memory-gallery .kt-round-item button {min-width:44px}
+#quarto-document-content #kt-memory-gallery .kt-round-undo {text-align:left}
+
+/* A check and tint mark the entire list. The underline follows the open memory. */
+#quarto-document-content #kt-memory-gallery .kt-gallery-grid :is(.kt-round-pending, .kt-round-slot[aria-pressed="true"]) {
+  position:relative;
+  border-color:var(--kt-accent);
+  background:color-mix(in srgb, var(--kt-accent) 20%, var(--kt-surface)) !important;
+}
+#kt-memory-gallery .kt-round-pending::after {
+  content:"✓";
+  position:absolute;
+  top:.22rem;
+  right:.22rem;
+  display:grid;
+  place-items:center;
+  width:1.1rem;
+  height:1.1rem;
+  font:700 .8rem/1 system-ui,sans-serif;
+  color:var(--kt-surface);
+  background:var(--kt-accent);
+  border-radius:50%;
+}
+#quarto-document-content #kt-memory-gallery .kt-round-pending .kt-gallery-ordinal {color:var(--kt-heading)}
+#quarto-document-content #kt-memory-gallery .kt-gallery-entry[aria-current="true"] {
+  box-shadow:inset 0 -4px var(--kt-accent), inset 0 0 0 1px var(--kt-accent) !important;
+}
+@media (max-width:575px) {
+  #kt-memory-gallery .kt-round-pending::after {width:.86rem;height:.86rem;font-size:.66rem;top:.12rem;right:.12rem}
+}

@@ -13,6 +13,10 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Discussions {#discussion-updates .update-group}
 
+### <time datetime="2026-12-30">December 30, 2026</time> {#discussion-source}
+
+- When you start a discussion, choose a **Section** so readers can jump straight to the passage you mean. Leave **This page** selected if your comment is about the whole guide page.
+
 ### <time datetime="2026-12-29">December 29, 2026</time> {#discussion-search}
 
 - **Discussion search** lets you find comments and replies by keyword and filter them by nickname, guide page or date. Posts marked as spoilers are collapsed by default, and you can exclude them from the results.
@@ -31,6 +35,11 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 - You can **share a link** to a page, a section with a share button or a single comment or reply. Links to individual posts take readers straight to them.
 
 ## Layout and navigation {#layout-updates .update-group}
+
+### <time datetime="2026-12-30">December 30, 2026</time> {#collection-checks}
+
+- In [Memories](collectibles/memories.md), choose **Mark locked slots** to build a list across regions. Marked slots stay highlighted as you review each unlock requirement.
+- Open **Before you leave** on the [Equipment page](collectibles/equipment.md) and choose a region and day to see what you can still buy and when you’ll need an earlier save.
 
 ### <time datetime="2026-12-29">December 29, 2026</time> {#reader-tools}
 

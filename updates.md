@@ -13,6 +13,10 @@ include-after-body:
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#discussion-source}
+
+- 发表新留言时，可以在「**关联**」里选择一个小节，方便其他人直接跳到你提到的地方。想聊整页攻略，保留「本页」即可。
+
 ### <time datetime="2026-12-29">2026 年 12 月 29 日</time> {#discussion-search}
 
 - **全站讨论**　可以按关键词搜索评论和回复，再按昵称、攻略页或日期筛选。标有剧透的发言默认折叠，也可以从结果中排除。
@@ -31,6 +35,11 @@ include-after-body:
 - **分享**　可以分享整页、带分享按钮的小节或单条发言的链接。点开评论或回复的链接就能回到原文。
 
 ## 界面与排版 {#layout-updates .update-group}
+
+### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#collection-checks}
+
+- 在[回忆](collectibles/memories.md)里点「标记锁格」，可以跨地区勾选还没解锁的回忆。选中的格子会一直亮着，打开待查清单就能逐条查看解锁条件。
+- 准备前往下一个地区时，到[装备页](collectibles/equipment.md)打开「离开前查漏」，按地区和日期查看还有哪些东西能补买、哪些机会错过后需要读档。
 
 ### <time datetime="2026-12-29">2026 年 12 月 29 日</time> {#reader-tools}
 

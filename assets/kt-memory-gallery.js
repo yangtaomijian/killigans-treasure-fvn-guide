@@ -34,7 +34,7 @@
   const links = [...locator.querySelectorAll('a[href]')];
   const rows = [...document.querySelectorAll('tr[id^="memory-"][data-memory-category]')];
   const groups = [], records = new Map(), pages = new Map();
-  // Public v0.57a Memory viewer uses a 4 by 4 grid,
+  // The in-game Memory viewer uses a 4 by 4 grid,
   // without transpose. Missing children are trailing empty slots.
   const columns = 4, slotsPerPage = 16;
   try {
@@ -86,7 +86,7 @@
   const markerHelp = document.querySelector('.kt-memory-marker-help');
   if (markerHelp) gallery.append(markerHelp);
   gallery.append(tabs, panel);
-  let currentPage, selected = '';
+  let currentPage, queue, selected = '';
   let positionReady = false, restoreTicket = 0, scrollPending = false;
   let positionKeyCounter = 0;
   const newPositionKey = () => `${Date.now()}-${++positionKeyCounter}`;
@@ -173,7 +173,7 @@
       item.append(link); grid.append(item);
     }
     // Empty cells have no Memory identity, link or unlock claim.
-    // All eleven v0.57a pages have at most 12 entries. Omit only the
+    // All eleven pages have at most 12 entries. Omit only the
     // wholly empty fourth row; preserve every earlier coordinate/empty slot.
     const visibleSlots = page.entries.length <= 12 ? 12 : slotsPerPage;
     while (grid.children.length < visibleSlots) {
@@ -183,6 +183,7 @@
       empty.setAttribute('aria-label', words.empty(Math.floor(index / columns)+1,index % columns+1));
       item.append(empty); grid.append(item);
     }
+    queue?.syncGrid();
   }
   function select(id) {
     const record = records.get(id); if (!record) return;
@@ -206,6 +207,7 @@
       event.preventDefault(); writeHash(row.id, false); row.scrollIntoView({block:'start'});
     });
     detail.replaceChildren(title, meta, el('h4', 'kt-gallery-acquisition-title', words.acquisition), body, source);
+    queue?.syncDetail();
   }
   function sync() {
     history.scrollRestoration = history.state?.ktMemoryGallery ? 'manual' : 'auto';
@@ -306,6 +308,7 @@
   // Flush the final position before a quick reload can overtake the scroll RAF.
   addEventListener('pagehide', rememberGalleryPosition);
   sync();
+  queue = installQueue();
   // The table remains the native fragment target. Adding the browser above it
   // can move an initial landing while Quarto finishes layout and fonts.
   const initialHash = location.hash;
@@ -334,4 +337,207 @@
   }))));
   if (document.readyState === 'complete') settleInitial();
   else addEventListener('pageshow', settleInitial, {once:true});
+
+  // Use the same game coordinates, row identities and history as the gallery.
+  function installQueue() {
+    const t = (zh, english) => en ? english : zh;
+    const entries = new Map();
+    for (const [id, {page, row}] of records) {
+      const n = Number(row.cells[0].textContent.trim()) - 1;
+      const r = Math.floor(n / columns) + 1, c = n % columns + 1;
+      entries.set(id, {page: page.label,
+        name: page.label + ' · ' + t(r + ' 行 ' + c + ' 列', 'Row ' + r + ', col ' + c),
+        coordinate: t(r + '行' + c + '列', 'R' + r + ' C' + c)
+      });
+    }
+    // Both languages use the same Public v0.58c row IDs. Never save scene text.
+    const key = 'kt.memories.0.58c.round';
+    let stored = true;
+    const pending = new Set();
+    try {
+      const raw = sessionStorage.getItem(key);
+      if (raw && raw.length < 8192) {
+        const ids = JSON.parse(raw);
+        if (Array.isArray(ids)) for (const id of ids) if (entries.has(id)) pending.add(id);
+      }
+    } catch { stored = false; }
+
+    const element = el;
+    function button(cls, text, click) {
+      const b = element('button', cls, text);
+      b.type = 'button';
+      b.addEventListener('click', click);
+      return b;
+    }
+    const bar = element('div', 'kt-round');
+    const tools = element('div', 'kt-round-tools');
+    const mark = button('kt-round-mark', '', () => {
+      showList(false);
+      setMode(!marking);
+    });
+    const count = button('kt-round-count', '', () => showList(list.hidden));
+    const hint = element('div', 'kt-round-hint');
+    const list = element('div', 'kt-round-list');
+    const rows = element('ul', 'kt-round-rows');
+    const privacy = element('div', 'kt-round-hint');
+    const status = element('span', 'visually-hidden');
+    status.setAttribute('role','status');
+    list.id = 'kt-round-list';
+    count.setAttribute('aria-controls', list.id);
+    let lastRemoved = '', ordered = [];
+    const undo = button('kt-round-undo','',()=>{
+      const id = lastRemoved;
+      if (!id) return;
+      toggle(id);
+      focusRow(id);
+    });
+    const review = button('kt-round-review','',()=>{
+      showList(true);
+      count.focus({preventScroll:true});
+      bar.scrollIntoView({block:'start',behavior:'instant'});
+    });
+    grid.after(review);
+    list.append(privacy, undo, rows);
+    tools.append(mark, count, status);
+    bar.append(tools, hint, list);
+    tabs.before(bar);
+    let marking = false;
+    function showList(open) {
+      list.hidden = !open;
+      review.hidden = !marking || open;
+      if (open) renderList();
+      count.setAttribute('aria-expanded', String(open));
+    }
+    function setMode(active) {
+      marking = active;
+      review.hidden = !active || !list.hidden;
+      gallery.classList.toggle('kt-round-marking', active);
+      mark.textContent = active ? t('结束标记','Done marking') : t('标记锁格','Mark locked slots');
+      mark.setAttribute('aria-pressed', String(active));
+      hint.hidden = !active;
+      hint.textContent = t('按游戏里的页名和行列标记未解锁的格子，再点一次即可取消。部分画面也可能被内容过滤隐藏。','Match the page name and slot. Tap again to unmark. Filters can also hide scenes.');
+      syncGrid();
+    }
+    function syncGrid() {
+      for (const link of grid.querySelectorAll('.kt-gallery-entry')) {
+        const id = link.hash.slice(1), entry = entries.get(id);
+        if (!entry) continue;
+        // A queued slot stays marked while reading any other memory.
+        const queued = pending.has(id);
+        link.classList.toggle('kt-round-pending', queued);
+        if (queued) link.setAttribute('aria-description', t('本轮待查', 'On your list to check'));
+        else link.removeAttribute('aria-description');
+        const cell = link.parentElement;
+        let b = cell.querySelector('.kt-round-slot');
+        if (!marking) { b?.remove(); continue; }
+        if (!b) {
+          b = button('kt-round-slot', '', () => toggle(id));
+          b.setAttribute('aria-label',entry.name);
+          cell.append(b);
+        }
+        b.setAttribute('aria-pressed', String(queued));
+        b.textContent = (queued ? '✓ ' : '') + entry.coordinate;
+      }
+    }
+    function toggle(id, fromList = false) {
+      lastRemoved = fromList && pending.has(id) ? id : '';
+      if (pending.has(id)) pending.delete(id);
+      else pending.add(id);
+      try {
+        if (pending.size) sessionStorage.setItem(key,JSON.stringify([...pending]));
+        else sessionStorage.removeItem(key);
+        stored = true;
+      } catch { stored = false; }
+      refresh();
+      status.textContent = count.textContent;
+    }
+    function reveal(id, fromList = false) {
+      setMode(false);
+      showList(false);
+      select(id);
+      writeHash(id);
+      detail.tabIndex = -1;
+      detail.focus({preventScroll:true});
+      // Only opening the list entry needs to bring the detail into view.
+      if (fromList) detail.scrollIntoView({block:'start',behavior:'instant'});
+    }
+    function refresh() {
+      // Guide rows follow the game, including distinct entries with the same title.
+      ordered = [...entries.keys()].filter(id=>pending.has(id));
+      count.textContent = t('本轮待查','To check') + ' · ' + ordered.length;
+      review.textContent = ordered.length ? t('查看待查清单','Review list') + ' · ' + ordered.length : t('还没有标记锁格','No slots marked');
+      review.disabled = !ordered.length;
+      if (!list.hidden) renderList();
+      syncGrid();
+      syncDetail();
+    }
+    function focusRow(id) {
+      const row = [...rows.querySelectorAll('.kt-round-item')].find(item=>item.dataset.slot===id);
+      (row?.querySelector('.kt-round-read') || count).focus();
+    }
+    function renderList() {
+      privacy.textContent = (stored ? t('仅此标签页，中英文共用。','In this tab only, across both languages. ') :
+        t('仅本页有效，刷新后清除。','Unavailable after a reload. ')) +
+        (ordered.length ? t('点选格子可查看解锁条件，可能含剧透。','Select a slot for unlock details (spoilers).') :
+          t('点「标记锁格」即可添加待查的回忆。','No slots pending. Choose “Mark locked slots” to start.'));
+      undo.hidden = !lastRemoved;
+      undo.textContent = lastRemoved ? t('撤销移除','Undo removal')+' · '+entries.get(lastRemoved).name : '';
+      rows.replaceChildren();
+      let previous, group;
+      for (const id of ordered) {
+        const entry=entries.get(id);
+        if (entry.page!==previous) {
+          group = element('li','kt-round-group');
+          group.append(element('strong','kt-round-label',entry.page));
+          rows.append(group);
+          previous=entry.page;
+        }
+        const item=element('span','kt-round-item');
+        item.dataset.slot=id;
+        const read=button('kt-round-read',entry.coordinate,()=>reveal(id, true));
+        read.setAttribute('aria-label',t('查看条件','View details')+' · '+entry.name);
+        const remove=button('kt-round-remove','×',()=>{
+          toggle(id,true);
+          undo.focus();
+        });
+        remove.setAttribute('aria-label',t('移除','Remove')+' · '+entry.name);
+        remove.title=remove.getAttribute('aria-label');
+        item.append(read,remove);
+        group.append(item);
+      }
+    }
+    function syncDetail() {
+      const id = selected;
+      const old = detail.querySelector('.kt-round-actions');
+      const index=ordered.indexOf(id);
+      if (index<0) { old?.remove(); return; }
+      const box=old || element('div','kt-round-actions');
+      const back = () => {
+        showList(true);
+        if (pending.has(id)) focusRow(id);
+        else undo.focus();
+      };
+      box.replaceChildren(element('strong','kt-round-progress',t('待查 ','To check ')+(index+1)+' / '+ordered.length+' · '+entries.get(id).coordinate));
+      if (index>0) box.append(button('kt-round-prev',t('上一格','Previous'),()=>reveal(ordered[index-1])));
+      if (index+1<ordered.length) box.append(button('kt-round-next',t('下一格','Next'),()=>reveal(ordered[index+1])));
+      box.append(button('kt-round-back',t('返回待查','Back to list'),back),
+        button('kt-round-remove',t('移出待查','Remove from list'),()=>{toggle(id,true);back()}));
+      if (!old) detail.append(box);
+    }
+    addEventListener('pageshow',event=>{
+      if (!event.persisted) return;
+      try {
+        const ids=JSON.parse(sessionStorage.getItem(key)||'[]');
+        if (!Array.isArray(ids) || !stored) return;
+        pending.clear();
+        for (const id of ids) if (entries.has(id)) pending.add(id);
+        lastRemoved='';
+        refresh();
+      } catch { stored=false; }
+    });
+    showList(false);
+    setMode(false);
+    refresh();
+    return {syncGrid, syncDetail};
+  }
 })();

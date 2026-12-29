@@ -1,0 +1,60 @@
+#kt-departure {
+  margin:1.15rem 0;
+  border:1px solid var(--kt-border-strong);
+  border-radius:.5rem;
+  background:var(--kt-surface-muted);
+  padding:0 1rem;
+}
+#kt-departure, #kt-departure details {scroll-margin-top:7rem}
+#kt-departure summary {
+  cursor:pointer;
+  padding:.7rem 0;
+  font-weight:600;
+  color:var(--kt-heading);
+  line-height:1.55;
+}
+#kt-departure .kt-departure-note, #kt-departure .kt-departure-help {
+  font-weight:400;
+  font-size:.84rem;
+  color:var(--kt-text-muted);
+}
+#kt-departure .kt-departure-note {display:inline-block;margin-inline-start:.7rem}
+#kt-departure .kt-departure-filters {display:flex;gap:.65rem;flex-wrap:wrap}
+#kt-departure label {font-size:.87rem;flex:1 1 9rem;min-width:0}
+#kt-departure select, #quarto-document-content .kt-departure-back {
+  border:1px solid var(--kt-border-strong);
+  background:var(--kt-surface);
+  color:var(--kt-text);
+  font:inherit;
+  border-radius:var(--kt-control-radius);
+  min-height:44px;
+  padding:.3rem .6rem;
+  cursor:pointer;
+}
+#kt-departure select {display:block;width:100%;margin-top:.22rem}
+#kt-departure .kt-departure-help {margin:.55rem 0}
+#quarto-document-content #kt-departure .kt-departure-check {margin:0;padding:0;border:0;border-top:1px solid var(--kt-border);border-radius:0;background:transparent;font-size:.92rem}
+#quarto-document-content #kt-departure .kt-departure-check > summary {padding:.7rem 0;min-height:44px;margin:0;border:0;background:transparent;font-size:.95rem}
+#quarto-document-content #kt-departure .kt-departure-check > summary:hover {color:var(--kt-link)}
+#kt-departure .kt-departure-when {display:inline-block;margin-inline-end:.75rem;color:var(--kt-link);font-variant-numeric:tabular-nums}
+#kt-departure .kt-departure-answer {padding:0 0 .2rem;line-height:1.65;overflow-wrap:anywhere}
+#kt-departure .kt-departure-answer strong {color:var(--kt-heading)}
+#kt-departure .kt-departure-answer a {display:inline-flex;align-items:center;min-height:44px}
+#quarto-document-content .kt-departure-back {font-size:.86rem;margin:0 0 .55rem}
+#kt-departure :focus-visible, #quarto-document-content .kt-departure-back:focus-visible {outline:2px solid var(--kt-focus);outline-offset:2px}
+@media(max-width:575px){
+ #kt-departure {padding:0 .65rem}
+ #kt-departure .kt-departure-note {display:block;margin-inline-start:1.15rem}
+ #kt-departure .kt-departure-when + .kt-departure-question {display:block;margin-inline-start:1.15rem}
+}
+@media (pointer:coarse) {
+  #kt-departure select {
+    appearance:none;
+    font-size:1rem;
+    padding-right:2.1rem;
+    background-image:linear-gradient(45deg,transparent 50%,currentColor 50%),linear-gradient(135deg,currentColor 50%,transparent 50%);
+    background-position:right 1.06rem center,right .7rem center;
+    background-size:.36rem .36rem;
+    background-repeat:no-repeat;
+  }
+}

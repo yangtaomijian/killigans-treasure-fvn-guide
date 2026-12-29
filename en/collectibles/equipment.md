@@ -2,7 +2,7 @@
 
 <span id="equipment-outfits-and-useful-items"></span>
 
-For Killigan’s Treasure Public v0.57a. The tables list **all 35 optional wearable items** in travel order, including regular shop stock, followed by **11 automatic story items**. Check the tables for purchases and the steps below them for conditional rewards.
+For Killigan’s Treasure Public v0.58c. The tables list **all 35 optional wearable items** in travel order, including regular shop stock, followed by **11 automatic story items**. Check the tables for purchases and the steps below them for conditional rewards.
 
 You can only pick one gift on some branches, and the story takes away some early clothes. Supplies, mementos, regional maps and cosmetic unlocks are counted separately.
 
@@ -164,7 +164,7 @@ Look for **Obtained Prime Attire** when you claim the reward. The game sometimes
 
 :::
 
-Community credit: In [Summit attire steps](https://itch.io/post/4549066), 牛獸人杜恩 pointed out the importance of helping local residents, sparring with the three opponents, and returning to the Coliseum. The steps here are for Public v0.57a.
+Community credit: In [Summit attire steps](https://itch.io/post/4549066), 牛獸人杜恩 pointed out the importance of helping local residents, sparring with the three opponents, and returning to the Coliseum. The steps here are for Public v0.58c.
 
 
 <span id="crystal-plains-and-shieldfall-vale-story-appearances"></span>

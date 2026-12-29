@@ -20,7 +20,7 @@ function html(url, dark) {
     ${asset('kt-discussion-config.html')}<style>${asset('kt-foundation.css')}
     body { margin: 0; } #quarto-content { display: grid; grid-template-columns: [body-content-start] 1fr [body-content-end]; }
     main { min-width: 0; padding: 1rem; } ${asset('kt-discussion.css')} ${asset('kt-feedback.css')}</style></head><body>
-    <div id="quarto-content"><main id="quarto-document-content"><h1>KT</h1><p id="section">Sample guide</p></main></div>
+    <div id="quarto-content"><main id="quarto-document-content"><h1>KT</h1><section id="section"><h2>Example</h2><p>Sample guide</p></section></main></div>
     <footer class="footer"><button class="kt-feedback-slot" type="button" disabled>Feedback</button></footer>
     ${files.map(asset).join('\n')}</body></html>`;
   if (dark && !assembled) text = text.replace('</head>', `<style>:root { --kt-bg:#211f1b; --kt-surface:#292620; --kt-text:#ece6dc;
@@ -66,7 +66,7 @@ async function run(engine, launch) {
         // Reads use reactionVersion, not the comment/feedback schema or challenge.
         const ids = payload.commentIds;
         assert(Object.keys(payload).every(k => ['pageKey','locale','commentIds','visitorId','reactionVersion'].includes(k)));
-        assert.equal(payload.reactionVersion, 2);
+        assert.equal(payload.reactionVersion, 3);
         assert(pages.some(page => page.replace('/', '.') === payload.pageKey));
         assert(['zh-CN','en'].includes(payload.locale));
         assert(Array.isArray(ids) && ids.length <= 50 && new Set(ids.map(id => id.toLowerCase())).size === ids.length);
@@ -74,7 +74,7 @@ async function run(engine, launch) {
         if ('visitorId' in payload) assert.match(payload.visitorId, /^[a-f0-9]{64}$/i);
         reactions.push(payload);
         return json(200, { ok:true, reactions:ids.map(commentId => ({ commentId, selected:[], canReact:!locked,
-          counts:{like:0,heart:0,smile:0,celebrate:0,thinking:0,sad:0} })) });
+          counts:{like:0,heart:0,smile:0,celebrate:0,thinking:0,sad:0,surprised:0,thanks:0} })) });
       }
       assert(['/v1/discussion/comments','/v1/feedback'].includes(url.pathname), url.pathname);
       assert.equal(payload.schemaVersion, 1);
@@ -136,6 +136,9 @@ async function run(engine, launch) {
     const anchor = assembled ? '#redroot-heading' : '#section';
     await go('en/guide/redroot.html' + anchor);
     await page.locator('.kt-discussion-add').click();
+    const source = page.locator('#kt-discussion-source');
+    assert.equal(await source.inputValue(), '', 'Long-scrolled section URLs are not automatic comment references.');
+    await source.selectOption(anchor);
     await page.locator('#kt-discussion-new-body').fill('Local root');
     await page.locator('.kt-discussion-submit').click();
     await page.locator('.kt-discussion-body').filter({ hasText:'Local root' }).waitFor();
