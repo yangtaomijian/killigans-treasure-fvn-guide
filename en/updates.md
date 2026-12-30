@@ -15,6 +15,7 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ### <time datetime="2026-12-30">December 30, 2026</time> {#discussion-source}
 
+- Choose from 10 **character badges** and pick a color. The pixel portrait and character name appear next to your name on comments and replies.
 - When you start a discussion, choose a **Section** so readers can jump straight to the passage you mean. Leave **This page** selected if your comment is about the whole guide page.
 
 ### <time datetime="2026-12-29">December 29, 2026</time> {#discussion-search}

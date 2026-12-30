@@ -243,6 +243,7 @@
         : d.spoiler ? (en ? 'Preview hidden to avoid story spoilers' : '后续剧情 · 摘要已隐藏')
         : (en ? 'Preview hidden because replies contain spoilers' : '回复含剧透 · 摘要已隐藏');
     }
+    if (community) window.characterBadges?.append(meta,d.badge);
     window.route19?.('card',meta,d,url.pathname);article.append(meta,title,node('p',summary,'summary'),time);return article;
   }
   let applied = {}, cursor = null, pending = false, pages = 0;

@@ -202,6 +202,7 @@
         turnstileToken: input.turnstileToken, honeypot: input.honeypot,
       };
       if (community) payload.community = communityFields(input);
+      if (payload.community && input.badge) payload.community.badge = input.badge;
       if (/^[0-9a-f]{64}$/.test(input.subscriptionProof)) payload.subscriptionProof = input.subscriptionProof;
       let response;
       try { response = await fetch(endpoint + '/comments', {
