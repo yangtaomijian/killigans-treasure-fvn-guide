@@ -74,6 +74,17 @@
     display: none !important;
   }
 }
+
+@media screen {
+  html[data-gr-size=large] { --log-text-size:1.125rem; }
+  html[data-gr-size=larger] { --log-text-size:1.25rem; }
+  html[data-gr-size] #quarto-document-content .update-group :is(p:not(:has(time)),li) {
+    font-size:var(--log-text-size) !important; overflow-wrap:anywhere;
+  }
+  html[data-gr-spacing=loose] #quarto-document-content .update-group :is(p:not(:has(time)),li) {
+    line-height:2.05 !important;
+  }
+}
 </style>
 <script>
 (() => {
@@ -88,6 +99,13 @@
     details.append(summary, ...group.childNodes);
     group.append(details);
   }
+
+  // Read the existing display preference without creating a history entry.
+  try {
+    const pref = JSON.parse(localStorage.getItem("carambi.display.v1.kt"));
+    if (["large","larger"].includes(pref?.size)) document.documentElement.dataset.grSize = pref.size;
+    if (pref?.spacing === "loose") document.documentElement.dataset.grSpacing = "loose";
+  } catch {}
 
   function revealTarget() {
     const target = document.getElementById(location.hash.slice(1));

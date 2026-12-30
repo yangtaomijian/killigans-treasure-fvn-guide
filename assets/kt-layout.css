@@ -101,7 +101,9 @@
 
 @media (max-width: 991px) {
   #quarto-header #navbarCollapse {
-    display: block !important;
+    display: flex !important;
+    flex-direction: column;
+    align-items: stretch;
     position: fixed;
     inset: var(--kt-global-nav-top, 0px) auto 0 0;
     z-index: 1060;
@@ -110,9 +112,8 @@
     height: calc(100dvh - var(--kt-global-nav-top, 0px));
     max-height: 100dvh;
     margin: 0;
-    padding: 0 0 1rem;
-    overflow-x: hidden;
-    overflow-y: auto;
+    padding: 0;
+    overflow: hidden;
     overscroll-behavior: contain;
     visibility: hidden;
     pointer-events: none;
@@ -151,9 +152,7 @@
 
   #quarto-header #kt-global-nav-toolbar {
     display: flex;
-    position: sticky;
-    top: 0;
-    z-index: 1;
+    flex: 0 0 auto;
     align-items: center;
     justify-content: space-between;
     min-height: 3.2rem;
@@ -171,9 +170,18 @@
     padding: .55rem .75rem;
   }
 
+  /* Only the menu scrolls. Keep the language link reachable with every group open. */
+  #quarto-header #navbarCollapse .navbar-nav.me-auto {
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
   #quarto-header #navbarCollapse .navbar-nav.ms-auto {
-    margin: .7rem 0 0 !important;
-    padding: .55rem .85rem;
+    flex: 0 0 auto;
+    margin: 0 !important;
+    padding: .5rem .75rem calc(.5rem + env(safe-area-inset-bottom, 0px));
     border-top: 1px solid var(--kt-border);
     background: var(--kt-surface-muted);
   }
@@ -181,8 +189,11 @@
   #quarto-header #navbarCollapse .navbar-nav.ms-auto .kt-language-utility {
     display: flex;
     align-items: center;
-    gap: .55rem;
-    padding: .45rem .55rem;
+    gap: .65rem;
+    width: 100%;
+    min-height: 44px;
+    padding: .35rem .5rem;
+    font-weight: 600;
     color: var(--kt-heading);
     background: transparent;
     border: 1px solid transparent;
@@ -196,7 +207,9 @@
 
   #quarto-header #navbarCollapse .kt-language-icon {
     display: block;
-    flex: 0 0 auto;
+    flex: 0 0 20px;
+    width: 20px;
+    height: 20px;
   }
 
   #quarto-header #navbarCollapse .nav-link {

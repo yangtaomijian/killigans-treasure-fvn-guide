@@ -61,7 +61,7 @@ def adapt_kt(s):
     }
 '''+s[end:]
 
-PREFERENCES = 'window.__guideDisplay=(()=>{const e=new Map;return{getItem(t){if(e.has(t))return e.get(t);try{return localStorage.getItem(t)}catch{return null}},setItem(t,r){try{localStorage.setItem(t,r),e.delete(t)}catch{e.set(t,String(r))}}}})();\n'
+PREFERENCES = 'window.__guideDisplay=(()=>{const e=new Map;return{getItem(t){if(e.has(t))return e.get(t);try{return localStorage.getItem(t)}catch{return null}},setItem(t,r){try{localStorage.setItem(t,r),e.delete(t)}catch{e.set(t,String(r))}},removeItem(t){try{localStorage.removeItem(t),e.delete(t)}catch{e.set(t,null)}}}})();\n'
 
 
 def protect_display(root):
@@ -88,6 +88,9 @@ def protect_display(root):
             owner = root / src.lstrip('/') if src.startswith('/') else page.parent / src
             if owner.resolve() != vendor.resolve():
                 continue
+            # A manual choice may have masked a system theme change.
+            text = once(text, 'return storageValue != null ? storageValue : localAlternateSentinel;',
+                        "return storageValue ?? (queryPrefersDark.matches ? 'alternate' : 'default');")
             text, n = re.subn(r'window\.localStorage\.(?=(?:getItem|setItem)\("quarto-color-scheme")',
                               'window.__guideDisplay.', text)
             if n != 3:

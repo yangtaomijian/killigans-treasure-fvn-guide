@@ -16,7 +16,7 @@
     toggle.title = label;
     toggle.setAttribute("aria-label", label);
     try {
-      auto.setAttribute("aria-pressed", String(localStorage.getItem("quarto-color-scheme") === null));
+      auto.setAttribute("aria-pressed", String((window.__guideDisplay || window.localStorage).getItem("quarto-color-scheme") === null));
     } catch {
       auto.setAttribute("aria-pressed", "true");
     }
@@ -33,11 +33,11 @@
     if (event.key === " " || event.key === "Enter") { event.preventDefault(); toggle.click(); }
   });
   auto.addEventListener("click", () => {
-    try {
-      localStorage.removeItem("quarto-color-scheme");
-      // As in DW, native initialization resets its system sentinel as well as the sheets.
-      location.reload();
-    } catch { sync(); }
+    const dark = matchMedia("(prefers-color-scheme: dark)").matches;
+    if (document.body.classList.contains("quarto-dark") !== dark) window.quartoToggleColorScheme();
+    // The native toggle saves its choice. Drop that override to resume live system changes.
+    (window.__guideDisplay || window.localStorage).removeItem("quarto-color-scheme");
+    sync();
   });
   new MutationObserver(sync).observe(document.body, { attributes: true, attributeFilter: ["class"] });
   narrow.addEventListener("change", place);

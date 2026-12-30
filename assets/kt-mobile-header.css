@@ -133,7 +133,7 @@
     max-height: none !important;
   }
   html.kt-two-tier-mobile #quarto-header #navbarCollapse {
-    padding-bottom: calc(var(--drawer-bleed) + 1rem) !important;
+    padding-bottom: var(--drawer-bleed) !important;
   }
   html.kt-two-tier-mobile #quarto-content.page-columns > #kt-page-toc-panel {
     padding-bottom: calc(var(--drawer-bleed) + 1.5rem) !important;
