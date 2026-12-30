@@ -14,7 +14,25 @@ for locale,prefix in [('zh',''),('en','en/')]:
  # Load the map after first-screen assets; keep header and scene setup unblocked.
  for asset in ['vendor/mermaid.min.js', 'kt-story-map.js']:
   t=t.replace(f'<script src="{depth}assets/{asset}"></script>','')
- t=t.replace('</head>',f'<link rel="preload" as="image" href="{depth}assets/home/redroot-ai.webp" fetchpriority="high">\n</head>',1)
+ # Both the sky and the book backdrop use the camp image. Defer only on
+ # entry at the top. Without JS the CSS fallback loads it normally.
+ t=t.replace('</head>',f'<link id="kt-day-preload" rel="preload" as="image" href="{depth}assets/home/redroot-ai.webp" fetchpriority="high">\n'+'''<script>
+(() => {
+  if (location.hash || scrollY || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  try { if (localStorage.getItem('kt-v4-skip') === '1') return; } catch {}
+  const style = document.documentElement.style;
+  const day = new Image();
+  function showCamp() {
+    style.removeProperty('--kt-camp');
+    removeEventListener('scroll', showCamp);
+  }
+  day.onload = day.onerror = showCamp;
+  addEventListener('scroll', showCamp, {once: true, passive: true});
+  style.setProperty('--kt-camp', 'none');
+  day.src = document.getElementById('kt-day-preload').href;
+})();
+</script>
+</head>''',1)
  t=t.replace('</head>','\n'.join(f'<link rel="stylesheet" href="{depth}assets/home/{x}.css">'for x in CSS)+'\n</head>',1)
  t=t.replace('</body>',''.join(f'<script src="{depth}assets/home/{x}.js"></script>'for x in ['experience','approach','tabs','map-loader'])+'\n</body>',1)
  t=t.replace('</body>',f'<script defer src="{depth}assets/portrait-blink/blink.js"></script>\n</body>',1)

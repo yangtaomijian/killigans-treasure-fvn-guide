@@ -4,7 +4,7 @@
 .v4-title{top:27%}
 body.kt-home #quarto-content{margin-top:-240px;padding-top:0;z-index:3;pointer-events:none}
 body.kt-home #quarto-document-content{pointer-events:auto}
-body.kt-home #quarto-content:before{top:240px;background:linear-gradient(to bottom,#0b1420 0%,#0b1420c9 26%,var(--bs-body-bg) 96%),url(camp-ai.webp) center 10%/cover no-repeat}
+body.kt-home #quarto-content:before{top:240px;background:linear-gradient(to bottom,#0b1420 0%,#0b1420c9 26%,var(--bs-body-bg) 96%),var(--kt-camp, url(camp-ai.webp)) center 10%/cover no-repeat}
 body.kt-home .v4-notice{padding-top:0;color:#c4d1c9;text-shadow:0 1px 4px #000}
 #kt-reading.v5-book{animation:none!important;transform:perspective(1600px) translateY(calc((1 - var(--book-ready,1))*145px)) rotateX(calc((1 - var(--book-ready,1))*42deg)) scale(calc(.86 + var(--book-ready,1)*.14));transform-origin:50% 100%;will-change:transform;pointer-events:auto}
 .v4-reduced #kt-reading.v5-book{transform:none;will-change:auto}.v4-reduced body.kt-home #quarto-content{margin-top:0}

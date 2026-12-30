@@ -15,7 +15,7 @@ body.quarto-dark #kt-reading .kt-home-entries{background:radial-gradient(ellipse
 @media(max-width:767px){.v5-cover h2{transform:none}.v5-cover nav a{transform:none!important}#kt-reading .kt-home-entry h3{transform:none}#kt-reading .kt-home-entries:before{width:22px;height:26px}}
 /* Let the grove surround the physical index rather than end at a page boundary. */
 body.kt-home #quarto-content{position:relative;isolation:isolate;background:transparent}
-body.kt-home #quarto-content:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:1080px;pointer-events:none;background:linear-gradient(to bottom,#0b1420 0%,#0b1420a8 25%,var(--bs-body-bg) 96%),url(camp-ai.webp) center 10%/cover no-repeat}
+body.kt-home #quarto-content:before{content:"";position:absolute;z-index:-1;left:0;right:0;top:0;height:1080px;pointer-events:none;background:linear-gradient(to bottom,#0b1420 0%,#0b1420a8 25%,var(--bs-body-bg) 96%),var(--kt-camp, url(camp-ai.webp)) center 10%/cover no-repeat}
 body.kt-home #quarto-document-content>.kt-home-page>h1,body.kt-home #quarto-document-content>.kt-home-page>.kt-home-eyebrow{position:absolute!important;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;margin:0!important;padding:0!important;border:0!important}
 body.kt-home .v4-notice{color:#b5c1bc;padding:18px 10px 10px}
 #kt-reading.v5-book{margin-top:18px!important;box-shadow:0 -8px 27px #79bfca15,0 35px 65px #02080bbf,0 4px 0 #3b281b,inset 0 0 0 2px #92734e,inset 0 0 0 5px #483223}
