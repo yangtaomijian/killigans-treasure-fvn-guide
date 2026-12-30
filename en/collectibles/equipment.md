@@ -56,7 +56,7 @@ You lose the garments when you escape, but their **Dressing Room** appearances c
 
 ### Marchanide Langou: getting and wearing it
 
-On Redroot Wilds Day 8, Cabotte gives Killigan a Marchanide Langou **if you lose the fight or win without the Belt still on**. Killigan equips it automatically by the time you see `Obtained Marchanide Langou`. If you win with the Belt still on, you can get Cabotte’s invitation that night instead.
+On Redroot Wilds Day 8, Cabotte gives Killigan a Marchanide Langou **if you lose the fight or win without the Belt still on**. After the `Obtained Marchanide Langou` notification, advance past the next line and Killigan puts it on automatically. If you win with the Belt still on, you can get Cabotte’s invitation that night instead.
 
 To compare the branches, save before the cry for help while you can still change gear. The game checks the Belt after the fight, so make sure you’ve put it back on after repairs and watch for it breaking and coming off in combat. See the [scene and two Memories](../guide/redroot.md#redroot-wilds-day8).
 

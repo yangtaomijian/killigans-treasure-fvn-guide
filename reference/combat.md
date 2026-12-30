@@ -1,6 +1,6 @@
 # 战斗与 QTE
 
-适用版本：Killigan’s Treasure Public v0.57a。日期按各地显示的 Day 计算。
+以下打法适用于 Public v0.58c，日期按游戏在各地显示的 Day 计算。
 
 <a id="combat-result"></a>
 
@@ -36,6 +36,8 @@
 :::
 
 </details>
+
+[Day 13 在湖边打水漂](../guide/blueleaf-grove.md#blueleaf-day13)要蓄力两次，第二次蓄力成功后才需要瞄准。第二次蓄力或瞄准失败也能接着去游泳。
 
 <a id="combat-regions"></a>
 
@@ -95,7 +97,7 @@
 
 ### Tofi：连续成功出拳，接着防守
 
-选 `Punch to his gut`，即使 QTE 成功，第一拳也可能被 Tofi 挡住。这时继续用同一招，后面操作成功就能打中。每次进攻后还要防守，只有打中他又挡住他的回击，才能赢下这个回合。
+选 `Punch to his gut`，**第一次蓄力成功时，Tofi 会格开这一拳**。如果蓄力失败，他只会闪开，下次成功时仍会格挡。等他格挡过一次，再用同一招蓄力成功就能打中。打中后还得挡住他的回击，才能赢下这一回合。
 
 战后可以核对得分和属性，想练习或比较结果就读本场开始前的存档。和 Tofi 切磋一次就算完成 Prime Attire 中关于他的要求，输了也不用重赛。其余准备见[阿瑞斯行程](../guide/aris.md#day-58-自由行动)。
 
@@ -113,11 +115,11 @@
 
 预赛先打三场切磋，再参加投木与跳跃。切磋可选 `Punch`、`Dodge`、`Counter`：直接出拳后接防守，或先躲避／防住，再完成反击蓄力。分数影响排名与对白，剧情随后进入冠军挑战；投木失败时有一次重试选择。
 
-冠军轮的顺序是 **Tofi → Atama → Matagoffe**。中途输了就会跳过余下的对手，直接进入 Zhokhar 的挑战。可用的招式换成了 `Gutpunch`、`Risky Strike` 和 `Timed Bash`，要根据对手调整打法。
+冠军轮依次对战 **Tofi → Atama → Matagoffe**。每场打三回合，打平就加赛一次，连按成功即可取胜，开了 `No Rapids` 则按住蓄满。中途落败会跳过余下的对手，接下来仍会遇到 Zhokhar 的挑战。
 
-- **Tofi：**先用 `Timed Bash` 完成反应操作，看到他被打乱节奏后，再用 `Gutpunch` 完成蓄力；每回合接着防守。
+- **Tofi：**先用 `Timed Bash` 打乱他的节奏，这一下即使成功也不算命中。接下来用 `Gutpunch` 蓄力出拳，每回合都要挡住他的反击。
 - **Atama：**先用 `Risky Strike` 完成时机点击，突破防守后，改用 `Gutpunch`；接着处理他的回击。
-- **Matagoffe：**第一次成功的 `Gutpunch` 可以命中，之后他会适应这招。重点完成各回合的时机躲避，按得分走完比赛。
+- **Matagoffe：**只有第一次蓄力成功的 `Gutpunch` 能打中他。之后即使换招也打不中，每回合都要看准时机躲开他的回击，才能保住领先。
 
 Zhokhar 的挑战和随后的交手都是主线剧情，跟着动作和 QTE 提示走就能看到相关 Memories，详见[Summit 与 Day 10](../guide/aris.md#day-9athlima-summit-与赛后)。想比较不同的分数和表现，可以读相应比赛开始前的存档。
 

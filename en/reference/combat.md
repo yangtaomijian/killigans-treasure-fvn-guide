@@ -1,6 +1,6 @@
 # Combat & QTEs
 
-For Killigan’s Treasure Public v0.57a. Days follow the dates shown in each region.
+This guide covers combat in Public v0.58c and uses the local Day numbers shown in each region.
 
 <a id="combat-result"></a>
 
@@ -36,6 +36,8 @@ If rapid tapping is difficult, choose `No Rapids` under **QTEs** to hold the but
 :::
 
 </details>
+
+When [skipping stones at the lake on Day 13](../guide/blueleaf-grove.md#blueleaf-day13), charge twice. You only aim if the second charge succeeds. You can still go swimming if you fail the second charge or miss the target.
 
 <a id="combat-regions"></a>
 
@@ -95,7 +97,7 @@ Choose `Talk to him` and answer `Handsome` to distract Matagoffe, then pick `Pun
 
 ### Tofi: keep landing punches, then defend
 
-Choose `Punch to his gut`. Tofi may parry your first punch even if you pass the QTE. If he does, keep using the same move. Later punches can land when you get the input right. Remember to defend after each attack, since winning a round takes both a hit and a block.
+Choose `Punch to his gut`. **Tofi parries the first punch you charge successfully.** If you miss the charge, he dodges and still parries your next successful punch. After the parry, each successful charge lands a hit. Block his counterattack as well to win the round.
 
 Check your score and stats after the spar. One bout with Tofi, win or lose, counts toward Prime Attire. You also need to face Matagoffe and Atama. Load a save from before the spar to practise or try a different approach. See [Aris journey](../guide/aris.md#days-58-free-exploration).
 
@@ -113,11 +115,11 @@ Choose `Outsmart him` to kick up dirt and block Atama’s view, then switch to `
 
 The qualifiers begin with three spars, followed by the log toss and jump. Spar actions are `Punch`, `Dodge` and `Counter`: punch and then defend, or dodge/block first and complete the charge counterattack. Scores affect ranking and dialogue before the story reaches the champion challenge. A failed log toss offers one retry.
 
-You face **Tofi → Atama → Matagoffe** in order. If you lose, you skip the remaining opponents and go straight to Zhokhar’s challenge. The moves change to `Gutpunch`, `Risky Strike` and `Timed Bash`. Pick a tactic for each opponent below.
+You face **Tofi → Atama → Matagoffe** in order. Each bout lasts three rounds. If the score is tied, win the tiebreaker by tapping rapidly or holding until fully charged with `No Rapids`. Losing a bout skips the remaining opponents, but Zhokhar still challenges you.
 
-- **Tofi:** use `Timed Bash` and complete the reaction input; once his rhythm is disrupted, use `Gutpunch` and complete the charge. Defend in each round.
+- **Tofi:** open with `Timed Bash`. A successful reaction breaks his rhythm without scoring a hit. Switch to `Gutpunch` and charge your punches. Block his counterattack every round.
 - **Atama:** use `Risky Strike` and complete the timed click to break his guard, then switch to `Gutpunch`. Handle his return attack afterwards.
-- **Matagoffe:** the first successful `Gutpunch` can hit, after which he adapts to it. Focus on each round’s timed dodge and follow the score through the match.
+- **Matagoffe:** only your first successfully charged `Gutpunch` lands. Even switching moves won’t land another hit, so time your dodges each round to protect your lead.
 
 Follow the action and QTE prompts through Zhokhar’s challenge and the fight that follows to see the main-story Memories covered in [Summit and Day 10](../guide/aris.md#day-9-athlima-summit-and-its-aftermath). To compare scores or try other moves, load a save from before the match.
 

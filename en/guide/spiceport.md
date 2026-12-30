@@ -1,6 +1,6 @@
 # Spiceport
 
-For Killigan’s Treasure Public v0.57a. This volume runs from arrival through departure on Spiceport Day 8; Day numbers are those displayed in the city. Mild story hints follow.
+This chapter covers your stay in Spiceport in Killigan’s Treasure Public v0.58c, from arrival to departure on Day 8. It uses the city’s local Day numbers and includes a few story hints.
 
 ::: {.kt-read-answer}
 **Two timing decisions can change what you see in Spiceport.**

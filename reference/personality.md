@@ -1,6 +1,6 @@
 # 性格与重要差分
 
-适用版本：Killigan’s Treasure Public v0.57a。Personality 随旅途选择变化；Noble、Neutral、Barbaric 显示当前倾向，会影响一些台词、动作和选项。[旅程总览](../index.md)可按地区查具体行动。
+在 Public v0.58c 中，旅途中的选择会改变 Killigan 的性格（Personality），进而影响他在[各地](../index.md)的台词、动作和可选回答。
 
 ## Noble / Neutral / Barbaric 是什么
 
@@ -8,7 +8,7 @@
 
 ## Neutral 有独特内容吗？
 
-**有些场景里，Neutral 有自己独特的动作。**例如[斯派斯港 Day 2 的 Zhokhar 房间早晨](#spiceport-day2-personality)，同一件事就有三种处理方式。想比较这三种反应，得从更早的普通存档开始，留出调整性格的时间。
+[斯派斯港 Day 2 早晨](#spiceport-day2-personality)，性格指针靠近正中时，Killigan 才会在 Zhokhar 的房间里拿桶。**即使图标还显示 Neutral，指针偏左或偏右时也可能触发另外两种反应。** 想看齐三种反应，记得留个早些时候的存档，给自己留出调整性格的机会。
 
 ## 按地区查差分
 
@@ -75,7 +75,7 @@ Killigan 进浴池时究竟会脱掉哪些衣物，还要看他原本穿了什�
 
 ### 阿瑞斯 Day 11：宴会赠金
 
-宴会上的 **2000 Ouros** 可以选 `Take it` 收下。若想谢绝，先看下面的回答是否**当前可选**。性格居中时，两项都会锁住，只能收下钱。
+宴会上选 `Take it` 就能收下 **2000 Ouros**。即使图标显示 Neutral，只要指针足够偏向一侧，也可能有一句推辞的话可选。如果两个拒绝选项都锁着，就只能收下这笔钱。
 
 - 更偏 **Barbaric**：`Cast it aside`，挥开钱袋后要求帮助阿瑞斯的居民。
 - 更偏 **Noble**：`Give it to the beasts of Aris`，礼貌地请对方把钱分给阿瑞斯的居民。

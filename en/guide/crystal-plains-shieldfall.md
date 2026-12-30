@@ -1,6 +1,6 @@
 # Crystal Plains, ???, and Shieldfall Vale
 
-Follow the Day number shown at each stop between Aris and the Spiceport gate in Killigan’s Treasure Public v0.57a. The game labels one stretch **???**. Its section below includes a few scene hints.
+Follow the Day number shown at each stop between Aris and the Spiceport gate in Killigan’s Treasure Public v0.58c. The game labels one stretch **???**. Its section below includes a few scene hints.
 
 <a id="crystal-plains"></a>
 

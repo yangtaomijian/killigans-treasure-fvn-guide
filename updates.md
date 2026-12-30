@@ -66,6 +66,14 @@ include-after-body:
 
 ## 版本更新 {#guide-versions .update-group .major-update}
 
+### Public 0.58c · 攻略勘误 {#corrections-058c}
+
+<time datetime="2026-12-31">2026 年 12 月 31 日</time>
+
+- [蓝叶森林 Day 13](guide/blueleaf-grove.md#blueleaf-day13) 打水漂时，胜负取决于第二次蓄力和随后的瞄准。攻略也补全了下午两种报酬和 Cabotte 邀约的分支。
+- 修正了[性格](reference/personality.md)对拿桶和推辞报酬的影响，即使图标同样显示 Neutral，指针的位置也会影响可选的回答。
+- [换装](collectibles/dressing-room.md)和[装备](collectibles/equipment.md)页分别注明了什么时候能拿到衣服、哪些会自动穿上，以及什么时候能在 Gallery 里查看。
+
 ### Public 0.58 · 攻略更新 {#public-0-58}
 
 攻略于 <time datetime="2026-12-03">2026 年 12 月 3 日</time> 更新，适用于公开版 **0.58c**。这个版本到蓝叶森林 Day 13 当晚结束，次日的比赛只在剧情中提到，还不能参加。

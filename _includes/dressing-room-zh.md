@@ -499,7 +499,7 @@
 <dl>
 <dt>开放类型</dt><dd>可选</dd>
 <dt>对应衣物</dt><dd>Marchanide Langou</dd>
-<dt>开放方式</dt><dd>荒野第 8 天战败，或获胜后检查时已没有穿着腰带（Belt），取得并自动穿上 Marchanide Langou。</dd>
+<dt>开放方式</dt><dd>红根镇荒野第 8 天战败，或获胜后身上没有腰带（Belt）时，Cabotte 会送你 Marchanide Langou，拿到就能解锁这个编号。</dd>
 <dt>最早机会</dt><dd>红根荒野第 8 天战斗后</dd>
 <dt>错过后 / 补收</dt><dd>只补这件装备或外观时，离开斯派斯港、转入蓝叶森林的剧情中，尚未持有就会得到补发。比较早期 Cabotte 邀约、荒野分支或 Aris Day 2 赠衣时，仍须从相应早期选择前的普通存档分支。</dd>
 </dl>
@@ -755,7 +755,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>盾落谷第 1 天日终随剧情开放；Zhokhar 同时加入主角的同行团队（Treasure Crew）。</dd>
 <dt>最早机会</dt><dd>盾落谷第 1 天日终</dd>
-<dt>错过后 / 补收</dt><dd>从该日结束前正常推进。</dd>
+<dt>错过后 / 补收</dt><dd>也可以从 THE CATALYST、THE THRUST 或 THE WAGON 开始，选完开场预设就能解锁。这三个起点不会解锁 Gallery 入口。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#shieldfall-vale">剧情开放位置</a></p>
 </section>
@@ -765,7 +765,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>盾落谷第 1 天日终随剧情开放；Zhokhar 同时加入主角的同行团队（Treasure Crew）。</dd>
 <dt>最早机会</dt><dd>盾落谷第 1 天日终</dd>
-<dt>错过后 / 补收</dt><dd>从该日结束前正常推进。</dd>
+<dt>错过后 / 补收</dt><dd>也可以从 THE CATALYST、THE THRUST 或 THE WAGON 开始，选完开场预设就能解锁。这三个起点不会解锁 Gallery 入口。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#shieldfall-vale">剧情开放位置</a></p>
 </section>
@@ -1235,7 +1235,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>盾落谷第 1 天日终随剧情开放；Zhokhar 同时加入主角的同行团队（Treasure Crew）。</dd>
 <dt>最早机会</dt><dd>盾落谷第 1 天日终</dd>
-<dt>错过后 / 补收</dt><dd>从该日结束前正常推进。</dd>
+<dt>错过后 / 补收</dt><dd>也可以从 THE CATALYST、THE THRUST 或 THE WAGON 开始，选完开场预设就能解锁。这三个起点不会解锁 Gallery 入口。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#shieldfall-vale">剧情开放位置</a></p>
 </section>
@@ -1245,7 +1245,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>从 ??? 返回水晶平原第 13 天，看到返回画面后开放人物分组与 Birdigan、Ray 的上身服装（Armor）选项。</dd>
 <dt>最早机会</dt><dd>水晶平原第 13 天返回画面</dd>
-<dt>错过后 / 补收</dt><dd>从返回画面前正常推进；换装选项随场景开放。</dd>
+<dt>错过后 / 补收</dt><dd>从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">剧情开放位置</a></p>
 </section>
@@ -1255,7 +1255,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>从 ??? 返回水晶平原第 13 天，看到返回画面后开放人物分组与 Birdigan、Ray 的上身服装（Armor）选项。</dd>
 <dt>最早机会</dt><dd>水晶平原第 13 天返回画面</dd>
-<dt>错过后 / 补收</dt><dd>从返回画面前正常推进；换装选项随场景开放。</dd>
+<dt>错过后 / 补收</dt><dd>从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">剧情开放位置</a></p>
 </section>
@@ -1265,7 +1265,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>从 ??? 返回水晶平原第 13 天，看到返回画面后开放人物分组与 Birdigan、Ray 的上身服装（Armor）选项。</dd>
 <dt>最早机会</dt><dd>水晶平原第 13 天返回画面</dd>
-<dt>错过后 / 补收</dt><dd>从返回画面前正常推进；换装选项随场景开放。</dd>
+<dt>错过后 / 补收</dt><dd>从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">剧情开放位置</a></p>
 </section>
@@ -1275,7 +1275,7 @@
 <dt>开放类型</dt><dd>剧情自动</dd>
 <dt>开放方式</dt><dd>从 ??? 返回水晶平原第 13 天，看到返回画面后开放人物分组与 Birdigan、Ray 的上身服装（Armor）选项。</dd>
 <dt>最早机会</dt><dd>水晶平原第 13 天返回画面</dd>
-<dt>错过后 / 补收</dt><dd>从返回画面前正常推进；换装选项随场景开放。</dd>
+<dt>错过后 / 补收</dt><dd>从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">剧情开放位置</a></p>
 </section>

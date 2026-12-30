@@ -58,13 +58,13 @@ Version 0.58 continues beyond the Day 12 camp to the lake. Adjust your outfit be
 
 You’ll see Macsen and Zhokhar sunbathing on shore before the choice appears. Choose `Bask with the boys` to get a separate Memory of Killigan joining them, or `I'll pass` to go straight to skipping rocks with Zhokhar.
 
-Charge twice to skip a rock. If you pass the second charge, you’ll get to aim. In 0.58c you can still go swimming even if you release the second charge early or miss your aim. To compare the different reactions, save before the second charge.
+The first charge doesn’t decide the bet. Pass the second charge and hit the target to win **50 Ouros** from Zhokhar. You’ll still go swimming if you release early or miss. Save before the second charge if you want another try.
 
 <a id="blueleaf-day13-swim"></a>
 
 ### At the shared swim: check for missed research pages
 
-If you missed **Balls Research (by Mac)** on Day 10, Macsen has a chance to give you his notes during the conversation before the shared swim. These are extra pages under existing characters, not four new character entries.
+If you missed **Balls Research (by Mac)** on Day 10, Macsen hands you the notes just before everyone goes swimming, whether you won or lost the bet.
 
 Once you get the notes, turn to the research page under each character in **People → Killigan, Cabotte, Cookie, and Zhokhar**. With adult images off, you can still read the text even if the illustrations are hidden. See [Codex](../collectibles/codex.md#codex-balls-research).
 
@@ -77,10 +77,10 @@ After everyone finishes swimming and splashing around, you choose whom to help t
 | Choice | What happens |
 |---|---|
 | `Practically` | Take Cookie’s fishing gear and fish for 12 attempts. You’re [paid for the current catch](#blueleaf-day13-fishing-issue) before returning to camp. |
-| `Magically` | Join Macsen at the lake. At `Take a look?`, choose `Sure` to look at the distant bathers or `Nah` to skip the look. |
+| `Magically` | If you fish with Macsen, Cookie pays you **50 Ouros** when you return to camp. At `Take a look?`, choose `Sure` to see the distant bathers or `Nah` to skip the scene. The pay is the same either way. |
 | `Cabottically` | Help Cabotte at the wagon. This option is unavailable if you’re dating Macsen or Zhokhar. |
 
-If you chose `Cabottically`, choose `Sure, I'm down` at the wagon to accept Cabotte’s invitation or `Nah, rather not` to decline. If you decline, you’ll finish sorting goods and head to dinner. This invitation is separate from the Day 8 fight and Belt requirements. See [Relationships](../reference/relationships.md#cabotte-grove-day13).
+If you chose `Cabottically`, choose `Sure, I'm down` at the wagon to accept Cabotte’s invitation or `Nah, rather not` to decline. You’ll sort the goods and head to dinner either way. The game shows **Brawn +2** if you accept or **Brawn +3** if you decline. This invitation is separate from the Day 8 fight and Belt requirements. See [Relationships](../reference/relationships.md#cabotte-grove-day13).
 
 <a id="blueleaf-day13-dinner"></a>
 
@@ -99,7 +99,7 @@ Save before the contest question if you want to see the different bedtime conver
 <a id="public-v0.57a-当前截止位置"></a>
 <a id="blueleaf-cutoff"></a>
 
-## Where Public v0.58 ends
+## Where Public v0.58c ends {#where-public-v0.58-ends}
 
 **The current version ends at bedtime on Day 13.** The next day’s contest is only a preview and isn’t playable yet.
 

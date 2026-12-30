@@ -1,5 +1,5 @@
 {
-  "version": "Public v0.57a",
+  "version": "Public v0.58c",
   "groups": [
     {
       "id": "treasure-crew",
@@ -2149,8 +2149,8 @@
       },
       "kind": "optional",
       "publicUnlockText": {
-        "zh": "荒野第 8 天战败，或获胜后检查时已没有穿着腰带（Belt），取得并自动穿上 Marchanide Langou。",
-        "en": "Receive and wear Marchanide Langou after losing the Wilds Day 8 fight, or winning without the Belt still worn at the check."
+        "zh": "红根镇荒野第 8 天战败，或获胜后身上没有腰带（Belt）时，Cabotte 会送你 Marchanide Langou，拿到就能解锁这个编号。",
+        "en": "On Redroot Wilds Day 8, lose the fight or win without the Belt still on. This option unlocks as soon as Cabotte gives you the Marchanide Langou."
       },
       "earliest": {
         "zh": "红根荒野第 8 天战斗后",
@@ -3070,8 +3070,8 @@
         "en": "End of Shieldfall Vale Day 1"
       },
       "recovery": {
-        "zh": "从该日结束前正常推进。",
-        "en": "Play forward from before that day ends."
+        "zh": "也可以从 THE CATALYST、THE THRUST 或 THE WAGON 开始，选完开场预设就能解锁。这三个起点不会解锁 Gallery 入口。",
+        "en": "You can also unlock this option by completing the opening choices for THE CATALYST, THE THRUST or THE WAGON. These starts won’t unlock the Gallery itself."
       },
       "links": [
         {
@@ -3106,8 +3106,8 @@
         "en": "End of Shieldfall Vale Day 1"
       },
       "recovery": {
-        "zh": "从该日结束前正常推进。",
-        "en": "Play forward from before that day ends."
+        "zh": "也可以从 THE CATALYST、THE THRUST 或 THE WAGON 开始，选完开场预设就能解锁。这三个起点不会解锁 Gallery 入口。",
+        "en": "You can also unlock this option by completing the opening choices for THE CATALYST, THE THRUST or THE WAGON. These starts won’t unlock the Gallery itself."
       },
       "links": [
         {
@@ -4798,8 +4798,8 @@
         "en": "End of Shieldfall Vale Day 1"
       },
       "recovery": {
-        "zh": "从该日结束前正常推进。",
-        "en": "Play forward from before that day ends."
+        "zh": "也可以从 THE CATALYST、THE THRUST 或 THE WAGON 开始，选完开场预设就能解锁。这三个起点不会解锁 Gallery 入口。",
+        "en": "You can also unlock this option by completing the opening choices for THE CATALYST, THE THRUST or THE WAGON. These starts won’t unlock the Gallery itself."
       },
       "links": [
         {
@@ -4834,8 +4834,8 @@
         "en": "Crystal Plains Day 13 return image"
       },
       "recovery": {
-        "zh": "从返回画面前正常推进；换装选项随场景开放。",
-        "en": "Play forward from before the return image; the scene opens the appearances."
+        "zh": "从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。",
+        "en": "On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene."
       },
       "links": [
         {
@@ -4870,8 +4870,8 @@
         "en": "Crystal Plains Day 13 return image"
       },
       "recovery": {
-        "zh": "从返回画面前正常推进；换装选项随场景开放。",
-        "en": "Play forward from before the return image; the scene opens the appearances."
+        "zh": "从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。",
+        "en": "On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene."
       },
       "links": [
         {
@@ -4906,8 +4906,8 @@
         "en": "Crystal Plains Day 13 return image"
       },
       "recovery": {
-        "zh": "从返回画面前正常推进；换装选项随场景开放。",
-        "en": "Play forward from before the return image; the scene opens the appearances."
+        "zh": "从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。",
+        "en": "On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene."
       },
       "links": [
         {
@@ -4942,8 +4942,8 @@
         "en": "Crystal Plains Day 13 return image"
       },
       "recovery": {
-        "zh": "从返回画面前正常推进；换装选项随场景开放。",
-        "en": "Play forward from before the return image; the scene opens the appearances."
+        "zh": "从 ??? 返回水晶平原，看到闪光后继续读到主角开口。直接从 THE CATALYST、THE THRUST 或 THE WAGON 开始会跳过这段。",
+        "en": "On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene."
       },
       "links": [
         {

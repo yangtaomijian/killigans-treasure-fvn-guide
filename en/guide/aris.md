@@ -1,6 +1,6 @@
 # Aris
 
-This chapter follows the local Day numbers shown in Aris in Killigan’s Treasure Public v0.57a.
+This itinerary follows the Day numbers shown in Aris in Public v0.58c.
 
 ## How to use this volume
 

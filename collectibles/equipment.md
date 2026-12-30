@@ -56,7 +56,7 @@
 
 ### Marchanide Langou：取得与穿着
 
-红根镇荒野 Day 8，**如果战败，或获胜后身上没有 Belt**，Cabotte 就会送你 Marchanide Langou。看到 `Obtained Marchanide Langou` 提示时，主角已经自动穿上了它。如果获胜后仍穿着 Belt，这次就拿不到 langou，但当晚有机会收到 Cabotte 的邀约。
+红根镇荒野 Day 8，**如果战败，或获胜后身上没有 Belt**，Cabotte 就会送你 Marchanide Langou。看到 `Obtained Marchanide Langou` 提示后，再往下读一句，主角就会自动穿上它。如果获胜后仍穿着 Belt，这次就拿不到 langou，但当晚有机会收到 Cabotte 的邀约。
 
 想比较两个分支，先在听到求救前留普通存档，那时还能调整装备。游戏检查的是战斗结束时的穿着，Belt 在战斗中损坏会自动卸下，先前修好的也要重新穿上。详见[具体场景与两条 Memories](../guide/redroot.md#redroot-wilds-day8)。
 

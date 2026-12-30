@@ -54,13 +54,13 @@ Day 10 Macsen 会介绍大家共用的 trunk，试用后在接下来的营地也
 
 在岸边看到 Macsen 和 Zhokhar 晒太阳后，选 `Bask with the boys` 加入他们，就能再看到 Killigan 晒太阳的那条 Memories，选 `I'll pass` 则直接和 Zhokhar 去打水漂。
 
-打水漂先蓄力两次，第二次蓄力成功后再瞄准。用 0.58c 时，第二次提前松手或之后瞄准失败，都可以继续去湖里游泳，不必为此读档。想看不同回应，可以在第二次蓄力前存档。
+打水漂时，第一次蓄力的结果不影响胜负。第二次蓄力成功后再瞄准，命中就能从 Zhokhar 那里赢得 **50 Ouros**。提前松手或瞄偏也能继续游泳，想重试可以在第二次蓄力前存档。
 
 <a id="blueleaf-day13-swim"></a>
 
-### 能进入共同泳湖段时：查漏研究附页
+### 下水前补领研究附页 {#能进入共同泳湖段时查漏研究附页}
 
-如果 Day 10 漏领了 **Balls Research (by Mac)**，在大家一起下水前的谈话中，Macsen 还有机会把笔记交给你。收到后要翻到已有角色条目下的附页，人物列表里不会多出四个新条目。
+如果 Day 10 漏领了 **Balls Research (by Mac)**，打完水漂后 Macsen 会在大家下水前把笔记交给你，无论输赢都能补领。
 
 拿到笔记后，到 **People → Killigan、Cabotte、Cookie、Zhokhar** 各翻到研究附页。关闭成人图片时，插图会被遮挡，但文字仍能读。详见 [Codex](../collectibles/codex.md#codex-balls-research)。
 
@@ -73,10 +73,10 @@ Day 10 Macsen 会介绍大家共用的 trunk，试用后在接下来的营地也
 | 选项 | 去做什么 |
 |---|---|
 | `Practically` | 接过 Cookie 的钓具去钓鱼，共有 12 次尝试，之后按当次鱼获[结算报酬](#blueleaf-day13-fishing-issue)，再回营地。 |
-| `Magically` | 和 Macsen 一起去湖里。遇到 `Take a look?` 时，`Sure` 会查看远处的沐浴者，`Nah` 则跳过。 |
+| `Magically` | 和 Macsen 一起捕鱼，回营地后得到 **50 Ouros**。在 `Take a look?` 选 `Sure` 能看到远处的沐浴者，选 `Nah` 则跳过画面，报酬相同。 |
 | `Cabottically` | 单身时可以去帮 Cabotte。已和 Macsen 或 Zhokhar 正式交往就不会出现这一项。 |
 
-选了 `Cabottically` 才会到马车旁。选 `Sure, I'm down` 接受 Cabotte 的邀请，或选 `Nah, rather not` 拒绝。拒绝后会继续整理货物，再回去吃晚餐。这次邀约与 Day 8 的战斗和 Belt 条件无关，详见[关系页](../reference/relationships.md#cabotte-grove-day13)。
+选了 `Cabottically` 才会到马车旁。选 `Sure, I'm down` 接受 Cabotte 的邀请，或选 `Nah, rather not` 拒绝。两条路线都会整理货物再回去吃晚餐，接受后显示 **Brawn +2**，拒绝后显示 **Brawn +3**。这次邀约与 Day 8 的战斗和 Belt 条件无关，详见[关系页](../reference/relationships.md#cabotte-grove-day13)。
 
 <a id="blueleaf-day13-dinner"></a>
 
@@ -95,7 +95,7 @@ Day 10 Macsen 会介绍大家共用的 trunk，试用后在接下来的营地也
 <a id="public-v0.57a-当前截止位置"></a>
 <a id="blueleaf-cutoff"></a>
 
-## Public v0.58 当前截止位置
+## Public v0.58c 当前截止位置 {#public-v0.58-当前截止位置}
 
 **当前版本到 Day 13 的睡前剧情为止。**次日比赛只是预告，暂时还不能玩。
 

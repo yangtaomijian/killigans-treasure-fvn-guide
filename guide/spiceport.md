@@ -1,6 +1,6 @@
 # 斯派斯港（Spiceport）
 
-本篇按 Killigan’s Treasure Public v0.57a 中斯派斯港显示的日期，从抵达当天写到 Day 8 离城，含少量剧情提示。
+本章从抵达斯派斯港写到 Day 8 离城，日期按 Public v0.58c 在城内显示的 Day 计算，含少量剧情提示。
 
 ::: {.kt-read-answer}
 **安排行程前，先看两处容易错过的机会。**

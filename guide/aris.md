@@ -1,6 +1,6 @@
 # 阿瑞斯（Aris）
 
-本章按 Killigan’s Treasure Public v0.57a 的阿瑞斯当地日期安排行程，Day 数以游戏画面为准。
+本章按 Public v0.58c 在阿瑞斯显示的日期安排行程。
 
 ## 本章怎么查
 

@@ -1,10 +1,10 @@
 # Dressing Room: outfits, expressions and unlocks
 
-For Killigan’s Treasure Public v0.57a. Once you pick a **Character** in the **Dressing Room**, you can change their Expressions and Outfit independently. See [Equipment](equipment.md) for item locations, stats and wearing requirements, or [Help](../help.md#help-item-status) for menus and transferring saves.
+In the **Dressing Room** in Public v0.58c, you can change a character’s Expressions and Outfit independently. See [Equipment](equipment.md) for item locations, stats and wearing requirements, or [Help](../help.md#help-item-status) for menus and save transfers.
 
 ## Dressing Room locator {#dressing-room-locator}
 
-Choose a **Character** and **Outfit category**, then look up the **value in the circular control** to see how to unlock it. The values match the game, including `3_r` and `3_h`. Gaps in the numbering are normal.
+The numbers match the values in the game’s circular selector, including `3_r` and `3_h`. Gaps in the numbering don’t mean you missed an outfit.
 
 **Two values don’t always mean two outfits.** Receiving Prime Attire unlocks `3_r`, and the story unlocks `3_h` after the competition. Neither value displays the garment in this release, so you don’t need to collect two separate outfits.
 
@@ -65,4 +65,6 @@ All three Blueleaf Grove gifts are Special equipment, a category that doesn’t 
 
 To add an expression, replay the scene where it appears. For a story outfit, check whether you’ve reached the point where it unlocks. If you missed a purchase, see whether you can still visit the shop. If you’ve left the area or missed a one-time reward, reload a regular save before the purchase or choice.
 
-Trailmarkers start you at a chapter preset without recreating your earlier choices. After loading an old save or moving devices, your lists still depend on which viewing and outfit records you kept. See [returning-player Help](../help.md#help-trailmarkers) for details.
+Starting from **THE CATALYST, THE THRUST or THE WAGON** adds Zhokhar to Treasure Crew and unlocks the Shieldfall outfits for Zhokhar and Binini. None of these starts unlocks the [Gallery menu](../help.md#help-menu) or adds the Crystal Plains and ??? groups.
+
+If you move to another device, loading an old save won’t necessarily restore your lists. Outfits and expressions depend on the unlocks and viewing history on that device. See [returning-player Help](../help.md#help-trailmarkers).

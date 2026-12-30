@@ -66,6 +66,14 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Guide releases {#guide-versions .update-group .major-update}
 
+### Public 0.58c · Guide corrections {#corrections-058c}
+
+<time datetime="2026-12-31">December 31, 2026</time>
+
+- On [Day 13 in Blueleaf Grove](guide/blueleaf-grove.md#blueleaf-day13), the second charge and your aim decide the stone-skipping bet. The guide now covers both afternoon rewards and the branches of Cabotte’s invitation.
+- The [Personality guide](reference/personality.md) now explains how the pointer position affects whether Killigan takes the bucket or can turn down payment, even when the icon still reads Neutral.
+- [Dressing Room](collectibles/dressing-room.md) and [Equipment](collectibles/equipment.md) now distinguish when you get an outfit, when Killigan puts it on automatically and when it appears in the Gallery.
+
 ### Public 0.58 · Guide update {#public-0-58}
 
 The <time datetime="2026-12-03">December 3, 2026</time> guide update covers Public **0.58c** through the evening of Blueleaf Grove Day 13. The story mentions the next day’s contest, but you can’t enter it in this version.

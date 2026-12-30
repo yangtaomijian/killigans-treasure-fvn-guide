@@ -499,7 +499,7 @@
 <dl>
 <dt>Unlock type</dt><dd>Optional</dd>
 <dt>Related garment</dt><dd>Marchanide Langou</dd>
-<dt>How to unlock</dt><dd>Receive and wear Marchanide Langou after losing the Wilds Day 8 fight, or winning without the Belt still worn at the check.</dd>
+<dt>How to unlock</dt><dd>On Redroot Wilds Day 8, lose the fight or win without the Belt still on. This option unlocks as soon as Cabotte gives you the Marchanide Langou.</dd>
 <dt>Earliest opportunity</dt><dd>After the Redroot Wilds Day 8 fight</dd>
 <dt>Recovery</dt><dd>To recover the item or appearance, the story gives it to you if still missing when leaving Spiceport for Blueleaf Grove. To compare the early Cabotte invitation, Wilds branch or Aris Day 2 gift, return to a regular save before the relevant early choice.</dd>
 </dl>
@@ -755,7 +755,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>Unlocked at the end of Shieldfall Vale Day 1; Zhokhar also joins Treasure Crew.</dd>
 <dt>Earliest opportunity</dt><dd>End of Shieldfall Vale Day 1</dd>
-<dt>Recovery</dt><dd>Play forward from before that day ends.</dd>
+<dt>Recovery</dt><dd>You can also unlock this option by completing the opening choices for THE CATALYST, THE THRUST or THE WAGON. These starts won’t unlock the Gallery itself.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#shieldfall-vale">Story unlock point</a></p>
 </section>
@@ -765,7 +765,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>Unlocked at the end of Shieldfall Vale Day 1; Zhokhar also joins Treasure Crew.</dd>
 <dt>Earliest opportunity</dt><dd>End of Shieldfall Vale Day 1</dd>
-<dt>Recovery</dt><dd>Play forward from before that day ends.</dd>
+<dt>Recovery</dt><dd>You can also unlock this option by completing the opening choices for THE CATALYST, THE THRUST or THE WAGON. These starts won’t unlock the Gallery itself.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#shieldfall-vale">Story unlock point</a></p>
 </section>
@@ -1235,7 +1235,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>Unlocked at the end of Shieldfall Vale Day 1; Zhokhar also joins Treasure Crew.</dd>
 <dt>Earliest opportunity</dt><dd>End of Shieldfall Vale Day 1</dd>
-<dt>Recovery</dt><dd>Play forward from before that day ends.</dd>
+<dt>Recovery</dt><dd>You can also unlock this option by completing the opening choices for THE CATALYST, THE THRUST or THE WAGON. These starts won’t unlock the Gallery itself.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#shieldfall-vale">Story unlock point</a></p>
 </section>
@@ -1245,7 +1245,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>The return image on Crystal Plains Day 13, after ???, opens the groups and Birdigan / Ray Armor options.</dd>
 <dt>Earliest opportunity</dt><dd>Crystal Plains Day 13 return image</dd>
-<dt>Recovery</dt><dd>Play forward from before the return image; the scene opens the appearances.</dd>
+<dt>Recovery</dt><dd>On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">Story unlock point</a></p>
 </section>
@@ -1255,7 +1255,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>The return image on Crystal Plains Day 13, after ???, opens the groups and Birdigan / Ray Armor options.</dd>
 <dt>Earliest opportunity</dt><dd>Crystal Plains Day 13 return image</dd>
-<dt>Recovery</dt><dd>Play forward from before the return image; the scene opens the appearances.</dd>
+<dt>Recovery</dt><dd>On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">Story unlock point</a></p>
 </section>
@@ -1265,7 +1265,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>The return image on Crystal Plains Day 13, after ???, opens the groups and Birdigan / Ray Armor options.</dd>
 <dt>Earliest opportunity</dt><dd>Crystal Plains Day 13 return image</dd>
-<dt>Recovery</dt><dd>Play forward from before the return image; the scene opens the appearances.</dd>
+<dt>Recovery</dt><dd>On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">Story unlock point</a></p>
 </section>
@@ -1275,7 +1275,7 @@
 <dt>Unlock type</dt><dd>Story automatic</dd>
 <dt>How to unlock</dt><dd>The return image on Crystal Plains Day 13, after ???, opens the groups and Birdigan / Ray Armor options.</dd>
 <dt>Earliest opportunity</dt><dd>Crystal Plains Day 13 return image</dd>
-<dt>Recovery</dt><dd>Play forward from before the return image; the scene opens the appearances.</dd>
+<dt>Recovery</dt><dd>On the way back from ??? to Crystal Plains, continue past the flash until Killigan speaks. Starting from THE CATALYST, THE THRUST or THE WAGON skips this scene.</dd>
 </dl>
 <p><a href="../guide/crystal-plains-shieldfall.html#crystal-return">Story unlock point</a></p>
 </section>

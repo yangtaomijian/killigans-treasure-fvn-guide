@@ -1,10 +1,10 @@
 # Dressing Room：服装、表情与解锁
 
-适用版本：Killigan’s Treasure Public v0.57a。在 **Dressing Room** 选好人物（Character）后，可以分别调整表情（Expressions）和服装（Outfit）。衣物的取得方式、属性和穿戴条件见[装备页（Equipment）](equipment.md)，菜单和存档迁移问题见[帮助](../help.md#help-item-status)。
+在 Public v0.58c 的 **Dressing Room** 里，选好角色后就能分别调整表情（Expressions）和服装（Outfit）。衣物的取得方式、属性和穿戴条件见[装备页（Equipment）](equipment.md)，菜单和存档迁移问题见[帮助](../help.md#help-item-status)。
 
 ## Dressing Room 定位器 {#dressing-room-locator}
 
-先选人物和服装部位，再对照游戏圆圈里的编号查取得方法。编号沿用游戏里的写法，包括 `3_r`、`3_h`，中间有跳号也不必逐个补齐。
+这里的编号和游戏里圆圈中的数字一致，包括 `3_r`、`3_h` 这样的写法。编号不连续并不代表漏了衣服。
 
 **一个编号不一定对应一套外观。** 取得特制参赛服（Prime Attire）会开放 `3_r`，赛后剧情会开放 `3_h`，但本版选中这两项都不会显示对应衣物，无须另找两套服装。
 
@@ -65,4 +65,6 @@
 
 补表情可以读回场景前的普通存档，补剧情外观则要走到相应的剧情节点。错过商店里的衣物时，先看之后还能不能进店购买。如果已离开当地，或错过了只能领取一次的奖励，就读回还能购买或重新选择的普通存档。
 
-Trailmarker 会从预设的章节起点开始，不能还原原存档里的每一次选择。读取旧档或换设备后，可选列表还取决于本机保留了哪些观看和换装记录，详见[回归帮助](../help.md#help-trailmarkers)。
+从 **THE CATALYST、THE THRUST 或 THE WAGON** 开始，Zhokhar 会加入 Treasure Crew，Zhokhar 和 Binini 也会多出盾落谷的换装选项。这三个起点都不会解锁 [Gallery 入口](../help.md#help-menu)，也不会补开 Crystal Plains 和 ??? 两个分组。
+
+换设备后，即使能读旧档，换装和表情列表也取决于本机保留的解锁和观看记录，详见[回归帮助](../help.md#help-trailmarkers)。

@@ -1,6 +1,6 @@
 # Personality and local differences
 
-For Killigan’s Treasure Public v0.57a. Choices along the journey shift Personality. The displayed Noble, Neutral, or Barbaric tendency can affect lines, actions, and a few choices. Use the [journey overview](../index.md) to find the local event.
+In Public v0.58c, your choices shape Killigan’s Personality and can change what he says, what he does and which answers you can pick. Find each event in the [journey overview](../index.md).
 
 ## What are Noble, Neutral, and Barbaric?
 
@@ -8,7 +8,7 @@ Check the Personality icon or the pointer in **Stats** to see whether Killigan l
 
 ## Does Neutral have its own content?
 
-**Yes. Neutral gives Killigan a distinct action in some scenes.** For example, the [Zhokhar-room morning on Spiceport Day 2](#spiceport-day2-personality) has three different responses to the same incident. To see all three, keep a regular save from far enough back to change his Personality.
+In [Zhokhar’s room on the morning of Spiceport Day 2](#spiceport-day2-personality), Killigan only grabs a bucket if the pointer is near the middle. **The icon can still show Neutral near either edge of that range, where he may react differently.** To see all three, keep a regular save from far enough back to change his Personality.
 
 ## Differences by region
 
@@ -75,7 +75,7 @@ If Killigan leans **Barbaric**, he takes being naked in front of Macsen in strid
 
 ### Aris Day 11: the banquet's 2000 Ouros
 
-Choose `Take it` to accept the **2000 Ouros**. Check whether either refusal is **available**. If your Personality is near the middle of the scale, both are locked and you can only take the money.
+Choose `Take it` to accept the **2000 Ouros**. Even if the icon shows Neutral, you may be able to refuse if the pointer leans far enough in either direction. If both refusals are locked, you have to take the money.
 
 - More **Barbaric-leaning**: `Cast it aside`, swatting away the money before asking for help for Aris's beasts.
 - More **Noble-leaning**: `Give it to the beasts of Aris`, politely asking for the money to be shared among Aris's beasts.
