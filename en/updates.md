@@ -39,6 +39,7 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ### <time datetime="2026-12-31">December 31, 2026</time> {#search-history}
 
+- The English navigation now leaves more room for the reading tools on narrower desktop screens.
 - **Save search history** is off by default. When it’s on, this browser remembers your last eight searches. A term is saved only when you select a result or press Enter. The English and Chinese guides share one list. Turning off search history clears the list.
 
 ### <time datetime="2026-12-30">December 30, 2026</time> {#collection-checks}

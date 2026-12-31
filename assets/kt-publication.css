@@ -74,6 +74,12 @@
   }
 }
 
+@media (min-width: 992px) and (max-width: 1079.98px) {
+  html:lang(en) #quarto-header #navbarCollapse .navbar-nav.me-auto > .nav-item > .nav-link {
+    padding-inline: .4rem;
+  }
+}
+
 #quarto-header #navbarCollapse .navbar-nav.me-auto > .nav-item > .nav-link {
   font-size: .93rem;
   font-weight: 540;
