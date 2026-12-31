@@ -37,6 +37,10 @@ include-after-body:
 
 ## 界面与排版 {#layout-updates .update-group}
 
+### <time datetime="2026-12-31">2026 年 12 月 31 日</time> {#search-history}
+
+- 「**记住搜索历史**」默认关闭。开启后，点选搜索结果或按回车确认才会保存搜索词。当前浏览器最多保留 8 条，关闭这项功能就会清空记录。中英文攻略共用这份记录。
+
 ### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#collection-checks}
 
 - 在[回忆](collectibles/memories.md)里点「标记锁格」，可以跨地区勾选还没解锁的回忆。选中的格子会一直亮着，打开待查清单就能逐条查看解锁条件。

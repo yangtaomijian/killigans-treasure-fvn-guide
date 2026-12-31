@@ -611,3 +611,161 @@
     return [];
   };
 })();
+
+// Search history is opt-in. A missing key means off, an empty array means on.
+// Keep terms separate from the bookshelf, its exports and discussion searches.
+;(() => {
+  'use strict';
+  const site = document.currentScript.dataset.guide;
+  const en = document.documentElement.lang.startsWith('en');
+  const key = 'carambi.search.v1.' + site + (site === 'et' ? (en ? '.en' : '.zh') : '');
+  const native = site === 'jd' || site === 'kt';
+  const field = native ? '#kt-search-input' : '.aa-DetachedContainer .aa-Input';
+  const box = native ? '#kt-search-dialog[open]' : '.aa-DetachedContainer';
+  const head = native ? '.kt-search-head' : '.aa-DetachedFormContainer';
+  const t = (zh, english) => en ? english : zh;
+  const limit = 8;
+  const valid = s => typeof s === 'string' && s.trim() && s.length <= 256;
+  const fold = s => s.normalize('NFKC').toLowerCase().replace(/\s+/g, ' ');
+  function read() {
+    try {
+      const terms = JSON.parse(localStorage.getItem(key));
+      if (Array.isArray(terms)) return terms.filter(valid).slice(0, limit);
+    } catch { /* Disabled or unreadable storage must not block search. */ }
+    return null;
+  }
+  function write(terms) {
+    try {
+      if (terms === null) localStorage.removeItem(key);
+      else localStorage.setItem(key, JSON.stringify(terms));
+      return true;
+    } catch { return false; }
+  }
+  function remember(input) {
+    const value = input.value.trim();
+    if (!valid(value)) return;
+    const terms = read();
+    if (!terms || terms[0] === value) return;
+    const rest = terms.filter(term => fold(term) !== fold(value));
+    write([value, ...rest].slice(0, limit));
+  }
+  function button(cls, text, action) {
+    const b = document.createElement('button');
+    b.className = 'gr-history-' + cls;
+    b.type = 'button';
+    b.textContent = text;
+    b.onclick = action;
+    return b;
+  }
+  function mount(input) {
+    const dialog = input.closest(box);
+    const header = dialog?.querySelector(head);
+    if (!header || dialog.querySelector('.gr-history')) return;
+    const panel = document.createElement('div');
+    panel.className = 'gr-history';
+    const list = document.createElement('div');
+    list.className = 'gr-history-list';
+    const heading = document.createElement('div');
+    heading.className = 'gr-history-heading';
+    const title = document.createElement('strong');
+    title.textContent = t('最近搜索', 'Recent searches');
+    const clear = button('clear', t('清空', 'Clear all'), () => change([]));
+    heading.append(title, clear);
+    const row = document.createElement('div');
+    row.className = 'gr-history-options';
+    const toggle = button('toggle', t('记住搜索历史', 'Save search history'),
+      () => change(read() === null ? [] : null));
+    toggle.setAttribute('role', 'switch');
+    const note = document.createElement('span');
+    note.setAttribute('role', 'status');
+    row.append(toggle, note);
+    panel.append(heading, list, row);
+    header.after(panel);
+    if (!native) panel.addEventListener('touchstart', e => e.stopPropagation(), {passive:true});
+
+    function change(next, index = 0) {
+      const ok = write(next);
+      refresh();
+      note.toggleAttribute('data-error', !ok);
+      if (!ok) note.textContent = t('浏览器无法保存更改', 'Could not save changes');
+      const buttons = list.querySelectorAll('.gr-history-remove');
+      (buttons[Math.min(index, buttons.length - 1)] || toggle).focus({preventScroll:true});
+    }
+    function reuse(term) {
+      input.value = term;
+      input.focus({preventScroll:true});
+      input.setSelectionRange(term.length, term.length);
+      input.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    function refresh() {
+      panel.hidden = !!input.value;
+      list.replaceChildren();
+      if (panel.hidden) return;
+      const terms = read();
+      const enabled = terms !== null;
+      toggle.setAttribute('aria-checked', String(enabled));
+      note.textContent = t('仅此浏览器', 'This browser only');
+      heading.hidden = list.hidden = !terms?.length;
+      toggle.title = enabled ? t('关闭后清空最近搜索', 'Turning this off clears recent searches') : '';
+      for (const [i, term] of (terms || []).entries()) {
+        const chip = document.createElement('span');
+        const use = button('term', term, () => reuse(term));
+        use.dir = 'auto';
+        use.title = term;
+        const remove = button('remove', '×', () => {
+          const now = read();
+          if (now) change(now.filter(item => item !== term), i);
+        });
+        remove.setAttribute('aria-label', t('删除「' + term + '」', 'Remove “' + term + '”'));
+        chip.append(use, remove);
+        list.append(chip);
+      }
+    }
+    let composing = false;
+    input.addEventListener('compositionstart', () => { composing = true; });
+    input.addEventListener('compositionend', () => { composing = false; refresh(); });
+    input.addEventListener('input', refresh);
+    input.addEventListener('keydown', e => {
+      if (e.key !== 'Enter' || e.altKey) return;
+      if (e.isComposing || composing || e.keyCode === 229) {
+        // KT otherwise clicks the first result when confirming an IME candidate.
+        if (site === 'kt') e.stopImmediatePropagation();
+        return;
+      }
+      const selected = document.getElementById(input.getAttribute('aria-activedescendant'));
+      if (!selected?.querySelector('.search-result-more')) remember(input);
+    }, true);
+    if (native) dialog.addEventListener('close', () => {
+      composing = false;
+      if (!dialog.open) list.replaceChildren();
+    });
+    dialog.addEventListener('reset', () => requestAnimationFrame(refresh));
+    dialog.addEventListener('click', e => {
+      if (e.target.closest('#kt-search-clear,.aa-ClearButton')) requestAnimationFrame(refresh);
+    }, true);
+    function select(e) {
+      if (e.type === 'auxclick' && e.button !== 1) return;
+      if (!composing && e.target.closest('#kt-search-results a[href],.aa-Item a.search-result-link[href]')) remember(input);
+    }
+    dialog.addEventListener('click', select, true);
+    dialog.addEventListener('auxclick', select, true);
+    panel.addEventListener('refresh-history', refresh);
+    refresh();
+  }
+  function sync() {
+    const input = document.querySelector(box)?.querySelector(field);
+    if (!input) return;
+    const panel = input.closest(box).querySelector('.gr-history');
+    if (panel) panel.dispatchEvent(new Event('refresh-history'));
+    else mount(input);
+  }
+  document.addEventListener('focusin', e => {
+    if (e.target.matches(field)) sync();
+  });
+  window.addEventListener('pageshow', sync);
+  window.addEventListener('storage', e => { if (e.key === key || e.key === null) sync(); });
+  if (!native) new MutationObserver(() => {
+    if (!document.querySelector(box + ' .gr-history')) sync();
+  }).observe(document.body, {attributes:true, attributeFilter:['class']});
+  sync();
+})();
