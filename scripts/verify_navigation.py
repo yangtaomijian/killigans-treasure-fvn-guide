@@ -31,6 +31,7 @@ EXPECTED = {
             ("Dressing Room", "collectibles/dressing-room.html"),
             ("图鉴", "collectibles/codex.html"),
         )),
+        ("人物志", "guide/profiles.html"),
         ("帮助", "help.html"),
         ("更新记录", "updates.html"),
     ),
@@ -54,6 +55,7 @@ EXPECTED = {
             ("Dressing Room", "collectibles/dressing-room.html"),
             ("Codex", "collectibles/codex.html"),
         )),
+        ("Cast", "guide/profiles.html"),
         ("Help", "help.html"),
         ("Updates", "updates.html"),
     ),
@@ -176,6 +178,13 @@ def main():
         document = Document()
         document.feed((OUTPUT / current).read_text(encoding="utf-8"))
         nodes = list(document.root.walk())
+        if current.as_posix() in {'guide/profiles.html', 'en/guide/profiles.html'}:
+            ids = {n.attrs.get('id') for n in nodes}
+            if not {'region', 'cast-search', 'language', 'picker', 'modes', 'settings'} <= ids:
+                errors.append(f'missing profile controls on {current}')
+            if not any('guide-home' in classes(n) and n.attrs.get('href') == '../' for n in nodes):
+                errors.append(f'missing home link on {current}')
+            continue
         navbars = [node for node in nodes if node.tag == "nav" and "navbar" in classes(node)]
         if len(navbars) != 1:
             errors.append(f"expected one navbar on {current}, found {len(navbars)}")

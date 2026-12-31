@@ -73,6 +73,8 @@ website:
             href: collectibles/dressing-room.md
           - text: 图鉴
             href: collectibles/codex.md
+      - text: 人物志
+        href: guide/profiles.html
       - text: 帮助
         href: help.md
       - text: 更新记录

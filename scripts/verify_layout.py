@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 from urllib.parse import unquote
 
-from verify_render import OUTPUT, PAGES, SITE, is_native_theme_stylesheet
+from verify_render import OUTPUT, PAGES, PUBLIC_PAGES, SITE, is_native_theme_stylesheet
 
 toc_script, = (SITE / "scripts/reader/mobile/assets").glob("kt-page-toc.*.js")
 
@@ -129,8 +129,8 @@ def main():
             language_links = re.findall(r'<a class="nav-link kt-language-utility"[^>]*>.*?</a>', html, re.S)
             if len(language_links) != 1 or f'aria-label="{language_label}"' not in language_links[0] or 'class="kt-language-icon"' not in language_links[0]:
                 errors.append(f"{page}: single language utility with globe and accessible label")
-            if len(parser.global_links) != len(PAGES) or len(set(parser.global_links)) != len(PAGES):
-                errors.append(f"{page}: expected one global navigation tree with {len(PAGES)} unique destinations, got {len(parser.global_links)}")
+            if len(parser.global_links) != len(PUBLIC_PAGES) or len(set(parser.global_links)) != len(PUBLIC_PAGES):
+                errors.append(f"{page}: expected one global navigation tree with {len(PUBLIC_PAGES)} unique destinations, got {len(parser.global_links)}")
             if not any(asset.endswith("assets/kt-foundation.css") for asset in parser.assets):
                 errors.append(f"{page}: foundation asset missing")
             if not any("kt-language" in asset for asset in parser.assets) and "navbar-nav-scroll ms-auto" not in html:

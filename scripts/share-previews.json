@@ -4,6 +4,16 @@
     "en": "Unofficial Killigan’s Treasure guide. A purple character sits by a blue campfire in the woods."
   },
   "pages": {
+    "guide/profiles.html": {
+      "title": "人物志 · Killigan’s Treasure 攻略",
+      "description": "按旅程进度阅读十位角色的资料、人物对读和 Killigan 的笔记，可单独展开可选分支。",
+      "share_title": "人物志 · Killigan’s Treasure v0.58c"
+    },
+    "en/guide/profiles.html": {
+      "title": "Character Profiles · Killigan’s Treasure Guide",
+      "description": "Explore ten character profiles, compare perspectives and read Killigan’s notes. Choose a region to keep later events hidden.",
+      "share_title": "Character Profiles · Killigan’s Treasure v0.58c"
+    },
     "collectibles/codex.html": {
       "title": "Codex 条目、更新与附页查漏 · Killigan’s Treasure 攻略",
       "description": "按人物、种族、魔法、历史与地区查 Codex 条目，核对更新、附页与可选页面的取得条件。",

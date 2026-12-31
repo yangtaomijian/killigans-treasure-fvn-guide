@@ -82,6 +82,14 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### Character profiles and comparisons {#character-profiles}
+
+<time datetime="2027-01-01">January 1, 2027</time>
+
+- [Cast](guide/profiles.html) brings together ten character profiles, their relationships and Killigan’s notes. Open **Compare** to see how different characters remember the same event or follow how Killigan, Macsen, Taavi and Zhokhar change over the course of the journey.
+- Choose the last region you finished under **Spoilers** to keep later events and optional scenes hidden. Your choice carries over when you switch characters or languages in the same tab.
+- Search the guide for a character by name to find their profile at the top of the results.
+
 ### Public 0.58c · Guide corrections {#corrections-058c}
 
 <time datetime="2026-12-31">December 31, 2026</time>

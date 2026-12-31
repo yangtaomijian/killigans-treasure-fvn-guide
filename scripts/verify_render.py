@@ -20,6 +20,7 @@ PAGES = (
     "reference/relationships", "reference/personality", "reference/combat",
     "collectibles/memories", "collectibles/equipment", "collectibles/dressing-room", "collectibles/codex",
 )
+PUBLIC_PAGES = (*PAGES, "guide/profiles")
 ANCHOR_RE = re.compile(r'<a\s+id=["\']([^"\']+)["\']\s*></a>')
 MARKDOWN_LINK_RE = re.compile(r'(?<!!)\[[^\]]*\]\(([^)]+)\)')
 TABLE_RULE_RE = re.compile(r'^\|\s*:?-{3,}:?(?:\s*\|\s*:?-{3,}:?)+\s*\|?\s*$')
@@ -143,8 +144,16 @@ def source_contract(path):
 
 def main():
     verify_reader()
+    from hashlib import sha256
+    generated = set()
+    for path in (OUTPUT / 'assets/profiles').glob('*'):
+        stem, digest, ext = path.name.split('.')
+        assert digest == sha256(path.read_bytes()).hexdigest()[:12], path
+        generated.add(stem + '.' + ext)
+        PUBLIC_ASSETS.add(path.relative_to(OUTPUT))
+    assert generated == {'profiles.css', 'profiles.js', 'zh.js', 'en.js', 'lookup.js'}
     errors = []
-    expected = {Path(f"{locale}{page}.html") for locale in ("", "en/") for page in PAGES}
+    expected = {Path(f"{locale}{page}.html") for locale in ("", "en/") for page in PUBLIC_PAGES}
     actual = {path.relative_to(OUTPUT) for path in OUTPUT.rglob("*.html") if "site_libs" not in path.parts and path.name != "404.html"} if OUTPUT.is_dir() else set()
     for path in sorted(expected - actual):
         errors.append(f"missing page: {path}")

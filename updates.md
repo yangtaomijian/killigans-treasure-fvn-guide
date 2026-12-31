@@ -82,6 +82,14 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group .major-update}
 
+### 人物志与人物对读 {#character-profiles}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+- [人物志](guide/profiles.html)收录了 Killigan 等十位角色的经历、彼此的关系和 Killigan 的手写笔记。在「人物对读」里可以对照几个人对同一件事的看法，也能沿着旅程回顾 Killigan、Macsen、Taavi 和 Zhokhar 各自的变化。
+- 在「剧透保护」里选好已读完的地区，后续剧情和可选分支会保持折叠，切换人物或语言时仍沿用当前标签页的设置。
+- 在站内搜索角色名，结果中会优先显示对应的人物资料。
+
 ### Public 0.58c · 攻略勘误 {#corrections-058c}
 
 <time datetime="2026-12-31">2026 年 12 月 31 日</time>

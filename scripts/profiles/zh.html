@@ -1,0 +1,25 @@
+<header><div id="bar" role="progressbar" aria-label="阅读进度" aria-valuenow="0" hidden></div><div class="wrap top">
+<div class="guide-nav"><a class="guide-home" href="../" aria-label="返回 Killigan’s Treasure 攻略首页"><span class="back-home"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4m7-7-7 7 7 7"/></svg>首页</span><span class="brand">Killigan’s Treasure<span>人物志</span></span></a>
+<button id="picker" aria-controls="directory" aria-haspopup="dialog"></button></div>
+<nav id="modes" aria-label="阅读方式"></nav>
+<div class="tools"><button id="region" aria-haspopup="dialog" aria-controls="regions"></button><a id="language" lang="en" hreflang="en" href="/en/guide/profiles.html">EN</a><button id="cast-search" disabled class="icon" data-site="kt" aria-label="全站搜索" title="全站搜索" aria-haspopup="dialog" aria-controls="cast-find"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></button>
+      <button id="settings" aria-controls="options" title="阅读设置" aria-label="阅读设置" aria-haspopup="dialog"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 6h4m4 0h10M3 18h10m4 0h4M3 12h11m4 0h3"/><circle cx="9" cy="6" r="2"/><circle cx="16" cy="12" r="2"/><circle cx="15" cy="18" r="2"/></svg></button></div></div></header>
+<div class="wrap" id="body"><main id="quarto-document-content"><h1>人物志</h1><noscript><p>人物资料与对读需要启用 JavaScript。</p></noscript>ANCHORS</main><footer class="row"><span>Public v0.58c</span><button id="reset">恢复剧透保护</button></footer></div>
+<dialog id="cast-find" aria-labelledby="find-title">
+  <div class="row"><h2 id="find-title">全站搜索</h2><button class="dismiss" aria-label="关闭搜索">×</button></div>
+  <input type="search" aria-label="全站搜索" placeholder="人物、章节、攻略" aria-controls="find-links" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" autofocus>
+  <div role="status"></div>
+  <nav id="find-links" aria-label="搜索结果"></nav>
+</dialog>
+<dialog id="regions" aria-labelledby="dialogtitle"></dialog>
+<dialog id="options" aria-labelledby="settingsTitle">
+<div class="row"><h2 id="settingsTitle">阅读设置</h2><button class="dismiss" aria-label="关闭设置">×</button></div>
+<fieldset data-setting="theme"><legend>外观</legend><button value="auto">跟随系统</button><button value="default">浅色</button><button value="alternate">深色</button></fieldset>
+<fieldset data-setting="size"><legend>正文字号</legend><button value="default">标准</button><button value="large">大</button><button value="larger">更大</button></fieldset>
+<fieldset data-setting="spacing"><legend>行距</legend><button value="default">标准</button><button value="loose">宽松</button></fieldset>
+<label><input type="checkbox" id="showProgress" checked>阅读进度条</label>
+<p id="sample"></p>
+<a class="guideLink" href="../collectibles/codex.html">图鉴 ↗</a>
+</dialog>
+<dialog id="directory" aria-labelledby="pickerTitle"><div class="row"><h2 id="pickerTitle">人物志</h2><button class="dismiss" aria-label="关闭目录">×</button></div><div id="entries"></div></dialog>
+<div id="status" role="status"></div>

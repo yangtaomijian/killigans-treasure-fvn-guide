@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build short public search locators from assembled rendered HTML only."""
+"""Build short public search locators from guide HTML and public cast labels."""
 
 from collections import Counter
 import json
@@ -9,6 +9,7 @@ import re
 from verify_navigation import Document, classes, label
 from memory_identity import memory_identity
 from codex_identity import codex_entries
+from profiles.build import PATH as PROFILES, read as read_cast, records as profile_records
 
 
 OUTPUT = Path(__file__).resolve().parents[1] / "_site"
@@ -175,7 +176,7 @@ def trailmarker_rows(main):
 def content_pages(root, locale):
     for path in sorted(root.rglob("*.html")):
         rel = path.relative_to(root)
-        if rel.as_posix() in {"404.html", "discussions.html", "updates.html"} or "site_libs" in rel.parts or (locale == "zh" and rel.parts[0] == "en"):
+        if rel.as_posix() in {"404.html", "discussions.html", "updates.html", PROFILES} or "site_libs" in rel.parts or (locale == "zh" and rel.parts[0] == "en"):
             continue
         yield path, rel.as_posix()
 
@@ -295,6 +296,7 @@ def build_locale(locale):
         raise ValueError(f"Expected 14 indexed {locale} pages, found {seen_pages}")
     if Counter(record["type"] for record in records)["memory"] != 93 or Counter(record["type"] for record in records)["codex"] != 56:
         raise ValueError(f"Public collection count changed in {locale}")
+    records.extend(profile_records(locale, read_cast(locale)))
     return records, public_names
 
 

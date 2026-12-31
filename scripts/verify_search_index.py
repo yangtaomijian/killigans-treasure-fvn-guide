@@ -15,7 +15,7 @@ from codex_identity import codex_identity
 SITE = Path(__file__).resolve().parents[1]
 OUTPUT = SITE / "_site"
 FIELDS = {"objectID", "href", "title", "section", "text", "type"}
-TYPES = {"page", "section", "memory", "codex", "equipment", "outfit"}
+TYPES = {"page", "profile", "section", "memory", "codex", "equipment", "outfit"}
 LIMITS = {"ZH": 120, "EN": 220}  # Visible characters; builder chooses a complete clause or a short fallback.
 PRIVATE_PARTS = {"research", "private-inputs", "runtime", "archive", "editorial"}
 PRIVATE_SUFFIXES = {".md", ".csv", ".zip", ".save", ".persistent", ".rpy", ".rpyc", ".py", ".sh"}
@@ -189,6 +189,10 @@ def main():
         records = json.loads(path.read_text(encoding="utf-8"))
         if not isinstance(records, list):
             fail(f"{locale}: index is not a record array")
+        from profiles.build import records as profile_records, read as read_profiles
+        lang = locale.lower()
+        if [r for r in records if r.get('type') == 'profile'] != profile_records(lang, read_profiles(lang)):
+            fail(f'{locale}: unexpected profile excerpts or missing destinations')
         ids = set()
         rows = set()
         destinations = Counter()

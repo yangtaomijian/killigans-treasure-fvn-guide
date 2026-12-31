@@ -61,6 +61,8 @@ website:
             href: collectibles/dressing-room.md
           - text: Codex
             href: collectibles/codex.md
+      - text: Cast
+        href: guide/profiles.html
       - text: Help
         href: help.md
       - text: Updates

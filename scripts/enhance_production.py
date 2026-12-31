@@ -9,7 +9,7 @@ from html import escape, unescape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from verify_render import OUTPUT, PAGES, SITE
+from verify_render import OUTPUT, PUBLIC_PAGES as PAGES, SITE
 
 ORIGIN = "https://killigans-treasure.carambi.com"
 FAVICON_ASSETS = ('favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png')
@@ -17,7 +17,8 @@ SOCIAL_IMAGES = {locale: f'assets/social/killigans-treasure-camp-{locale}.png' f
 
 
 # Page-specific summaries describe existing public content; guide prose stays untouched.
-PAGE_DESCRIPTIONS = {'collectibles/codex': ('按人物、种族、魔法、历史与地区查 Codex 条目，核对更新、附页与可选页面的取得条件。',
+PAGE_DESCRIPTIONS = {'guide/profiles': ('按旅程进度阅读十位角色的资料、人物对读和 Killigan 的笔记，可单独展开可选分支。', 'Explore ten character profiles, compare perspectives and read Killigan’s notes. Choose a region to keep later events hidden.'),
+                     'collectibles/codex': ('按人物、种族、魔法、历史与地区查 Codex 条目，核对更新、附页与可选页面的取得条件。',
                         'Look up Codex entries by People, Species, Magic, History and World, including '
                         'updates, extra pages and optional-page unlocks.'),
  'collectibles/dressing-room': ('使用 Dressing Room 定位器查人物服装、表情与解锁，区分装备持有、实际穿着与换装外观。',
@@ -143,6 +144,11 @@ def finalize():
                 tagscript = f'''<script data-kt-analytics>if(location.protocol==='https:'&&location.hostname==='killigans-treasure.carambi.com'){{const s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.defer=true;s.dataset.cfBeacon={json.dumps(config)};document.head.append(s);}}</script>'''
                 head += tagscript
             head = re.sub(r'<script data-kt-analytics>.*?</script>', '', head, flags=re.S) if not token else head
+            if page == 'guide/profiles':
+                from reader.share_cards import transform
+                html = source[:match.start(1)] + head + source[match.end(1):]
+                path.write_text(transform('kt', locale + target, html))
+                continue
             discussion_css = OUTPUT / 'assets/kt-discussion.css'
             version = hashlib.sha256(discussion_css.read_bytes()).hexdigest()[:12]
             head, count = re.subn(r'(href="[^"\n]*assets/kt-discussion\.css)(?:\?v=[0-9a-f]+)?(")',

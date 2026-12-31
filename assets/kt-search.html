@@ -174,8 +174,8 @@
       link.href = href;
       for (const [className, value] of [
         ["kt-search-result-title", record.title],
-        ["kt-search-result-section", record.section],
-        ["kt-search-result-text", record.text]
+        ["kt-search-result-section", record.type === "profile" && record.section === record.title ? "" : record.section],
+        ["kt-search-result-text", record.type === "profile" && record.section.includes(record.text) ? "" : record.text]
       ]) {
         if (!value) continue;
         const line = document.createElement("span");

@@ -38,6 +38,21 @@ assert(core.search(fallbackPool, "Macsen").length > 0);
 assert.equal(core.search(fallbackPool, "未知汉字串Macsen").length, 0);
 assert.deepEqual(core.search(prepared.en, "  "), []);
 
+// Profile previews contain no prose from region-locked scenes.
+for (const locale of ["zh", "en"]) {
+  const cast = read("scripts/profiles/" + locale + ".json");
+  const profiles = records[locale].filter(row => row.type === "profile");
+  assert.equal(profiles.length, 12);
+  const names = Object.values(cast.people).flatMap(p => [p.name, p.full].filter(Boolean));
+  for (const [id, person] of Object.entries(cast.people)) {
+    for (const term of [person.name, person.full, id === "dion" && "Dion"].filter(Boolean)) {
+      const [hit] = core.search(prepared[locale], term);
+      assert.equal(hit.href, "guide/profiles.html#" + id);
+      assert(names.includes(hit.text) || hit.text === "Dion");
+    }
+  }
+}
+
 const categories = {};
 const pairs = new Map();
 const caseIds = new Set();

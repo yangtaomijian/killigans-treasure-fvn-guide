@@ -119,6 +119,7 @@
   }
 
   function score(item, query) {
+    if (item.record.type === "profile" && [item.fields.section, item.fields.text].includes(query.normalized)) return 1000;
     let total = 0;
     for (const concept of query.concepts) {
       const field = FIELDS.find(name => item.concepts[name].has(concept));

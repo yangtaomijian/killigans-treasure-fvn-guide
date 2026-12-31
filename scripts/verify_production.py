@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
 from enhance_production import FAVICON_ASSETS, ORIGIN, SOCIAL_IMAGES, PAGE_DESCRIPTIONS, canonical
-from verify_render import OUTPUT, PAGES, SITE
+from verify_render import OUTPUT, PUBLIC_PAGES as PAGES, SITE
 
 
 class Head(HTMLParser):
@@ -104,9 +104,13 @@ def main():
                 ('og:image:alt', alt), ('twitter:image:alt', alt),
             ):
                 assert [x['content'] for x in h.meta if x.get('property', x.get('name')) == key] == [value], relative + ': ' + key + ' mismatch'
-            assert source.count('class="kt-publication-footer"') == 1, relative
+            assert source.count('class="kt-publication-footer"') == int(page != "guide/profiles"), relative
             assert source.count('data-kt-analytics') == int(bool(os.environ.get('KT_CF_ANALYTICS_TOKEN'))), relative + ': analytics injection count'
-            assert 'kt-discussion-environment' in source and 'kt-discussion-api' in source
+            if page == 'guide/profiles':
+                assert 'id="region"' in source and 'id="cast-search"' in source
+                assert 'kt-discussion-api' not in source
+            else:
+                assert 'kt-discussion-environment' in source and 'kt-discussion-api' in source
             robots = [x['content'] for x in h.meta if x.get('name') == 'robots']
             expected.add(url)
             assert not robots
