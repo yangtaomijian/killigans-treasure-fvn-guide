@@ -82,6 +82,12 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group .major-update}
 
+### 分享人物志和世界志条目 {#profile-sharing}
+
+<time datetime="2027-01-02">2027 年 1 月 2 日</time>
+
+- [人物志](guide/profiles.html)和[世界志](guide/world.html)可以分享整篇条目，也可以单独分享其中一节。分享「人际关系」时，打开链接就能看到你选中的那位角色。
+
 ### 世界志与大陆地图 {#world-guide}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>

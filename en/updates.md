@@ -82,6 +82,12 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### Sharing entries and sections {#profile-sharing}
+
+<time datetime="2027-01-02">January 2, 2027</time>
+
+- In [Character Profiles](guide/profiles.html) and the [World Guide](guide/world.html), you can share an entire entry or link directly to a section. A link to **Relationships** opens with the same character selected.
+
 ### World Guide and World Map {#world-guide}
 
 <time datetime="2027-01-01">January 1, 2027</time>

@@ -208,6 +208,60 @@ function relation(rows,i){
 function nav(){
  return contents.map(([id,t,i])=>'<a href="#'+key+'/'+id+'" class="'+(i!=null?'sub':'sect')+'" data-parent="'+(i??id)+'">'+(i==null?'<span>'+(id==='start'?'':sections.indexOf(id)+1)+'</span>':'')+t+'</a>').join('')
 }
+// Use the displayed heading, not the last hash visited or a search query.
+const shareNotice=document.createElement('div')
+shareNotice.className='shareNotice'
+shareNotice.setAttribute('role','status')
+document.body.append(shareNotice)
+let noticeTimer
+function nativeShare(){
+ return typeof navigator.share==='function'&&matchMedia('(pointer: coarse)').matches
+}
+function addShareButtons(){
+ for(const h of $$('#start h1, #start h2[id], #start h3[id]')){
+  const entry=h.tagName==='H1'
+  const b=document.createElement('button')
+  b.type='button'
+  b.className='folioShare'
+  const label=entry?NAMES[key]:h.lastChild.textContent
+  const action=nativeShare()?tr('分享','Share'):tr('复制链接','Copy link')
+  b.title=action
+  b.setAttribute('aria-label',action+' · '+label)
+  b.innerHTML='<svg viewBox="0 0 24 24" class="icon" aria-hidden="true">'+(entry?
+    '<path d="M12 15V3m-4 4 4-4 4 4M7 10H5a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7a2 2 0 0 0-2-2h-2"/>':
+    '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/>')+'</svg>'
+  b.addEventListener('click',()=>shareHeading(h.id,label))
+  if(entry){
+   const name=document.createElement('span')
+   name.append(...h.childNodes)
+   h.append(name)
+  }
+  h.append(b)
+ }
+}
+async function shareHeading(id,label){
+ const url=new URL(location.pathname,location.origin)
+ const peer=id==='bond'&&selected?'/'+selected:''
+ url.hash=key+(id?'/'+id:'')+peer
+ const title=id?NAMES[key]+' · '+label:document.title
+ if(nativeShare()){
+  try{
+   await navigator.share({title,url:url.href})
+   return
+  }catch(error){
+   if(error.name==='AbortError')return
+  }
+ }
+ try{
+  await navigator.clipboard.writeText(url.href)
+  clearTimeout(noticeTimer)
+  shareNotice.textContent=tr('链接已复制','Link copied')
+  noticeTimer=setTimeout(()=>{shareNotice.textContent=''},1800)
+ }catch{
+  window.prompt(tr('复制链接','Copy link'),url.href)
+ }
+}
+
 function render(){
  document.title=NAMES[key]+' · '+meta(key)+' · '+SITE
  selectPerson()
@@ -231,7 +285,7 @@ function render(){
  if(guide)body+=guide.furtherReading()
  body+=head('sources',tr('参考资料','Sources'))+'<ol class="refs">'+refs.map((s,i)=>'<li><button data-back="'+(i+1)+'">'+s+' ↩</button></li>').join('')+'</ol>'
  $('#app').innerHTML='<nav id="outline" aria-label="'+tocLabel+'" class="toc"><div class="meta">'+icon('list')+tocLabel+'</div>'+nav()+'</nav><main><article id="start">'+intro+'<div id="mobileCard"></div>'+body+'</article></main>'+sidebar()
- placeCard();progress()
+ addShareButtons();placeCard();progress()
 }
 function placeCard(){
  const small=innerWidth<=800, box=$('aside')
