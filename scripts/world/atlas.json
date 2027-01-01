@@ -1,0 +1,645 @@
+{
+  "places": {
+    "aris": {
+      "id": "aris",
+      "x": 433,
+      "y": 221,
+      "name": "阿瑞斯",
+      "en": "Aris",
+      "type": "港城",
+      "desc": "阿瑞斯位于水晶平原以西，居民以鳞族为主。城里有一所远近闻名的魔法学院，每年还有各地的选手和观众来此参加竞技会。",
+      "links": [
+        "academy",
+        "summit",
+        "scales"
+      ],
+      "who": [
+        "Macsen",
+        "Taavi",
+        "Komoli"
+      ],
+      "to": "aris"
+    },
+    "redroot": {
+      "id": "redroot",
+      "x": 309,
+      "y": 169,
+      "name": "红根镇",
+      "en": "Redroot",
+      "type": "城镇",
+      "desc": "Killigan 的故乡以木材闻名。镇上的铁匠和布商也做外地生意，Riff 早年就曾为猎人公会打制铠甲。",
+      "links": [
+        "wilds",
+        "maira",
+        "guild"
+      ],
+      "who": [
+        "Killigan",
+        "Riff",
+        "Sierra"
+      ],
+      "to": "redroot"
+    },
+    "wilds": {
+      "id": "wilds",
+      "x": 370,
+      "y": 192,
+      "name": "红根镇荒野",
+      "en": "Redroot Wilds",
+      "type": "林地",
+      "desc": "红根镇北、东、南三面环林。穿过林间的商道便可前往阿瑞斯，靠近平原的山坡上有一家小旅店。",
+      "links": [
+        "redroot",
+        "merchants",
+        "birds"
+      ],
+      "who": [
+        "Cabotte",
+        "Killigan"
+      ],
+      "to": "wilds",
+      "land": true
+    },
+    "plains": {
+      "id": "plains",
+      "x": 485,
+      "y": 237,
+      "name": "水晶平原",
+      "en": "Crystal Plains",
+      "type": "平原",
+      "desc": "平原中央的巨石悬在空中，草地上散落的小水晶能吸收附近的魔力，孕育出 Echo。",
+      "links": [
+        "stones",
+        "echoes",
+        "guild"
+      ],
+      "who": [
+        "Zhokhar",
+        "Taavi"
+      ],
+      "to": "plains",
+      "land": true
+    },
+    "vale": {
+      "id": "vale",
+      "x": 510,
+      "y": 317,
+      "name": "盾落谷",
+      "en": "Shieldfall Vale",
+      "type": "山谷",
+      "desc": "从水晶平原南下便是盾落谷，东边偶尔能见到半埋在土里的盾牌。通往斯派斯港的山路临近城门才有石路可走。",
+      "links": [
+        "plains",
+        "spice",
+        "treasure"
+      ],
+      "who": [
+        "Macsen",
+        "Killigan"
+      ],
+      "to": "vale",
+      "land": true
+    },
+    "spice": {
+      "id": "spice",
+      "x": 407,
+      "y": 343,
+      "name": "斯派斯港",
+      "en": "Spiceport City",
+      "type": "港城",
+      "desc": "斯派斯港坐落在阿瑞斯湖畔，城里住着许多 Galmash，也有兽族和鳞族。从港里连夜驶往阿瑞斯的船清晨便陆续靠岸。",
+      "links": [
+        "pirates",
+        "merchants",
+        "healing"
+      ],
+      "who": [
+        "Banni",
+        "Izashi",
+        "Taavi"
+      ],
+      "to": "spice"
+    },
+    "grove": {
+      "id": "grove",
+      "x": 465,
+      "y": 400,
+      "name": "蓝叶森林",
+      "en": "Blueleaf Grove",
+      "type": "森林",
+      "desc": "树木、藤蔓和莲花都带着蓝色。商队途中停留的小湖形成不过几年，离图上标出的蓝叶湖还有很长一段路。",
+      "links": [
+        "rest",
+        "merchants",
+        "constructs"
+      ],
+      "who": [
+        "Cabotte",
+        "Cookie"
+      ],
+      "to": "grove",
+      "land": true
+    },
+    "sands": {
+      "id": "sands",
+      "x": 313,
+      "y": 314,
+      "name": "Smoldering Sands",
+      "en": "",
+      "type": "沙漠",
+      "desc": "Cabotte 小时候随家人穿过这片沙漠，记得实际走过的沙地远比图上辽阔，沿途也住着不少人。",
+      "links": [
+        "baywich",
+        "merchants",
+        "guild"
+      ],
+      "who": [
+        "Cabotte"
+      ],
+      "to": "sands",
+      "land": true
+    },
+    "baywich": {
+      "id": "baywich",
+      "x": 553,
+      "y": 259,
+      "name": "Baywich",
+      "en": "",
+      "type": "城镇",
+      "desc": "Baywich 城郊有多家锯木厂。Cabotte 出生在斯派斯港，却一直把这座邻里亲近的北方城市当作故乡。",
+      "links": [
+        "sands",
+        "merchants",
+        "maira"
+      ],
+      "who": [
+        "Cabotte"
+      ],
+      "to": "baywich"
+    },
+    "pirco": {
+      "id": "pirco",
+      "x": 875,
+      "y": 492,
+      "name": "Pirco",
+      "en": "",
+      "type": "港城",
+      "desc": "Pirco 湾南岸是 Dahlia 的故乡。Izashi 猜测女儿可能已经回乡，Taavi 认为母亲也可能去了阿瑞斯或更北的 Pale City。",
+      "links": [
+        "dreadmoor",
+        "covenant",
+        "spice"
+      ],
+      "who": [
+        "Izashi",
+        "Taavi",
+        "Banni"
+      ],
+      "to": "pirco"
+    },
+    "dreadmoor": {
+      "id": "dreadmoor",
+      "x": 711,
+      "y": 531,
+      "name": "Dreadmoor",
+      "en": "",
+      "type": "沼泽",
+      "desc": "数百年前这里还是茂密的丛林。文献中提到当地或许留有一座鸟族神殿，Killigan 无法确定它和幻视中的神殿是否为同一座。",
+      "links": [
+        "birds",
+        "stones",
+        "pirco"
+      ],
+      "who": [
+        "Komoli",
+        "Binini",
+        "Ray"
+      ],
+      "to": "dreadmoor",
+      "land": true
+    },
+    "naladzir": {
+      "id": "naladzir",
+      "x": 623,
+      "y": 604,
+      "name": "Naladzir",
+      "en": "",
+      "type": "城镇",
+      "desc": "Zhokhar 在这座鳞族城市的孵育院长大，院里专有一翼纪念先人。城池在铁战期间被毁，据阿瑞斯执政者说，重建已近尾声。",
+      "links": [
+        "dynasty",
+        "scales",
+        "war"
+      ],
+      "who": [
+        "Zhokhar",
+        "Taavi"
+      ],
+      "to": "naladzir"
+    },
+    "rest": {
+      "id": "rest",
+      "x": 592,
+      "y": 438,
+      "name": "Shieldrest",
+      "en": "",
+      "type": "城镇",
+      "desc": "猎人公会总部设在这里。Killigan 原以为车队会从岔路口南下，Cabotte 却还得先向东给公会送货。",
+      "links": [
+        "grove",
+        "merchants",
+        "guild"
+      ],
+      "who": [
+        "Cabotte",
+        "Killigan"
+      ],
+      "to": "guild/r3"
+    },
+    "rustheath": {
+      "id": "rustheath",
+      "x": 701,
+      "y": 271,
+      "name": "Rustheath",
+      "en": "",
+      "type": "城镇",
+      "desc": "Rustheath 在 178 年的大战中被毁。Cabotte 后来给一座同名城镇送过货，镇址是否与当年相同尚不清楚。",
+      "links": [
+        "war",
+        "covenant",
+        "merchants"
+      ],
+      "who": [
+        "Cabotte",
+        "Macsen"
+      ],
+      "to": "rustheath"
+    },
+    "ruins": {
+      "id": "ruins",
+      "x": 764,
+      "y": 304,
+      "name": "Terzia",
+      "en": "Shattered Arch Ruins",
+      "type": "遗址",
+      "desc": "这片遗址曾是 Echelle 王朝的旧都。学者对城池的下落各有解释，Komoli 也无法确定当年发生了什么。",
+      "links": [
+        "dynasty",
+        "birds",
+        "war"
+      ],
+      "who": [
+        "Komoli",
+        "Binini"
+      ],
+      "to": "dynasty/r0"
+    },
+    "crag": {
+      "id": "crag",
+      "x": 615,
+      "y": 344,
+      "name": "Cragfall",
+      "en": "",
+      "type": "城镇",
+      "desc": "年表从 146 年王朝进攻 Cragfall 算起，记载了铁战中几次重要的战役，未说明王朝出兵的缘由。",
+      "links": [
+        "war",
+        "dynasty",
+        "covenant"
+      ],
+      "who": [],
+      "to": "war/r2"
+    },
+    "gate": {
+      "id": "gate",
+      "x": 645,
+      "y": 412,
+      "name": "Great Gate",
+      "en": "",
+      "type": "关隘",
+      "desc": "通往牛族王国的 Great Gate 在铁战结束两年后建成。门内有些聚落离盟约的势力范围仍很远。",
+      "links": [
+        "covenant",
+        "war",
+        "academy"
+      ],
+      "who": [
+        "Macsen"
+      ],
+      "to": "war/r8"
+    },
+    "pale": {
+      "id": "pale",
+      "x": 981,
+      "y": 246,
+      "name": "Pale City",
+      "en": "",
+      "type": "城镇",
+      "desc": "北部巨石就在附近的崖顶。Komoli 估计一行人若想及时赶到那里，可能得搭船前往。",
+      "links": [
+        "stones",
+        "canavar"
+      ],
+      "who": [
+        "Komoli"
+      ],
+      "to": "stones/r3"
+    },
+    "llyne": {
+      "id": "llyne",
+      "x": 751,
+      "y": 564,
+      "name": "Llyne",
+      "en": "",
+      "type": "城镇",
+      "desc": "Killigan 在图鉴里用 Llyne 和 Pirco 两座城标明南部巨石的方位，Komoli 则提到沿途的沼泽很难徒步穿越。",
+      "links": [
+        "pirco",
+        "dreadmoor",
+        "stones"
+      ],
+      "who": [
+        "Komoli"
+      ],
+      "to": "stones/r1"
+    },
+    "stem": {
+      "id": "stem",
+      "x": 590,
+      "y": 533,
+      "name": "Stemnam",
+      "en": "",
+      "type": "城镇",
+      "desc": "Killigan 起初以为穿过盐沼就会去 Stemnam 或更远的 Naladzir，车队到岔路口时却仍往东走。",
+      "links": [
+        "grove",
+        "rest",
+        "naladzir"
+      ],
+      "who": [
+        "Cabotte",
+        "Killigan"
+      ],
+      "to": "grove/r3"
+    },
+    "salt": {
+      "id": "salt",
+      "x": 480,
+      "y": 501,
+      "name": "盐沼",
+      "en": "Salt Marsh",
+      "type": "沼泽",
+      "desc": "盐沼在蓝叶森林南边，Dreadmoor 还在更东面。Killigan 看图时以为下一站就要经过这里。",
+      "links": [
+        "grove",
+        "stem",
+        "dreadmoor"
+      ],
+      "who": [
+        "Killigan"
+      ],
+      "to": "grove/r3",
+      "land": true
+    },
+    "blue": {
+      "id": "blue",
+      "x": 510,
+      "y": 406,
+      "name": "蓝叶湖",
+      "en": "Blueleaf Lake",
+      "type": "湖泊",
+      "desc": "Cabotte 说新形成的小湖在蓝叶湖以南很远，Killigan 的图上可能还没画出它的位置。",
+      "links": [
+        "grove",
+        "treasure"
+      ],
+      "who": [
+        "Cabotte"
+      ],
+      "to": "grove/r11",
+      "land": true
+    },
+    "lake": {
+      "id": "lake",
+      "x": 411,
+      "y": 267,
+      "name": "阿瑞斯湖",
+      "en": "Aris Lake",
+      "type": "湖泊",
+      "desc": "阿瑞斯与斯派斯港相隔一片水域。斯派斯港沿湖占地甚广，Killigan 站在岸边看去，觉得这里更像一处海湾。",
+      "links": [
+        "aris",
+        "spice"
+      ],
+      "who": [
+        "Killigan"
+      ],
+      "to": "spice/r4",
+      "land": true
+    }
+  },
+  "rocks": {
+    "west": {
+      "id": "west",
+      "x": 462,
+      "y": 264,
+      "name": "西部巨石",
+      "en": "",
+      "type": "巨石",
+      "to": "stones/r0",
+      "desc": "西部巨石悬在水晶平原中央，猎人公会在这一带巡猎了几十年，始终难以接近它。",
+      "links": [
+        "plains",
+        "guild",
+        "plague"
+      ],
+      "who": [
+        "Komoli",
+        "Killigan"
+      ]
+    },
+    "south": {
+      "id": "south",
+      "x": 819,
+      "y": 544,
+      "name": "南部巨石",
+      "en": "",
+      "type": "巨石",
+      "to": "stones/r1",
+      "desc": "Komoli 在宴会上将南部巨石标在 Llyne 与 Pirco 之间。这里原有的丛林早已遭到破坏，巨石的出现使环境进一步恶化。",
+      "links": [
+        "llyne",
+        "dreadmoor",
+        "pirco"
+      ],
+      "who": [
+        "Komoli",
+        "Killigan"
+      ]
+    },
+    "north": {
+      "id": "north",
+      "x": 902,
+      "y": 210,
+      "name": "北部巨石",
+      "en": "",
+      "type": "巨石",
+      "to": "stones/r3",
+      "desc": "北部巨石靠近 Pale City，和 Pale Stretch 隔崖相望。Komoli 曾考虑乘船赶往那里。",
+      "links": [
+        "pale",
+        "canavar"
+      ],
+      "who": [
+        "Komoli",
+        "Killigan"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "id": "stage0",
+      "key": 0,
+      "name": "红根镇",
+      "desc": "Riff 留给 Killigan 的藏宝图以红根镇为起点。",
+      "type": "藏宝图 · 1 / 8",
+      "links": [
+        "redroot",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r0"
+    },
+    {
+      "id": "stage1",
+      "key": 1,
+      "name": "离开红根镇",
+      "desc": "离开家乡后，图上的光迹开始向东延伸。",
+      "type": "藏宝图 · 2 / 8",
+      "links": [
+        "wilds",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r2"
+    },
+    {
+      "id": "stage2",
+      "key": 2,
+      "name": "荒野中的岔路",
+      "desc": "Killigan 对照沿途经过的两处岔路，估计自己到阿瑞斯的路程已走了一半。",
+      "type": "藏宝图 · 3 / 8",
+      "links": [
+        "wilds",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r2"
+    },
+    {
+      "id": "stage3",
+      "key": 3,
+      "name": "阿瑞斯",
+      "desc": "光迹从阿瑞斯附近经过，Killigan 进城时已离开了图上指引的路线。",
+      "type": "藏宝图 · 4 / 8",
+      "links": [
+        "aris",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r2"
+    },
+    {
+      "id": "stage6",
+      "key": 6,
+      "name": "水晶平原",
+      "desc": "光迹从大路折向平原中央的西部巨石。",
+      "type": "藏宝图 · 5 / 8",
+      "links": [
+        "plains",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r9"
+    },
+    {
+      "id": "stage7",
+      "key": 7,
+      "name": "盾落谷",
+      "desc": "越过西部巨石后，光迹穿过盾落谷，朝斯派斯港延伸。",
+      "type": "藏宝图 · 6 / 8",
+      "links": [
+        "vale",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r10"
+    },
+    {
+      "id": "stage8",
+      "key": 8,
+      "name": "斯派斯港",
+      "desc": "离斯派斯港还有一两天路程时，光迹就已转向城外。",
+      "type": "藏宝图 · 7 / 8",
+      "links": [
+        "spice",
+        "treasure"
+      ],
+      "who": [],
+      "to": "treasure/r10"
+    },
+    {
+      "id": "stage9",
+      "key": 9,
+      "name": "蓝叶森林",
+      "desc": "Killigan 以为到了岔路口就该南下，Cabotte 还得先去东边的 Shieldrest 送货。",
+      "type": "藏宝图 · 8 / 8",
+      "links": [
+        "grove",
+        "treasure"
+      ],
+      "who": [],
+      "to": "grove/r3"
+    }
+  ],
+  "main": [
+    "aris",
+    "redroot",
+    "wilds",
+    "plains",
+    "vale",
+    "spice",
+    "grove",
+    "sands",
+    "baywich",
+    "pirco",
+    "dreadmoor",
+    "naladzir",
+    "rest",
+    "rustheath",
+    "ruins",
+    "crag",
+    "pale"
+  ],
+  "names": {
+    "canavar": "Canavar",
+    "academy": "阿瑞斯魔法学院",
+    "summit": "竞技会",
+    "war": "铁战",
+    "dynasty": "Echelle 王朝",
+    "covenant": "Va’Taur 盟约",
+    "guild": "猎人公会",
+    "plague": "瘟疫",
+    "birds": "鸟族",
+    "scales": "鳞族",
+    "merchants": "Marchanide 家族",
+    "pirates": "Banni 的海盗团",
+    "treasure": "藏宝图",
+    "stones": "巨石",
+    "healing": "魔法治疗",
+    "echoes": "Echo 与 Abomination",
+    "maira": "Maira 教会",
+    "magic": "魔法学派",
+    "constructs": "魔法构装体"
+  }
+}

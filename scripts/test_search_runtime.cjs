@@ -17,6 +17,11 @@ const aliases = json("scripts/search_aliases.json");
 const pools = Object.fromEntries(["zh", "en"].map(locale => [locale,
   core.prepare(json(`_site/${locale === "en" ? "en/" : ""}kt-search.json`), aliases, locale)
 ]));
+const readers = Object.fromEntries(["zh", "en"].map(locale => {
+  const prefix = locale === "en" ? "_site/en/" : "_site/";
+  return [locale, [core.prepareReader(json(prefix + "kt-people.json"), "profile"),
+                   core.prepareReader(json(prefix + "kt-world.json"), "world")]];
+}));
 const cases = {
   zh: ["Memories", "Redroot Codex", "红根镇荒野 Codex", "Take it", "Redroot Wilds Day 8 Memories", "People Macsen", "???", "??? Memories", "Macsen Hydronetics", "Day 7 可选场景", "遇到陌生人的邀约后选"],
   en: ["Codex", "红根镇 Codex", "红根镇荒野 Codex", "Help treat him", "Redroot Wilds Day 8 Memories", "People Macsen", "???", "??? Memories", "Macsen Hydronetics", "Aris optional adult scene", "the stranger invites you"]
@@ -45,7 +50,7 @@ async function open(page) {
 async function query(page, root, locale, term) {
   await page.locator("#kt-search-input").fill(term);
   await ready(page);
-  const expected = core.search(pools[locale], term, { limit: 24 });
+  const expected = core.searchGuide(pools[locale], term, ...readers[locale]);
   const actual = await page.locator(".kt-search-result").evaluateAll(nodes => nodes.map(node => node.href));
   assert.deepEqual(actual, expected.map(record => urlFor(root, locale, record, term)), `${locale}: ${term}`);
   assert(actual.length <= 24);
@@ -90,6 +95,11 @@ async function engineRun(browserType) {
       await open(page);
       await query(page, base, locale, " ");
       for (const term of cases[locale]) await query(page, base, locale, term);
+      const phrase = locale === "zh" ? "星形和圆形两枚徽记" : "a star and a circle";
+      const matches = await query(page, base, locale, phrase);
+      const paragraph = matches.findIndex(row => row.href === "guide/world.html#scrolls/r3");
+      assert(paragraph >= 0);
+      assert((await page.locator(".kt-search-result").nth(paragraph).textContent()).includes(phrase));
       await page.keyboard.press("Escape");
       assert.equal(await page.locator("#kt-search-dialog").evaluate(node => node.open), false);
       await open(page);

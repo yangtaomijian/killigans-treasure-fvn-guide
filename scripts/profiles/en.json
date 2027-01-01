@@ -154,7 +154,7 @@
         {
           "sec": "Personality and habits",
           "title": "Kagu and forgiveness",
-          "body": "Killigan remembers the Plumerians’ Kagu as a deity who taught forgiveness. When Guster tells him about a friend whose prayers for their clutchmates met with the single word “Retribution,” Killigan suspects they prayed to a different deity. Guster recalls a circular emblem in his friend’s home nearly identical to those on Plumerian artifacts. Killigan can’t account for such a change in the same deity.",
+          "body": "Killigan remembers the Plumerians’ Kagu as a deity who taught forgiveness. When Guster tells him about a friend whose prayers for their companions met with the single word “Retribution,” Killigan suspects they prayed to a different deity. Guster recalls a circular emblem in his friend’s home nearly identical to those on Plumerian artifacts. Killigan can’t account for such a change in the same deity.",
           "src": "Spiceport City · Day 2, Komoli’s account · Day 5, third question at the library",
           "opt": "Spiceport City"
         },
@@ -2361,8 +2361,8 @@
         {
           "sec": "Biography",
           "title": "Leaving Naladzir",
-          "body": "Zhokhar says he was driven out of Naladzir before settling in Aris. He rarely spoke of his family there. Even Taavi, who worked with him for years, only saw him kneeling before the banners near the arena. He was paying his respects to his ancestors and asking for their guidance.",
-          "src": "Shieldfall Vale · Day 1, under the tree",
+          "body": "After leaving Naladzir, Zhokhar settled in Aris, where he rarely spoke of his family. Taavi once saw him kneeling before a set of banners near the arena. Only later, in private, did he tell Killigan that he had been honoring his ancestors and asking for guidance. Zhokhar says his expulsion from Aris reminded him of an earlier experience, but he declines to say why he left Naladzir.",
+          "src": "Shieldfall Vale, Day 1 · Zhokhar on his hometown | Blueleaf Grove · Campfire conversation about the Hall of Elders",
           "opt": "Shieldfall Vale"
         },
         {
@@ -3056,7 +3056,7 @@
         {
           "sec": "Biography",
           "title": "Western trade routes",
-          "body": "Most of Cabotte’s regulars live in western Canavar. Besides delivering equipment and restocking the Echohunters’ supplies, he sometimes transports dormant constructs. The Arcane Academy in Aris has ordered quite a few lately. The road east of Rustheath gets rough near the Iron Steppes. A bad encounter with the local Va’Taur outside town a few years ago left him reluctant to take jobs in the area.",
+          "body": "Most of Cabotte’s regulars live in western Canavar. Besides delivering equipment and restocking the Echohunters’ supplies, he sometimes transports dormant constructs. The Arcane Academy in Aris has ordered quite a few lately. He seldom travels east of Rustheath, where the roads through the Iron Steppes are especially rough. A bad encounter with the local Va’Taur outside town a few years ago left him reluctant to take jobs in the area.",
           "src": "Blueleaf Grove · Day 11 or 12, trade routes",
           "opt": "Blueleaf Grove · Second camp talk with Cabotte"
         },
@@ -6248,14 +6248,14 @@
         {
           "sec": "Biography",
           "title": "Growing up in Spiceport",
-          "body": "When Guster was a hatchling, there was no Hydronetics Academy in Spiceport. A close friend of his was badly wounded on a journey and needed the help of all three clutchmates to get home. Life in the city was so expensive that the three could barely support themselves, let alone hire a healer, so they tended to the injured traveler whenever they could spare the time.",
+          "body": "When Guster was a hatchling, there was no Hydronetics Academy in Spiceport. A close friend of his was badly wounded on a journey and needed the help of all three companions to get home. Life in the city was so expensive that the three could barely support themselves, let alone hire a healer, so they tended to the injured traveler whenever they could spare the time.",
           "src": "Spiceport City · Day 5, the third question in the library quiz",
           "opt": "Spiceport City"
         },
         {
           "sec": "Biography",
           "title": "A friend’s prayers",
-          "body": "Guster’s friend prayed to Kagu every day for a full recovery. By the time they could speak normally, one of the three clutchmates caring for them was gravely ill and died within days. The other two also fell ill. By the time Guster’s friend could stand again, they were praying for their clutchmates’ lives. Kagu’s only answer was “Retribution.” Of all the stories Guster has heard like this, his friend’s troubles still weigh on him the most.",
+          "body": "Guster’s friend prayed to Kagu every day for a full recovery. By the time they could speak normally, one of the three companions caring for them was gravely ill and died within days. The other two also fell ill. By the time Guster’s friend could stand again, they were praying for their companions’ lives. Kagu’s only answer was “Retribution.” Of all the stories Guster has heard like this, his friend’s troubles still weigh on him the most.",
           "src": "Spiceport City · Day 5, Guster tells the story of his friend’s family",
           "opt": "Spiceport City"
         },
@@ -6311,7 +6311,7 @@
         {
           "sec": "Personality and habits",
           "title": "His view of Kagu",
-          "body": "Guster remembers seeing Kagu’s circular emblem on many of his childhood friend’s belongings. It looks almost identical to the one on the Plumerian relic. The Plumerians knew Kagu as a god of forgiveness, but Guster has never forgotten the answer to his friend’s plea for their clutchmates’ lives. He hates Kagu for that one word, “Retribution,” though he doubts anyone can say what the god intended.",
+          "body": "Guster remembers seeing Kagu’s circular emblem on many of his childhood friend’s belongings. It looks almost identical to the one on the Plumerian relic. The Plumerians knew Kagu as a god of forgiveness, but Guster has never forgotten the answer to his friend’s plea for their companions’ lives. He hates Kagu for that one word, “Retribution,” though he doubts anyone can say what the god intended.",
           "src": "Spiceport City · Day 5, comparing emblems with Killigan",
           "opt": "Spiceport City"
         },

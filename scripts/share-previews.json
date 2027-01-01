@@ -99,7 +99,7 @@
     },
     "en/index.html": {
       "title": "Killigan’s Treasure Public v0.58c · Guide & Reference",
-      "description": "Regional walkthroughs, character profiles, relationships, Personality, Memories, Codex entries and equipment for Killigan’s Treasure Public v0.58c."
+      "description": "Regional walkthroughs, character profiles, world guide, map, relationships, Personality, Memories, Codex entries and equipment for Killigan’s Treasure Public v0.58c."
     },
     "en/reference/combat.html": {
       "title": "Combat & QTEs · Killigan’s Treasure",
@@ -154,7 +154,7 @@
     },
     "index.html": {
       "title": "Killigan’s Treasure Public v0.58c 攻略与资料",
-      "description": "《Killigan’s Treasure》Public v0.58c 各地旅程攻略、人物志、关系与性格、回忆、图鉴和装备收集。"
+      "description": "《Killigan’s Treasure》Public v0.58c 各地旅程攻略、人物志、世界志、大陆地图、关系与性格、回忆、图鉴和装备收集。"
     },
     "reference/combat.html": {
       "title": "战斗与 QTE · Killigan’s Treasure",
@@ -175,6 +175,26 @@
       "title": "更新记录 · Killigan’s Treasure",
       "description": "《Killigan’s Treasure》非官方攻略更新记录与公开版覆盖范围。",
       "share_title": "更新记录 · Killigan’s Treasure v0.58c"
+    },
+    "guide/world.html": {
+      "title": "世界志 · Killigan’s Treasure",
+      "description": "查阅 Canavar 的地理、历史、族群、信仰和魔法，参照图鉴、沿途见闻与不同分支中的记载。",
+      "share_title": "世界志 · Killigan’s Treasure v0.58c"
+    },
+    "guide/atlas.html": {
+      "title": "大陆地图 · Killigan’s Treasure",
+      "description": "查看 Canavar 大陆的城镇、遗址和三块巨石，沿藏宝图上的光迹查阅各地记载。",
+      "share_title": "大陆地图 · Killigan’s Treasure v0.58c"
+    },
+    "en/guide/world.html": {
+      "title": "World Guide · Killigan’s Treasure",
+      "description": "Explore the geography, history, peoples, beliefs and magic of Canavar through Codex entries and accounts from different story branches.",
+      "share_title": "World Guide · Killigan’s Treasure v0.58c"
+    },
+    "en/guide/atlas.html": {
+      "title": "World Map · Killigan’s Treasure",
+      "description": "Explore the towns and ruins of Canavar, locate the three dreadstones, and follow the trail on Killigan’s treasure map.",
+      "share_title": "World Map · Killigan’s Treasure v0.58c"
     }
   }
 }

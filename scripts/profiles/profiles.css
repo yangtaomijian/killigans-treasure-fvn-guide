@@ -258,3 +258,9 @@ dialog .option{color:var(--link);justify-content:space-between}
 @media(max-width:800px){.brand .wordmark{display:inline}}
 @media(max-width:600px){.brand .wordmark{display:none}}
 @media(max-width:405px){.brand .home:before{content:'← ';font-size:17px}}
+
+.worldLinks .crosslink{font-size:14px;min-height:42px}
+.worldLinks .icon:first-child{width:20px;height:20px;flex:none}
+.moreWorld summary,.listcap a{color:var(--link);cursor:pointer}
+.moreWorld summary{padding:12px 0;font-size:14px}
+@media(max-width:800px){.worldLinks{gap:0 14px}}

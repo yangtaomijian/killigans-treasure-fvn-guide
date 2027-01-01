@@ -24,7 +24,9 @@
   // generated menu IDs and translated labels are not stable identities.
   const groupKeys = new Map(groupToggles.map(toggle => {
     const destination = toggle.nextElementSibling.querySelector("a[href]");
-    return [toggle, new URL("./", destination.href).pathname.replace(/\/en\//, "/")];
+    // World and Journey share /guide/. Keep the earlier Journey preference intact.
+    const key = destination.pathname.endsWith("/guide/world.html") ? destination.href : "./";
+    return [toggle, new URL(key, destination.href).pathname.replace(/\/en\//, "/")];
   }));
   const groupStorageKey = "kt-global-nav-groups-v1";
   const groupPreferences = Object.create(null);

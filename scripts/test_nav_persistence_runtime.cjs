@@ -25,36 +25,36 @@ async function run(name, type, options) {
       const page = await browser.newPage({ viewport: { width: 390, height: 874 }, colorScheme });
       await page.goto(`${base}/guide/aris.html`);
       await open(page);
-      await check(page, [false, false, false], "first-use defaults");
+      await check(page, [false, false, false, false], "first-use defaults");
       const location = page.url();
       const history = await page.evaluate(() => window.history.length);
       await page.locator(groups).nth(0).click();
       await page.locator(groups).nth(1).press(" ");
-      await check(page, [true, true, false], "independent mouse/keyboard toggles");
+      await check(page, [true, true, false, false], "independent mouse/keyboard toggles");
       assert.equal(page.url(), location);
       assert.equal(await page.evaluate(() => window.history.length), history);
       await close(page);
       assert(await page.locator(hamburger).evaluate(node => node === document.activeElement));
       await open(page);
-      await check(page, [true, true, false], "reopen");
+      await check(page, [true, true, false, false], "reopen");
       await page.locator(groups).nth(1).click();
       await page.locator("#kt-global-nav-close").click();
       await open(page);
-      await check(page, [true, false, false], "explicit collapse retained");
+      await check(page, [true, false, false, false], "explicit collapse retained");
       await page.locator("#kt-global-nav-backdrop").click({ position: { x: 380, y: 250 } });
       await open(page);
-      await check(page, [true, false, false], "backdrop reopen");
+      await check(page, [true, false, false, false], "backdrop reopen");
       // Navigate through an actual drawer link; destination gets the preference.
       await Promise.all([
         page.waitForURL("**/guide/redroot.html"),
         page.locator("#navbarCollapse .dropdown-item[href$='guide/redroot.html']").click()
       ]);
       await open(page);
-      await check(page, [true, false, false], "cross-page");
+      await check(page, [true, false, false, false], "cross-page");
       await close(page);
       await page.reload();
       await open(page);
-      await check(page, [true, false, false], "refresh");
+      await check(page, [true, false, false, false], "refresh");
       const prefs = await page.evaluate(key => localStorage.getItem(key), key);
       // Language link uses the same group directories in the other locale.
       await Promise.all([
@@ -62,11 +62,13 @@ async function run(name, type, options) {
         page.locator(".kt-language-utility").click()
       ]);
       await open(page);
-      await check(page, [true, false, false], "ZH to EN");
+      await check(page, [true, false, false, false], "ZH to EN");
       await page.locator(groups).nth(2).click();
+      await page.locator(groups).nth(3).click();
+      await check(page, [true, false, true, true], "World and Journey expand independently");
       await page.setViewportSize({ width: 992, height: 900 });
       await page.waitForFunction(() => document.querySelector("#navbarCollapse .dropdown-toggle").getAttribute("data-bs-toggle") === "dropdown");
-      await check(page, [false, false, false], "desktop cleanup");
+      await check(page, [false, false, false, false], "desktop cleanup");
       assert.equal(await page.locator("body.kt-global-nav-open").count(), 0);
       await page.locator(groups).nth(0).click();
       assert.equal(await page.locator(groups).nth(0).getAttribute("aria-expanded"), "true", "Bootstrap desktop dropdown");
@@ -74,23 +76,23 @@ async function run(name, type, options) {
       await page.setViewportSize({ width: 991, height: 900 });
       await page.waitForFunction(() => !document.querySelector("#navbarCollapse .dropdown-toggle").hasAttribute("data-bs-toggle"));
       await open(page);
-      await check(page, [true, false, true], "mobile preference survived desktop dropdown");
+      await check(page, [true, false, true, true], "mobile preference survived desktop dropdown");
       await close(page);
       await open(page);
       await page.locator("#kt-page-toc-trigger").click();
       assert.equal(await page.locator("body.kt-global-nav-open").count(), 0);
       await page.keyboard.press("Escape");
       await open(page);
-      await check(page, [true, false, true], "page TOC handoff");
+      await check(page, [true, false, true, true], "page TOC handoff");
       await page.locator("#kt-search-launcher").click();
       await page.locator("#kt-search-input").fill("Macsen");
       await page.locator(".kt-search-result").first().waitFor();
       await page.keyboard.press("Escape");
       await open(page);
-      await check(page, [true, false, true], "Search handoff");
+      await check(page, [true, false, true, true], "Search handoff");
       await close(page);
       assert(prefs, "preferences written");
-      cases += 12;
+      cases += 13;
       await page.close();
     }
     // Bad or unavailable storage must not prevent any drawer interaction.
@@ -105,11 +107,11 @@ async function run(name, type, options) {
       }, { mode, key });
       await page.goto(`${base}/index.html`);
       await open(page);
-      await check(page, [false, false, false], `${mode}: defaults`);
+      await check(page, [false, false, false, false], `${mode}: defaults`);
       await page.locator(groups).nth(0).click();
       await close(page);
       await open(page);
-      await check(page, [true, false, false], `${mode}: in-page fallback`);
+      await check(page, [true, false, false, false], `${mode}: in-page fallback`);
       await close(page);
       assert.equal(await page.locator("#quarto-content").evaluate(node => node.inert), false);
       cases += 2;

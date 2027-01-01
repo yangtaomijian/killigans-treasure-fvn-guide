@@ -153,8 +153,14 @@ def main():
     reader = asset('profiles', (HERE / 'profiles.js').read_text())
     for lang, data, folder in [('zh', zh, OUTPUT), ('en', en, OUTPUT / 'en')]:
         (folder / 'kt-people.json').write_text(js(profile_index(lang, data)))
-        payload = asset(lang, script(lang, data, faces))
+        world = HERE.parent / 'world'
+        peers = json.loads((world / 'peers.json').read_text())
+        entries = json.loads((world / (lang + '.json')).read_text())
+        labels = {k: [p['title'], p['alias']] for k,p in entries.items()}
+        payload = asset(lang, script(lang, data, faces) +
+                        f'FOLIO.world={js(labels)};FOLIO.peers={js(peers)};\n')
         body = (HERE / 'layout.html').read_text().replace('<a class="brand">', '<a class="brand" href="../index.html">')
+        body = body.replace('</defs>', (world / 'symbols.svg').read_text() + '</defs>')
         fallback = (HERE / f'{lang}.html').read_text() + directory(data, lang)
         body = body.replace('<div id="app"></div>',
                             f'<div id="app"><main id="quarto-document-content">{fallback}</main></div>')

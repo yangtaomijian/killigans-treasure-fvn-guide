@@ -63,6 +63,12 @@ website:
             href: collectibles/codex.md
       - text: Cast
         href: guide/profiles.html
+      - text: World
+        menu:
+          - text: World Guide
+            href: guide/world.html
+          - text: World Map
+            href: guide/atlas.html
       - text: Help
         href: help.md
       - text: Updates

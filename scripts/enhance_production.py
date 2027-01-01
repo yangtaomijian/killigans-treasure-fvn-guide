@@ -9,7 +9,7 @@ from html import escape, unescape
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-from verify_render import OUTPUT, PUBLIC_PAGES as PAGES, SITE
+from verify_render import OUTPUT, PUBLIC_PAGES as PAGES, SITE, STANDALONE_PAGES
 
 ORIGIN = "https://killigans-treasure.carambi.com"
 FAVICON_ASSETS = ('favicon.svg', 'favicon-32x32.png', 'apple-touch-icon.png')
@@ -18,6 +18,8 @@ SOCIAL_IMAGES = {locale: f'assets/social/killigans-treasure-camp-{locale}.png' f
 
 # Page-specific summaries describe existing public content; guide prose stays untouched.
 PAGE_DESCRIPTIONS = {'guide/profiles': ('收录 Killigan、Macsen、Elise 等十六位角色的生平、人物关系和 Killigan 的图鉴笔记，附各地见闻和分支出处。', 'Explore the lives and relationships of sixteen characters, with Killigan’s Codex notes and sources for each region and story branch.'),
+                     'guide/world': ('查阅 Canavar 的地理、历史、族群、信仰和魔法，参照图鉴、沿途见闻与不同分支中的记载。', 'Explore the geography, history, peoples, beliefs and magic of Canavar through Codex entries and accounts from different story branches.'),
+                     'guide/atlas': ('查看 Canavar 大陆的城镇、遗址和三块巨石，沿藏宝图上的光迹查阅各地记载。', 'Explore the towns and ruins of Canavar, locate the three dreadstones, and follow the trail on Killigan’s treasure map.'),
                      'collectibles/codex': ('按人物、种族、魔法、历史与地区查 Codex 条目，核对更新、附页与可选页面的取得条件。',
                         'Look up Codex entries by People, Species, Magic, History and World, including '
                         'updates, extra pages and optional-page unlocks.'),
@@ -144,7 +146,7 @@ def finalize():
                 tagscript = f'''<script data-kt-analytics>if(location.protocol==='https:'&&location.hostname==='killigans-treasure.carambi.com'){{const s=document.createElement('script');s.src='https://static.cloudflareinsights.com/beacon.min.js';s.defer=true;s.dataset.cfBeacon={json.dumps(config)};document.head.append(s);}}</script>'''
                 head += tagscript
             head = re.sub(r'<script data-kt-analytics>.*?</script>', '', head, flags=re.S) if not token else head
-            if page == 'guide/profiles':
+            if page in STANDALONE_PAGES:
                 from reader.share_cards import transform
                 html = source[:match.start(1)] + head + source[match.end(1):]
                 path.write_text(transform('kt', locale + target, html))

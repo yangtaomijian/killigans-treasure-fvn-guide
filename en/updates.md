@@ -82,6 +82,13 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### World Guide and World Map {#world-guide}
+
+<time datetime="2027-01-01">January 1, 2027</time>
+
+- The [World Guide](guide/world.html) features 40 articles on the regions, cultures, history and magic of Canavar. You can move between articles and related [character profiles](guide/profiles.html) in either direction. Site search takes you straight to matching passages.
+- Find towns and ruins on the [World Map](guide/atlas.html), switch layers to locate the three dreadstones or follow the glowing trail on Killigan’s treasure map.
+
 ### Character profiles and search {#profile-search}
 
 <time datetime="2027-01-01">January 1, 2027</time>

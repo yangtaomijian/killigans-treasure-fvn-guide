@@ -1,0 +1,195 @@
+{
+  "names": {
+    "canavar": "Canavar",
+    "academy": "Arcane Academy",
+    "summit": "Athlima Summit",
+    "war": "Iron War",
+    "dynasty": "Echelle Dynasty",
+    "covenant": "Va’Taur Covenant",
+    "guild": "Echohunters Guild",
+    "plague": "The Pestilence",
+    "birds": "Plumerians",
+    "scales": "Skrilzi",
+    "merchants": "The Marchanide family",
+    "pirates": "Banni’s pirates",
+    "treasure": "Treasure map",
+    "stones": "Dreadstones",
+    "healing": "Healing magic",
+    "echoes": "Echoes and abominations",
+    "maira": "Church of Maira",
+    "magic": "Schools of magic",
+    "constructs": "Magical constructs"
+  },
+  "locations": {
+    "aris": [
+      "Aris",
+      "Port city",
+      "Aris lies west of the Crystal Plains. This predominantly Skrilzi city is home to the renowned Arcane Academy and hosts the annual Athlima Summit, which draws competitors and spectators from across Canavar."
+    ],
+    "redroot": [
+      "Redroot",
+      "Town",
+      "Killigan’s hometown is known for its timber. Its smith and cloth merchant also had customers outside Redroot, and Riff once forged armor for the Echohunters Guild."
+    ],
+    "wilds": [
+      "Redroot Wilds",
+      "Woodland",
+      "Woods surround Redroot on three sides, leaving the west open. A trade road runs through the woods to Aris, past a small inn on a hillside near the plains."
+    ],
+    "plains": [
+      "Crystal Plains",
+      "Plains",
+      "A Dreadstone hangs over the center of the plains. Smaller crystals scattered through the grass absorb the magic around them and give rise to Echoes."
+    ],
+    "vale": [
+      "Shieldfall Vale",
+      "Valley",
+      "Half-buried shields dot the eastern side of the valley south of the Crystal Plains. The mountain road to Spiceport City gives way to paving stones only as it nears the gates."
+    ],
+    "spice": [
+      "Spiceport City",
+      "Port city",
+      "Many Galmash live alongside Beasts and Skrilzi in Spiceport City on the shores of Aris Lake. Ships that sail overnight from the port reach Aris in the morning."
+    ],
+    "grove": [
+      "Blueleaf Grove",
+      "Forest",
+      "The vines and lotuses share the blue tint of the trees. The caravan camps by a lake that formed only a few years ago, well south of Blueleaf Lake."
+    ],
+    "sands": [
+      "Smoldering Sands",
+      "Desert",
+      "Cabotte crossed the desert with his family as a child. He remembers the sands stretching much farther than the map suggests, with plenty of people living along the way."
+    ],
+    "baywich": [
+      "Baywich",
+      "Town",
+      "Several sawmills operate on the outskirts of Baywich. Cabotte was born in Spiceport City but has always thought of this close-knit northern town as home."
+    ],
+    "pirco": [
+      "Pirco",
+      "Port city",
+      "Dahlia grew up on the southern shore of Pirco Gulf. Izashi suspects his daughter has gone home, though Taavi thinks her mother might have returned to Aris or traveled farther north to the Pale City."
+    ],
+    "dreadmoor": [
+      "Dreadmoor",
+      "Marsh",
+      "A dense jungle grew here centuries ago. Some accounts suggest that a Plumerian temple may still stand in the marsh. Killigan has no way of knowing whether it was the temple he saw in his vision."
+    ],
+    "naladzir": [
+      "Naladzir",
+      "City",
+      "Zhokhar grew up in a hatchery with an entire wing devoted to the memory of his ancestors. The Iron War destroyed this Skrilzi city. According to the Archcenaire of Aris, its reconstruction is nearly complete."
+    ],
+    "rest": [
+      "Shieldrest",
+      "Town",
+      "The Echohunters Guild has its headquarters here. Killigan expected the caravan to turn south at the fork, but Cabotte first had to head east to deliver goods to the guild."
+    ],
+    "rustheath": [
+      "Rustheath",
+      "Town",
+      "A battle in Year 178 destroyed Rustheath. Cabotte has since delivered goods to a town of the same name, though he never says whether it stands on the original site."
+    ],
+    "ruins": [
+      "Terzia",
+      "Ruins",
+      "The former capital of the Echelle Dynasty once stood here. Accounts of its disappearance vary, and Komoli has found no conclusive evidence of what happened to it."
+    ],
+    "crag": [
+      "Cragfall",
+      "Town",
+      "The codex dates the start of the Iron War to the Echelle Dynasty’s attack on Cragfall in Year 146. It gives no reason for the attack."
+    ],
+    "gate": [
+      "Great Gate",
+      "Mountain pass",
+      "The Great Gate leading to the Bovolian Kingdoms went up two years after the Iron War ended. Some settlements beyond it lie far outside the Covenant’s sphere of influence."
+    ],
+    "pale": [
+      "Pale City",
+      "City",
+      "The northern Dreadstone sits atop the cliffs nearby. Komoli thinks the party might need to travel by sea to reach it in time."
+    ],
+    "llyne": [
+      "Llyne",
+      "Town",
+      "Killigan places the southern Dreadstone between Llyne and Pirco in his codex. Komoli warns that the surrounding marshes will be hard to cross on foot."
+    ],
+    "stem": [
+      "Stemnam",
+      "Town",
+      "Killigan expected to cross the Salt Marsh on the way to Stemnam or perhaps as far as Naladzir. At the fork, the caravan kept heading east."
+    ],
+    "salt": [
+      "Salt Marsh",
+      "Marsh",
+      "The Salt Marsh lies south of Blueleaf Grove, well west of Dreadmoor. Looking at his map, Killigan thought the caravan would pass through here next."
+    ],
+    "blue": [
+      "Blueleaf Lake",
+      "Lake",
+      "Cabotte says the new lake where the caravan stops is far south of Blueleaf Lake. It may be too new to appear on Killigan’s map."
+    ],
+    "lake": [
+      "Aris Lake",
+      "Lake",
+      "Aris and Spiceport City face each other across the water. Spiceport City takes up so much of the shoreline that the lake looks more like a bay to Killigan."
+    ],
+    "west": [
+      "Western dreadstone",
+      "Dreadstone",
+      "The western Dreadstone hovers above the center of the Crystal Plains. The Echohunters Guild has patrolled the area for decades but has never managed to get close to the stone."
+    ],
+    "south": [
+      "Southern dreadstone",
+      "Dreadstone",
+      "At the banquet, Komoli points out the stone between Llyne and Pirco. The jungle here had already suffered extensive damage before the stone made conditions worse."
+    ],
+    "north": [
+      "Northern dreadstone",
+      "Dreadstone",
+      "The northern Dreadstone lies near the Pale City, atop cliffs separated from the Pale Stretch. Komoli suggests approaching by sea."
+    ],
+    "stage0": [
+      "Redroot",
+      "Treasure map · 1 / 8",
+      "The map Riff left Killigan begins in Redroot."
+    ],
+    "stage1": [
+      "Leaving Redroot",
+      "Treasure map · 2 / 8",
+      "Once Killigan leaves his hometown, a glowing trail starts to extend east across the map."
+    ],
+    "stage2": [
+      "Forks in the road",
+      "Treasure map · 3 / 8",
+      "Comparing the two forks he has passed with his map, Killigan reckons he is halfway to Aris."
+    ],
+    "stage3": [
+      "Aris",
+      "Treasure map · 4 / 8",
+      "The trail passes close to Aris. By the time Killigan enters the city, he has already strayed from it."
+    ],
+    "stage6": [
+      "Crystal Plains",
+      "Treasure map · 5 / 8",
+      "The trail veers off the road toward the western Dreadstone in the middle of the plains."
+    ],
+    "stage7": [
+      "Shieldfall Vale",
+      "Treasure map · 6 / 8",
+      "Beyond the western Dreadstone, the trail crosses Shieldfall Vale toward Spiceport City."
+    ],
+    "stage8": [
+      "Outside Spiceport City",
+      "Treasure map · 7 / 8",
+      "The trail turns away from Spiceport City while the party is still a day or two from the gates."
+    ],
+    "stage9": [
+      "Blueleaf Grove",
+      "Treasure map · 8 / 8",
+      "Killigan expects to turn south at the fork, but Cabotte still has to deliver goods to Shieldrest in the east."
+    ]
+  }
+}

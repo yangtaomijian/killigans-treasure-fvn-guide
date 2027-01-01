@@ -17,6 +17,6 @@
 #kt-reading.v9-tabs .kt-home-entry{grid-area:1 / 1;align-self:stretch}
 #kt-reading.v9-tabs .kt-home-entry[hidden]{display:grid!important;visibility:hidden;pointer-events:none}
 @media(max-width:767px){#kt-reading.v9-tabs .kt-home-entry[hidden]{display:block!important}}
-#kt-reading .v10-reference-panel .kt-home-route{min-height:96px!important;align-items:center}
+#kt-reading .v10-reference-panel .kt-home-route{min-height:70px!important;align-items:center}
 .v10-route-copy{display:block}.v10-route-copy small{display:block;margin-top:8px;color:#786348;font:12px/1.65 Georgia,"Songti SC",serif}
 @media(max-width:767px){#kt-reading .v10-reference-panel .kt-home-route{min-height:0!important}.v10-route-copy small{font-size:11px;margin-top:5px}}

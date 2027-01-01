@@ -15,7 +15,7 @@ from codex_identity import codex_identity
 SITE = Path(__file__).resolve().parents[1]
 OUTPUT = SITE / "_site"
 FIELDS = {"objectID", "href", "title", "section", "text", "type"}
-TYPES = {"page", "profile", "section", "memory", "codex", "equipment", "outfit"}
+TYPES = {"page", "profile", "world", "section", "memory", "codex", "equipment", "outfit"}
 LIMITS = {"ZH": 120, "EN": 220}  # Visible characters; builder chooses a complete clause or a short fallback.
 PRIVATE_PARTS = {"research", "private-inputs", "runtime", "archive", "editorial"}
 PRIVATE_SUFFIXES = {".md", ".csv", ".zip", ".save", ".persistent", ".rpy", ".rpyc", ".py", ".sh"}
@@ -35,6 +35,9 @@ def html_document(path, cache):
     if path not in cache:
         document = Document()
         document.feed(path.read_text(encoding="utf-8"))
+        # Thousands of reader paragraphs can share the same HTML document.
+        document.fragment_ids = {node.attrs["id"] for node in document.root.walk() if "id" in node.attrs}
+        document.explicit_ids = {node.attrs["id"] for node in document.root.walk() if node.tag == "a" and "id" in node.attrs}
         cache[path] = document
     return cache[path]
 
@@ -131,10 +134,8 @@ def check_record(record, locale, root, cache):
             fail(f"{locale}: collection record lacks exact entry fragment: {record['href']}")
         return "page-root"
     document = html_document(target, cache)
-    ids = {node.attrs["id"] for node in document.root.walk() if "id" in node.attrs}
-    if fragment not in ids:
+    if fragment not in document.fragment_ids:
         fail(f"{locale}: missing DOM fragment: {record['href']}")
-    explicit = {node.attrs["id"] for node in document.root.walk() if node.tag == "a" and "id" in node.attrs}
     if record["type"] == "memory":
         parts = record["objectID"].split(":")
         if len(parts) != 3 or fragment != memory_identity(parts[1], parts[2])[1]:
@@ -157,7 +158,7 @@ def check_record(record, locale, root, cache):
         if expected.get(record['objectID']) != fragment:
             fail(f"{locale}: Outfit href does not match native identity")
         return 'outfit-entry'
-    return "stable-explicit" if fragment in explicit else "generated"
+    return "stable-explicit" if fragment in document.explicit_ids else "generated"
 
 
 def check_disclosure(records, locale, root, cache):
@@ -204,6 +205,33 @@ def main():
                 check_record(dict(type='profile', objectID='profile:' + row['href'],
                                   href=row['href'], title='Profiles', section=row['section'],
                                   text=part), locale, root, cache)
+        from world.build import records as world_records, world_index
+        directory = [r for r in records if r.get('type') == 'world']
+        if directory != world_records(lang):
+            fail(f'{locale}: unexpected world excerpts or missing destinations')
+        destinations = {r['href'] for r in directory}
+        if (len(destinations) != 42 or len(directory) != len(destinations) or
+                not {'guide/atlas.html', 'guide/world.html'} <= destinations or
+                len([href for href in destinations if re.fullmatch(r'guide/world\.html#[a-z0-9-]+', href)]) != 40):
+            fail(f'{locale}: expected the atlas, world directory and 40 individual articles')
+        world = json.loads((root / 'kt-world.json').read_text())
+        if not world or world != world_index(lang):
+            fail(f'{locale}: missing or unexpected world content')
+        if len({row['href'] for row in world}) != len(world):
+            fail(f'{locale}: duplicate world paragraph destination')
+        roots = set()
+        for row in world:
+            page, sep, anchor = row['href'].rpartition('/')
+            if not sep or page not in destinations or not re.fullmatch(r'(?:start|r[0-9]+)', anchor) or not row['parts']:
+                fail(f"{locale}: invalid world paragraph: {row['href']}")
+            roots.add(page)
+            for part in row['parts']:
+                check_record(dict(type='world', objectID='world:' + row['href'],
+                                  href=row['href'], title='World', section=row['section'],
+                                  text=part), locale, root, cache)
+        if roots != destinations - {'guide/atlas.html', 'guide/world.html'}:
+            fail(f'{locale}: incomplete world article coverage')
+        print(f'{locale}: world directory={len(directory)} paragraphs={len(world)}')
         ids = set()
         rows = set()
         destinations = Counter()
@@ -252,11 +280,11 @@ def main():
         if shared["codex"]:
             fail(f"{locale}: Codex entry hrefs are not unique")
 
-    for kind in ("memory", "codex", "section", "page", "equipment", "outfit"):
+    for kind in ("memory", "codex", "section", "page", "equipment", "outfit", "world"):
         zh = {record["objectID"] for record in locales["ZH"] if record["type"] == kind}
         en = {record["objectID"] for record in locales["EN"] if record["type"] == kind}
         print(f"paired {kind}: {len(zh & en)}/{len(zh)} ZH, {len(zh & en)}/{len(en)} EN; asymmetry ZH={len(zh - en)} EN={len(en - zh)}")
-        if kind in ("memory", "codex") and zh != en:
+        if kind in ("memory", "codex", "world") and zh != en:
             fail(f"{kind}: bilingual public identities diverge")
     print(f"aliases: groups={groups} surfaces={surfaces} evidence={dict(evidence)} conflicts=0")
     print("controlled search index: PASS")

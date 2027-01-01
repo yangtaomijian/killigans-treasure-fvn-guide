@@ -49,7 +49,7 @@ original_css = reader["library.css"]
 reader["library.css"] = publish("controls-article.css")
 for page in ROOT.rglob('*.html'):
     rel = page.relative_to(ROOT)
-    if (page.name.startswith('google') or page.name in ('404.html', 'profiles.html') or
+    if (page.name.startswith('google') or page.name in ('404.html', 'profiles.html', 'world.html', 'atlas.html') or
             set(rel.parts).intersection(('save-check','site_libs','assets','site-en'))):
         continue
     text = page.read_text(encoding='utf8')

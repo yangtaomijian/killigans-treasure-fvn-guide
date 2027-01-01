@@ -38,7 +38,7 @@ assert(core.search(fallbackPool, "Macsen").length > 0);
 assert.equal(core.search(fallbackPool, "未知汉字串Macsen").length, 0);
 assert.deepEqual(core.search(prepared.en, "  "), []);
 
-// Profile previews contain no prose from region-locked scenes.
+// Exact cast names remain first even when world articles mention those people.
 for (const locale of ["zh", "en"]) {
   const cast = read("scripts/profiles/" + locale + ".json");
   const profiles = records[locale].filter(row => row.type === "profile");
@@ -52,6 +52,29 @@ for (const locale of ["zh", "en"]) {
       assert(names.includes(hit.text) || hit.text === "Dion");
     }
   }
+}
+
+for (const locale of ["zh", "en"]) {
+  const prefix = locale === "en" ? "_site/en/" : "_site/";
+  const profiles = core.prepareReader(read(prefix + "kt-people.json"), "profile");
+  const world = core.prepareReader(read(prefix + "kt-world.json"), "world");
+  const find = term => core.searchGuide(prepared[locale], term, profiles, world);
+  const en = locale === "en";
+  assert.equal(find(en ? "World Map" : "大陆地图")[0].href, "guide/atlas.html");
+  assert.equal(find(en ? "World Guide" : "世界志")[0].href, "guide/world.html");
+  assert.equal(find("Naladzir")[0].href, "guide/world.html#naladzir");
+  assert.equal(find("Macsen")[0].href, "guide/profiles.html#macsen");
+  const city = find(en ? "Aris" : "阿瑞斯");
+  assert.equal(city[0].href, "guide/aris.html");
+  assert(city.slice(0, 3).some(r => r.href === "guide/world.html#aris"));
+  assert(city.length <= 24);
+  const phrase = en ? "a star and a circle" : "星形和圆形两枚徽记";
+  const hit = find(phrase).find(r => r.href === "guide/world.html#scrolls/r3");
+  assert(hit && hit.text.includes(phrase), locale + ": search scrolls by paragraph");
+  const joined = world.find(row => row.text.length > (en ? 260 : 150));
+  const boundary = en ? 220 : 120;
+  const split = joined.text.slice(boundary - 14, boundary + 14);
+  assert(find(split).some(r => r.href === joined.href), locale + ": search across chunk boundary");
 }
 
 const categories = {};

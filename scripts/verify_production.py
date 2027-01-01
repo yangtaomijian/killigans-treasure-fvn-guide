@@ -11,7 +11,7 @@ from html.parser import HTMLParser
 from xml.etree import ElementTree as ET
 
 from enhance_production import FAVICON_ASSETS, ORIGIN, SOCIAL_IMAGES, PAGE_DESCRIPTIONS, canonical
-from verify_render import OUTPUT, PUBLIC_PAGES as PAGES, SITE
+from verify_render import OUTPUT, PUBLIC_PAGES as PAGES, SITE, STANDALONE_PAGES
 
 
 class Head(HTMLParser):
@@ -104,12 +104,17 @@ def main():
                 ('og:image:alt', alt), ('twitter:image:alt', alt),
             ):
                 assert [x['content'] for x in h.meta if x.get('property', x.get('name')) == key] == [value], relative + ': ' + key + ' mismatch'
-            assert source.count('class="kt-publication-footer"') == int(page != "guide/profiles"), relative
+            assert source.count('class="kt-publication-footer"') == int(page not in STANDALONE_PAGES), relative
             assert source.count('data-kt-analytics') == int(bool(os.environ.get('KT_CF_ANALYTICS_TOKEN'))), relative + ': analytics injection count'
             if page == 'guide/profiles':
                 assert all(f'id="{key}"' in source for key in ('cast', 'actions', 'app', 'cast-index', 'drawer'))
                 assert 'id="region"' not in source and 'id="regions"' not in source
-                assert 'kt-discussion-api' not in source
+            elif page == 'guide/world':
+                assert all(f'id="{key}"' in source for key in ('world-index', 'app')), relative
+            elif page == 'guide/atlas':
+                assert all(f'id="{key}"' in source for key in ('chart', 'base', 'layer', 'points', 'info', 'search', 'q', 'list', 'menu', 'legend', 'plus', 'minus', 'fit')), relative
+            if page in STANDALONE_PAGES:
+                assert 'kt-discussion-api' not in source and 'kt-discussion-environment' not in source, relative
             else:
                 assert 'kt-discussion-environment' in source and 'kt-discussion-api' in source
             robots = [x['content'] for x in h.meta if x.get('name') == 'robots']

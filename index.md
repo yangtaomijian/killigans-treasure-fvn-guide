@@ -2,7 +2,7 @@
 pagetitle: "Killigan’s Treasure Public v0.58c 攻略与资料"
 toc: false
 body-classes: kt-home
-description: "《Killigan’s Treasure》Public v0.58c 各地旅程攻略、人物志、关系与性格、回忆、图鉴和装备收集。"
+description: "《Killigan’s Treasure》Public v0.58c 各地旅程攻略、人物志、世界志、大陆地图、关系与性格、回忆、图鉴和装备收集。"
 ---
 
 ```{=html}

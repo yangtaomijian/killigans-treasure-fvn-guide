@@ -74,9 +74,18 @@
   }
 }
 
-@media (min-width: 992px) and (max-width: 1079.98px) {
+@media (min-width: 992px) and (max-width: 1160px) {
+  html:lang(en) #quarto-header .navbar-container {
+    padding-inline: .75rem;
+  }
+  html:lang(en) #quarto-header #kt-publication-brand {
+    margin-right: .55rem;
+  }
   html:lang(en) #quarto-header #navbarCollapse .navbar-nav.me-auto > .nav-item > .nav-link {
-    padding-inline: .4rem;
+    padding-inline: clamp(.22rem, 4vw - 36px, .62rem);
+  }
+  html:lang(en) #quarto-header #navbarCollapse .kt-language-utility {
+    white-space: nowrap;
   }
 }
 

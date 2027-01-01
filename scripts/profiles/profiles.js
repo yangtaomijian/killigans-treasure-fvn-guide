@@ -1,11 +1,13 @@
 ;(() => {
 'use strict';
 const en=FOLIO.lang==='en', tr=(zh,eng)=>en?eng:zh
-const directoryLabel=tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
+const worldPage=typeof WORLD!=='undefined'
+const places=worldPage?HEAD:FOLIO.world
+const directoryLabel=worldPage?tr('全部条目','All entries'):tr('人物一览','Characters'),tocLabel=tr('本页目录','Contents'),settingsLabel=tr('阅读设置','Reading settings'),searchLabel=tr('站内搜索','Search')
 const relationLabel=tr('人际关系','Relationships')
 
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s)),root=document.documentElement,modal=$('dialog')
-const icon=k=>'<svg class="icon" aria-hidden="true"><use href="#'+k+'"/></svg>', art=k=>'<img class="face" alt="" src="'+ART[k]+'">'
+const icon=k=>'<svg class="icon" aria-hidden="true"><use href="#'+k+'"/></svg>', art=k=>places[k]?icon('em-'+k):'<img class="face" alt="" src="'+ART[k]+'">'
 const text=HEAD,people=Object.keys(DATA)
 root.dataset.site=FOLIO.site
 $('.brand').href=FOLIO.home
@@ -19,6 +21,13 @@ for(const [id,label] of Object.entries({cast:tr('切换人物','Select a charact
 }
 
 const linkNames=new Map(people.flatMap(k=>[NAMES[k],text[k][1],text[k][5]].filter(Boolean).map(n=>[n,k])))
+const aliases={'Scrolls':'scrolls','scrolls':'scrolls','runes':'scrolls','卷轴':'scrolls','符文':'scrolls','藏宝图':'treasure','treasure map':'treasure','历法':'calendar','节庆':'calendar','Plumerian':'birds','Plumerians':'birds','Maira':'maira','Beasts':'beasts','鼠族':'beasts','Insi':'beasts','Bovolian':'beasts','Canid':'beasts','Ursali':'beasts','Shieldfall':'vale','Spiceport':'spice','Marchanide':'merchants','SCALD':'signals','S.C.A.L.D.':'signals','传讯器':'signals','海盗团':'pirates','海盗船':'pirates','Kagu':'kagu','魔法学派':'magic','Echo':'echoes','Echoes':'echoes','Abomination':'echoes','Abominations':'echoes','Dreadstone':'stones','Daemon':'daemons','Echohunters':'guild','防疫手环':'plague','西部巨石':'stones','红根镇荒野':'wilds','ouros':'ouros','物价':'ouros','构装体':'constructs','治疗法术':'healing','阿瑞斯魔法学院':'academy','Athlima 竞技会':'summit',"Va'Taur 盟约":'covenant','Arcane Academy':'academy','Iron Steppes':'canavar'}
+if(worldPage)for(const k of Object.keys(ART))linkNames.set(NAMES[k],k)
+else for(const [k,labels] of Object.entries(places))for(const name of labels)if(name)linkNames.set(name,k)
+for(const [name,k] of Object.entries(aliases))linkNames.set(name,k)
+function target(k){
+ return (worldPage===!!places[k]?'':worldPage?'profiles.html':'world.html')+'#'+k
+}
 const namePattern=new RegExp([...linkNames.keys()].sort((a,b)=>b.length-a.length).map(n=>{
  const literal=n.replace(/[.*+?^$()|[\]\\]/g,'\\$&')
  return /^[A-Za-z]/.test(n)?'\\b'+literal+'(?![a-zA-Z])':literal
@@ -60,7 +69,7 @@ let key,refs,links,selected,contents,sections
 const meta=k=>text[k][0]
 const uniq=a=>Array.from(new Set(a))
 const rail=$('#roster'),cast=$('#cast')
-rail.innerHTML=people.map(k=>'<a href="#'+k+'">'+art(k)+NAMES[k]+'</a>').join('')
+if(!worldPage)rail.innerHTML=people.map(k=>'<a href="#'+k+'">'+art(k)+NAMES[k]+'</a>').join('')
 const reduce=matchMedia('(prefers-reduced-motion:reduce)')
 function railEdges(){
  const left=rail.scrollLeft, max=rail.scrollWidth-rail.clientWidth
@@ -79,6 +88,7 @@ function revealPerson(current,smooth){
  railEdges()
 }
 function selectPerson(){
+ if(worldPage)return guide.useGroups()
  const old=rail.querySelector('[aria-current]')
  const current=rail.querySelector('a[href="#'+key+'"]')
  if(current===old)return
@@ -87,6 +97,7 @@ function selectPerson(){
  revealPerson(current,!!old)
 }
 function sizeRail(){
+ if(cast.hidden)return
  const span=()=>rail.lastElementChild.getBoundingClientRect().right-rail.firstElementChild.getBoundingClientRect().left
  cast.classList.remove('compact')
  if(span()>cast.clientWidth)cast.classList.add('compact')
@@ -103,41 +114,63 @@ rail.addEventListener('focusin',e=>{if(e.target.matches('a:focus-visible'))revea
 for(const [id,dir] of [['earlier',-1],['later',1]]){
  $('#'+id).onclick=()=>rail.scrollBy({left:dir*rail.clientWidth*.78,behavior:reduce.matches?'instant':'smooth'})
 }
-function directory(){
+const guide=worldPage?(()=>{
+ /* WORLD_READER */
+ return {useGroups,directory,illustration,related,connected,atlasLink,chronology,almanac,lodging,furtherReading,plate}
+})():null
+function directory(onlyCast=false){
+ if(guide)return guide.directory(onlyCast)
  dialog(directoryLabel, '<div class="library">'+people.map(k=>'<a href="#'+k+'" '+(key===k?'aria-current="page"':'')+'>'+art(k)+NAMES[k]+'</a>').join('')+'</div>','shelf')
 }
 function related(){
+ if(guide)return guide.related()
  return uniq(DATA[key].map(r=>r.other).filter(k=>DATA[k])).slice(0,3)
 }
 function wheel(){
  let ticks=Array.from({length:48},(_,i)=>'<path transform="rotate('+i*7.5+' 100 100)" d="M100 4v'+(i%6===0?10:4)+'"/>').join('')
  return '<svg viewBox="0 0 200 200" class="wheel" fill="none" stroke="currentColor"><circle cx="100" cy="100" r="85" opacity=".8"/><circle cx="100" cy="100" r="79" opacity=".25"/>'+ticks+'<path fill="currentColor" stroke="none" d="M100 0l4 10-4 12-4-12zM0 100l10-4 12 4-12 4zM200 100l-10 4-12-4 12-4zM100 200l4-10-4-12-4 12z"/></svg>'
 }
+function worldsForCharacter(){
+ const first={zhokhar:['naladzir','plains'],macsen:['scrolls','rustheath'],cabotte:['rustheath'],taavi:['naladzir'],sierra:['scrolls'],izashi:['signals','scrolls']}
+ const list=uniq([...(first[key]||[]),...Object.keys(places).filter(k=>FOLIO.peers[k].includes(key))])
+ const link=k=>'<a class="crosslink" href="world.html#'+k+'">'+art(k)+places[k][0]+icon('arrow')+'</a>'
+ return '<div class="listcap"><a href="world.html">'+tr('世界志','World Guide')+' ↗</a></div><nav class="more worldLinks">'+list.slice(0,4).map(link).join('')+'</nav>'+
+  (list.length>4?'<details class="moreWorld"><summary>'+tr('更多相关条目','More entries')+'</summary><nav class="more worldLinks">'+list.slice(4).map(link).join('')+'</nav></details>':'')
+}
 function sidebar(){
  let facts=text[key][4]
- const image=wheel()+art(key)
- return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+'<div class="listcap">'+tr('相关条目','Related profiles')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="#'+k+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav></aside>'
+ const image=guide?guide.illustration():wheel()+art(key)
+ return '<aside class="'+key+'"><div class="info"><div class="art">'+image+'</div><div class="facts"><div class="name">'+NAMES[key]+'</div><dl>'+facts.map(([t,v])=>'<div><dt>'+t+'</dt><dd>'+v+'</dd></div>').join('')+'</dl></div></div>'+(text[key][6]?'<div class="note">'+text[key][6]+'</div>':'')+'<div class="listcap">'+tr('相关人物','Related characters')+'</div><nav class="more">'+related().map(k=>'<a class="crosslink" href="'+target(k)+'">'+art(k)+NAMES[k]+icon('arrow')+'</a>').join('')+'</nav>'+(guide?guide.connected():worldsForCharacter())+'</aside>'
 }
 function ref(src){
  let n=refs.push(src)
  return '&NoBreak;<sup><button data-ref="'+n+'" id="cite'+n+'" aria-label="'+tr('出处','Source')+' '+n+'">['+n+']</button></sup>'
 }
-function linkText(t){
+function linkText(t,worldOnly=false){
  return t.replace(namePattern,(v,i)=>{
   if((v==='狮子堂'&&t.slice(i+3,i+5)==='建设')||(v==='斑'&&'点纹驳'.includes(t[i+1]||' '))||v==='监督'&&t[i+2]==='员')return v
   const k=linkNames.get(v)
-  if(!k||k===key||links.has(k))return v
+  if(!k||k===key||links.has(k)||(worldOnly&&!places[k]))return v
+  if(k==='scrolls' && ['naladzir','zhokhar','scales','dynasty'].includes(key))return v
   links.add(k)
-  return '<a class="inline" href="#'+k+'">'+v+'</a>'
+  return '<a class="inline" href="'+target(k)+'">'+v+'</a>'
  }).replaceAll('\n','<br>')
 }
 function paragraph(r,reverse=false){
  const badge=r.opt?'<div class="route">'+r.opt+'</div>':''
- const b=r.other?r.body.replaceAll('\n','</p><p>'):linkText(r.body)
+ const b=r.other?linkText(r.body,true).replaceAll('<br>','</p><p>'):linkText(r.body)
  return '<div class="segment" id="'+(reverse?'v':'r')+r.id+'">'+badge+'<p>'+b+ref(r.src)+'</p></div>'
 }
 function renderRows(rows,idx){
  let prev=''
+ // Keep published paragraph IDs stable when inserting related material.
+ const moves={redroot:[[23,6],[24,2]],calendar:[[19,-1]],spice:[[21,5],[22,13],[23,22]],magic:[[23,4]],academy:[[40,19]],treasure:[[18,12]],ouros:[[12,1]],covenant:[[17,13]]}
+ for(const [id,after] of moves[key]||[]){
+  const from=rows.findIndex(r=>r.id===id)
+  if(from<0||after!==-1&&!rows.some(r=>r.id===after))continue
+  const [item]=rows.splice(from,1)
+  rows.splice(rows.findIndex(r=>r.id===after)+1,0,item)
+ }
  return rows.map(r=>{
    const newTitle=r.title!==prev
    prev=r.title
@@ -181,14 +214,21 @@ function render(){
  if(!$('#find'))$('#actions').innerHTML='<button id="navpick" aria-label="'+tocLabel+'">'+icon('list')+'</button><button id="find" aria-label="'+searchLabel+'">'+icon('search')+'</button><button id="settings" aria-label="'+settingsLabel+'">'+icon('sliders')+'</button>'
  let sec=uniq(DATA[key].map(r=>r.sec)),t=text[key]
  links=new Set();refs=[];contents=[['start',tr('概述','Overview')]];sections=[]
- let intro='<div class="crumb"><i></i>'+meta(key)+'<span>'+VERSION+'</span><span>'+tr('含剧情内容','Contains spoilers')+'</span></div><h1>'+(t[5]||NAMES[key])+(t[1]?'<small>'+t[1]+'</small>':'')+'</h1><p class="intro">'+linkText(t[2])+ref(t[3])+'</p>'
+ let intro='<div class="crumb"><i></i>'+meta(key)+'<span>'+VERSION+'</span><span>'+tr('含剧情内容','Contains spoilers')+'</span></div><h1>'+(t[5]||NAMES[key])+(t[1]&&t[1]!==NAMES[key]&&!['echoes','kagu','merchants','pirates','signals','galmash'].includes(key)?'<small>'+t[1]+'</small>':'')+'</h1><p class="intro">'+linkText(t[2])+ref(t[3])+'</p>'
  function head(id,title){sections.push(id);contents.push([id,title]);return '<h2 id="'+id+'"><em>'+String(sections.length).padStart(2,'0')+'</em>'+title+'</h2>'}
+ if(guide){
+  intro+=guide.atlasLink()
+  if(key==='ouros')intro+=guide.lodging()
+  if(key==='calendar')intro+=guide.almanac()
+  if(key==='war')intro+=guide.chronology()
+ }
  let body=sec.map((s,i)=>{
   const rows=DATA[key].filter(r=>r.sec===s),isRel=s===relationLabel,notes=/^Killigan.*(?:笔记|notes)$/i.test(s),id=isRel?'bond':notes?'notes':'s'+i
   let h=head(id,s)
   let c=isRel?relation(rows,id):renderRows(rows,id)
   return '<section>'+h+(notes?'<div class="journal">'+c+'</div>':c)+'</section>'
  }).join('')
+ if(guide)body+=guide.furtherReading()
  body+=head('sources',tr('参考资料','Sources'))+'<ol class="refs">'+refs.map((s,i)=>'<li><button data-back="'+(i+1)+'">'+s+' ↩</button></li>').join('')+'</ol>'
  $('#app').innerHTML='<nav id="outline" aria-label="'+tocLabel+'" class="toc"><div class="meta">'+icon('list')+tocLabel+'</div>'+nav()+'</nav><main><article id="start">'+intro+'<div id="mobileCard"></div>'+body+'</article></main>'+sidebar()
  placeCard();progress()
@@ -217,7 +257,7 @@ function route(){
  try{path=FOLIO.legacy?.(hash)||hash}catch{}
  let [k,id,person,mode]=path.split('/')
  if(id&&!/^(?:start|sources|notes|bond|[rsvt][0-9]+)$/.test(id))id=''
- if(!Object.hasOwn(DATA,k))k=people[0]
+ if(!Object.hasOwn(DATA,k))k=worldPage?'canavar':people[0]
  if(key!==k){selected=null;key=k;links=new Set()}
  if(person&&DATA[k].some(r=>r.other===person))selected=person
  if(id==='bond'&&!person)selected=null
@@ -240,7 +280,7 @@ function settings(){
  for(let [k,t,choices] of [['theme',tr('外观','Theme'),[['auto',tr('跟随系统','System')],['light',tr('浅色','Light')],['dark',tr('深色','Dark')]]],['size',tr('正文字号','Text size'),[[17,tr('标准','Default')],[19,tr('大','Large')],[21,tr('更大','Larger')]]],['lh',tr('行距','Line spacing'),[[1.88,tr('标准','Default')],[2.1,tr('宽松','Loose')]]],['bar',tr('阅读进度条','Reading progress'),[[true,tr('显示','Show')],[false,tr('隐藏','Hide')]]]]){
   out+=t+'<div class="choices">'+choices.map(([v,l])=>'<button data-setting="'+k+'" data-v="'+v+'" aria-pressed="'+(state[k]===v)+'">'+l+'</button>').join('')+'</div>'
  }
- if(FOLIO.other)out+='<a class="option" href="'+FOLIO.other+'#'+key+(selected&&location.hash.includes('/bond/')?'/bond/'+selected:'')+'">'+tr('English','简体中文')+icon('arrow')+'</a>'
+ if(FOLIO.other)out+='<a class="option" href="'+FOLIO.other+'#'+key+(worldPage&&new RegExp('^#'+key+'/[rts][0-9]+$').test(location.hash)?location.hash.slice(key.length+1):selected&&location.hash.includes('/bond/')?'/bond/'+selected:'')+'">'+tr('English','简体中文')+icon('arrow')+'</a>'
  dialog(settingsLabel,out)
 }
 const plain=t=>t.replace(/<[^>]+>/g,'').replace(/\s+/g,' ')
@@ -251,7 +291,7 @@ function buildIndex(){
  full=[]
 for(const [k,rows] of Object.entries(DATA)){
  const [,alias,lead,src,facts,name,note]=text[k]
- const titles=[NAMES[k],name,alias,...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
+ const titles=[NAMES[k],name,alias,...Object.keys(aliases).filter(n=>aliases[n]===k&&/^[A-Z]/.test(n)),...facts.filter(([t])=>['本名','别名','称号','Name','Full name','Alias','Also known as','Title'].includes(t)).map(([,v])=>v)].filter(Boolean).map(canon)
  const add=(to,label,context,rank,uid)=>{
   const body=plain(context)
   full.push({k,to,label,body,rank,titles,uid:uid||to,hay:canon([label,body].join(' '))})
@@ -275,7 +315,11 @@ let catalog,pending
 function loadGuide(){
  if(pending||catalog||!FOLIO.guide)return
  pending=Promise.resolve().then(()=>FOLIO.guide()).then(rows=>{
-  catalog=rows.filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),hay:canon([r.title,r.section,r.text].join(' '))}))
+  catalog=rows.filter(r=>!r.entry).filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),hay:canon([r.title,r.section,r.text].join(' '))}))
+  for(const item of rows.filter(r=>r.entry)){
+   const {to,label,body,rank,entry:k}=item
+   full.push({k,to,label,body,rank,titles:[canon(label.split(' · ')[0])],uid:to,hay:canon(label+' '+body),external:true})
+  }
   const box=$('#results')
   if(modal.open&&box){
    const offset=box.scrollTop
@@ -293,8 +337,11 @@ function results(){
    let sample=''
    if(q&&body){
     const term=[q,...parts.slice().reverse()].find(v=>canon(body).includes(v))||q
+    body=body.split(' · ').find(part=>canon(part).includes(term))||body
     let pos=Math.max(0,canon(body).indexOf(term))
-    const lo=Math.max(0,pos-20),hi=lo+Math.max(q.length+36,64)
+    let lo=Math.max(0,pos-20)
+    while(lo>0 && /[A-Za-z]/.test(body[lo-1]) && /[A-Za-z]/.test(body[lo]))lo--
+    const hi=Math.max(lo+64,pos+q.length+16)
     let end=hi
     while(end<body.length && end<hi+24 && /[A-Za-z]/.test(body[end]) && /[A-Za-z]/.test(body[end-1]))end++
     const cut=body.slice(lo,end),at=cut.toLowerCase().indexOf(term)
@@ -305,10 +352,10 @@ function results(){
   }).join('')
  }
  for(const item of full){
-  if(!q&&item.rank)continue
+  if(!q&&(item.rank||item.external))continue
   if(!parts.every(part=>item.hay.includes(part)||item.titles.some(title=>title.includes(part))))continue
   if(q&&item.rank&&!parts.some(part=>item.hay.includes(part)))continue
-  const score=!item.rank&&canon(NAMES[item.k])===q?-1:!item.rank&&item.titles.includes(q)?0:!item.rank&&item.titles.some(title=>title.includes(q))?1:canon(item.label).includes(q)?2+item.rank:5+item.rank
+  const score=item.rank===1&&canon(item.label.split(' · ').at(-1))===q?1.5:!item.rank&&canon(NAMES[item.k]||item.label)===q?-1:!item.rank&&item.titles.includes(q)?0:!item.rank&&item.titles.some(title=>title.includes(q))?1:canon(item.label).includes(q)?2+item.rank:5+item.rank
   out.push({...item,score})
  }
  out.sort((a,b)=>a.score-b.score)
@@ -322,13 +369,13 @@ function results(){
    guides=(catalog||[]).filter(r=>parts.every(p=>r.hay.includes(p))).sort((a,b)=>Number(canon(b.label).includes(q))-Number(canon(a.label).includes(q))).slice(0,10)
  }
  const matches=[...dedup.values()]
- const rows=show(matches,tr('人物志','Profiles')),guide=show(guides,tr('攻略','Guide'))
+ const rows=show(matches,tr('世界志与人物志','World and characters')),guide=show(guides,tr('攻略','Guide'))
  box.innerHTML=(rows+guide)||tr('未找到相关条目','No results found')
  box.scrollTop=0
 }
 function search(){
  if(!full)buildIndex()
- dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索人物、经历和攻略','Search profiles and guides')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
+ dialog(searchLabel,'<input type="search" autocomplete="off" placeholder="'+tr('搜索世界志、人物志和攻略','Search the world, characters and guide')+'" aria-label="'+searchLabel+'"><div id="results"></div>','finder')
  results();const input=$('#drawer input');input.oninput=results;input.focus({preventScroll:true})
 }
 
@@ -352,7 +399,8 @@ function navigate(h){if(modal.open)modal.close();if(location.hash===h)route();el
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(a&&a.getAttribute('href').startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault()
-  if(a.closest('.library')&&a.hash==='#'+key){modal.close();revealPerson(rail.querySelector('[aria-current]'),true);return}
+  if(a.closest('#groups')&&a.hash==='#'+key){$('.topic button.current').focus({preventScroll:true});return}
+  if(a.closest('.library')&&a.hash==='#'+key){modal.close();if(!guide)revealPerson(rail.querySelector('[aria-current]'),true);return}
   navigate(a.hash);return}
  if(onBackdrop(e)&&(!modal.classList.contains('finder')||backdropTap))modal.close()
  const b=e.target.closest('button');if(!b)return
@@ -362,6 +410,8 @@ document.addEventListener('click',e=>{
  if(b.id==='settings')settings()
  if(b.id==='navpick')dialog(tocLabel,'<nav class="toc">'+nav()+'</nav>')
  if(b.id==='find')search()
+ if(b.id==='bios')directory(true)
+ if(b.dataset.plate)guide?.plate(b.dataset.plate)
 
  if(d.ref)dialog(tr('出处','Source')+' ['+d.ref+']','<p>'+refs[d.ref-1]+'</p><small>'+SITE+' · '+VERSION+'</small>')
  if(d.back){const el=$('#cite'+d.back);if(el.closest('details'))el.closest('details').open=true;go('cite'+d.back)}

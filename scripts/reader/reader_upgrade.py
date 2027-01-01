@@ -38,7 +38,7 @@ def version(path, text):
 
 
 def adapt_kt(s):
-    s=once(s,'window.KTSearchCore.search(prepared, term, { limit: 24 })','window.KTSearchCore.search(prepared, term, { limit: window.guide16 ? Infinity : 24 })')
+    s=once(s,'window.KTSearchCore.searchGuide(prepared, term, profiles, world)','window.KTSearchCore.searchGuide(prepared, term, profiles, world, window.guide16 ? Infinity : 24)')
     start=s.index('    for (const record of found) {')
     end=s.index('    status.textContent = results.childElementCount ?', start)
     body=s[start:end]

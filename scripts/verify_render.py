@@ -20,7 +20,8 @@ PAGES = (
     "reference/relationships", "reference/personality", "reference/combat",
     "collectibles/memories", "collectibles/equipment", "collectibles/dressing-room", "collectibles/codex",
 )
-PUBLIC_PAGES = (*PAGES, "guide/profiles")
+STANDALONE_PAGES = ("guide/profiles", "guide/world", "guide/atlas")
+PUBLIC_PAGES = (*PAGES, *STANDALONE_PAGES)
 ANCHOR_RE = re.compile(r'<a\s+id=["\']([^"\']+)["\']\s*></a>')
 MARKDOWN_LINK_RE = re.compile(r'(?<!!)\[[^\]]*\]\(([^)]+)\)')
 TABLE_RULE_RE = re.compile(r'^\|\s*:?-{3,}:?(?:\s*\|\s*:?-{3,}:?)+\s*\|?\s*$')
@@ -78,7 +79,7 @@ def verify_reader():
             raise ValueError(f'Mismatched reader file {asset}')
         PUBLIC_ASSETS.add(asset)
 PUBLIC_JSON.update(release_json)
-PUBLIC_JSON.update({Path('kt-people.json'), Path('en/kt-people.json')})
+PUBLIC_JSON.update({Path('kt-people.json'), Path('en/kt-people.json'), Path('kt-world.json'), Path('en/kt-world.json')})
 
 def is_native_theme_stylesheet(tag, values):
     # Quarto intentionally shares these IDs across its primary, alternate and fallback sheets.
@@ -143,8 +144,50 @@ def source_contract(path):
     return anchors, fragments, Counter(re.findall(r"</?(details|summary)\b", text)), tables
 
 
+def verify_world():
+    # Check the exact, content-addressed bundles linked by both editions. Reject stale copies.
+    bundles = set()
+    source = SITE / 'scripts/world/images'
+    plates = {f'/assets/world/plates/{p.name}' for p in (source / 'plates').glob('*.webp')}
+    assert plates
+    for lang, locale in (('zh', ''), ('en', 'en/')):
+        for page, expected in (
+            ('world', {'world.css', 'world.js', lang + '.js', 'lookup.js'}),
+            ('atlas', {'atlas.css', 'atlas.js'}),
+        ):
+            doc = Page()
+            doc.feed((OUTPUT / locale / 'guide' / (page + '.html')).read_text())
+            if page == 'world':
+                assert plates == {url for url in doc.resources if url.startswith('/assets/world/plates/')}, lang
+            linked = []
+            for url in doc.resources:
+                path = urlsplit(url).path
+                if not path.startswith(('/assets/world/', '/assets/profiles/')) or not path.endswith(('.css', '.js')):
+                    continue
+                asset = Path(path.lstrip('/'))
+                stem, digest, ext = asset.name.split('.')
+                assert asset.parent == Path('assets/profiles' if stem == 'lookup' else 'assets/world'), asset
+                assert digest == sha256((OUTPUT / asset).read_bytes()).hexdigest()[:12], asset
+                linked.append(stem + '.' + ext)
+                if stem != 'lookup':
+                    bundles.add(asset)
+            assert Counter(linked) == Counter(expected), (lang, page, linked)
+    assert len(bundles) == 7, bundles
+    PUBLIC_ASSETS.update(bundles)
+    for directory, extensions in (('atlas', {'.png', '.jpg'}), ('plates', {'.webp'})):
+        images = [p for p in (source / directory).iterdir() if p.suffix in extensions]
+        if directory == 'atlas':
+            assert len(images) == 18, directory
+        for image in images:
+            rel = Path('assets/world') / directory / image.name
+            assert image.is_file() and not image.is_symlink() and image.stat().st_size, image
+            assert (OUTPUT / rel).read_bytes() == image.read_bytes(), rel
+            PUBLIC_ASSETS.add(rel)
+
+
 def main():
     verify_reader()
+    verify_world()
     from hashlib import sha256
     generated = set()
     for path in (OUTPUT / 'assets/profiles').glob('*'):

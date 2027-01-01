@@ -58,6 +58,7 @@ python3 -B "$site_dir/scripts/verify_collection_finders.py"
 find "$site_dir/_site" -type f -name .DS_Store -exec rm -f {} +
 python3 -B "$site_dir/scripts/enhance_homepage.py"
 python3 -B "$site_dir/scripts/profiles/build.py"
+(cd "$site_dir/scripts" && python3 -B -m world.build)
 python3 -B "$site_dir/scripts/enhance_production.py"
 python3 -B "$site_dir/scripts/reader/build.py"
 python3 -B "$site_dir/scripts/verify_production.py"

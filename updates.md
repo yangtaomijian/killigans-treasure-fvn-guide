@@ -82,6 +82,13 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group .major-update}
 
+### 世界志与大陆地图 {#world-guide}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+- [世界志](guide/world.html)收录了 40 个条目，介绍 Canavar 各地的风土人情、历史与魔法。条目与[人物志](guide/profiles.html)相互链接，站内搜索也能直接定位到相关段落。
+- [大陆地图](guide/atlas.html)上可以查找城镇和遗址，切换图层还能查看三块巨石的位置，或沿着藏宝图上的光迹追踪 Killigan 的行程。
+
 ### 人物志改版 {#profile-search}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>

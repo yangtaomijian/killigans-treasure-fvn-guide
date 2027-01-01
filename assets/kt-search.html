@@ -73,7 +73,6 @@
   tools.append(launcher);
 
   let corePromise;
-  const aliasesForPlaces = new Map();
   let dataPromise;
   let prepared;
   let generation = 0;
@@ -117,7 +116,7 @@
     if (window.KTSearchCore) return Promise.resolve(window.KTSearchCore);
     if (!corePromise) corePromise = new Promise((resolve, reject) => {
       const script = document.createElement("script");
-      script.src = asset("kt-search-core.js").href;
+      script.src = asset("kt-search-core.js").href + "?v=world1";
       const deadline = setTimeout(() => script.onerror(), 8000);
       script.onload = () => { clearTimeout(deadline); return window.KTSearchCore ? resolve(window.KTSearchCore) : reject(new Error("Search core unavailable"));
       };
@@ -137,10 +136,6 @@
       loadCore(), loadJson(asset("kt-search-aliases.json")), loadJson(new URL("kt-search.json", root))
     ]).then(([core, aliases, records]) => {
       if (!Array.isArray(aliases.groups) || !Array.isArray(records)) throw new Error("Invalid controlled search data");
-      for (const group of aliases.groups) {
-        if (group.id.startsWith("region:")) for (const form of group.forms)
-          aliasesForPlaces.set(form.toLowerCase(), group.id.slice(7));
-      }
       prepared = core.prepare(records, aliases, locale);
       return prepared;
     }).catch(error => { dataPromise = null; throw error; });
@@ -156,50 +151,41 @@
     return url.href;
   }
 
-  let profileIndex;
-  async function loadProfiles() {
-    if (!profileIndex) profileIndex = loadJson(new URL('kt-people.json', root)).then(rows =>
-      rows.map(({href, section, parts}) => ({
-        href, section, text: parts.join(''), type: 'profile',
-        title: locale === 'zh' ? '人物志' : 'Character Profiles'
-      }))
-    ).catch(() => { profileIndex = null; return []; });
-    return profileIndex;
+  const catalogues = new Map();
+  function loadReader(file, type) {
+    if (!catalogues.has(file)) {
+      const pending = Promise.all([loadCore(), loadJson(new URL(file, root))])
+        .then(([core, rows]) => core.prepareReader(rows, type))
+        .catch(() => { catalogues.delete(file); return []; });
+      catalogues.set(file, pending);
+    }
+    return catalogues.get(file);
   }
+
+  const readerResult = record => record.type === "profile" || record.type === "world";
 
   function excerpt(record, term) {
-    const text = record.text;
-    if (record.type !== "profile") return text;
+    if (!readerResult(record)) return record.text;
+    // Keep the matching passage intact rather than starting inside the previous source or route note.
+    const needle = term.toLowerCase();
+    const text = record.text.split(" · ").find(part => part.toLowerCase().includes(needle)) || record.text;
     if (record.section.includes(text)) return "";
-    const limit = locale === "en" ? 220 : 120;
+    const limit = Math.max(needle.length, locale === "en" ? 220 : 120);
     if (text.length <= limit) return text;
-    const at = text.toLowerCase().indexOf(term.toLowerCase());
-    const start = Math.max(0, Math.min(text.length - limit, at - Math.floor(limit / 3)));
-    return (start ? "…" : "") + text.slice(start, start + limit) +
-      (start + limit < text.length ? "…" : "");
+    const at = text.toLowerCase().indexOf(needle);
+    let start = Math.max(0, Math.min(text.length - limit, at - Math.floor((limit - needle.length) / 3)));
+    let end = start + limit;
+    if (locale === "en") {
+      while (start > 0 && /[a-z]/i.test(text[start - 1]) && /[a-z]/i.test(text[start])) start--;
+      while (end < text.length && /[a-z]/i.test(text[end - 1]) && /[a-z]/i.test(text[end])) end++;
+    }
+    return (start ? "…" : "") + text.slice(start, end).trim() + (end < text.length ? "…" : "");
   }
 
-  function showResults(query, term, profiles) {
+  function showResults(query, term, profiles, world) {
     results.replaceChildren();
     if (!query.trim()) { status.textContent = ""; return; }
-    const found = window.KTSearchCore.search(prepared, term, { limit: 24 });
-    // Place the actual region before equipment and memory indexes for standalone place names.
-    const region = aliasesForPlaces.get(term.toLowerCase());
-    if (region) {
-      const index = found.findIndex(r => r.href.startsWith("guide/") && r.href.endsWith("#" + region));
-      if (index > 0) found.unshift(...found.splice(index, 1));
-    }
-    // Reserve space for direct matches from the character reader while
-    // keeping exact name and guide results in their existing order.
-    const q = term.trim().toLowerCase();
-    const wordsInQuery = q.split(/\s+/);
-    const matches = profiles.filter(row => {
-      const value = (row.section + ' ' + row.text).toLowerCase();
-      return wordsInQuery.every(word => value.includes(word));
-    }).sort((a, b) => Number(b.section.toLowerCase().includes(q)) -
-      Number(a.section.toLowerCase().includes(q))).slice(0, 12);
-    found.length = Math.min(found.length, 24 - matches.length);
-    found.push(...matches);
+    const found = window.KTSearchCore.searchGuide(prepared, term, profiles, world);
     for (const record of found) {
       const href = resultUrl(record.href, term);
       if (!href) continue;
@@ -208,7 +194,7 @@
       link.href = href;
       for (const [className, value] of [
         ["kt-search-result-title", record.title],
-        ["kt-search-result-section", record.type === "profile" && record.section === record.title ? "" : record.section],
+        ["kt-search-result-section", readerResult(record) && record.section === record.title ? "" : record.section],
         ["kt-search-result-text", excerpt(record, term)]
       ]) {
         if (!value) continue;
@@ -245,8 +231,11 @@
     if (!query.trim()) { status.textContent = ""; return; }
     status.textContent = words.loading;
     try {
-      const [,term,profiles] = await Promise.all([loadData(),window.guide7.resolveTerm(query),loadProfiles()]);
-      if (dialog.open && current === generation) showResults(query,term,profiles);
+      const [, term, profiles, world] = await Promise.all([
+        loadData(), window.guide7.resolveTerm(query),
+        loadReader("kt-people.json", "profile"), loadReader("kt-world.json", "world")
+      ]);
+      if (dialog.open && current === generation) showResults(query, term, profiles, world);
     } catch (_) {
       if (dialog.open && current === generation) { results.replaceChildren(); status.textContent = words.unavailable; window.guide7.retry(status, input, updateResults); }
     }

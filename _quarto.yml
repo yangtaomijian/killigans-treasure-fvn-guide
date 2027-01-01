@@ -75,6 +75,12 @@ website:
             href: collectibles/codex.md
       - text: 人物志
         href: guide/profiles.html
+      - text: 世界
+        menu:
+          - text: 世界志
+            href: guide/world.html
+          - text: 大陆地图
+            href: guide/atlas.html
       - text: 帮助
         href: help.md
       - text: 更新记录

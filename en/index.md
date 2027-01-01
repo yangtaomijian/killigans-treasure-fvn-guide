@@ -2,7 +2,7 @@
 pagetitle: "Killigan’s Treasure Public v0.58c · Guide & Reference"
 toc: false
 body-classes: kt-home
-description: "Regional walkthroughs, character profiles, relationships, Personality, Memories, Codex entries and equipment for Killigan’s Treasure Public v0.58c."
+description: "Regional walkthroughs, character profiles, world guide, map, relationships, Personality, Memories, Codex entries and equipment for Killigan’s Treasure Public v0.58c."
 ---
 
 ```{=html}

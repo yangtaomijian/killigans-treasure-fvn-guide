@@ -92,17 +92,18 @@ async function run(name, launcher, options = {}) {
           assert(initial.docWidth <= width + 1, `${name} ${locale} ${width}x${height}: closed overflow`);
           assert.equal(initial.aria, "false");
           assert.equal(initial.panelVisibility, "hidden");
-          // Fifteen content pages, plus the alternate-language utility.
+          // Eighteen content pages, plus the alternate-language utility.
           const canonical = pathname => pathname.replace(/\/index\.html$/, "/");
           const paths = initial.destinations.map(href => canonical(new URL(href, page.url()).pathname));
           const contentRoutes = ["index", "help", "updates", "guide/redroot", "guide/aris",
             "guide/crystal-plains-shieldfall", "guide/spiceport", "guide/blueleaf-grove",
+            "guide/profiles", "guide/world", "guide/atlas",
             "reference/relationships", "reference/personality", "reference/combat",
             "collectibles/memories", "collectibles/equipment", "collectibles/dressing-room", "collectibles/codex"];
           const expectedPaths = contentRoutes.map(route => canonical(new URL(url(locale, route)).pathname));
           expectedPaths.push(canonical(new URL(url(locale === "zh" ? "en" : "zh", route)).pathname));
           assert.deepEqual([...paths].sort(), expectedPaths.sort());
-          assert.equal(new Set(paths).size, 16);
+          assert.equal(new Set(paths).size, 19);
           assert.equal(await page.locator("#kt-page-toc-trigger").count(), route === "index" ? 0 : 1);
           assert.equal(await page.locator("#kt-search-launcher").count(), 1);
           assert.equal(await page.locator("#kt-global-nav-page, #kt-global-nav-search, #kt-global-nav-utilities, #kt-page-toc-search").count(), 0);
@@ -173,7 +174,7 @@ async function run(name, launcher, options = {}) {
     await page.setViewportSize({ width: 390, height: 900 });
     await page.goto(url("zh"));
     await open(page);
-    for (const index of [0, 1, 2]) {
+    for (const index of [0, 1, 2, 3]) {
       const toggle = page.locator("#navbarCollapse .dropdown-toggle").nth(index);
       if (index === 1) { await toggle.focus(); await toggle.press("Enter"); }
       else if (index === 2) { await toggle.focus(); await toggle.press("Space"); }
@@ -199,7 +200,7 @@ async function run(name, launcher, options = {}) {
 
     await open(page);
     assert.deepEqual(await page.locator("#navbarCollapse .dropdown-toggle").evaluateAll(nodes=>nodes.map(n=>n.getAttribute("aria-expanded"))),
-      ["true","true","true"], `${name}: reopening restores all expanded groups`);
+      ["true","true","true","true"], `${name}: reopening restores all expanded groups`);
     await page.keyboard.press(name === "WebKit" ? "Alt+Shift+Tab" : "Shift+Tab");
     assert.equal(await page.evaluate(() => document.activeElement.classList.contains("navbar-toggler")), true,
       `${name}: live header participates in focus order`);

@@ -120,6 +120,11 @@
 
   function score(item, query) {
     if (item.record.type === "profile" && [item.fields.section, item.fields.text].includes(query.normalized)) return 1000;
+    if (item.record.type === "world") {
+      if ([item.fields.section, item.fields.text].includes(query.normalized)) return 900;
+      if (query.concepts.length === 1 && !query.tokens.length && query.concepts[0].startsWith("region:") &&
+          item.concepts.section.has(query.concepts[0])) return 850;
+    }
     let total = 0;
     for (const concept of query.concepts) {
       const field = FIELDS.find(name => item.concepts[name].has(concept));
@@ -156,5 +161,51 @@
     return matched.slice(0, limit).map(({ item, score: value }) => options.detailed ? { record: item.record, score: value } : item.record);
   }
 
-  return { normalize, parseQuery, prepare, search };
+  // Keep reader prose separate from the short guide locators. Rejoin the
+  // bounded chunks before matching so a phrase can span two chunks.
+  function prepareReader(rows, type) {
+    return rows.map(({ href, section, parts }) => {
+      const text = parts.join("");
+      return { href, section, type, text, heading: normalize(section), body: normalize(text) };
+    });
+  }
+
+  function searchGuide(prepared, term, profiles, world, limit = 24) {
+    const q = normalize(term);
+    if (!q) return [];
+    const found = search(prepared, term, {limit});
+    // A standalone region name still opens the walkthrough before its world article.
+    const place = prepared.forms.find(({ form, concept }) => form === q && concept.startsWith("region:"));
+    if (place) {
+      const id = place.concept.slice(7);
+      let index = found.findIndex(r => r.type === "section" && r.href.startsWith("guide/") &&
+        r.href.endsWith("#" + id));
+      if (index < 0) index = found.findIndex(r => r.href === "guide/" + id + ".html");
+      if (index > 0) found.unshift(...found.splice(index, 1));
+    }
+    const words = q.split(" ");
+    const matches = [];
+    for (const rows of [profiles, world]) {
+      if (!rows.length) continue;
+      const { type } = rows[0];
+      const route = type === "world" ? "guide/world.html" : "guide/profiles.html";
+      const directory = prepared.items.find(item => item.record.href === route);
+      if (!directory) continue;
+      let order = 0;
+      for (const row of rows) {
+        if (!words.every(word => row.heading.includes(word) || row.body.includes(word))) continue;
+        const rank = row.heading.includes(q) ? 2 : row.body.includes(q) ? 1 : 0;
+        matches.push({ row, title: directory.record.title, rank, order: order++ });
+      }
+    }
+    // Share the available excerpt slots across the readers for tied matches.
+    matches.sort((a, b) => b.rank - a.rank || a.order - b.order);
+    const snippets = matches.map(({ row, title }) =>
+      ({ title, type: row.type, section: row.section, href: row.href, text: row.text }));
+    const size = Math.min(12, snippets.length);
+    return found.slice(0, 24 - size).concat(snippets.slice(0, size),
+      found.slice(24 - size), snippets.slice(size)).slice(0, limit);
+  }
+
+  return { normalize, parseQuery, prepare, search, prepareReader, searchGuide };
 });

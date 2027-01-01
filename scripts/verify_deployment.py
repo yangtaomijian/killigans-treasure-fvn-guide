@@ -9,6 +9,8 @@ SITE = Path(__file__).resolve().parents[1]
 OUTPUT = SITE / "_site"
 HOSTNAME = "killigans-treasure.carambi.com"
 REQUIRED = ("guide/profiles.html", "en/guide/profiles.html",
+            "guide/world.html", "en/guide/world.html", "guide/atlas.html", "en/guide/atlas.html",
+            "kt-world.json", "en/kt-world.json",
             "index.html", "en/index.html", "404.html", "CNAME", "robots.txt", "sitemap.xml",
             "assets/social/killigans-treasure-guide-zh.png", "assets/social/killigans-treasure-guide-en.png", "assets/social/killigans-treasure-camp-zh.png", "assets/social/killigans-treasure-camp-en.png",
             "assets/favicon.svg", "assets/favicon-32x32.png", "assets/apple-touch-icon.png",

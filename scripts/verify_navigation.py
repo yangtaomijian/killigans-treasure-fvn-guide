@@ -32,6 +32,10 @@ EXPECTED = {
             ("图鉴", "collectibles/codex.html"),
         )),
         ("人物志", "guide/profiles.html"),
+        ("世界", (
+            ("世界志", "guide/world.html"),
+            ("大陆地图", "guide/atlas.html"),
+        )),
         ("帮助", "help.html"),
         ("更新记录", "updates.html"),
     ),
@@ -56,6 +60,10 @@ EXPECTED = {
             ("Codex", "collectibles/codex.html"),
         )),
         ("Cast", "guide/profiles.html"),
+        ("World", (
+            ("World Guide", "guide/world.html"),
+            ("World Map", "guide/atlas.html"),
+        )),
         ("Help", "help.html"),
         ("Updates", "updates.html"),
     ),
@@ -184,6 +192,18 @@ def main():
                 errors.append(f'missing profile controls on {current}')
             if not any('brand' in classes(n) and n.attrs.get('href') == '../index.html' for n in nodes):
                 errors.append(f'missing home link on {current}')
+            continue
+        if current.as_posix().removeprefix('en/') in {'guide/world.html', 'guide/atlas.html'}:
+            hrefs = [node.attrs.get('href') for node in nodes if node.tag == 'a']
+            if '../index.html' not in hrefs:
+                errors.append(f'missing home link on {current}')
+            if current.stem == 'world' and not {'profiles.html', 'atlas.html'} <= set(hrefs):
+                errors.append(f'missing profile or map link on {current}')
+            if current.stem == 'atlas' and 'world.html#canavar' not in hrefs:
+                errors.append(f'missing Canavar entry link on {current}')
+            ids = [n.attrs['id'] for n in nodes if 'id' in n.attrs]
+            if len(ids) != len(set(ids)):
+                errors.append(f'duplicate DOM id on {current}')
             continue
         navbars = [node for node in nodes if node.tag == "nav" and "navbar" in classes(node)]
         if len(navbars) != 1:
