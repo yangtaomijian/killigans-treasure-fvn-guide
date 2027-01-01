@@ -13,7 +13,7 @@ header{background:var(--paper);border-bottom:1px solid var(--line);position:stic
 .navwrap,#app,footer{width:min(93%,1370px);margin:auto}
 .brand,#actions,#actions button,.crumb,footer,.toc a,.crosslink,.navpick,.dbar,.dbar button,.choices,.option,.meta,.group summary,.paired a,.paired button,.switch,.refs li button,.tool,.refback{display:flex;align-items:center}
 .brand{color:var(--strong);gap:11px;font-size:22px;white-space:nowrap}
-.brand svg{width:35px;height:35px;color:var(--accent);stroke:currentColor;fill:none;stroke-width:1.6}
+.brand img{width:35px;height:35px;flex:none;border-radius:18%}
 .toc a:hover,#actions button:hover,footer button:hover{color:var(--accent)}
 #actions{gap:4px}#actions button{height:44px;min-width:42px;justify-content:center;gap:8px}
 #actions .icon{width:21px;height:21px}
@@ -121,11 +121,11 @@ article a.inner{font-size:15px;display:inline-flex;align-items:center;gap:5px}
  .reldetail{padding-inline:13px}.journal{padding-inline:14px}
 }
 @media(max-width:535px){
- .brand{font-size:17px;gap:4px}.brand svg{width:24px;height:24px}
+ .brand{font-size:17px;gap:4px}.brand img{width:24px;height:24px}
  .navwrap{width:94%}#actions button{min-width:37px}
 
 }
-@media(max-width:405px){.brand svg{display:none}.brand{font-size:16px;letter-spacing:-.03em}#actions button{min-width:34px}.more{gap:12px}}
+@media(max-width:405px){.brand img{display:none}.brand{font-size:16px;letter-spacing:-.03em}#actions button{min-width:34px}.more{gap:12px}}
 @media(max-width:370px){.more{gap:10px}.crosslink{font-size:13px}.crosslink svg:first-child{width:20px;height:20px}dl>div{font-size:12px}}
 
 dialog.shelf{width:min(640px,94vw)}
