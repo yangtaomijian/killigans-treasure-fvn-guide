@@ -17,6 +17,7 @@
     started = true;
     near?.disconnect();
     map.removeEventListener('focusin', start);
+    map.removeEventListener('pointerdown', start);
     try {
       await load('vendor/mermaid.min.js');
       await load('kt-story-map.js');
@@ -28,8 +29,9 @@
   if ('IntersectionObserver' in window) {
     near = new IntersectionObserver(entries => {
       if (entries.some(entry => entry.isIntersecting)) start();
-    }, {rootMargin:'650px 0px'});
+    }, {rootMargin:'200px 0px'});
     near.observe(map);
     map.addEventListener('focusin', start);
+    map.addEventListener('pointerdown', start);
   } else start();
 })();

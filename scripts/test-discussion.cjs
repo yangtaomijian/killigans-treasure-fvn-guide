@@ -57,8 +57,14 @@ async function open(browser, locale, width, scenario) {
     Object.defineProperty(window, `__${prefix}DiscussionFixtureTransport`, { get: () => transport, set() {} });
   }, { prefix, scenario, current, historical });
   await page.goto(`${base}/${locale === 'en' ? 'en/' : ''}${route}`);
-  await page.locator(`.${prefix}-discussion`).scrollIntoViewIfNeeded();
+  const mount = page.locator(`#${prefix}-public-discussion`);
+  const scripts = page.locator('script[src*="/discussion-article."]');
+  if (await mount.evaluate(node => node.getBoundingClientRect().top > innerHeight + 480)) {
+    assert.equal(await scripts.count(), 0, 'Long guides defer the article UI');
+  }
+  await mount.scrollIntoViewIfNeeded();
   await page.waitForFunction(prefix => document.querySelector(`.${prefix}-discussion-comments`)?.getAttribute('aria-busy') === 'false', prefix);
+  assert.equal(await scripts.count(), 1, 'The article UI loads once');
   return { page };
 }
 const ids = locator => locator.evaluateAll(nodes => nodes.map(node => node.dataset.commentId));

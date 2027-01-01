@@ -1974,6 +1974,7 @@
   window.addEventListener('popstate', onNavigation);
   more.addEventListener('click', loadMore);
   onNavigation();
+  if (document.currentScript?.dataset?.requested) startDiscussion();
   if (!started && typeof IntersectionObserver === 'function') {
     mount.addEventListener('focusin', startDiscussion);
     mount.addEventListener('click', startDiscussion);
