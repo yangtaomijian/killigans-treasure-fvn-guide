@@ -193,6 +193,17 @@ def main():
         lang = locale.lower()
         if [r for r in records if r.get('type') == 'profile'] != profile_records(lang, read_profiles(lang)):
             fail(f'{locale}: unexpected profile excerpts or missing destinations')
+        from profiles.build import profile_index
+        profiles = json.loads((root / 'kt-people.json').read_text())
+        if profiles != profile_index(lang, read_profiles(lang)):
+            fail(f'{locale}: missing or unexpected profile content')
+        if len({r['href'] for r in profiles}) != len(profiles):
+            fail(f'{locale}: duplicate profile destination')
+        for row in profiles:
+            for part in row['parts']:
+                check_record(dict(type='profile', objectID='profile:' + row['href'],
+                                  href=row['href'], title='Profiles', section=row['section'],
+                                  text=part), locale, root, cache)
         ids = set()
         rows = set()
         destinations = Counter()

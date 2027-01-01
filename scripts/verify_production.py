@@ -107,7 +107,8 @@ def main():
             assert source.count('class="kt-publication-footer"') == int(page != "guide/profiles"), relative
             assert source.count('data-kt-analytics') == int(bool(os.environ.get('KT_CF_ANALYTICS_TOKEN'))), relative + ': analytics injection count'
             if page == 'guide/profiles':
-                assert 'id="region"' in source and 'id="cast-search"' in source
+                assert all(f'id="{key}"' in source for key in ('cast', 'actions', 'app', 'cast-index', 'drawer'))
+                assert 'id="region"' not in source and 'id="regions"' not in source
                 assert 'kt-discussion-api' not in source
             else:
                 assert 'kt-discussion-environment' in source and 'kt-discussion-api' in source

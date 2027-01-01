@@ -1,15 +1,12 @@
-;(() => {
-  const lang = document.documentElement.lang === 'en' ? 'en' : 'zh';
-  let pending;
-  window.castLookup = async raw => {
-    if (!pending) {
-      pending = Promise.all([
-        guide7.json(new URL('../kt-search.json', location.href)),
-        guide7.json(new URL('/assets/kt-search-aliases.json', location.href))
-      ]).then(([rows, aliases]) => KTSearchCore.prepare(rows, aliases, lang))
-        .catch(error => { pending = null; throw error; });
+function ktReader(lang, other, comparisons) {
+  function legacy(hash) {
+    const topic = /^compare-(\d+)$/.exec(hash);
+    if (topic) return comparisons[Number(topic[1])];
+    const bond = /^([a-z]+)-([a-z]+)$/.exec(hash);
+    if (bond && Object.hasOwn(DATA, bond[1]) && DATA[bond[1]].some(r => r.other === bond[2])) {
+      return bond[1] + '/bond/' + bond[2];
     }
-    const [index, term] = await Promise.all([pending, guide7.resolveTerm(raw)]);
-    return KTSearchCore.search(index, term, {limit: 24});
-  };
-})();
+    return hash;
+  }
+  return { home: '../index.html', site: 'kt', lang, other, legacy, guide: ktGuideRecords };
+}

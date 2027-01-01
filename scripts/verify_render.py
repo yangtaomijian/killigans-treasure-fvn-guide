@@ -78,6 +78,7 @@ def verify_reader():
             raise ValueError(f'Mismatched reader file {asset}')
         PUBLIC_ASSETS.add(asset)
 PUBLIC_JSON.update(release_json)
+PUBLIC_JSON.update({Path('kt-people.json'), Path('en/kt-people.json')})
 
 def is_native_theme_stylesheet(tag, values):
     # Quarto intentionally shares these IDs across its primary, alternate and fallback sheets.

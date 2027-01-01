@@ -180,9 +180,9 @@ def main():
         nodes = list(document.root.walk())
         if current.as_posix() in {'guide/profiles.html', 'en/guide/profiles.html'}:
             ids = {n.attrs.get('id') for n in nodes}
-            if not {'region', 'cast-search', 'language', 'picker', 'modes', 'settings'} <= ids:
+            if not {'roster', 'people', 'cast', 'actions', 'app', 'directory', 'drawer'} <= ids:
                 errors.append(f'missing profile controls on {current}')
-            if not any('guide-home' in classes(n) and n.attrs.get('href') == '../' for n in nodes):
+            if not any('brand' in classes(n) and n.attrs.get('href') == '../index.html' for n in nodes):
                 errors.append(f'missing home link on {current}')
             continue
         navbars = [node for node in nodes if node.tag == "nav" and "navbar" in classes(node)]

@@ -156,7 +156,30 @@
     return url.href;
   }
 
-  function showResults(query, term) {
+  let profileIndex;
+  async function loadProfiles() {
+    if (!profileIndex) profileIndex = loadJson(new URL('kt-people.json', root)).then(rows =>
+      rows.map(({href, section, parts}) => ({
+        href, section, text: parts.join(''), type: 'profile',
+        title: locale === 'zh' ? '人物志' : 'Character Profiles'
+      }))
+    ).catch(() => { profileIndex = null; return []; });
+    return profileIndex;
+  }
+
+  function excerpt(record, term) {
+    const text = record.text;
+    if (record.type !== "profile") return text;
+    if (record.section.includes(text)) return "";
+    const limit = locale === "en" ? 220 : 120;
+    if (text.length <= limit) return text;
+    const at = text.toLowerCase().indexOf(term.toLowerCase());
+    const start = Math.max(0, Math.min(text.length - limit, at - Math.floor(limit / 3)));
+    return (start ? "…" : "") + text.slice(start, start + limit) +
+      (start + limit < text.length ? "…" : "");
+  }
+
+  function showResults(query, term, profiles) {
     results.replaceChildren();
     if (!query.trim()) { status.textContent = ""; return; }
     const found = window.KTSearchCore.search(prepared, term, { limit: 24 });
@@ -166,6 +189,17 @@
       const index = found.findIndex(r => r.href.startsWith("guide/") && r.href.endsWith("#" + region));
       if (index > 0) found.unshift(...found.splice(index, 1));
     }
+    // Reserve space for direct matches from the character reader while
+    // keeping exact name and guide results in their existing order.
+    const q = term.trim().toLowerCase();
+    const wordsInQuery = q.split(/\s+/);
+    const matches = profiles.filter(row => {
+      const value = (row.section + ' ' + row.text).toLowerCase();
+      return wordsInQuery.every(word => value.includes(word));
+    }).sort((a, b) => Number(b.section.toLowerCase().includes(q)) -
+      Number(a.section.toLowerCase().includes(q))).slice(0, 12);
+    found.length = Math.min(found.length, 24 - matches.length);
+    found.push(...matches);
     for (const record of found) {
       const href = resultUrl(record.href, term);
       if (!href) continue;
@@ -175,7 +209,7 @@
       for (const [className, value] of [
         ["kt-search-result-title", record.title],
         ["kt-search-result-section", record.type === "profile" && record.section === record.title ? "" : record.section],
-        ["kt-search-result-text", record.type === "profile" && record.section.includes(record.text) ? "" : record.text]
+        ["kt-search-result-text", excerpt(record, term)]
       ]) {
         if (!value) continue;
         const line = document.createElement("span");
@@ -211,8 +245,8 @@
     if (!query.trim()) { status.textContent = ""; return; }
     status.textContent = words.loading;
     try {
-      const [,term] = await Promise.all([loadData(),window.guide7.resolveTerm(query)]);
-      if (dialog.open && current === generation) showResults(query,term);
+      const [,term,profiles] = await Promise.all([loadData(),window.guide7.resolveTerm(query),loadProfiles()]);
+      if (dialog.open && current === generation) showResults(query,term,profiles);
     } catch (_) {
       if (dialog.open && current === generation) { results.replaceChildren(); status.textContent = words.unavailable; window.guide7.retry(status, input, updateResults); }
     }
