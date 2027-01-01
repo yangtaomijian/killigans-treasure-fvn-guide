@@ -76,7 +76,7 @@ async function run(name, engine, options = {}) {
         const s = await snapshot(page);
         assert.equal(s.brandCount, 1, `${name} ${locale} ${width}: one masthead`);
         assert.equal(s.brandName, "Killigan’s Treasure");
-        assert.equal(s.brandEdition, locale === "zh" ? "攻略 · Public v0.58c" : "Guide · Public v0.58c");
+        assert.equal(s.brandEdition, "Public v0.58c");
         if (width >= 992) {
           // a537c6d: .93rem desktop links. Same ±1px as the original 68px baseline.
           const desktopHeader = { WebKit: 66.46875, Edge: 66.5 };

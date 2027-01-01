@@ -33,8 +33,8 @@ CATEGORY_LABELS = {
     "collectibles": ("收集", "Collectibles"),
 }
 HOME_EYEBROW = {
-    "zh": "非官方玩家攻略 · PUBLIC v0.58c",
-    "en": "UNOFFICIAL PLAYER GUIDE · PUBLIC v0.58c",
+    "zh": "攻略与资料",
+    "en": "Guide & Reference",
 }
 MAIN_SECTION_RE = re.compile(
     r'(<main class="content" id="quarto-document-content">\s*'

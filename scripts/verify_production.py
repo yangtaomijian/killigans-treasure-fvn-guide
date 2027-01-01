@@ -97,7 +97,7 @@ def main():
             share_title = approved.get('share_title', title)
             share_summary = approved.get('share_description', summary_value)
             for key, value in (
-                ('og:type', 'website'), ('og:site_name', 'Carambi'),
+                ('og:type', 'website'), ('og:site_name', 'Killigan’s Treasure'),
                 ('og:locale', 'en_US' if locale else 'zh_CN'),
                 ('og:title', share_title), ('twitter:title', share_title),
                 ('og:description', share_summary), ('twitter:description', share_summary),

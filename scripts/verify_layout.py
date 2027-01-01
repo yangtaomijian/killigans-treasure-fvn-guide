@@ -120,7 +120,7 @@ def main():
             if parser.nodes.get("kt-global-nav-close", (None, {}))[1].get("aria-label") != close_label:
                 errors.append(f"{page}: global-navigation close")
             brand = re.findall(r'<div id="kt-publication-brand">.*?</div>', html, re.S)
-            edition = "攻略 · Public v0.58c" if locale == "zh" else "Guide · Public v0.58c"
+            edition = "Public v0.58c"
             if (len(brand) != 1 or '<span class="kt-brand-name">Killigan’s Treasure</span>' not in brand[0]
                     or f'<span class="kt-brand-edition">{edition}</span>' not in brand[0]
                     or not re.search(r'<button class="navbar-toggler"[^>]*>.*?</button>\s*<div id="kt-publication-brand">', html, re.S)):

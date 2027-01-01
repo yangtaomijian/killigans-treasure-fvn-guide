@@ -1,8 +1,8 @@
 ---
-pagetitle: "Killigan’s Treasure Public v0.58c 中文攻略"
+pagetitle: "Killigan’s Treasure Public v0.58c 攻略与资料"
 toc: false
 body-classes: kt-home
-description: "Eddio 的 Killigan’s Treasure Public v0.58c 非官方中文攻略，涵盖旅程、关系与性格、Memories、Codex 和装备收集。"
+description: "《Killigan’s Treasure》Public v0.58c 各地旅程攻略、人物志、关系与性格、回忆、图鉴和装备收集。"
 ---
 
 ```{=html}

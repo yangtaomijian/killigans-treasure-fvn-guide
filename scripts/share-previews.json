@@ -5,174 +5,174 @@
   },
   "pages": {
     "guide/profiles.html": {
-      "title": "人物志 · Killigan’s Treasure 攻略",
+      "title": "人物志 · Killigan’s Treasure",
       "description": "收录 Killigan、Macsen、Elise 等十六位角色的生平、人物关系和 Killigan 的图鉴笔记，附各地见闻和分支出处。",
       "share_title": "人物志 · Killigan’s Treasure v0.58c"
     },
     "en/guide/profiles.html": {
-      "title": "Character Profiles · Killigan’s Treasure Guide",
+      "title": "Character Profiles · Killigan’s Treasure",
       "description": "Explore the lives and relationships of sixteen characters, with Killigan’s Codex notes and sources for each region and story branch.",
       "share_title": "Character Profiles · Killigan’s Treasure v0.58c"
     },
     "collectibles/codex.html": {
-      "title": "Codex 条目、更新与附页查漏 · Killigan’s Treasure 攻略",
+      "title": "Codex 条目、更新与附页查漏 · Killigan’s Treasure",
       "description": "按人物、种族、魔法、历史与地区查 Codex 条目，核对更新、附页与可选页面的取得条件。",
       "share_title": "Codex 条目、更新与附页查漏 · Killigan’s Treasure v0.58c"
     },
     "collectibles/dressing-room.html": {
-      "title": "Dressing Room：服装、表情与解锁 · Killigan’s Treasure 攻略",
+      "title": "Dressing Room：服装、表情与解锁 · Killigan’s Treasure",
       "description": "使用 Dressing Room 定位器查人物服装、表情与解锁，区分装备持有、实际穿着与换装外观。",
       "share_title": "Dressing Room：服装、表情与解锁 · Killigan’s Treasure v0.58c"
     },
     "collectibles/equipment.html": {
-      "title": "装备与补给 · Killigan’s Treasure 攻略",
+      "title": "装备与补给 · Killigan’s Treasure",
       "description": "按地区查装备、服装与补给的取得方式，包括 Prime Attire 准备、穿着选择与可选收集。",
       "share_title": "装备与补给 · Killigan’s Treasure v0.58c"
     },
     "collectibles/memories.html": {
-      "title": "Memories / CG 反查 · Killigan’s Treasure 攻略",
+      "title": "Memories / CG 反查 · Killigan’s Treasure",
       "description": "按游戏内地区分类和条目位置反查 Memories / CG，辨认同名画面、关键选择与补收集所需的存档。",
       "share_title": "Memories / CG 反查 · Killigan’s Treasure v0.58c"
     },
     "discussions.html": {
-      "title": "全站讨论 · Killigan’s Treasure 攻略",
+      "title": "全站讨论 · Killigan’s Treasure",
       "description": "浏览 Killigan’s Treasure 攻略各页的玩家讨论，查阅攻略问题、补充与反馈。",
       "share_title": "全站讨论 · Killigan’s Treasure v0.58c",
       "share_description": "浏览玩家讨论，回到对应攻略页阅读和回复。留言可能涉及后续剧情。"
     },
     "en/collectibles/codex.html": {
-      "title": "Codex entries, updates, and extra pages · Killigan’s Treasure Guide",
+      "title": "Codex entries, updates, and extra pages · Killigan’s Treasure",
       "description": "Look up Codex entries by People, Species, Magic, History and World, including updates, extra pages and optional-page unlocks.",
       "share_title": "Codex entries and updates · Killigan’s Treasure v0.58c"
     },
     "en/collectibles/dressing-room.html": {
-      "title": "Dressing Room: outfits, expressions and unlocks · Killigan’s Treasure Guide",
+      "title": "Dressing Room: outfits, expressions and unlocks · Killigan’s Treasure",
       "description": "Use the Dressing Room locator to check outfits, expressions and unlocks, with guidance on equipment, worn clothing and gallery appearances.",
       "share_title": "Dressing Room unlocks · Killigan’s Treasure v0.58c"
     },
     "en/collectibles/equipment.html": {
-      "title": "Equipment & Supplies · Killigan’s Treasure Guide",
+      "title": "Equipment & Supplies · Killigan’s Treasure",
       "description": "Find equipment, clothing and supplies by region, including Prime Attire preparation, outfit choices and optional items.",
       "share_title": "Equipment & Supplies · Killigan’s Treasure v0.58c"
     },
     "en/collectibles/memories.html": {
-      "title": "Memories / CG lookup · Killigan’s Treasure Guide",
+      "title": "Memories / CG lookup · Killigan’s Treasure",
       "description": "Find Memories and CGs by in-game region and entry position, distinguish repeated titles, and check choices and saves for missing scenes.",
       "share_title": "Memories / CG lookup · Killigan’s Treasure v0.58c"
     },
     "en/discussions.html": {
-      "title": "All guide discussions · Killigan’s Treasure Guide",
+      "title": "All guide discussions · Killigan’s Treasure",
       "description": "Browse player discussions across the Killigan’s Treasure guide, including questions, additions and feedback.",
       "share_title": "All guide discussions · Killigan’s Treasure v0.58c",
       "share_description": "Browse player discussions and reply on the original guide page. Comments may contain spoilers."
     },
     "en/guide/aris.html": {
-      "title": "Aris · Killigan’s Treasure Guide",
+      "title": "Aris · Killigan’s Treasure",
       "description": "Plan Aris by local day: free time, Coliseum preparation, Prime Attire, the Athlima Summit, banquet choices and departure.",
       "share_title": "Aris · Killigan’s Treasure v0.58c"
     },
     "en/guide/blueleaf-grove.html": {
-      "title": "Blueleaf Grove · Killigan’s Treasure Guide",
+      "title": "Blueleaf Grove · Killigan’s Treasure",
       "description": "Check Blueleaf Grove arrivals, evening conversations, gift routes, Zhokhar sparring and Day 13 lake activities through the Public v0.58c bedtime endpoint.",
       "share_title": "Blueleaf Grove · Killigan’s Treasure v0.58c",
       "share_description": "Follow the Blueleaf Grove itinerary and check optional events up to the end of this release."
     },
     "en/guide/crystal-plains-shieldfall.html": {
-      "title": "Crystal Plains, ???, and Shieldfall Vale · Killigan’s Treasure Guide",
+      "title": "Crystal Plains, ???, and Shieldfall Vale · Killigan’s Treasure",
       "description": "Follow Crystal Plains, the overnight stop and Shieldfall Vale, with optional Memories and the onward journey to Spiceport.",
       "share_title": "Crystal Plains and Shieldfall Vale · Killigan’s Treasure v0.58c"
     },
     "en/guide/redroot.html": {
-      "title": "Redroot and Redroot Wilds · Killigan’s Treasure Guide",
+      "title": "Redroot and Redroot Wilds · Killigan’s Treasure",
       "description": "Follow Redroot and Redroot Wilds, including clothing, gathering, Cabotte events and optional Memories before travelling to Aris.",
       "share_title": "Redroot and Redroot Wilds · Killigan’s Treasure v0.58c"
     },
     "en/guide/spiceport.html": {
-      "title": "Spiceport · Killigan’s Treasure Guide",
+      "title": "Spiceport · Killigan’s Treasure",
       "description": "Plan Spiceport by day: companion outings, return visits, free time, beach events, relationship decisions and departure.",
       "share_title": "Spiceport · Killigan’s Treasure v0.58c"
     },
     "en/help.html": {
-      "title": "Help with saves, unlocks, and returning to the game · Killigan’s Treasure Guide",
+      "title": "Help with saves, unlocks, and returning to the game · Killigan’s Treasure",
       "description": "Get help with Gallery and Memories access, missing unlocks, equipment, saves and game updates when returning to the journey.",
       "share_title": "Saves, unlocks and returning to play · Killigan’s Treasure v0.58c"
     },
     "en/index.html": {
-      "title": "Killigan’s Treasure Public v0.58c Guide",
-      "description": "An unofficial guide to Eddio’s Killigan’s Treasure Public v0.58c, covering the journey, relationships, Personality, Memories, Codex, and equipment."
+      "title": "Killigan’s Treasure Public v0.58c · Guide & Reference",
+      "description": "Regional walkthroughs, character profiles, relationships, Personality, Memories, Codex entries and equipment for Killigan’s Treasure Public v0.58c."
     },
     "en/reference/combat.html": {
-      "title": "Combat & QTEs · Killigan’s Treasure Guide",
+      "title": "Combat & QTEs · Killigan’s Treasure",
       "description": "Look up combat preparation and QTE controls by region, with quick references for encounters along the journey.",
       "share_title": "Combat & QTEs · Killigan’s Treasure v0.58c"
     },
     "en/reference/personality.html": {
-      "title": "Personality and local differences · Killigan’s Treasure Guide",
+      "title": "Personality and local differences · Killigan’s Treasure",
       "description": "Understand Noble, Neutral and Barbaric personality tendencies, then find regional differences in choices, clothing and scenes.",
       "share_title": "Personality and local differences · Killigan’s Treasure v0.58c"
     },
     "en/reference/relationships.html": {
-      "title": "Relationships · Killigan’s Treasure Guide",
+      "title": "Relationships · Killigan’s Treasure",
       "description": "Check relationship stages, event preparation for Macsen, Zhokhar, Ray and Cabotte, Memories markers and key relationship choices.",
       "share_title": "Relationships · Killigan’s Treasure v0.58c"
     },
     "en/updates.html": {
-      "title": "Updates · Killigan’s Treasure Guide",
+      "title": "Updates · Killigan’s Treasure",
       "description": "Updates to the unofficial Killigan’s Treasure guide and the Public versions it covers.",
       "share_title": "Updates · Killigan’s Treasure v0.58c"
     },
     "guide/aris.html": {
-      "title": "阿瑞斯（Aris） · Killigan’s Treasure 攻略",
+      "title": "阿瑞斯（Aris） · Killigan’s Treasure",
       "description": "按阿瑞斯当地日期查自由行动、竞技场准备、Prime Attire、Athlima Summit，以及宴会与离城前的关系选择。",
       "share_title": "阿瑞斯（Aris） · Killigan’s Treasure v0.58c"
     },
     "guide/blueleaf-grove.html": {
-      "title": "蓝叶森林（Blueleaf Grove） · Killigan’s Treasure 攻略",
+      "title": "蓝叶森林（Blueleaf Grove） · Killigan’s Treasure",
       "description": "查阅蓝叶森林的抵达准备、夜间交谈、赠礼路线、Zhokhar 切磋与 Day 13 湖边活动，衔接 Public v0.58c 当晚终点。",
       "share_title": "蓝叶森林（Blueleaf Grove） · Killigan’s Treasure v0.58c",
       "share_description": "按旅程进度查看蓝叶森林的行程安排、可选事件和版本终点。"
     },
     "guide/crystal-plains-shieldfall.html": {
-      "title": "水晶平原与盾落谷 · Killigan’s Treasure 攻略",
+      "title": "水晶平原与盾落谷 · Killigan’s Treasure",
       "description": "查阅水晶平原、途中夜宿与盾落谷的旅程提醒、可选 Memories，以及前往斯派斯港的衔接。",
       "share_title": "水晶平原与盾落谷 · Killigan’s Treasure v0.58c"
     },
     "guide/redroot.html": {
-      "title": "红根镇与红根镇荒野 · Killigan’s Treasure 攻略",
+      "title": "红根镇与红根镇荒野 · Killigan’s Treasure",
       "description": "从红根镇到红根镇荒野，按旅程查衣物、采集、Cabotte 事件与可选 Memories，准备前往阿瑞斯。",
       "share_title": "红根镇与红根镇荒野 · Killigan’s Treasure v0.58c"
     },
     "guide/spiceport.html": {
-      "title": "斯派斯港（Spiceport） · Killigan’s Treasure 攻略",
+      "title": "斯派斯港（Spiceport） · Killigan’s Treasure",
       "description": "按斯派斯港日期查同伴远足、回访、自由行动、海滩事件与关系决定，核对离城前的安排。",
       "share_title": "斯派斯港（Spiceport） · Killigan’s Treasure v0.58c"
     },
     "help.html": {
-      "title": "回归、存档与解锁帮助 · Killigan’s Treasure 攻略",
+      "title": "回归、存档与解锁帮助 · Killigan’s Treasure",
       "description": "查 Gallery / Memories 入口、缺失解锁、装备、存档与版本更新问题，帮助回归玩家接续旅程。",
       "share_title": "回归、存档与解锁帮助 · Killigan’s Treasure v0.58c"
     },
     "index.html": {
-      "title": "Killigan’s Treasure Public v0.58c 中文攻略",
-      "description": "Eddio 的 Killigan’s Treasure Public v0.58c 非官方中文攻略，涵盖旅程、关系与性格、Memories、Codex 和装备收集。"
+      "title": "Killigan’s Treasure Public v0.58c 攻略与资料",
+      "description": "《Killigan’s Treasure》Public v0.58c 各地旅程攻略、人物志、关系与性格、回忆、图鉴和装备收集。"
     },
     "reference/combat.html": {
-      "title": "战斗与 QTE · Killigan’s Treasure 攻略",
+      "title": "战斗与 QTE · Killigan’s Treasure",
       "description": "按地区查战斗准备与 QTE 操作，快速定位旅途中的对手和需要留意的战斗环节。",
       "share_title": "战斗与 QTE · Killigan’s Treasure v0.58c"
     },
     "reference/personality.html": {
-      "title": "性格与重要差分 · Killigan’s Treasure 攻略",
+      "title": "性格与重要差分 · Killigan’s Treasure",
       "description": "了解 Noble、Neutral 与 Barbaric 性格倾向，按地区查选项、着装与剧情差分。",
       "share_title": "性格与重要差分 · Killigan’s Treasure v0.58c"
     },
     "reference/relationships.html": {
-      "title": "关系发展 · Killigan’s Treasure 攻略",
+      "title": "关系发展 · Killigan’s Treasure",
       "description": "查关系发展阶段、Macsen、Zhokhar、Ray 与 Cabotte 的事件准备，以及 Memories 标记与关键关系选择。",
       "share_title": "关系发展 · Killigan’s Treasure v0.58c"
     },
     "updates.html": {
-      "title": "更新记录 · Killigan’s Treasure 攻略",
+      "title": "更新记录 · Killigan’s Treasure",
       "description": "《Killigan’s Treasure》非官方攻略更新记录与公开版覆盖范围。",
       "share_title": "更新记录 · Killigan’s Treasure v0.58c"
     }

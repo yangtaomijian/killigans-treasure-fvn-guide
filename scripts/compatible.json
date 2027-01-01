@@ -19,7 +19,6 @@
     "assets/reader/locate16.f04086525550.js": "f040865255502699b5454ce1cd5d65fdd137ab2b696dc4038b563993e2005733",
     "assets/reader/locations.747b1af17105.en.json": "fb9a0ef0ec4ea7aae67b1d92e54e33331b6ff491198f140a18bc6f255a2b61ef",
     "assets/reader/locations.747b1af17105.zh.json": "8372b67a46407097d14f830b3a0e1d78fad3a4fc03f04de4901c31f828b58d73",
-    "assets/reader/navigation.c1d0be8ae2a9.js": "c1d0be8ae2a98dafae33a421dae8fad1364b45144b172ee95637dc4d151755bd",
     "assets/reader/privacy.4b87e6c7627d.css": "4b87e6c7627df9e0aa4347718296d198d625364ede2488450170d2d0585f02bd",
     "assets/reader/search.0938d63cf0bf.js": "0938d63cf0bfdfc44ef9de515e1177ebfe3ccc73bfd98a8f2e4dd6901ce74b9f",
     "assets/reader/search.a7ed396a7ee8.css": "a7ed396a7ee8270e96db0efb2c712e9f26cabc9c9d8c81df3be2daabea387efc",
@@ -38,7 +37,8 @@
     "site_libs/bootstrap/bootstrap-icons.79d26bb2b299.woff": "79d26bb2b299221c229f2c56f97bf96aea0481dfc5f8e86658bf2e019e1c185f",
     "site_libs/bootstrap/bootstrap-icons.fa27b7d55327.css": "fa27b7d553272aa5de675eb66e5f5ab8df40ae9fac5c2e917ccd44b07b332a57",
     "site_libs/quarto-html/quarto.e87f667fc8ec.js": "e87f667fc8ece34e3c6d6e07adce20ffefbc64f5e4419c29b90612c31a4db3a1",
-    "site_libs/quarto-html/tabsets/tabsets.8cfbdbcd26b7.js": "8cfbdbcd26b78b84fe9672f42dc8404f8dc867f6548bc71ff79f7c125144bfef"
+    "site_libs/quarto-html/tabsets/tabsets.8cfbdbcd26b7.js": "8cfbdbcd26b78b84fe9672f42dc8404f8dc867f6548bc71ff79f7c125144bfef",
+    "assets/reader/navigation.4ea7889a8a37.js": "4ea7889a8a37a1e44eeb7c9a28939f7fe05a674a153ceacd33829466be9e6253"
   },
   "retained": {
     "assets/reader/feedback13.4a09bcf52873.js": "4a09bcf52873aca0d0a62a82315ed4a14722b1a7d0a04c6b8dd6e71372da9eb8",
@@ -55,6 +55,7 @@
     "assets/reader/search.efe18279477b.js": "efe18279477b18639be3552bf9f7c7e1a0fa95ce2d8dfab2e11c3ceb8961f509",
     "assets/reader/shelf.29ce356cfd8f.js": "29ce356cfd8fcdb907259001d56abac431e0ff13c76d56eb0dff368a06e6c0de",
     "assets/reader/visits.d5c31da205c3.js": "d5c31da205c38ec6183f4353e916a171e0bc2b0d1e9c8e7250beeb1174f66383",
-    "assets/reader/visits.f5743c7d7a42.js": "f5743c7d7a42a9ece8c477fae7f1052377a0b0adf7075ea29ddf62bcc9af22e8"
+    "assets/reader/visits.f5743c7d7a42.js": "f5743c7d7a42a9ece8c477fae7f1052377a0b0adf7075ea29ddf62bcc9af22e8",
+    "assets/reader/navigation.c1d0be8ae2a9.js": "c1d0be8ae2a98dafae33a421dae8fad1364b45144b172ee95637dc4d151755bd"
   }
 }

@@ -41,7 +41,7 @@ def main() -> None:
                 if (nav_count or nav or "kt-ordinary-page" in classes.split()
                         or "kt-home-page" not in classes.split()
                         or html.count('class="kt-home-eyebrow"') != 1
-                        or not eyebrow or eyebrow_text != HOME_EYEBROW[locale]):
+                        or not eyebrow or unescape(eyebrow_text) != HOME_EYEBROW[locale]):
                     errors.append(f"{page}: Home eyebrow/title structure")
                 continue
             checked += 1

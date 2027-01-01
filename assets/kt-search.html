@@ -55,7 +55,7 @@
   const root = new URL("./", homeLink.href);
   const siteRoot = locale === "en" ? new URL("../", root) : root;
   const words = locale === "zh" ? {
-    search: "搜索", cancel: "取消", clear: "清空搜索", loading: "正在加载搜索…",
+    search: "站内搜索", cancel: "取消", clear: "清空搜索", loading: "正在加载搜索…",
     unavailable: "搜索暂时不可用，请稍后重试。", none: "没有找到结果。", count: n => `找到 ${n} 条结果`
   } : {
     search: "Search", cancel: "Cancel", clear: "Clear search", loading: "Loading search…",

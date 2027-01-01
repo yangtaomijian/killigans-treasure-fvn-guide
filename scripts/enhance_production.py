@@ -106,7 +106,7 @@ def finalize():
                 if not h1:
                     raise SystemExit(f"Missing page heading: {locale}{page}")
                 heading = unescape(re.sub(r"<[^>]+>", "", h1.group(1))).strip()
-                title = heading + (" · Killigan’s Treasure Guide" if english else " · Killigan’s Treasure 攻略")
+                title = heading + " · Killigan’s Treasure"
                 description = PAGE_DESCRIPTIONS[page][int(english)]
                 head = re.sub(r"<title>.*?</title>", "<title>" + escape(title) + "</title>", head, flags=re.S)
             target = page + ".html"
@@ -127,7 +127,7 @@ def finalize():
                     # Public ownership marker supplied by Bing Webmaster Tools.
                     meta('msvalidate.01', 'CE5B12344E8DBB0290A70A12A1D2B19E')]
             tags.extend(favicon_links(path, OUTPUT / locale / 'assets'))
-            for key, value in {'type':'website', 'site_name':'Carambi', 'title':title,
+            for key, value in {'type':'website', 'site_name':'Killigan’s Treasure', 'title':title,
                     'description':description, 'url':url, 'locale':'en_US' if english else 'zh_CN',
                     'locale:alternate':'zh_CN' if english else 'en_US', 'image':image,
                     'image:type':'image/png', 'image:width':'1200', 'image:height':'630',

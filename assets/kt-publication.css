@@ -309,7 +309,8 @@ html[lang^="zh"] #quarto-document-content > section:is(.kt-ordinary-page, .kt-ho
   }
 
   #quarto-header .kt-brand-edition {
-    display: none;
+    font-size: .625rem;
+    letter-spacing: .025em;
   }
 
   #quarto-header #navbarCollapse {

@@ -50,7 +50,7 @@
     label.textContent=message;
     const search=document.createElement('button');
     search.type='button';
-    search.textContent=t('搜攻略','Search guide');
+    search.textContent=t('站内搜索','Search');
     search.onclick=()=>{box.remove();openSearch('')};
     const close=document.createElement('button');
     close.type='button';
