@@ -24,6 +24,7 @@ regions[3.5]='???'
 let level=stops.includes(saved.level)?saved.level:0
 let opened=new Set(Array.isArray(saved.opened)?saved.opened:[]),active='killigan',target='macsen',topic=0,compare=false
 
+let profileAnchor=active, pendingTopic=''
 function save(){try{sessionStorage.setItem(tabKey,JSON.stringify({level,opened:[...opened]}))}catch{}}
 const visible=(id,n,opt)=>level===7||opened.has(id)||(!opt&&n<=level)
 function gate(id,n,opt,label){
@@ -114,7 +115,7 @@ function render(){
  document.title=(compare?tr('人物对读','Compare'):people[active].name)+tr(' · Killigan’s Treasure 人物志',' · Killigan’s Treasure Cast')
  $('#region').innerHTML=ico('map')+'<span>'+(level===7?tr('全部剧透','All spoilers'):level?regions[level]:tr('剧透保护','Spoilers'))+'</span>'+ico('down')
  $('#region').setAttribute('aria-label',tr('剧透保护 · ','Spoilers · ')+(regions[level]||tr('全部剧透','All spoilers')))
- $('#modes').innerHTML='<a href="#'+active+'" '+(!compare?'aria-current="page"':'')+'>'+ico('book')+tr('人物资料','Profiles') + '</a><a href="#compare-'+topic+'" '+(compare?'aria-current="page"':'')+'>'+ico('pair')+tr('人物对读','Compare') + '</a>'
+ $('#modes').innerHTML='<a href="#'+profileAnchor+'" '+(!compare?'aria-current="page"':'')+'>'+ico('book')+tr('人物资料','Profiles') + '</a><a href="#compare-'+topic+'" '+(compare?'aria-current="page"':'')+'>'+ico('pair')+tr('人物对读','Compare') + '</a>'
  $('#language').hash=location.hash
  main.innerHTML=compare?comparison():profile(active)
  progress()
@@ -123,10 +124,16 @@ function route(){
  const [k,v]=location.hash.slice(1).split('-')
  compare=k==='compare'
  if(compare)topic=Number.isInteger(+v)&&groups.some(g=>g[1].includes(+v))?+v:0
- else {active=keys.includes(k)?k:keys[0];target=related(active).includes(v)?v:defaults[active]||related(active)[0]}
+ else {
+  active=keys.includes(k)?k:keys[0]
+  target=related(active).includes(v)?v:defaults[active]||related(active)[0]
+  profileAnchor=v===target?active+'-'+target:active
+ }
  render()
  if(!compare&&v===target)$('#links').scrollIntoView()
+ else if(compare&&pendingTopic===location.hash)$('.read').scrollIntoView()
  else scrollTo(0,0)
+ pendingTopic=''
  requestAnimationFrame(progress)
 }
 const titlebar=text=>'<div class="ds"><h2 id="dialogtitle">'+text+'</h2><button aria-label="'+ tr('关闭','Close') + '" data-dismiss>'+ico('cross')+'</button></div>'
@@ -147,16 +154,26 @@ popup.onclick=e=>{
  if(b.hasAttribute('data-dismiss'))return popup.close()
  if(b.hasAttribute('data-back'))return settings()
  if(b.hasAttribute('data-confirm'))return setLevel(7)
- if(+b.dataset.level===level)return popup.close()
+ if(+b.dataset.level===level&&!opened.size)return popup.close()
  if(+b.dataset.level!==7)return setLevel(+b.dataset.level)
  popup.innerHTML=titlebar(tr('显示全部剧透？','Show all spoilers?'))+'<p>'+ tr('人物资料、笔记和对读会显示所有地区的剧情及可选分支。关闭当前标签页后恢复保护。</p><div class="acts"><button data-back>取消</button><button class="yes" data-confirm>显示剧透','Profiles, notes and comparisons will reveal every region and optional branch until you close this tab.</p><div class="acts"><button data-back>Cancel</button><button class="yes" data-confirm>Show spoilers') + '</button></div>'
  $('[data-back]').focus()
 }
 main.onclick=e=>{
  const b=e.target.closest('button')
- if(!b){const a=e.target.closest('a');if(a&&a.hash===location.hash&&!e.metaKey&&!e.ctrlKey){e.preventDefault();scrollTo(0,0)}return}
+ if(!b){
+  const a=e.target.closest('a')
+  if(!a||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+  const toRead=a.matches('.topic,.more[href^="#compare-"]')&&matchMedia('(max-width:780px)').matches
+  if(a.hash===location.hash){
+   e.preventDefault()
+   if(toRead)$('.read').scrollIntoView()
+   else scrollTo(0,0)
+  }else if(toRead)pendingTopic=a.hash
+  return
+ }
  const {target:t,jump,reveal,hide}=b.dataset
- if(t){target=t;try{history.replaceState(null,'','#'+active+'-'+t)}catch{}$('#language').hash=location.hash;$('#relation').innerHTML=relation();$('[data-target="'+t+'"]').focus({preventScroll:true});progress()}
+ if(t){target=t;profileAnchor=active+'-'+t;$('#modes a').hash=profileAnchor;try{history.replaceState(null,'','#'+profileAnchor)}catch{}$('#language').hash=location.hash;$('#relation').innerHTML=relation();$('[data-target="'+t+'"]').focus({preventScroll:true});progress()}
  if(jump)$('#'+jump).scrollIntoView()
  if(reveal||hide){
  const id=reveal||hide, top=(hide?b.parentElement:b).getBoundingClientRect().top

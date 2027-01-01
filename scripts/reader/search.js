@@ -370,7 +370,11 @@
   const en = document.documentElement.lang.startsWith('en');
   const forms = {
     pw: [['奖牌','medals','medels','medlas','勋章'],['好感度','affection','好感渡','affection points','affecion'],['画廊','gallery','galery'],['密码','password','passwrod']],
-    kt: [['蓝叶森林','Blueleaf Grove','blue leaf grove','blueleaf forest','蓝叶树林'],['Codex','Codex','图鉴']],
+    kt: [
+      ['人物志','Character Profiles','人物资料','profiles','cast'],
+      ['人物对读','Compare Characters','compare','side by side','character comparisons'],
+      ['蓝叶森林','Blueleaf Grove','blue leaf grove','blueleaf forest','蓝叶树林'],['Codex','Codex','图鉴']
+    ],
     dw: [['辞书','Memorium','memorim','memorium entries','辞典'],['不干预','no intervention']],
     et: [['矿车','minecart','mine cart','minecrt'],['回忆','memories']],
     jd: [['时间线','timeline','时间缐'],['画廊','gallery']]

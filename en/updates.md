@@ -89,6 +89,7 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 - [Cast](guide/profiles.html) brings together ten character profiles, their relationships and Killigan’s notes. Open **Compare** to see how different characters remember the same event or follow how Killigan, Macsen, Taavi and Zhokhar change over the course of the journey.
 - Choose the last region you finished under **Spoilers** to keep later events and optional scenes hidden. Your choice carries over when you switch characters or languages in the same tab.
 - Search the guide for a character by name to find their profile at the top of the results.
+- Selecting **Introductions** again hides scenes you opened individually. When you return to **Compare** from a profile, the last topic you chose stays selected.
 
 ### Public 0.58c · Guide corrections {#corrections-058c}
 

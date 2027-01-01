@@ -24,19 +24,22 @@
   }
 
   function render(rows) {
+    // A cast lookup can also match late-game walkthrough headings.
+    const castFirst = rows[0]?.href.split('#')[0] === 'guide/profiles.html';
     const pages = new Set();
     const links = document.createDocumentFragment();
     for (const {href,title,section} of rows) {
       const url = new URL(href, new URL('../',location.href));
       if (url.origin !== location.origin) continue;
       const local = url.pathname === location.pathname;
-      const key = url.pathname + url.hash;
+      const showSection = local || !castFirst;
+      const key = local ? url.hash || '#killigan' : url.pathname + (showSection ? url.hash : '');
       if (pages.has(key)) continue;
       pages.add(key);
       const a = document.createElement('a');
-      a.href = local ? url.hash || '#killigan' : url.href;
-      a.textContent = section || title;
-      if (section) {
+      a.href = local ? key : url.href;
+      a.textContent = showSection && section ? section : title;
+      if (showSection && section) {
         const label = document.createElement('small');
         label.textContent = local ? t('人物志','Cast') : title;
         a.prepend(label);
