@@ -77,8 +77,16 @@ def protect_display(root):
         module = quarto.read_text(encoding='utf-8')
         if module.count('window.localStorage.') != 2 or './tabsets/tabsets.js' not in module:
             raise ValueError('Check display preferences after a Quarto change')
-        qname = version(quarto, module.replace('window.localStorage.', 'window.__guideDisplay.')
-                        .replace('./tabsets/tabsets.js', './tabsets/' + tabname))
+        module = (module.replace('window.localStorage.', 'window.__guideDisplay.')
+                  .replace('./tabsets/tabsets.js', './tabsets/' + tabname))
+        version(quarto, module)  # Keep the previous URL for cached pages.
+        # Avoid forcing another WebKit layout during ResizeObserver delivery
+        # when a discussion changes height. Quarto observes only the body here.
+        width_check = ('throttle(() => {\n        layoutMarginEls();\n        if (\n'
+                       '          window.document.body.getBoundingClientRect().width < 990')
+        observed_width = ('throttle(([entry]) => {\n        layoutMarginEls();\n        if (\n'
+                          '          (entry.borderBoxSize?.[0]?.inlineSize ?? window.document.body.getBoundingClientRect().width) < 990')
+        qname = version(quarto, once(module, width_check, observed_width))
         for page in vendor.parent.parent.rglob('*.html'):
             text = page.read_text(encoding='utf-8')
             match = re.search(r'src="([^"]*site_libs/quarto-html/)quarto.js"', text)
