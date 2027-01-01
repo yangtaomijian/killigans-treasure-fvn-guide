@@ -32,9 +32,9 @@
 
 [Killigan’s Treasure on itch.io — 官方作品与公开版本入口 / Official game and public releases](https://eddio.itch.io/killigans-treasure)
 
-本站与 Eddio 及官方发行方没有隶属关系，不提供游戏本体、完整脚本、提取后的 CG、原始游戏素材或第三方同人作品。游戏、角色及原始素材的相关权利归原作者所有。
+本站是独立的非官方攻略站，与 Eddio 及游戏发行方无隶属关系。世界志的部分配图和大陆地图的底图取自《Killigan’s Treasure》。本站不提供游戏本体、完整脚本、CG 图包或第三方同人作品下载。游戏、角色及原作素材的相关权利归各自的权利人所有。
 
-This guide is not affiliated with Eddio or the game's official publisher. It does not distribute the game, complete scripts, extracted CGs, original game assets, or third-party fan works. Rights to the game, characters and original materials belong to their respective owners.
+This unofficial guide is independent of Eddio and the game’s publisher. Some illustrations in the World Guide and the base map for the interactive World Map come from Killigan’s Treasure. The site does not offer the game, full scripts, CG packs or third-party fan works for download. Rights to the game, characters and original materials belong to their respective owners.
 
 ## 阅读与收藏 / Reading & bookmarks
 
