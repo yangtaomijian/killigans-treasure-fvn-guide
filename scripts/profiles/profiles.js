@@ -1,6 +1,6 @@
 ;(() => {
 'use strict'
-const {people,pairs,topics,regions,journeys,headings,hints}=window.ktCast
+const {people,pairs,topics:readings,regions,journeys,headings,hints}=window.ktCast
 const root=document.documentElement, en=root.lang==='en'
 const tr=(a,b)=>en?b:a
 const system=matchMedia('(prefers-color-scheme:dark)')
@@ -35,20 +35,34 @@ function gate(id,n,opt,label){
 function closeOne(id){return opened.has(id)?'<button class="hide" data-hide="'+id+'">'+ tr('收起剧透','Hide spoilers') + '</button>':''}
 const branchLabel=id=>id==='t15'?tr('斯派斯港 · 林间小路','Spiceport · Forest'):id==='t16'?tr('斯派斯港 · 广场','Spiceport · Plaza'):''
 const related=k=>keys.filter(v=>pairs.some(([x,y])=>x===k&&y===v||y===k&&x===v))
-const defaults={ray:"killigan",dion:"killigan",banni:'izashi',izashi:'banni',cookie:'killigan',cabotte:'killigan'}
+const indexTitle=document.title
+// IDs 27–30 are published links to character journeys, not reading indices.
+const journeyKeys=Object.keys(journeys)
+const topics=[...readings.slice(0,27),...journeyKeys.map(()=>null),...readings.slice(27)]
+const recommended={
+ killigan:[0,8,9,22,24],macsen:[3,5,8,12,23],taavi:[5,6,21,25],zhokhar:[4,6,8,15,26],
+ cabotte:[8,9,10],cookie:[11,12],banni:[13,16,25],izashi:[14,17,26],ray:[18,19,20,21],dion:[23,25,26]
+}
+topics.forEach((row,i)=>{
+ if(i<31)return
+ for(const [id] of row[3])(recommended[id]??=[]).push(i)
+})
+const defaults={komoli:'binini',binini:'komoli',elise:'macsen',guster:'komoli',riff:'sierra',sierra:'riff',ray:"killigan",dion:"killigan",banni:'izashi',izashi:'banni',cookie:'killigan',cabotte:'killigan'}
 function byRegion(rows,fn){
  return rows.map((row,i)=>[row,i]).sort(([a],[b])=>a[0]-b[0]).map(([row,i])=>fn(row,i))
 }
 function relation(){
  const idx=pairs.findIndex(([x,y])=>x===active&&y===target||y===active&&x===target)
- const [x,y,rows]=pairs[idx],other=people[target].name
+ const [x,y,rows,kind]=pairs[idx],other=people[target].name
 
+ const indirect=kind==='reference'
+ const flip=indirect?tr(other+' 的相关记述','Accounts of '+other):tr('从 '+other+' 这边看',other+'’s perspective')
  const content=byRegion(rows,([n,title,s,l,r,opt],i)=>{
   const id='p'+idx+'-'+i
   if(!visible(id,n,opt))return gate(id,n,opt,headings[idx][i])
-  return '<div class="branch">'+(opt?'<div class="stage">'+opt+'</div>':'')+'<h3>'+title+'</h3><p>'+(x===active?l:r)+'</p><details class="flip"><summary class="turn">'+ico('down')+tr('从 '+other+' 这边看',other+'’s perspective')+'</summary><div class="other"><p>'+(x===active?r:l)+'</p></div></details>'+source(s)+closeOne(id)+'</div>'
+  return '<div class="branch">'+(opt?'<div class="stage">'+opt+'</div>':'')+'<h3>'+title+'</h3><p>'+(x===active?l:r)+'</p><details class="flip"><summary class="turn">'+ico('down')+flip+'</summary><div class="other"><p>'+(x===active?r:l)+'</p></div></details>'+source(s)+closeOne(id)+'</div>'
  }).join('')
- return '<div class="relpick"'+(related(active).length===1?' hidden':'')+'>'+related(active).map(k=>'<button data-target="'+k+'" aria-pressed="'+(target===k)+'">'+face(k)+people[k].name+'</button>').join('')+'</div><div class="box">'+nameLink(target,active)+content+'</div>'
+ return '<div class="relpick"'+(related(active).length===1?' hidden':'')+'>'+related(active).map(k=>'<button data-target="'+k+'" aria-pressed="'+(target===k)+'">'+face(k)+people[k].name+'</button>').join('')+'</div><div class="box">'+nameLink(target,active)+(indirect?'<div class="stage">'+tr('相关记述','Related accounts')+'</div>':'')+content+'</div>'
 }
 
 function list(k,notes){
@@ -68,16 +82,18 @@ function companions(k){
  }).join('')+'</div>'
 }
 function profile(k){
- const d=people[k],recommended=[[0,8,9,22,24],[3,5,8,12,23],[5,6,21,25],[4,6,8,15,26],[8,9,10],[11,12],[13,16,25],[14,17,26],[18,19,20,21],[23,25,26]][keys.indexOf(k)]
+ const d=people[k]
  return '<nav class="nav" aria-label="'+ tr('人物','Characters') + '">'+keys.map(v=>'<a data-c="'+v+'" href="#'+v+'" '+(k===v?'aria-current="page"':'')+'>'+face(v)+people[v].name+'</a>').join('')+'</nav>'+
- '<div class="layout" data-c="'+k+'"><aside><div class="card">'+scene(k)+'<dl>'+d.facts.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl></div><div class="links">'+[['links',tr('人物关系','Relationships')],['notes',tr('Killigan 的笔记','Killigan’s notes')],['daily',tr('日常与经历','Life and interests')]].map(([id,label])=>'<button class="jump" data-jump="'+id+'">'+label+ico('down')+'</button>').join('')+'</div></aside>'+
- '<article><section class="article"><div class="introbar"><div class="meta"><b>'+d.town+'</b> · Public v0.58c</div>'+source(d.src)+'</div><h1>'+ (d.full||d.name)+'</h1>'+d.intro.map(t=>'<p>'+t+'</p>').join('')+(journeys[k]?'<a class="trail path more" href="#compare-'+(27+keys.indexOf(k))+'">'+ico('map')+tr('沿途变化 · ','Along the way · ')+journeys[k][0]+ico('arrow')+'</a>':k==='ray'||k==='dion'?'<a class="trail more" href="#compare-'+(k==='ray'?22:24)+'">'+ico('pair')+tr('前后对读 · ','Then and now · ')+(k==='ray'?tr('宽恕','Forgiveness'):tr('同族','Kinship'))+ico('arrow')+'</a>':'')+'</section>'+
- '<section class="article" id="links"><h2>'+ tr('人物关系','Relationships') + '</h2><div id="relation">'+relation()+'</div>'+companions(k)+'<div class="cross">'+recommended.map(i=>'<a class="more" href="#compare-'+i+'">'+ico('pair')+tr('人物对读 · ','Compare · ')+topics[i][1]+ico('arrow')+'</a>').join('')+'</div></section>'+
- '<section class="article" id="notes"><h2 class="paperhead">'+ico('pen')+'Killigan'+ tr(' 的笔记','’s notes') + '</h2><div class="notes">'+list(k,true)+'</div><p class="tip">'+(k==="ray"?tr('Killigan 把这段经历记在图鉴的魔法篇里。','Killigan recorded this experience in the Magic section of his Codex. '):tr('节译自游戏内的图鉴（Codex）。','Adapted from Killigan’s Codex. '))+(d.notes.some(v=>v[3].includes('<del>'))?tr('划线处是 Killigan 后来改过的字句。','Crossed-out words show where he revised his notes.'):'')+'</p></section>'+
+ '<div class="layout" data-c="'+k+'"><aside><div class="card">'+scene(k)+'<dl>'+d.facts.map(([a,b])=>'<div><dt>'+a+'</dt><dd>'+b+'</dd></div>').join('')+'</dl></div><div class="links">'+[['links',tr('人物关系','Relationships')],['notes',tr('Killigan 的笔记','Killigan’s notes')],['daily',tr('日常与经历','Life and interests')]].filter(([id])=>id!=='notes'||d.notes.length).map(([id,label])=>'<button class="jump" data-jump="'+id+'">'+label+ico('down')+'</button>').join('')+'</div></aside>'+
+ '<article><section class="article"><div class="introbar"><div class="meta"><b>'+d.town+'</b> · Public v0.58c</div>'+source(d.src)+'</div><h1>'+ (d.full||d.name)+'</h1>'+d.intro.map(t=>'<p>'+t+'</p>').join('')+(journeys[k]?'<a class="trail path more" href="#compare-'+(27+journeyKeys.indexOf(k))+'">'+ico('map')+tr('沿途变化 · ','Along the way · ')+journeys[k][0]+ico('arrow')+'</a>':k==='ray'||k==='dion'?'<a class="trail more" href="#compare-'+(k==='ray'?22:24)+'">'+ico('pair')+tr('前后对读 · ','Then and now · ')+(k==='ray'?tr('宽恕','Forgiveness'):tr('同族','Kinship'))+ico('arrow')+'</a>':'')+'</section>'+
+ '<section class="article" id="links"><h2>'+ tr('人物关系','Relationships') + '</h2><div id="relation">'+relation()+'</div>'+companions(k)+'<div class="cross">'+recommended[k].map(i=>'<a class="more" href="#compare-'+i+'">'+ico('pair')+tr('人物对读 · ','Compare · ')+topics[i][1]+ico('arrow')+'</a>').join('')+'</div></section>'+
+ (d.notes.length?'<section class="article" id="notes"><h2 class="paperhead">'+ico('pen')+'Killigan'+ tr(' 的笔记','’s notes') + '</h2><div class="notes">'+list(k,true)+'</div><p class="tip">'+(k==="ray"?tr('Killigan 把这段经历记在图鉴的魔法篇里。','Killigan recorded this experience in the Magic section of his Codex. '):tr('节译自游戏内的图鉴（Codex）。','Adapted from Killigan’s Codex. '))+(d.notes.some(v=>v[3].includes('<del>'))?tr('划线处是 Killigan 后来改过的字句。','Crossed-out words show where he revised his notes.'):'')+'</p></section>':'')+
  '<section class="article" id="daily"><h2>'+ tr('日常与经历','Life and interests') + '</h2>'+list(k,false)+'</section></article></div>'
 }
-const journeyKeys=Object.keys(journeys)
-const groups=[[tr('沿途变化','Along the way'),[27,28,29,30]],[tr('旅伴日常','Companions'),[0,1,2,3,4,5,6,7,8]],[tr('商队见闻','Caravan'),[9,10,11,12]],[tr('斯派斯港','Spiceport'),[13,14,15,16,17]],[tr('前后对读','Then and now'),[18,19,20,21,22,23,24,25,26]]]
+const groups=[[tr('沿途变化','Along the way'),[27,28,29,30]],
+ [tr('学院与公会','Academies and Guild'),[31,32,33,34,35,36,37,41]],
+ [tr('红根镇','Redroot'),[38,39,40]],
+ [tr('旅伴日常','Companions'),[0,1,2,3,4,5,6,7,8]],[tr('商队见闻','Caravan'),[9,10,11,12]],[tr('斯派斯港','Spiceport'),[13,14,15,16,17]],[tr('前后对读','Then and now'),[18,19,20,21,22,23,24,25,26]]]
 function journey(k,nav){
  const [title,rows]=journeys[k]
  const pick=journeyKeys.map((key,i)=>'<a class="topic" href="#compare-'+(27+i)+'" '+(key===k?'aria-current="page"':'')+'>'+face(key)+people[key].name+'</a>').join('')
@@ -91,12 +107,13 @@ function journey(k,nav){
 function comparison(){
  const group=groups.find(([,items])=>items.includes(topic))
  const nav='<nav aria-label="'+ tr('对读分组','Groups') + '" class="groups">'+groups.map(g=>'<a '+(g===group?'aria-current="page"':'')+' href="#compare-'+(g===group?topic:g[1][0])+'">'+g[0]+'</a>').join('')+'</nav>'
- if(topic>=27)return journey(journeyKeys[topic-27],nav)
- const [n,tag,title,cards,opt]=topics[topic],id='t'+topic
- const threshold=topic===22?3.5:topic===24?3:n
- const partial=threshold<n&&level>=threshold&&!visible(id,n,opt)
- const shown=partial?cards.slice(0,topic===22?1:2):cards
- const body=partial||visible(id,n,opt)?'<h2>'+title+'</h2>'+(opt?'<div class="sub">'+opt+'</div>':'')+'<div class="cards" style="--n:'+shown.length+'">'+shown.map(([k,s,t,when])=>'<section data-c="'+k+'">'+nameLink(k)+(when?'<div class="when">'+when+'</div>':'')+'<p>'+t+'</p>'+source(s)+'</section>').join('')+'</div>'+(partial?gate(id,n,opt,tr('后续对读','Later encounters')):closeOne(id)):gate(id,n,opt,tr('展开本组对读','Read comparison'))
+ if(!topics[topic])return journey(journeyKeys[topic-27],nav)
+ const [n,tag,title,cards,opt,preview]=topics[topic],id='t'+topic
+ const unlocked=visible(id,n,opt)
+ // A preview lists the earlier region and the number of cards safe to show there.
+ const partial=!unlocked&&preview&&level>=preview[0]
+ const shown=partial?cards.slice(0,preview[1]):cards
+ const body=partial||unlocked?'<h2>'+title+'</h2>'+(opt?'<div class="sub">'+opt+'</div>':'')+'<div class="cards" style="--n:'+shown.length+'">'+shown.map(([k,s,t,when])=>'<section data-c="'+k+'">'+nameLink(k)+(when?'<div class="when">'+when+'</div>':'')+'<p>'+t+'</p>'+source(s)+'</section>').join('')+'</div>'+(partial?gate(id,n,opt,tr('后续对读','Later encounters')):closeOne(id)):gate(id,n,opt,tr('展开本组对读','Read comparison'))
  return '<div class="compare" data-c="all"><h1>'+ tr('人物对读','Compare') + '</h1>'+nav+'<nav class="topics" aria-label="'+ tr('主题','Topics') + '">'+group[1].map(i=>{const [n,label,,,opt]=topics[i];return '<a class="topic" href="#compare-'+i+'" '+(topic===i?'aria-current="page"':'')+'>'+(!visible('t'+i,n,opt)?ico('lock'):'')+label+'</a>'}).join('')+'</nav><section class="read">'+body+'</section><a class="more" href="#'+active+'-'+target+'">'+ico('back')+tr('返回 '+people[active].name+' 的资料','Back to '+people[active].name)+'</a></div>'
 }
 function quick(){
@@ -112,7 +129,7 @@ function progress(){
  $('#bar').style.transform='scaleX('+(max>30?Math.max(0,Math.min(scrollY/max,1)):0)+')'
 }
 function render(){
- document.title=(compare?tr('人物对读','Compare'):people[active].name)+tr(' · Killigan’s Treasure 人物志',' · Killigan’s Treasure Cast')
+ document.title=!location.hash?indexTitle:(compare?tr('人物对读','Compare'):people[active].name)+tr(' · Killigan’s Treasure 人物志',' · Killigan’s Treasure Cast')
  $('#region').innerHTML=ico('map')+'<span>'+(level===7?tr('全部剧透','All spoilers'):level?regions[level]:tr('剧透保护','Spoilers'))+'</span>'+ico('down')
  $('#region').setAttribute('aria-label',tr('剧透保护 · ','Spoilers · ')+(regions[level]||tr('全部剧透','All spoilers')))
  $('#modes').innerHTML='<a href="#'+profileAnchor+'" '+(!compare?'aria-current="page"':'')+'>'+ico('book')+tr('人物资料','Profiles') + '</a><a href="#compare-'+topic+'" '+(compare?'aria-current="page"':'')+'>'+ico('pair')+tr('人物对读','Compare') + '</a>'
@@ -273,5 +290,15 @@ $('#entries').onclick=e=>{
 }
 appearance()
 route()
+const index=$('#cast-index')
+document.body.classList.add('reader-ready')
+index.open=false
+for(const item of index.querySelectorAll('li[id]'))item.removeAttribute('id')
+index.addEventListener('click',e=>{
+ const link=e.target.closest('a')
+ if(!link||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return
+ index.open=false
+ if(link.hash===location.hash){e.preventDefault();scrollTo(0,0)}
+})
 new ResizeObserver(progress).observe(document.body)
 })();

@@ -82,6 +82,14 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group .major-update}
 
+### 新增六位角色的资料和徽章 {#cast-expansion}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+- [人物志](guide/profiles.html)新增 Riff、Sierra、Elise、Komoli、Binini 和 Guster，页尾的「人物索引」可以查到全部十六位角色。留言或回复时也能选用这六位的角色徽章。
+- 「学院与公会」新增一组对读「实验」，收录了 Sierra、Killigan、Komoli 和 Guster 对学院实验的看法。
+- 「消息来源」等七组对读按地区分段显示。读完水晶平原第 10 天就能看当时的两份说法，重返平原后才会显示余下的内容。
+
 ### 人物志与人物对读 {#character-profiles}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>

@@ -42,7 +42,8 @@ assert.deepEqual(core.search(prepared.en, "  "), []);
 for (const locale of ["zh", "en"]) {
   const cast = read("scripts/profiles/" + locale + ".json");
   const profiles = records[locale].filter(row => row.type === "profile");
-  assert.equal(profiles.length, 12);
+  assert.equal(Object.keys(cast.people).length, 16);
+  assert.equal(profiles.length, 18);
   const names = Object.values(cast.people).flatMap(p => [p.name, p.full].filter(Boolean));
   for (const [id, person] of Object.entries(cast.people)) {
     for (const term of [person.name, person.full, id === "dion" && "Dion"].filter(Boolean)) {

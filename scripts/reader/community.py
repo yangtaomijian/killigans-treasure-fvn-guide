@@ -22,6 +22,8 @@ SECTIONS = {'sec-codex-finder': ['条目查找', 'Codex lookup'],
 def bundles():
     sprite, = DATA.glob('characters.*.svg')
     yield sprite.name, sprite.read_bytes()
+    extra, = DATA.glob('characters-extra.*.svg')
+    yield extra.name, extra.read_bytes()
     css = (DATA / 'badges.css').read_bytes()
     yield 'badges.' + hashlib.sha256(css).hexdigest()[:12] + '.css', css
     for ext in ('css', 'js'):

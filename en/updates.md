@@ -82,6 +82,14 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### Six more character profiles and badges {#cast-expansion}
+
+<time datetime="2027-01-01">January 1, 2027</time>
+
+- [Cast](guide/profiles.html) now includes Riff, Sierra, Elise, Komoli, Binini and Guster. The character index at the bottom lists all sixteen profiles. You can also choose any of the six new badges when posting a comment or reply.
+- **Experiments** brings together Sierra’s, Killigan’s, Komoli’s and Guster’s views on the research at the Arcane Academy.
+- Seven comparisons now open in stages. In **The informant**, you can read two accounts after Day 10 on the Crystal Plains. The rest stays hidden until you return to the plains.
+
 ### Character profiles and comparisons {#character-profiles}
 
 <time datetime="2027-01-01">January 1, 2027</time>

@@ -1,8 +1,11 @@
-// The sprite follows the catalogue order. Only the stable id and colour travel with a post.
+// Each sprite follows its own catalogue order. Only the stable id and colour travel with a post.
 (() => {
   'use strict';
-  const roster = {"killigan": ["Killigan", "iris"], "cabotte": ["Cabotte", "orange"], "taavi": ["Taavi", "amber"], "zhokhar": ["Zhokhar", "rose"], "macsen": ["Macsen", "sea"], "banni": ["Banni", "pine"], "cookie": ["Cookie", "rose"], "ray": ["Ray", "sea"], "sir-dion": ["Sir Dion", "iris"], "izashi": ["Izashi", "pine"]};
+  const original = {"killigan": ["Killigan", "iris"], "cabotte": ["Cabotte", "orange"], "taavi": ["Taavi", "amber"], "zhokhar": ["Zhokhar", "rose"], "macsen": ["Macsen", "sea"], "banni": ["Banni", "pine"], "cookie": ["Cookie", "rose"], "ray": ["Ray", "sea"], "sir-dion": ["Sir Dion", "iris"], "izashi": ["Izashi", "pine"]};
+  const extra = {"riff": ["Riff", "amber"], "sierra": ["Sierra", "iris"], "elise": ["Elise", "orange"], "komoli": ["Komoli", "sea"], "binini": ["Binini", "rose"], "guster": ["Guster", "pine"]};
+  const roster = {...original, ...extra};
   const ids = Object.keys(roster);
+  const originalIds = Object.keys(original), extraIds = Object.keys(extra);
   const english = location.pathname.startsWith('/en/');
   const t = (zh, en) => english ? en : zh;
   const tones = {amber:t('琥珀','Amber'),sea:t('海蓝','Blue'),pine:t('松绿','Green'),
@@ -19,8 +22,10 @@
     return el;
   }
   function portrait(id) {
-    const face = node('span','cb-face');
-    face.style.backgroundPosition = 100 * ids.indexOf(id) / (ids.length - 1) + '% 0';
+    const added = Object.hasOwn(extra,id);
+    const sprite = added ? extraIds : originalIds;
+    const face = node('span',added ? 'cb-face cb-extra' : 'cb-face');
+    face.style.backgroundPosition = 100 * sprite.indexOf(id) / (sprite.length - 1) + '% 0';
     face.setAttribute('aria-hidden','true');
     return face;
   }

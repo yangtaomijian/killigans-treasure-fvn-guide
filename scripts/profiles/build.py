@@ -1,5 +1,6 @@
 """Build the bilingual cast reader and its spoiler-free search destinations."""
 from hashlib import sha256
+from html import escape
 import json
 from pathlib import Path
 import re
@@ -53,7 +54,7 @@ def asset(name, content, ext='js'):
 
 
 def symbols(ids):
-    art = next((HERE.parent / 'reader/discussion').glob('characters.*.svg')).read_text()
+    art = ''.join(p.read_text() for p in sorted((HERE.parent / 'reader/discussion').glob('characters*.svg')))
     faces = []
     for key in ids:
         sprite = 'sir-dion' if key == 'dion' else key
@@ -62,14 +63,39 @@ def symbols(ids):
     return (HERE / 'icons.svg').read_text().replace('</defs>', ''.join(faces) + '</defs>')
 
 
+def directory(data, lang):
+    # Only reviewed public summaries belong in static HTML.
+    title = '人物索引' if lang == 'zh' else 'Character index'
+    items = []
+    for key, person in data['people'].items():
+        name = escape(person.get('full') or person['name'])
+        summary = escape(person['summary'])
+        items.append(f'<li id="{key}"><a href="#{key}">{name}</a><p>{summary}</p></li>')
+    return (f'<details id="cast-index" open><summary>{title}</summary><ul>'
+            + ''.join(items) + '</ul></details>')
+
+
 def main():
     zh, en = read('zh'), read('en')
     ids = zh['people'].keys()
     check(zh, en, ids)
-    assert len(ids) == 10 and len(zh['topics']) == 27 and len(zh['journeys']) == 4
-    assert len(zh['pairs']) == len(zh['headings']) == 32
-    for (a, b, rows), headings in zip(zh['pairs'], zh['headings']):
-        assert a in ids and b in ids and len(rows) == len(headings)
+    assert len(ids) == 16 and len(zh['topics']) == 38 and len(zh['journeys']) == 4
+    assert len(zh['pairs']) == len(zh['headings']) == 61
+    seen = set()
+    for (a, b, rows, *kind), headings in zip(zh['pairs'], zh['headings']):
+        assert a in ids and b in ids and a != b and len(rows) == len(headings)
+        assert not kind or kind == ['reference']
+        key = frozenset((a, b))
+        assert key not in seen
+        seen.add(key)
+    for key, p in zh['people'].items():
+        assert [len(p['entries']), len(p['notes'])] == list(map(len, zh['hints'][key])), key
+    for row in zh['topics']:
+        assert all(c[0] in ids for c in row[3])
+        if len(row) > 5:
+            early, count = row[5]
+            assert row[4] is None and 0 <= early < row[0]
+            assert isinstance(count, int) and 0 < count < len(row[3])
     ASSETS.mkdir(parents=True, exist_ok=True)
     css = asset('profiles', (HERE / 'profiles.css').read_text(), 'css')
     lookup = asset('lookup', '\n;\n'.join(p.read_text() for p in (
@@ -77,10 +103,9 @@ def main():
     js = asset('profiles', (HERE / 'profiles.js').read_text() + '\n' +
                (HERE / 'profile-search.js').read_text().replace('LOOKUP_URL', lookup))
     icons = symbols(ids)
-    anchors = ''.join(f'<a hidden id="{key}"></a>' for key in [*ids, 'compare-0'])
     for lang, data, folder in [('zh', zh, OUTPUT), ('en', en, OUTPUT / 'en')]:
         payload = asset(lang, 'window.ktCast=' + json.dumps(data, ensure_ascii=False, separators=(',', ':')) + ';\n')
-        body = (HERE / f'{lang}.html').read_text().replace('ANCHORS', anchors)
+        body = (HERE / f'{lang}.html').read_text().replace('DIRECTORY', directory(data, lang))
         (folder / PATH).write_text(f'''<!DOCTYPE html>
 <html lang="{'zh-CN' if lang == 'zh' else 'en'}">
 <head>

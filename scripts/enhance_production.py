@@ -17,7 +17,7 @@ SOCIAL_IMAGES = {locale: f'assets/social/killigans-treasure-camp-{locale}.png' f
 
 
 # Page-specific summaries describe existing public content; guide prose stays untouched.
-PAGE_DESCRIPTIONS = {'guide/profiles': ('按旅程进度阅读十位角色的资料、人物对读和 Killigan 的笔记，可单独展开可选分支。', 'Explore ten character profiles, compare perspectives and read Killigan’s notes. Choose a region to keep later events hidden.'),
+PAGE_DESCRIPTIONS = {'guide/profiles': ('收录 Killigan、Macsen、Elise 等十六位角色的经历与人物关系，附人物对读和 Killigan 的图鉴笔记，后续剧情按旅程进度展开。', 'Meet Killigan, Macsen, Elise and thirteen others through character profiles, shared experiences and Killigan’s Codex notes. Spoiler controls follow the journey by region.'),
                      'collectibles/codex': ('按人物、种族、魔法、历史与地区查 Codex 条目，核对更新、附页与可选页面的取得条件。',
                         'Look up Codex entries by People, Species, Magic, History and World, including '
                         'updates, extra pages and optional-page unlocks.'),

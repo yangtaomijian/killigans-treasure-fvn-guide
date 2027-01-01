@@ -6,12 +6,12 @@
   "pages": {
     "guide/profiles.html": {
       "title": "人物志 · Killigan’s Treasure 攻略",
-      "description": "按旅程进度阅读十位角色的资料、人物对读和 Killigan 的笔记，可单独展开可选分支。",
+      "description": "收录 Killigan、Macsen、Elise 等十六位角色的经历与人物关系，附人物对读和 Killigan 的图鉴笔记，后续剧情按旅程进度展开。",
       "share_title": "人物志 · Killigan’s Treasure v0.58c"
     },
     "en/guide/profiles.html": {
       "title": "Character Profiles · Killigan’s Treasure Guide",
-      "description": "Explore ten character profiles, compare perspectives and read Killigan’s notes. Choose a region to keep later events hidden.",
+      "description": "Meet Killigan, Macsen, Elise and thirteen others through character profiles, shared experiences and Killigan’s Codex notes. Spoiler controls follow the journey by region.",
       "share_title": "Character Profiles · Killigan’s Treasure v0.58c"
     },
     "collectibles/codex.html": {

@@ -82,7 +82,7 @@
           2,
           "How he takes after his mother",
           "Codex · Riff and Sierra | Aris · Day 6 · Komoli asks about his family",
-          "Before Killigan was born, Sierra persuaded her husband to move from the Bovolian Kingdoms to Redroot. It’s only in Aris that Killigan learns his mother worked with Komoli for decades and the two were once rivals. As soon as Komoli hears Sierra’s name, she sees that Killigan’s fur is exactly the same color as Sierra’s and his horns have the same shape. When she apologizes for the misunderstanding, he tells her he understands she had to look out for the academy. Komoli recognizes Sierra’s compassion in him, too."
+          "Before Killigan was born, Sierra persuaded her husband to move from the Bovolian Kingdoms to Redroot. In Aris, Killigan learns that his mother and Komoli were once rivals and worked together for decades. At the mention of Sierra’s name, Komoli recognizes the exact color of her fur and the shape of her horns in Killigan. When she apologizes for the misunderstanding, he tells her he understands she had to look out for the academy. Komoli recognizes Sierra’s compassion in him, too."
         ],
         [
           2,
@@ -120,7 +120,7 @@
           6,
           "Out of the wagon",
           "Blueleaf Grove · Checking the map, taking stock of his gear and reflecting after dinner",
-          "Killigan blames himself for everything that happened in Spiceport and wants to punish himself by hiding away in the wagon again. Knowing that won’t help anyone, he takes stock of his damaged gear and plans to fix it piece by piece. After dinner he catches himself thinking that maybe he could have avoided the whole disaster if he’d let Taavi go with the pirates. He stops himself there. His father used to say that making amends starts with forgiving yourself. Killigan can’t do that yet, but he’s willing to ask his friends to shoulder some of the burden."
+          "Killigan blames himself for everything that happened in Spiceport and wants to punish himself by hiding away in the wagon again. Knowing that won’t help anyone, he takes stock of his damaged gear and plans to fix it piece by piece. After dinner he starts to wonder if letting Taavi go with the pirates might have averted the disaster, but stops himself from dwelling on it. His father used to say that making amends starts with forgiving yourself. Killigan can’t do that yet, but he’s willing to ask his friends to shoulder some of the burden."
         ]
       ],
       "notes": [
@@ -141,14 +141,9 @@
           "Blueleaf Grove",
           "Codex · Killigan · Enraged page",
           "When my magic gets out of hand, I go into a rage. It feels all wrong and yet somehow like I was born with it. I can barely talk or think, and it’s like my blood’s gone all spiky and is boiling through my veins. If I get mad enough, weird fire and crystals start coming out, and afterward I’m completely wiped out. Spiceport was the <del>strongest</del><ins>worst</ins> it’s ever been."
-        ],
-        [
-          1,
-          "Redroot Wilds",
-          "Codex · Sierra · His mother’s entry",
-          "Ma was quiet and knew an awful lot. When she headed up the town council, most folks were happy with the rules she put in place. She died because of <del>my own stup…</del> a terrible accident involving a tree."
         ]
-      ]
+      ],
+      "summary": "Killigan works at the Redroot lumberyard and helps assemble armor at his father’s smithy."
     },
     "macsen": {
       "name": "Macsen",
@@ -181,7 +176,7 @@
           2,
           "Siblings at the hatchery",
           "Aris · Day 1 in the dorm, the argument on Day 3 and the balcony talk on Day 11",
-          "Macsen belongs to the 39th Caecilia brood and never met his parents. He and the siblings he grew up with at the hatchery all chose careers in magic, though they gradually drifted apart. His sister Elise left the Academy halfway through a foundations semester to travel with a band of Echohunters. Macsen admits she’s better at magic than he is, but he disagrees with her about mixing schools of magic. He worries it could damage the caster’s mind."
+          "Macsen belongs to the 39th Caecilia brood and never met his parents. He and the siblings he grew up with at the hatchery all chose careers in magic, though they gradually drifted apart. His sister Elise left the Academy halfway through a foundations semester to travel with a band of Echohunters. Macsen admits she’s better at magic than he is, but he worries that mixing spells from different schools as she suggests could harm the caster’s mind."
         ],
         [
           3,
@@ -222,7 +217,7 @@
           2,
           "The graduation exam",
           "Aris · Day 10, graduation exam and certification",
-          "For many softscales, graduating from the Arcane Academy is a rite of passage. Macsen’s task is to keep six orbs suspended in the air while using hydronetics to display the Academy’s emblem. A monster bursts in and interrupts the spell, and Komoli initially refuses to let him graduate. Guster of the Hydronetics Academy points out that Macsen saved dozens of fellow students in the chaos with his healing and rejuvenation spells. That convinces Komoli to certify him as a mage."
+          "For many softscales, graduating from the Arcane Academy is a rite of passage. Macsen’s task is to keep six orbs suspended in the air while using hydronetics to display the Academy’s emblem. When a monster interrupts the spell, Komoli initially refuses to let him graduate. Guster of the Hydronetics Academy persuades her to certify Macsen as a mage by pointing out that his healing and rejuvenation spells saved dozens of fellow students during the attack."
         ],
         [
           3,
@@ -286,7 +281,8 @@
           "He loves me too.",
           "Macsen romance"
         ]
-      ]
+      ],
+      "summary": "Macsen studies hydronetics at the Arcane Academy in Aris and hopes to become a healer."
     },
     "taavi": {
       "name": "Taavi",
@@ -404,7 +400,8 @@
           "Codex · Taavi, Species",
           "Species <ins>Skrilzi · Seascale</ins>"
         ]
-      ]
+      ],
+      "summary": "Taavi knows the back streets of Aris well and can scale a wall in a few strides."
     },
     "zhokhar": {
       "name": "Zhokhar",
@@ -501,7 +498,7 @@
           3.5,
           "A rival over his shoulder",
           "Crystal Plains · Day 10 at the outpost and Day 13 after Killigan wakes up",
-          "The night the group rescued Zhokhar on the plains, he and Taavi worked out a plan. He’d punch a few crystals to draw the Echohunters into the fight against the Va’Taur. When the time came to escape the outpost, he rescued an unconscious Killigan and carried him over his shoulder for three days. Taavi makes it clear she needed Zhokhar’s help for the plan to work. They still haven’t made up."
+          "The night the group rescued Zhokhar on the plains, he and Taavi agreed he’d punch a few crystals to make echoes appear. Once the Echohunters arrived, he’d rally them against the Va’Taur. When the time came to escape the outpost, he rescued an unconscious Killigan and carried him over his shoulder for three days. Taavi acknowledges that the plan depended on Zhokhar’s help, though the two still haven’t made up."
         ],
         [
           4,
@@ -614,7 +611,8 @@
           "Codex · Zhokhar · Job",
           "Job  <del>Longshoreman</del> <ins>Fighter</ins>"
         ]
-      ]
+      ],
+      "summary": "A longtime dockworker at the Aris shipyard, Zhokhar oversees the city’s sea trade."
     },
     "cabotte": {
       "name": "Cabotte",
@@ -665,7 +663,7 @@
           5,
           "How Bijouk is doing",
           "Spiceport City · Day 8, catching up with an old friend",
-          "Back in Baywich, Cabotte left Bijouk in the care of a particularly expensive Skrilzi healer. The day after Cabotte returned from a delivery to Rustheath, Bijouk still had to be restrained. He was every bit as agitated as the day Cabotte met Killigan. A day later, Bijouk was calm enough to sleep. Cabotte wonders if the healer tried something new, but he can’t say what brought on such a sudden recovery."
+          "Back in Baywich, Cabotte left Bijouk in the care of a particularly expensive Skrilzi healer. The day after Cabotte returned from a delivery to Rustheath, Bijouk was as agitated as the day Cabotte met Killigan and still had to be restrained. By the following day, he was calm enough to sleep. Cabotte wonders if the healer tried something new, but he can’t say what brought on such a sudden improvement."
         ],
         [
           6,
@@ -722,7 +720,8 @@
           "Codex · Cabotte, added note on his wagon",
           "He’s got a wagon pulled by a magic construct. Pretty handy for hauling goods and giving folks a lift."
         ]
-      ]
+      ],
+      "summary": "Cabotte sells cloth for the Marchanide Clan and sews uniforms for the Echohunters."
     },
     "cookie": {
       "name": "Cookie",
@@ -747,7 +746,7 @@
       ],
       "intro": [
         "Cookie cooks for the Marchanide Clan, and his favorite ingredient is fish. He has a full set of fishing gear, but he buys his fish from the anglers at the Fishing Pier in Spiceport City.",
-        "When Cookie tries fishing, the fish often get away. Sometimes he even knocks all his bait into the sea. By the time he notices Killigan hasn’t brought a rod, the two have been chatting on the pier for quite a while. He lends Killigan a collapsible one."
+        "The fish often get away when Cookie goes fishing, and sometimes he even knocks all his bait into the sea. He and Killigan have been chatting on the pier for quite a while when Cookie notices Killigan hasn’t brought a rod and lends him a collapsible one."
       ],
       "src": "Spiceport City · First meeting at the Fishing Pier | Codex · Cookie",
       "entries": [
@@ -802,7 +801,8 @@
           "Codex · Cookie, after meeting him at the Fishing Pier",
           "Bit of an oddball, this Galmash. He sure can cook, and he loves using fish. He was at the Lunch Festival at the Athlima Summit, too. He’s no good at fishing himself, but he sure knows how to teach it.\nNever heard a thick accent quite like his. All he wears is an apron and boots…?"
         ]
-      ]
+      ],
+      "summary": "Cookie cooks for the Marchanide Clan and buys his favorite ingredient, fresh fish, at the Spiceport pier."
     },
     "banni": {
       "name": "Banni",
@@ -900,7 +900,8 @@
           "Codex · Banni · Devotion to Va’Taur",
           "He’s completely devoted to Va’Taur. I still can’t get the way he stared at me out of my head. For a guy that big, he’s fast when he’s after me. Even stone buildings can’t stop him. He goes almost feral when he’s angry, a lot like…"
         ]
-      ]
+      ],
+      "summary": "Banni likes to swim alone at daybreak off the coast of Spiceport."
     },
     "izashi": {
       "name": "Izashi",
@@ -969,7 +970,7 @@
           5,
           "Messages for Dahlia",
           "Spiceport City · Days 4 and 5 · The messages | Day 6 · Her father’s explanation",
-          "The messengers Va’Taur issued to the crew were for official business only, so Izashi and the sailors pretended to lose a few to get spares for personal use. Thinking Dahlia still lived in Spiceport, Izashi sent word asking her to meet him in the alley near the market docks. Normally he’d have had several replies by then. This time he got none."
+          "The messengers Va’Taur issued to the crew were for official business only, so Izashi and the sailors pretended to lose a few to get spares for personal use. Thinking Dahlia still lived in Spiceport, Izashi sent word asking her to meet him in the alley near the market docks. By the time he’d normally have had several replies, he hadn’t received a single one."
         ],
         [
           5,
@@ -997,7 +998,8 @@
           "Codex · Izashi · Note on his injury",
           "Stabbed through the gut. I don’t know if he made it."
         ]
-      ]
+      ],
+      "summary": "Izashi favors the rapier and takes particular pride in his footwork on deck."
     },
     "ray": {
       "name": "Ray",
@@ -1054,7 +1056,7 @@
           3.5,
           "Three wooden rings",
           "??? · Ring toss at the festivities",
-          "For Ray, ring toss is a chance to talk to Kagu. Even one successful toss means he’s done something to please the god. To show Killigan how it’s done, he throws all three rings at the farthest pole at once. Only one stays on, much to Ray’s disappointment. He usually lands at least two.",
+          "For Ray, ring toss is a chance to talk to Kagu. Even one successful toss means he’s done something to please the god. To show Killigan how it’s done, he throws all three rings at the farthest pole at once. He usually lands at least two, so he’s disappointed when only one stays on.",
           "Festivities · Ring toss"
         ],
         [
@@ -1155,7 +1157,8 @@
             ]
           ]
         }
-      }
+      },
+      "summary": "Ray grew up at the Temple of Kagu and now serves as a counselor to his flock."
     },
     "dion": {
       "name": "Sir Dion",
@@ -1246,7 +1249,539 @@
           "Codex · Sir Dion, added after dark",
           "He stabbed Izashi clean through the gut and didn’t feel a bit sorry about it."
         ]
-      ]
+      ],
+      "summary": "Sir Dion commands Va’Taur troops on the Crystal Plains and welcomes a chance to talk to a fellow Bovolian."
+    },
+    "riff": {
+      "name": "Riff",
+      "full": "Riff Stoneworth",
+      "town": "Redroot",
+      "facts": [
+        [
+          "Species",
+          "Bovolian"
+        ],
+        [
+          "Age",
+          "57"
+        ],
+        [
+          "Job",
+          "Armorsmith"
+        ],
+        [
+          "Codex bookmark",
+          "Papa"
+        ]
+      ],
+      "intro": [
+        "Riff Stoneworth is the armorsmith in Redroot, where he and his wife Sierra raised their son Killigan. Father and son both have paws too big for the fine stitching on a suit of armor. Riff forges the pieces and sends them to Insi artisans for the cloth trim, then Killigan puts them together.",
+        "Before breakfast Riff reminds his son to use his tools when putting ingots in the forge. Riff’s seen him burn his paws a couple of times already. As for how bad coal makes metal brittle, Killigan reckons he’s heard that one at least twenty times. He heads for the kitchen to make breakfast before his father can start on the twenty-first."
+      ],
+      "src": "Redroot · Breakfast with his son | Redroot Wilds · Talking shop with Cabotte | Codex · Riff and Sierra",
+      "entries": [
+        [
+          1,
+          "From Echohunter to armorsmith",
+          "Redroot · On the way into town and before breakfast | Redroot Wilds · Day 9, a new codex | Codex · Riff",
+          "Riff took jobs with the Echohunters Guild until an injury led him to make armor full time. His old codex was full of notes about the guild. When young Killigan heard that some people outside Redroot had scales all over, he wondered if they looked like the fellow in his father’s book."
+        ],
+        [
+          1,
+          "Making ends meet",
+          "Redroot · Breakfast before work and the lumberyard | Redroot Wilds · On the mountain road out of town",
+          "Riff found Killigan work at the lumberyard to help pay the bills and keep him out of fights. With Riff now too ill to lift a piece of armor, the two of them live mostly on those wages. When Killigan offers to buy him new tunics, Riff suggests his son spend the money on himself instead. He’s seen how few langous Killigan has left."
+        ],
+        [
+          1,
+          "Two pendants for father and son",
+          "Redroot · A keepsake from his mother and memories under the tree",
+          "Va’Taur folklore has it that the dead live on in whatever they loved most. After her husband and son, what Sierra loved best was Redroot. Riff made everyone who came to her vigil a necklace with a tiny urn holding a pinch of her ashes. He kept the two largest for himself and Killigan. His son likes to think that even when the townsfolk were blaming one another, the pendants reminded them of everything Sierra had done for them."
+        ],
+        [
+          2,
+          "The family trade",
+          "Aris · Day 3, meeting Elise | Night of Day 9, Komoli asks about the family",
+          "The Stoneworths have been blacksmiths for generations. Riff disagreed with what the Va’Taur Covenant stood for, so he left home to join the Echohunters. He later put the family trade to use making armor for the guild. Killigan says some of the relatives back in the Bovolian Kingdoms share his father’s views."
+        ],
+        [
+          2,
+          "A crafts class at church",
+          "Aris · Day 6 · Scrubbing Carl’s back at the bathhouse",
+          "About a year after Sierra died, Riff signed Killigan up for a craft class at church in the hope of easing his tantrums. Killigan ate the flower crown his partner made him and left the boy in tears. That night Riff took him out to gather armfuls of flowers. Back home, the first challenge was getting his son to sit still and hold a flower without eating it. By bedtime they had a new crown for Killigan to give his partner the next day.",
+          "Bathhouse side quest · Choose “Sure, why not” when Carl offers to trade back scrubs"
+        ],
+        [
+          5,
+          "Examples from the forge",
+          "Spiceport City · Morning of Day 3 · Macsen brings up allegories",
+          "Riff had a smithing analogy for every occasion, even at home with Sierra. Killigan grew up hearing them and could usually follow along. He thinks it took a thoroughly bewildered customer to get his father to cut back from dozens a day to just a couple. As he tells Macsen the story, he breaks off to say how much he misses his father."
+        ],
+        [
+          5,
+          "An outfit for a regular",
+          "Spiceport City · Day 5 or 6 · Asking Caroline what’s in the back",
+          "The moment Killigan asks for something to make him stand out, Caroline asks if he’s related to Riff Stoneworth. One of her favorite customers when the shop first opened, Riff used to stop by between Echohunter jobs with the very same request, as if he had someone to impress. In the back she still has an outfit a friend ordered for him years ago and never collected. Killigan looks about the size his father was then, so she offers him a discount.",
+          "Shop side quest · Buy a wearable item and finish shopping. With Charm ≥ 50, choose “Anything else in the back?”"
+        ],
+        [
+          6,
+          "Skipping rocks",
+          "Blueleaf Grove · Childhood memories by the lake",
+          "Riff taught his son to skip rocks back when Killigan was prone to tantrums. A few stones by the water could keep him calm for an hour or two. Years later, when Killigan passes the trick on to Zhokhar, the part Zhokhar can’t quite grasp is throwing a stone without a goal in mind."
+        ],
+        [
+          2,
+          "The smallest breastplate in the shop",
+          "Aris · Day 7, the stallholders in Bestial Alleys",
+          "When business was slow, Riff put his son’s boundless energy to work advertising the smithy. Killigan would parade around town in the smallest, sturdiest breastplate in the shop and ram into anything he could. It caused plenty of trouble, but it got the word out. In Aris he tells the story to some struggling embroidery sellers to encourage them to go out and drum up business.",
+          "Free exploration · Choose “Inspire fellow beasts”"
+        ]
+      ],
+      "notes": [
+        [
+          1,
+          "Redroot Wilds",
+          "Codex · People → Riff (Papa)",
+          "Pa was strict with me, but he cared a lot about me. He used to hunt with the Echohunters Guild until he got hurt and took up making armor full time. He and Ma moved from the Bovolian Kingdoms to Redroot before I was born. Pa’s gone now."
+        ]
+      ],
+      "summary": "Riff makes armor in Redroot and can spend hours telling his son which coal burns best in the forge."
+    },
+    "sierra": {
+      "name": "Sierra",
+      "full": "Sierra Stoneworth",
+      "town": "Redroot",
+      "facts": [
+        [
+          "Species",
+          "Bovolian"
+        ],
+        [
+          "Position",
+          "Head of the town council"
+        ],
+        [
+          "Residence",
+          "Redroot"
+        ],
+        [
+          "Codex bookmark",
+          "Mama"
+        ]
+      ],
+      "intro": [
+        "As head of Redroot’s town council, Sierra Stoneworth negotiated trade agreements with neighboring towns and helped settle disputes at home. She gave new businesses a hand getting started and arranged for classes at the church and in the plaza.",
+        "While her husband Riff minded the shop, Sierra liked to take their son Killigan hiking. Together they’d been to just about every lookout around Redroot. By the time they reached the top, his little legs would be worn out, so she’d hoist him onto her shoulders for a rest."
+      ],
+      "src": "Redroot · The lumberyard and memories of the town | Aris · Day 1, looking for Macsen outside the tavern | Day 7, a talk at the shipyard | Codex · Sierra",
+      "entries": [
+        [
+          1,
+          "Trade with neighboring towns",
+          "Redroot · On the way to the lumberyard and at the tree in the plaza",
+          "After the tree fell, the townsfolk spent weeks blaming one another. Even some well-respected neighbors were driven out of town. With Sierra gone, there was no one to mediate. People took to ruining one another’s crops and goods, and dealing with Redroot became more trouble than it was worth for the neighboring towns. By the time Killigan left home, almost all the trade routes his mother had established were gone."
+        ],
+        [
+          1,
+          "The tree in the plaza",
+          "Redroot · The Harvest Dance and the plaza twenty years later",
+          "Sierra had just made it home for the Harvest Dance when she died saving her son from a falling tree. A month later the stump and the rotting ground around it gave way, leaving a bottomless hole in the plaza. The townsfolk plugged it with a different kind of tree in Sierra’s memory, hoping to bring the town back together. Twenty years later, on the anniversary of her death, Riff and Killigan sit beneath it together."
+        ],
+        [
+          2,
+          "Enchantment scrolls",
+          "Aris · Arriving on Day 1, studying the map on Day 5, talking to Komoli on Day 6 and visiting the lab on the night of Day 9",
+          "Sierra studied how to use each school of magic in enchantments and made many scrolls herself. As soon as Killigan enters Aris, he catches a familiar scent in the air, the same one that lingered after his mother’s scrolls were used. Komoli says she could never match Sierra’s skill at enchantments. Given the inclination, Sierra could probably have enchanted the air itself."
+        ],
+        [
+          2,
+          "Get-togethers at the tavern",
+          "Aris · Night of Day 9 · Komoli remembers the taverns",
+          "After a long stretch of research, Sierra liked to round up a crowd to give the local taverns some business. Her guests ranged from mages and wizards at the Academy to poor beasts who just wanted a square meal."
+        ],
+        [
+          2,
+          "Sierra’s side of the family",
+          "Aris · Night of Day 9 · Komoli asks about the family",
+          "After telling Komoli about his father’s family, Killigan realizes how little he knows about his mother’s. All Komoli knows is that Sierra had an estranged brother. She can’t even say if he’s still alive. It’s the first Killigan’s heard of an uncle."
+        ],
+        [
+          2,
+          "The deterrence band",
+          "Aris · Night of Day 9 · Testing for immunity to the pestilence in the lab",
+          "Killigan asks whether anyone else is as immune to the pestilence as he is. He’s especially curious about his mother. Komoli never saw Sierra without a deterrence band, so she can’t say how well Sierra would have fared without one."
+        ]
+      ],
+      "notes": [
+        [
+          1,
+          "Redroot Wilds",
+          "Codex · People → Sierra (Mama)",
+          "Ma was quiet and knew an awful lot. She talked Pa into moving to Redroot before I was born. When she headed up the town council, most folks were happy with the rules she put in place. She died because of <del>my own stup…</del> a terrible accident involving a tree."
+        ]
+      ],
+      "summary": "Sierra chairs the Redroot town council, settling disputes and negotiating trade agreements with neighboring towns."
+    },
+    "elise": {
+      "name": "Elise",
+      "town": "Aris",
+      "facts": [
+        [
+          "Species",
+          "Skrilzi · Softscale"
+        ],
+        [
+          "Age",
+          "About 21"
+        ],
+        [
+          "Brood",
+          "39th Caecilia brood"
+        ],
+        [
+          "Guild",
+          "Echohunters"
+        ]
+      ],
+      "intro": [
+        "Elise and Macsen come from the same brood and look so much alike that Killigan thinks he sees a second Macsen walking toward him at the arena. Elise has just hunted down a colossal echo on the Crystal Plains with her band of Echohunters. Back in Aris for a break, she’s already looking for someone to spar with.",
+        "Elise offers to shake hands with the arm she conjures up with magic. Killigan’s paw almost passes through hers before it takes solid form. Shaking her hand feels a lot like squeezing a sponge."
+      ],
+      "src": "Aris · Day 3, meeting at the arena | Codex · Elise",
+      "entries": [
+        [
+          2,
+          "The foundations semester",
+          "Aris · Day 3, a tavern conversation about leaving the Academy",
+          "When Macsen says she flunked out, Elise is quick to remind him she left the Academy of her own accord halfway through a foundations semester. She says nothing she learned at the Academy has ever come in handy in the field. By the time Macsen started learning practical spells, she’d already spent years protecting the Academy with her band."
+        ],
+        [
+          2,
+          "A belt to keep the spell going",
+          "Aris · Day 3, at the arena and the bathhouse",
+          "Elise lost an arm on one of her first missions with the Echohunters. She’s spent years studying arcanics to get finer control over her magical arm. Her belt keeps the spell going in combat, and she likes to dispel it in the bath when she can manage without it."
+        ],
+        [
+          2,
+          "Three rounds",
+          "Aris · Day 3, before and after the spar at the arena",
+          "Elise and Killigan agree to three rounds, with no blows to the face or tearing off each other’s armor. She lets Killigan make the first move and pays him afterward for sparring with her, win or lose."
+        ],
+        [
+          2,
+          "A 3–0 loss",
+          "Aris · Day 3, after the spar",
+          "When Killigan wins all three rounds, Elise gives him 30 Ouros. She says she’ll have to rethink her tactics if she wants to avoid losing 3–0 to a Bovolian again.",
+          "Sparring · Killigan wins all three rounds"
+        ],
+        [
+          6,
+          "Choosing the next hunt",
+          "Blueleaf Grove · Opening interlude, Xavier, Lotus and Elise discuss their next job",
+          "Elise says there are now ten bounties on daemons for every one on an echo. Lotus would like a day or two for everyone to heal and would feel safer hunting echoes for now. Elise wants her band to keep its rank in the guild. To her, the very thing that makes daemons such good practice is that you never know what they’ll do next."
+        ],
+        [
+          6,
+          "The new recruit",
+          "Blueleaf Grove · Opening interlude, Iggy returns from the guild",
+          "Xavier is proud of their new recruit Iggy for daring to taunt such a formidable opponent. Elise is still teasing Iggy about his first try at shieldbustering. His father is the guildmaster, so she asks if he picked up any news at the guild that the other bands haven’t heard yet."
+        ],
+        [
+          6,
+          "Channels at the hatchery",
+          "Blueleaf Grove · Day 11 or 12, second camp talk with Macsen",
+          "Macsen remembers that the hatchery where he and Elise were born specialized in raising tadpoles. Before their limbs grew in, they got from one shallow pool to the next through channels with a little help from hydronetics. As their arms and legs came in, they moved to different parts of the hatchery to learn to use their hands or walk.",
+          "Camp talk"
+        ],
+        [
+          6,
+          "Time off",
+          "Crystal Plains · Day 10, at the outpost | Blueleaf Grove · Opening interlude, the band discusses taking a break",
+          "At the outpost, Elise tells Macsen it’s the guild’s duty to protect Aris and the surrounding towns. When her band starts talking about time off a couple of weeks later, she brings up that same fight with the Va’Taur. She loves a good scrap with other people and only wishes that Bovolian commander had stayed out of her way."
+        ]
+      ],
+      "notes": [
+        [
+          2,
+          "Aris",
+          "Codex · Elise · First entry",
+          "One of Mac’s sisters. She’s missing an arm and uses magic to replace it. Pretty full of herself, and she’s always talking down to Mac."
+        ]
+      ],
+      "summary": "Elise hunts echoes on the Crystal Plains with the Echohunters and likes to spar on her visits to Aris."
+    },
+    "komoli": {
+      "name": "Komoli",
+      "town": "Aris",
+      "facts": [
+        [
+          "Species",
+          "Skrilzi · Hardscale"
+        ],
+        [
+          "Academy",
+          "Arcane Academy in Aris"
+        ],
+        [
+          "Role",
+          "Headwizard"
+        ],
+        [
+          "Specialty",
+          "Arcanics"
+        ]
+      ],
+      "intro": [
+        "Headwizard Komoli oversees teaching and research in arcanics at the Arcane Academy in Aris. Between exams and a stack of papers to grade at the end of the semester, she comes across a history report on the Va’Taur Covenant by one of her students, Macsen. A few details in his description of Bovolians catch her eye.",
+        "Macsen has taken Killigan as his model, right down to his yellow sclera. Some of the Bovolians Komoli has met kept their eyes covered, but she remembers the others having white sclera. It’s been years since she last saw one, though, and she could be mistaken."
+      ],
+      "src": "Aris · Day 6, the history report in Komoli’s office | Codex · Komoli",
+      "entries": [
+        [
+          2,
+          "Office hours",
+          "Aris · Day 6, Macsen rushes in to explain",
+          "Macsen barges in without an appointment. Komoli gets as far as “Macsen of the Caecilia brood!” before breaking off to remind herself under her breath that the semester is almost over. After hearing them both out, she sends Macsen back to finish his exams. There’ll be a penalty for putting up a guest without permission, but he won’t be expelled."
+        ],
+        [
+          2,
+          "Casting spells in public",
+          "Aris · Day 10, Guster recalls Komoli’s student days",
+          "Komoli complains that Macsen couldn’t finish what she considers a simple trial. Guster points out that even he’s barely had time to study the new hydronetics she tested Macsen on. He remembers how hard Komoli used to find intermediate arcanics, especially in front of other mages. She cuts him short, agrees to certify Macsen and asks him to spare her the memories."
+        ],
+        [
+          2,
+          "The underground lab",
+          "Aris · Night 9, memories of working with Sierra",
+          "Komoli and Sierra used to spend days at a time in their shared lab underground. One week they might practice basic echo manipulation and the next they’d study how dreadstones affected their surroundings. After a long stretch of research, Sierra liked to get people together at a local tavern to bring in some business. Komoli found it too lively for her taste the one time she went. Now she wishes she’d gone at least once more."
+        ],
+        [
+          2,
+          "Three theories",
+          "Aris · Day 9, examining Killigan after the Summit",
+          "With some help from Macsen’s notes, Komoli comes up with three possible explanations for Killigan’s transformation in the arena. Magic might have affected him, his body might differ from other Bovolians’ or he might have a symptom of the pestilence unique to him. She lets him choose which test to run first. Once all three are over, she holds him in the lab with a binding spell of her own devising, using the instruments from the pestilence test to strengthen the chains."
+        ],
+        [
+          2,
+          "Experiments during graduation",
+          "Aris · Day 10, the argument in the hall",
+          "The monster that breaks into the hall came from one of Komoli’s failed experiments. At first she suggests Binini might have woken it or the mages might have failed to subdue it. Later she concedes that she probably spent too long at graduation, leaving the catacombs unattended. She insists several other experiments down there could destroy the Academy without her supervision."
+        ],
+        [
+          4,
+          "A message before setting sail",
+          "Shieldfall Vale · Day 3, a message from Aris",
+          "With repairs to the Academy nearly finished, Komoli and Binini are about to sail for Spiceport City to study the link between Killigan’s crystals and the monster at graduation. She’s looking forward to examining Macsen’s dreadstone samples. She’d prefer to talk about daemons and Kagu somewhere private, and even Binini agrees there’s a time and a place for starting a panic."
+        ],
+        [
+          5,
+          "Plumerian carvings in clay",
+          "Spiceport City · Day 2, discussing the Plumerians over brunch",
+          "When Macsen asks why his history books never mentioned the Plumerians, Komoli reminds him that he studied the history of magic. There’s no record of the Plumerians casting spells. What intrigues her is how they all vanished at once. Scholars used solinetics to date their work in clay and found that the artwork stopped on a single day. Carvings from several tribes even show the same thing, though no one can tell what it is."
+        ],
+        [
+          5,
+          "Her students’ visions of Kagu",
+          "Spiceport City · Brunch on Day 2 and questions about Kagu at the library on Day 5",
+          "Several former students told Komoli they’d seen Kagu in their mind’s eye at a time of need. Each described a hazy, elongated figure with dragonlike features. Even with so much agreement, Komoli still doesn’t believe Kagu exists. For all she knows, the students may have heard the stories from the same source."
+        ],
+        [
+          5,
+          "A seat in the shade",
+          "Spiceport City · The invitation on Day 5 and the beach on Day 7",
+          "Komoli turns down Macsen’s invitation to the beach in case she misses a reply from a prospective recruit. Under her breath she adds that she has nothing to wear. She does end up booking a shady spot on the restaurant patio, but she’s reluctant to swim. It’ll take days to rinse the salt off her scales and get her spellcasting back to normal. Once she’s been in the water with the others, she admits it was more refreshing than she expected."
+        ]
+      ],
+      "notes": [
+        [
+          2,
+          "Aris",
+          "Codex · Komoli, the night of Day 6",
+          "She’s in charge of arcanics classes and research at the Academy. Just standing in front of her makes me nervous. She’s got some powerful magic, especially arcanics. Turns out she and Ma were old friends. She’s met other Bovolians before, too?"
+        ],
+        [
+          2,
+          "Aris · Later entry",
+          "Codex · Komoli, Day 10",
+          "She was ready to keep me locked up for good so she could run experiments on me. That’s how much studying magic means to her."
+        ]
+      ],
+      "summary": "Headwizard Komoli oversees teaching and research in arcanics at the Arcane Academy in Aris."
+    },
+    "binini": {
+      "name": "Binini",
+      "town": "Aris",
+      "facts": [
+        [
+          "Species",
+          "Galmash"
+        ],
+        [
+          "Ancestry",
+          "Skrilzi and Insi"
+        ],
+        [
+          "First meeting",
+          "Aris coliseum"
+        ],
+        [
+          "Role",
+          "Athlima Summit MC"
+        ]
+      ],
+      "intro": [
+        "Binini Impini hosts the Athlima Summit in Aris every year. After welcoming the competitors, he adds under his breath that his contract obliges him to say all that. Later, with the stands full, he keeps the crowd in suspense over the penalty for missing both attempts at the log toss. The dreadful consequence turns out to be a low score.",
+        "Even in the farthest seats, spectators can hear Binini clearly. At the opening ceremony he introduces two new hydronetics spells the mages have devised. One carries his voice straight to everyone’s ears and the other projects the schedule and highlights from the arena into the air."
+      ],
+      "src": "Aris · Day 9, welcoming the competitors and opening the Athlima Summit | Codex · Binini",
+      "entries": [
+        [
+          2,
+          "A workshop in the coliseum",
+          "Aris · Day 9, taking shelter in Binini’s quarters at lunch",
+          "Binini lives in his workshop at the coliseum. Over lunch he shows his visitors plans for the next generation of Insigators, complete with extendable limbs, a biological stabilizer and a more efficient way to turn scrolls into spells. Macsen takes a look and asks if he’s drawn all this on the back of a flyer. As Binini points out, a life sentence here calls for a little resourcefulness.",
+          "Lunch break · The coliseum"
+        ],
+        [
+          2,
+          "Children of his own",
+          "Aris · Day 9, Killigan asks about starting a family over lunch",
+          "Binini calls his constructs his children, though he dreams of raising a whole brood of hatchlings too. He reckons the women who agree to dates with him are just curious. They never turn up. These days, he says, his standards are impossibly high. He likes someone tall, intimidating and ruthless, and he’s sure someone like that would never give him a second glance.",
+          "Lunch break · The coliseum"
+        ],
+        [
+          2,
+          "A spell on every shell",
+          "Aris · Day 10, tracking down the confiscated constructs",
+          "In case some wizard ever decided to keep his work for a private collection, Binini enchanted every construct’s shell with solinetics. A beacon enchanted the same way has a magnetic pull on the shells. That’s how he tracked his old creations to the depths of the Arcane Academy."
+        ],
+        [
+          2,
+          "Two uses for an Insigator",
+          "Aris · Day 10, the monster at graduation",
+          "A small adjustment to an Insigator’s crystal lets Binini fire beams of magic by hand. He singes Killigan’s fur and only makes the monster in the hall angrier. Then the crystals Killigan grew in his rage spill out of Macsen’s bag and the monster backs away. Binini tells Killigan to load one into the Insigator at his feet and fire again. This time the monster retreats into the hole it came through."
+        ],
+        [
+          4,
+          "Borrowed robes",
+          "Aris · The banquet on Day 11 | Shieldfall Vale · The message on Day 3",
+          "Binini reckons the robes Komoli found at short notice for the banquet might have suited an ordinary Skrilzi. He could barely take two steps without tripping over them. He’s done all the repairs at the Academy in his bikini and wants to know when his new outfit will be ready. Komoli has commissioned Insi tailors to make it from his plans and promises it’ll be ready before they sail."
+        ],
+        [
+          5,
+          "Every stitch in place",
+          "Spiceport City · Day 1, Macsen compliments the new outfit",
+          "Just as the group is saying goodbye, Macsen compliments Binini on his new outfit. Binini’s been waiting for someone to notice. Only the finest Insi tailors in Aris could appreciate his design, he says. Every seam is exactly where he drew it, and the tailors were very well paid."
+        ],
+        [
+          5,
+          "Knots in the string",
+          "Spiceport City · Day 2, discussing the shards at brunch",
+          "Komoli barely gets the word “string” out before Binini insists on explaining his own findings. If a spell is a piece of string, mixing two schools of magic ties two strings in a knot. The dreadstone was one huge tangle of thousands of strings. Now that it’s in pieces, some of the smaller knots are loose enough to pick apart. Komoli adds that an unknown force held it all together like glue. Binini says he was just getting to that."
+        ],
+        [
+          5,
+          "Two flyers",
+          "Spiceport City · The library on Day 5 and the beach on Day 7",
+          "Everyone in Aris got a copy of the Summit flyer Binini designed, which he thinks entitles him to claim he invented the very idea of a schedule. He made what he considered an equally eye-catching flyer to recruit mages and Echohunters. Several groups took it for a prank, leaving Komoli wishing she’d never given him the job."
+        ],
+        [
+          5,
+          "A rolling shield",
+          "Spiceport City · Day 7, the ball game on the beach · The clutchmates",
+          "Casting a spell takes too long in an emergency, so Binini makes a rod infused with arcanics. Curling up around it gives him an instant shield. He says nothing can hurt him as long as he keeps spinning. During a test he actually can’t stop, and it takes someone kicking or throwing him to release the excess magic. Matagoffe and his clutchmates invite Killigan to a ball game so Binini can work out how much magic to use."
+        ]
+      ],
+      "notes": [
+        [
+          2,
+          "Aris",
+          "Codex · Binini, Day 10",
+          "Crafty fellow, this Galmash. Part Skrilzi, part Insi. Years ago he turned a bunch of constructs loose in Aris that could cast spells on their own. His sentence was to host the Athlima Summit. Those things are his kids? Once he broke free, he got me away from Komoli and helped fight the monster at graduation. Now he’s working with Komoli."
+        ],
+        [
+          5,
+          "Spiceport City · S.C.A.L.D.",
+          "Codex · Magic, Day 4",
+          "Sling Communication Across Long Distances. That’s the full name of the construct Binini gave us. Works a bit like a magic slingshot, so you’ve got to aim carefully. Only someone with a SCALD of their own is supposed to get the message, but lately we keep getting bits and pieces of messages from somebody else. Could there be another version out there?"
+        ]
+      ],
+      "full": "Binini Impini",
+      "summary": "Binini hosts the Athlima Summit in Aris, poking fun at spectators and competitors alike."
+    },
+    "guster": {
+      "name": "Guster",
+      "town": "Spiceport City",
+      "facts": [
+        [
+          "Species",
+          "Skrilzi"
+        ],
+        [
+          "Academy",
+          "Hydronetics Academy"
+        ],
+        [
+          "Position",
+          "Headwizard"
+        ],
+        [
+          "Specialty",
+          "Hydronetics"
+        ]
+      ],
+      "intro": [
+        "Guster is the Headwizard of the Hydronetics Academy in Spiceport City. He’s so used to hearing his title that he rather likes it when Killigan calls him “sir.” He just hopes the young Bovolian remembers his name.",
+        "Guster is happy to talk about the most famous Echohunter bands over the years. When Binini suggests he might be old enough to know what happened to the ancient capital of Terzia, Guster laughs and says he’s not quite that old."
+      ],
+      "src": "Aris · Introductions at the Academy | Spiceport City · A chat and a quiz at the library",
+      "entries": [
+        [
+          2,
+          "Research beneath the Academy",
+          "Aris · Day 10, the argument after the graduation trial",
+          "When Guster and the other Headwizards approved the expansion beneath the Arcane Academy in Aris, they thought the mages needed more room for research. On learning that several experiments could destroy the entire Academy if they got out of hand, Guster wants someone to oversee them until the Headwizards decide whether they should continue."
+        ],
+        [
+          5,
+          "The walk to the library",
+          "Spiceport City · Day 5, meeting again at the library",
+          "The Grand Library used to be close to the Hydronetics Academy. Since the Commerce Hall moved into the library’s old building, Guster has had a longer walk every morning, which he jokes is hard on his short old legs."
+        ],
+        [
+          5,
+          "The cost of a healer",
+          "Spiceport City · Day 5, a friend from Guster’s childhood",
+          "When Guster was a hatchling, there was no Hydronetics Academy in Spiceport. A close friend of his was badly wounded on a journey and needed the help of all three clutchmates to get home. Life in the city was so expensive that the three could barely support themselves, let alone hire a healer, so they tended to the injured traveler whenever they could spare the time."
+        ],
+        [
+          5,
+          "A friend’s prayers",
+          "Spiceport City · Day 5, the third question in the library quiz",
+          "Guster’s friend prayed to Kagu every day for a full recovery. By the time they could speak normally, one of the three clutchmates caring for them was gravely ill and died within days. The other two also fell ill. By the time Guster’s friend could stand again, they were praying for their clutchmates’ lives. Kagu’s only answer was “Retribution.” Of all the stories Guster has heard like this, his friend’s troubles still weigh on him the most."
+        ],
+        [
+          5,
+          "Fewer worshippers",
+          "Spiceport City · Day 5, Guster and Komoli discuss faith",
+          "Guster often heard people talk about Kagu when he was a hatchling. Now that the Church of Maira has grown in influence, he rarely hears the god’s name. Guster suspects Kagu’s cruelty drove his followers away, though he thinks Komoli may also be right about more people doubting the god’s very existence."
+        ],
+        [
+          5,
+          "An invitation to the beach",
+          "Spiceport City · Day 5, Macsen’s invitation to the beach",
+          "When Macsen invites him to join his friends at the beach, Guster figures he can free up a few hours by rearranging his schedule at the Academy. Komoli worries she’ll miss letters from potential recruits, so he offers to have a few of his mages cover for her."
+        ],
+        [
+          5,
+          "Care after battle",
+          "Spiceport City · Day 7, plans after the beach trip",
+          "To prepare his students to care for casualties after a fight with daemons, Guster plans to spend more time on healing spells and teach them how to decide which injuries need attention first. He also hopes to discuss a mage exchange program with the Headwizard of Phytonetics."
+        ]
+      ],
+      "notes": [],
+      "summary": "Guster heads the Hydronetics Academy in Spiceport City and enjoys talking about famous bands of Echohunters."
     }
   },
   "pairs": [
@@ -1255,7 +1790,7 @@
       "macsen",
       [
         [
-          0,
+          2,
           "A guest in the dorm",
           "Aris · The bill at the tavern",
           "Killigan’s used to looking after himself. Since Macsen’s already putting him up in his dorm, he feels awkward letting him pay for dinner too and suggests he save the money for mage supplies.",
@@ -1280,7 +1815,7 @@
           3,
           "Signs of rain",
           "Crystal Plains · Day 8, approaching the crystals",
-          "Killigan can usually smell rain coming, and his fur starts to puff up. He can also tell by how much livelier Macsen gets.",
+          "Killigan can usually smell rain coming and feel his fur puff up. Another clue is how much livelier Macsen gets.",
           "Rain usually perks Macsen up, but as the sky darkens near the crystals, he looks uncertain. Killigan suspects Macsen can tell there’s something strange about the weather too."
         ],
         [
@@ -1294,7 +1829,7 @@
           2,
           "The night before the Athlima Summit",
           "Aris · Day 8, before bed",
-          "Killigan thinks about how much they’ve opened up to each other over the past week. With “Romantic”, he wants to hold Macsen close every day. With “Friendly”, what he looks forward to most is traveling beyond Aris with his best friend. Either way, he keeps it to himself for now so he won’t distract Macsen this close to graduation.",
+          "Over the past week, Killigan and Macsen have found it easier to confide in each other. With “Romantic”, Killigan wants to hold Macsen close every day, while with “Friendly”, he looks forward to traveling beyond Aris with his best friend. He keeps these thoughts to himself for now so he won’t distract Macsen so close to graduation.",
           "The accident that morning startled Macsen too. If Killigan asks him to share a bed that night, Macsen gladly accepts and reassures him that it’s only a big deal if they make it one.",
           "Feelings before the Summit and the invitation to share a bed"
         ],
@@ -1311,8 +1846,16 @@
           "A slip of the tongue on the Boardwalk",
           "Spiceport City · Walking the Boardwalk with Macsen",
           "Killigan suggests a beach day for the group so Macsen can find volunteers for his study of galmash anatomy. When his boyfriend blurts out “I love you,” Killigan can clear his throat before saying it back or lay on the sweet talk to spare Macsen some embarrassment.",
-          "As a friend, Macsen says he loves the idea. If they’re dating, what comes out is “I love you.” He scrambles to take it back until he hears that Killigan loves him too.",
+          "If they’re friends, Macsen says he loves the idea. If they’re dating, he blurts out “I love you” and tries to take it back until he hears that Killigan loves him too.",
           "Boardwalk outing · Responses as friends or partners"
+        ],
+        [
+          2,
+          "Magic that comes in handy",
+          "Aris · Day 3, the argument at the tavern and the talk back in the dorm",
+          "When Elise questions the practical use of Macsen’s magic, Killigan points out how many times it’s already helped him. Back in the dorm he tells Macsen that everyone learns at their own pace and what matters is how much work he puts in. Once Macsen graduates and Killigan gets his map back, he’d like them to go treasure hunting together.",
+          "Macsen hugs Killigan so tightly that his words come out muffled against Killigan’s chest. Nobody’s ever stood up for him like that before or vouched for his skill as a mage. When Killigan invites him along, he says yes at once.",
+          "Tavern · “Stand up for Mac”"
         ]
       ]
     ],
@@ -1390,7 +1933,7 @@
           "Letting Zhokhar stay",
           "Shieldfall Vale · Day 1, talking under the tree",
           "Killigan remembers how quick he was to lose his temper after his mother died and how many years of patience it took his father to help him calm down. He understands how hard it is for Zhokhar to break old habits and agrees to let him stay, though he makes it clear to Taavi that he still hasn’t forgiven Zhokhar for what he did to them in Aris.",
-          "Zhokhar’s used to giving orders. Taking them while helping the group escape the outpost made him feel like a lackey. He tells Killigan he’s never opened up this much to anyone, even Taavi."
+          "Zhokhar is used to giving orders, so taking them during the escape from the outpost made him feel like a lackey. He tells Killigan he’s never confided this much in anyone, even Taavi."
         ],
         [
           4,
@@ -1420,7 +1963,7 @@
           "Wounded in the rain",
           "Crystal Plains · Day 5, before and after treatment",
           "Though Killigan worries Zhokhar will take a swing at him the moment he wakes up, he can still help Macsen roll Zhokhar over and clean his wounds. Even if you choose “Leave him be,” Killigan turns Zhokhar over so Macsen can tend to his back.",
-          "Zhokhar opens his eyes, sees a bovolian and begs him to spare Aris. It takes a closer look at his outfit to recognize Killigan. He’d rather have died defending his city than lie here being tended to by his old rival.",
+          "Zhokhar wakes up to the sight of a bovolian and begs him to spare Aris. Only when he gets a closer look at the clothes does he recognize Killigan. He’d rather have died defending his city than lie here in his old rival’s care.",
           "“Help treat him” or “Leave him be”"
         ],
         [
@@ -1484,7 +2027,7 @@
           "The night before the First of Thirst contest",
           "Blueleaf Grove · Day 13, after dinner by the lake",
           "If Killigan enters the contest, Zhokhar privately asks him to let him win this once. Remembering how Zhokhar held his map hostage back in Aris, Killigan has his doubts and decides to wait until the contest to make up his mind.",
-          "Zhokhar says he has to win this time. His honor’s at stake, and there’s something he wants to do afterward. If they’re dating and Killigan chooses to watch, Zhokhar makes a point of thanking him. Killigan promises to cheer him on this year and compete next year.",
+          "Zhokhar says he has to win, both for his honor and for what he has planned after the contest. If they’re dating and Killigan chooses to watch, Zhokhar makes a point of thanking him. Killigan promises to cheer him on this year and compete next year.",
           "Choose “I'm still in” on any route or “Actually, nah” on Zhokhar’s romance route"
         ]
       ]
@@ -1525,7 +2068,7 @@
           3,
           "An argument in the rain",
           "Crystal Plains · Day 5 · First aid in the rain",
-          "Macsen refuses to leave a dying man alone in the rain. When Killigan asks what happens if Zhokhar wakes up and beats him senseless, Macsen says he’ll know the treatment worked. Then he kneels to dig through his bag for supplies.",
+          "Macsen refuses to leave a dying man out in the rain. When Killigan asks what he’ll do if Zhokhar wakes up and beats him senseless, Macsen says he’ll know the treatment worked and kneels to look for supplies in his bag.",
           "Taavi asks Macsen whether Zhokhar would help him if he were the one lying in the dirt. Knowing her old partner, she figures he’d spit on Macsen and walk away laughing."
         ],
         [
@@ -1552,7 +2095,7 @@
           2,
           "The champion of Aris",
           "Aris · Dorm conversation and Zhokhar’s challenge before the Athlima Summit",
-          "Macsen remembers how Zhokhar publicly swore to protect the people of Aris when he became champion. He has a few things to say about that oath, given all the trouble Zhokhar causes by shutting down the docks.",
+          "Macsen remembers Zhokhar publicly swearing to protect the people of Aris when he became champion. He questions how well Zhokhar has kept that promise given the trouble he’s caused by shutting down the docks.",
           "Zhokhar takes pride in his reputation and makes sure Killigan knows he’s held the brawling title for ten years. Macsen has already told Killigan how well known Zhokhar is in Aris."
         ],
         [
@@ -1567,7 +2110,7 @@
           "A mage’s chestpiece",
           "Blueleaf Grove · Day 9 · Talking to Macsen",
           "Macsen wants a mage’s chestpiece to go with his new outfit. Cabotte has all the parts, so Macsen asks Zhokhar for help with the sewing.",
-          "Zhokhar helps stitch the pieces together. When Macsen shows Killigan his new outfit, he makes a point of giving Zhokhar credit.",
+          "When Macsen shows Killigan his new outfit, he makes a point of crediting Zhokhar for the stitching on his chestpiece.",
           "camp talk"
         ],
         [
@@ -1582,14 +2125,14 @@
           "A willing subject",
           "Spiceport City · Day 4 · Planning the beach trip",
           "Macsen is delighted that Zhokhar will let him study his anatomy. He wants to take notes on which spells would help Zhokhar most and hopes he’ll at least keep his Summit outfit on.",
-          "Zhokhar offers himself as a fine specimen of a hardscale for Macsen to study, even if it means shedding his brand-new clothes. Taavi calls him on it right away. Everyone already knows he’s a galmash."
+          "Zhokhar offers to let Macsen study him as an example of a hardscale, even if it means taking off his new clothes. Taavi reminds him that everyone already knows he’s a galmash."
         ],
         [
           6,
           "Sounds of a fight in the woods",
           "Blueleaf Grove · Day 11 · Joining Macsen and Cookie to forage after sparring",
           "Macsen hears grunts and the clang of metal in the woods and is relieved to learn it was only Killigan and Zhokhar sparring. The Va’Taur ambushed them on their very first day out of Spiceport City.",
-          "Macsen and Cookie recall how they all let their guard down too soon that day. Zhokhar fought off the attackers, though his apron took a beating in the fight.",
+          "Macsen and Cookie recall that everyone let their guard down too soon that day and Zhokhar damaged his apron fighting off the attackers.",
           "foraging branch"
         ]
       ]
@@ -1610,7 +2153,7 @@
           "What counts as friendship",
           "Shieldfall Vale · Day 1 · Talking about friends",
           "Taavi appreciates what Zhokhar did for her and knows they work well together. To her, friends should be able to confide in each other, and Zhokhar keeps too much from her.",
-          "Zhokhar and Taavi have been hatching plans together ever since he took her in. He’s long considered her a friend, so it comes as a shock to hear her say they’re just good partners."
+          "Zhokhar and Taavi have been making plans together ever since he took her in. He’s long considered her a friend and is surprised to hear her say they’re just good partners."
         ],
         [
           5,
@@ -1624,15 +2167,15 @@
           5,
           "Rebuilding trust",
           "Spiceport City · Day 6 · A conversation between Taavi and Zhokhar",
-          "After hearing Zhokhar’s apology, Taavi agrees to give him a crumb of trust for now. She says that speech alone will give her enough to tease him about for the rest of his life.",
-          "Zhokhar takes the first step and apologizes to Taavi. He knows how hard he’s made it for her to trust him again, and a little trust is all he asks."
+          "Taavi agrees to put a little trust in Zhokhar again and says his apology alone has given her enough to tease him about for the rest of his life.",
+          "Zhokhar apologizes to Taavi, knowing how hard he’s made it for her to trust him again. He asks her to put just a little faith in him."
         ],
         [
           3.5,
           "A temporary alliance",
           "Crystal Plains · Going over the plan after the escape",
           "Taavi makes it clear she still hasn’t made up with Zhokhar. She needed his help this time, so they worked out their roles while Killigan slept. When the time came, she hung back and played dumb.",
-          "Taavi wanted Zhokhar to punch a few crystals so the echoes would draw the Echohunters in. Then he’d say a few words to fire them up and lead the charge on the outpost."
+          "Taavi’s plan calls for Zhokhar to punch a few crystals to make echoes appear. Once the Echohunters come running, he’s to rally them and lead the charge toward the dreadstone at the outpost."
         ],
         [
           5,
@@ -1653,7 +2196,7 @@
           "Waiting by the ship",
           "Spiceport City · Day 6 · Leaving the ship and reuniting that night",
           "Taavi slips away once the crew falls asleep and is surprised to hear all three of them have been waiting outside the ship. Someone was always talking to her on board, so she could barely get a word in, let alone slip out to see them sooner.",
-          "When Taavi goes below deck without looking back, Zhokhar figures he’s poured his heart out for nothing. That night the crew stops him from boarding to find her. When they finally meet again, he tells her they’d be lost without her, even with Killigan’s map."
+          "When Taavi goes below deck without looking back, Zhokhar thinks he’s wasted his breath. The crew stops him from boarding that night, but when he sees Taavi again he tells her they’d be lost without her, even with Killigan’s map."
         ]
       ]
     ],
@@ -1665,7 +2208,7 @@
           1,
           "Dinner at the inn",
           "Redroot Wilds · Day 8, a heart-to-heart at the inn",
-          "Cabotte listens as Killigan tells his story in fits and starts well into the evening. When Killigan pauses, Cabotte offers to buy him dinner. Whether he wants a meal or a few drinks, it’s Cabotte’s treat.",
+          "Cabotte listens as Killigan tells his story in fits and starts well into the evening. When Killigan pauses, Cabotte offers to pay for dinner and drinks.",
           "At first Killigan finds Cabotte a little pompous, but he ends up telling him everything, even about his father’s death and the map. With someone to listen at last, he feels a little less alone."
         ],
         [
@@ -1679,7 +2222,7 @@
           6,
           "Childhood memories of Redroot",
           "Blueleaf Grove · Days 10–12, first talk about Baywich",
-          "Cabotte remembers the beautiful trees and bustling markets from a childhood visit to Redroot with his family. He thinks they even went on a retreat to worship Maira. Young as he was, he thinks he’d remember meeting a Bovolian.",
+          "Cabotte remembers the trees and busy markets from a childhood visit to Redroot with his family and thinks they may have gone on a retreat to worship Maira. Even at that age, he’s sure he’d remember meeting a bovolian.",
           "Killigan rarely meets anyone else who’s been to Redroot and wants to know how Cabotte liked it. He went on a few of those retreats as a calf and jokes that maybe they met back then and both forgot.",
           "Camp talk"
         ],
@@ -1687,7 +2230,7 @@
           6,
           "A family timepiece",
           "Blueleaf Grove · Day 12, third talk about Baywich",
-          "Clockmaking has caught on at the Marchanide Clan Hall in recent years. One of Cabotte’s great-aunts says it’s as close to magic as beasts can get with their own two paws. Cabotte has a spare one of her timekeepers in the wagon. He offers it to Killigan to thank him for keeping him company these past few nights.",
+          "Clockmaking has caught on at the Marchanide Clan Hall in recent years. One of Cabotte’s great-aunts says it’s as close to magic as beasts can get with their own two paws. Cabotte gives Killigan one of her spare timekeepers from the wagon to thank him for keeping him company these past few nights.",
           "When Killigan hears who made it, he worries it might mean too much to Cabotte to give away. He suggests Cabotte keep it, but Cabotte insists, so Killigan accepts the Marchanide Timekeeper.",
           "Talk to Cabotte at camp all three nights, Days 10–12"
         ],
@@ -1704,7 +2247,7 @@
           "Old drinking buddies",
           "Spiceport City · Day 8, catching up in the shop",
           "Cabotte is glad Killigan has finally found companions who’ll stick around. He still remembers how a couple of drinks got the better of Killigan the night they met.",
-          "Killigan quietly wipes his eyes as Cabotte and his mother hug. Now that he’s seeing his old drinking buddy again, the one thing he wants Cabotte to know is that their talk that night was the first real conversation he’d had in ages."
+          "Killigan quietly wipes his eyes as Cabotte hugs his mother. He wants his old drinking companion to know that their talk that night was the first time in ages he’d been able to confide in anyone."
         ],
         [
           5,
@@ -1805,7 +2348,7 @@
           "Pursuit beyond the city",
           "Blueleaf Grove · Day 9, outside the wagon",
           "Soldiers follow the wagon for the first couple of days out of the city. Cabotte is grateful to Zhokhar for keeping them at bay.",
-          "Zhokhar promised to protect Cabotte and Cookie, and he kept his word. Once Killigan’s head clears, Cabotte tells him how Zhokhar held off the soldiers."
+          "When Killigan comes to, Cabotte tells him how Zhokhar kept his promise to protect the two merchants by holding off the soldiers."
         ],
         [
           6,
@@ -1881,7 +2424,7 @@
           5,
           "A way out of the city",
           "Spiceport City · Day 8, beside the wagon",
-          "Cookie comes to the rescue with Cabotte. He has his fishing nets handy and puts them to use holding off the soldiers. All he says about who sent them is that they’re friends of Killigan’s.",
+          "When Cookie and Cabotte come to pick up the others, Cookie uses the fishing nets he has on hand to hold off the soldiers. All he’ll say about who sent them is that they’re Killigan’s friends.",
           "Taavi and Macsen tell Cabotte what’s happened to their friends and where to find them, so the two merchants take a detour to pick up Killigan and Zhokhar."
         ],
         [
@@ -1971,7 +2514,7 @@
           5,
           "Where Dahlia went",
           "Spiceport City · Day 8, talk of eastbound ships on deck",
-          "All Izashi has to say is “Captain” for Banni to know which message he means. Banni won’t share the details, but if Va’Taur has Dahlia, she’s probably heading east with a group of bovolians. The crew is already well behind schedule preparing for the next voyage, yet Banni agrees to help. What matters to Izashi matters to him too.",
+          "As soon as Izashi says “Captain,” Banni knows which message he wants to ask about. He won’t give details, but says that if Va’Taur has Dahlia, she’s probably heading east with a group of bovolians. He agrees to help despite the delay to their next voyage because he knows how much it means to Izashi.",
           "Izashi hopes one of the messages Banni handles will tell him where his daughter went. He thinks she’s probably bound for Pirco and promises Killigan he’ll do everything he can to get his daughter and granddaughter home safely."
         ],
         [
@@ -2070,7 +2613,7 @@
           "Drawing on the rain",
           "Spiceport City · Day 8, in the streets during the downpour",
           "Izashi urges everyone to act fast, to be as swift as the current. When Macsen uses the downpour to sweep away most of the soldiers surrounding them, Izashi tells the young mage he’d make a fine sailor.",
-          "Macsen doubts he can make everyone invisible at once. The word “current” reminds him of a lesson from Guster about how much stronger spells can be in the right surroundings. This rain is just what he needs."
+          "Macsen doubts he can make everyone invisible at once. The word “current” reminds him of Guster’s lesson on how much stronger spells can be in the right surroundings, and the downpour gives him a chance to try it."
         ]
       ]
     ],
@@ -2171,7 +2714,7 @@
           5,
           "Treasure maps in sailors’ tales",
           "Spiceport City · Day 8, discussing the route on deck",
-          "Banni says sailors spin yarns about people making a fortune with a treasure map. Anyone who actually goes looking for the treasure always ends up penniless.",
+          "Banni says the fortunes people make with treasure maps are sailors’ tales. Anyone who actually goes looking for treasure ends up penniless.",
           "Macsen always thought pirates knew more about treasure maps than anyone. Now that Banni mentions those sailors’ tales, he has to admit the treasure stories he’s read never had very believable endings."
         ],
         [
@@ -2213,7 +2756,7 @@
           "Where Dahlia might be",
           "Spiceport City · Day 8, talking about Dahlia on deck",
           "Banni won’t give away the details of the message. All he’ll say is that if the Va’Taur have Dahlia, she’s probably headed east with a group of bovos. He can’t say for sure where the ship will dock.",
-          "Taavi’s always assumed her mother was born in Aris. Today her grandfather tells her it was Pirco. Killigan’s already working out how to get there in time to find Dahlia, and Taavi’s still wondering if she’s there at all."
+          "Taavi thought her mother was born in Aris until her grandfather told her it was Pirco. Killigan’s already planning how to get there in time to find Dahlia while Taavi’s still wondering if she’s there at all."
         ]
       ]
     ],
@@ -2485,7 +3028,7 @@
           "The captain’s position",
           "Spiceport City · Day 8, the debate over the execution on the boardwalk and Sir Dion’s fall into the water",
           "Sir Dion praises Banni for seeing through Killigan and promises to find him a more loyal crew. When Banni asks why Taavi won’t get a trial before her execution, Sir Dion threatens to replace the captain, too. Speaking of Izashi later, he says the first mate was far more reliable than that pushover of a captain.",
-          "Banni changes his tune, agrees with Sir Dion and tightens his grip on Killigan’s arm. Later, when Sir Dion goes over the railing, Macsen sees Banni dive in after him."
+          "Banni agrees with Sir Dion and tightens his grip on Killigan’s arm. Later, when Sir Dion goes over the railing, Macsen sees Banni dive in after him."
         ]
       ]
     ],
@@ -2508,24 +3051,679 @@
           "Izashi spots the gaps in Sir Dion’s breastplate at once and still finds time to draw him away so Killigan can slip past. As for stepping in front of the blade, he says his legs moved before he could think."
         ]
       ]
+    ],
+    [
+      "komoli",
+      "killigan",
+      [
+        [
+          2,
+          "Room and board",
+          "Aris · Day 6, in Komoli’s office",
+          "Komoli asks Killigan to move out of the dorm for a while and hands him a bag of money. She never got to say a proper goodbye to Sierra, but she can at least give her son a warm welcome. At the competitors’ rate there’s enough for a room until the weekend, with some left over for meals.",
+          "Killigan doesn’t want Macsen getting into trouble for putting him up, but he can’t afford a room at an inn. He’s taken aback when Komoli hands him 1,000 ouros."
+        ],
+        [
+          2,
+          "A belated apology",
+          "Aris · Day 11, a private talk at the banquet",
+          "Komoli admits she was so afraid of losing Sierra again that she used her authority to decide where Sierra’s son should stay. She thought he’d be safest at the Academy. Only when Guster went over her actions with her did she realize she’d put Killigan and every mage there in danger.",
+          "Killigan knows Macsen still trusts his teacher and believes Komoli meant to protect him. He tells her the apology is a start. If she deceives him again, he’ll go to the other Headwizards himself and ask them to strip her of her title."
+        ],
+        [
+          5,
+          "A word in advance",
+          "Spiceport City · Day 7, getting their clothes back at the beach",
+          "Komoli thought the tiny beads would go missing as soon as she handed them out, so she set them into the group’s clothes ahead of time. She assures Killigan the enchantment is harmless and promises to tell them first the next time she wants to help this way.",
+          "Killigan admits he’d probably have forgotten about the beads. He’s still trying to take in what he learned at the quiz a few days ago, though, and here Komoli is going behind their backs again. He wishes she’d trust them for once and explain her plans before acting on them."
+        ]
+      ]
+    ],
+    [
+      "komoli",
+      "macsen",
+      [
+        [
+          2,
+          "Why Macsen took him in",
+          "Aris · Day 6, an explanation in Komoli’s office",
+          "Komoli has read Macsen’s history report on Bovolian physiology. Seeing Killigan come out of his dorm, she asks what part he played in the report. When Macsen says he was willing to take a risk for a friend, she reminds him that taking in a Bovolian could have consequences for the whole Academy.",
+          "Macsen first invited Killigan to stay so he could learn more about the Va’Taur Covenant. Once he heard what Killigan had been through, he wanted to help any way he could. Even at the risk of expulsion, he’s willing to explain his decision to Komoli in person."
+        ],
+        [
+          2,
+          "A different test subject",
+          "Aris · Day 10, a proposal in the hall",
+          "Komoli insists on taking Killigan back to the lab and tells him he has no say in the matter. When Macsen proposes using the monster that burst into the hall instead, she asks him how he’d go about it.",
+          "Killigan tells Macsen the monster retreated when it came up against the crystals his body produced. Perhaps the same kind of magic affects them both. Studying the monster would at least spare Macsen the misgivings about experimenting on a friend."
+        ],
+        [
+          5,
+          "The textbook definition",
+          "Spiceport City · Day 7, identifying the magic in the beads",
+          "When Macsen recognizes arcanics and hydronetics in the beads, Komoli is pleased he paid attention in enchantment class. As for the traces of fur and scales she used, she initially thinks there’s too little to count as aminetics.",
+          "Macsen remembers the distinction in his textbook. Mages naturally conduct magic through their own scales. Once they use scales someone else has shed, even a minor application counts as aminetics."
+        ],
+        [
+          2,
+          "Two ways to defend himself",
+          "Aris · Day 6, outside the dorm and in Komoli’s office",
+          "If Killigan leans far enough toward Noble, two replies outside the dorm read “Defend myself.” Komoli scolds Macsen for endangering his classmates only if Killigan chooses the one with the Noble icon and follows it with 'A student casted a spell on me.' Answering 'The window was wide open.' instead, choosing “Explain myself” or taking the Barbaric version of “Defend myself” makes her worry about drawing the Academy into a political dispute.",
+          "Macsen explains why he took Killigan in either way. Pick Intervene in the office and he’ll ask to speak for himself, only to plead quietly for help once Komoli has told him off. Choosing between Intervene and Say nothing here has no effect on what she scolds him for.",
+          "Outside the dorm"
+        ]
+      ]
+    ],
+    [
+      "komoli",
+      "taavi",
+      [
+        [
+          5,
+          "A way to find someone",
+          "Spiceport City · Day 7, discussing the morning’s plans at the beach",
+          "That morning at the beach, Taavi asks whether magic can help her find someone. Komoli explains that the person would have to be carrying something the spell could track. She decides to set enchanted beads into the group’s clothes and enlists Taavi to fetch them.",
+          "For once, Taavi tells Killigan, the plan was Komoli’s. As for who stole the clothes, she thought she’d made it obvious enough, but it takes Komoli’s explanation for Killigan to catch on."
+        ]
+      ]
+    ],
+    [
+      "komoli",
+      "zhokhar",
+      [
+        [
+          5,
+          "A second spell",
+          "Spiceport City · Day 7, examining the beads at the beach",
+          "Komoli says the beads offer better protection than ordinary deterrence bands, so the group can get closer to the dreadstones. She even has spares for future companions. She bristles when Zhokhar compares her to Taavi, and only admits there’s a tracking spell as well when Killigan presses her.",
+          "Zhokhar feels a little bead in his clothes that wasn’t there before. He knows that self-satisfied look on Komoli’s face as she explains what it does. He saw it on Taavi in Aris when she was hiding half the loot."
+        ]
+      ]
+    ],
+    [
+      "binini",
+      "killigan",
+      [
+        [
+          2,
+          "A tailring and a set of chains",
+          "Aris · Day 10, the underground lab",
+          "The burst of magic in the arena weakened the enchantment on Binini’s tailring, so he figures he owes Killigan a favor. Now it’s Killigan who’s bound. Binini can tell at a glance that the spell is beyond him, but he stays to pick away at it.",
+          "Killigan hopes Binini can break the crystals reinforcing the chains. He quickly declines an offer to blast the chains off with a construct when he hears it might cost him his paws. Each spell Binini tries gives him a little more freedom to move, and after another tremor the chains finally come loose."
+        ],
+        [
+          5,
+          "The last few questions",
+          "Spiceport City · Day 5, the quiz at the library",
+          "Binini is sure no lecture could hold an audience’s attention like a competition, so he makes the daemons’ return a question in his quiz. When he reveals the answer, he tells everyone that Killigan let the daemons loose by breaking the dreadstone. Even Binini’s never done anything that evil, he says.",
+          "For a moment Killigan thinks Binini put the whole competition together just to accuse him in public. Later he tells Macsen he’s scared people might get hurt or killed. He doesn’t want to see a repeat of what happened in Redroot."
+        ]
+      ]
+    ],
+    [
+      "binini",
+      "macsen",
+      [
+        [
+          2,
+          "A week without classes",
+          "Aris · Day 9, lunch in the workshop at the coliseum",
+          "Binini admits his experiment got so far out of hand that he deserved to be locked up in the coliseum. He still mourns how soon the children he let loose that day were disenchanted and taken apart.",
+          "Once Taavi explains that Binini’s children are constructs, Macsen remembers the week the Academy canceled classes. Some of the wizards were busy rounding up the constructs all over town while the others removed their enchantments.",
+          "Lunch break · The coliseum"
+        ],
+        [
+          2,
+          "The first message to Binini",
+          "Aris · Day 11, a demonstration in the gallery",
+          "Macsen’s first SCALD message reads “I like your new robes!” Binini thinks it sounds like something a hatchling would write. He replies with a demand for surrender, followed by a dozen tiny pictures of himself laughing wildly and one last face blushing.",
+          "Sending a message like this would usually take several hydronetics mages working together. Now Macsen can manage on his own. He asks Binini to take the message at the other end of the gallery, and the reply arrives before he can finish telling Killigan how to send pictures."
+        ]
+      ]
+    ],
+    [
+      "binini",
+      "taavi",
+      [
+        [
+          2,
+          "A regular visitor",
+          "Aris · Day 9, lunch in the workshop at the coliseum",
+          "By Binini’s count, this is the ninth time he’s caught Taavi in his workshop. She used to bring supplies, but today she’s brought two friends instead. It’s been so long since he last got to talk to people of his own choosing that he lets them stay just this once.",
+          "Taavi claims she barely knows Binini, yet she knows her way around his quarters and exactly who he means by his children. On the way out, she leads her friends through a secret door even Binini didn’t know about.",
+          "Lunch break · The coliseum"
+        ]
+      ]
+    ],
+    [
+      "binini",
+      "zhokhar",
+      [
+        [
+          2,
+          "A trade after the Summit",
+          "Aris · Day 10, Binini recalls the previous night",
+          "Binini was slipping back to his workshop to make a tool to break his tailring when he ran into Zhokhar there. He let Zhokhar take a few things he wasn’t using in exchange for breaking the weakened ring.",
+          "According to Binini, Zhokhar slipped into the workshop after the Summit looking for something to cover up with. Their partnership lasted just long enough for Zhokhar to break the ring without so much as nicking Binini’s tail."
+        ],
+        [
+          5,
+          "The seams on the new outfit",
+          "Shieldfall Vale · Day 3, a message about the order | Spiceport City · Day 1, inspecting the new outfit",
+          "Binini drew up the plans and Komoli commissioned Insi tailors in Aris to make the outfit. When Zhokhar questions the workmanship, Binini insists that every thread serves a purpose and makes a point of saying how handsomely the tailors were paid.",
+          "Zhokhar thinks the tailors cut corners in a few places. He suggests giving a Skrilzi tailor a try next time."
+        ]
+      ]
+    ],
+    [
+      "komoli",
+      "binini",
+      [
+        [
+          2,
+          "The confiscated Insigators",
+          "Aris · Night 9 and Day 10, the underground lab",
+          "Komoli and Sierra once worked together to stop the Insigators running loose in Aris. Taking a few apart, Komoli was impressed by what Binini could make from such ordinary materials. She also found that removing the element inside left them powerless.",
+          "Binini has long suspected Komoli of keeping his children from him. His beacon leads him to her underground lab, where he recognizes the constructs on the table and helps himself to her tools, talking to himself as he patches them up."
+        ],
+        [
+          4,
+          "How to introduce a colleague",
+          "Shieldfall Vale · Day 3, a message before setting sail",
+          "Komoli interrupts the message to object to the way Binini introduces her. They’re required to work together, she says, and colleagues are all they’ll ever be.",
+          "Binini warns the sailors, captains and pirates of the world that he’s about to set sail. After announcing his own name he adds “and his darling, Headwizard Komoli.” One objection from her and he’s back to calling her “lady.”"
+        ],
+        [
+          5,
+          "Help with the repairs",
+          "Spiceport City · Day 1, news of the repairs at the Academy",
+          "The last major incident at the Academy took months to repair. This one was worse, yet the Academy’s nearly ready for the new semester. Komoli admits Binini’s modified constructs sped up the work considerably and saved the Academy from hiring so many hardscales and beasts.",
+          "Binini taught his children to build things instead of tearing them down. When Macsen marvels at the speed of the repairs, Binini waits for Komoli to explain it. Praise from her is so rare that he has to ask if that’s what he just heard."
+        ],
+        [
+          5,
+          "A subject she’d rather leave alone",
+          "Spiceport City · Day 1, daemonics over dinner",
+          "Komoli can tell Guster how to get a daemon safely to the Hydronetics Academy. When Taavi asks who taught her so much about daemonics, she says only that she did most of her research during a painful time in her life. She’d rather keep the details to herself.",
+          "Taavi is suspicious and Killigan wants an explanation too. For once Binini, who usually delights in magical chaos, asks them to let it go. He tells them it’s a terrible story and reminds them Komoli just paid for every bite of their meal."
+        ]
+      ]
+    ],
+    [
+      "elise",
+      "macsen",
+      [
+        [
+          2,
+          "Mixing schools of magic",
+          "Aris · Day 3, talking about classes at the tavern",
+          "When Macsen says he’s spent two semesters studying hydronetics and arcanics, Elise asks if he can combine the two. She finds that skill so useful in the field that she thinks the Academy must have sheltered him if he’s never even tried it.",
+          "Macsen worries that mixing schools of magic can damage the caster’s mind. He also thinks Elise was too quick to dismiss her foundations classes. She left before the teachers got to the practical spells."
+        ],
+        [
+          3,
+          "Who the Echohunters protect",
+          "Crystal Plains · Day 10, a conversation at the outpost",
+          "Elise tells Macsen that people like him are exactly who the guild is supposed to protect. For all her jabs at his hydronetics, she wishes she’d known he was nearby when she saw how badly hurt their guide was.",
+          "Macsen is surprised to find Elise leading her band against the Va’Taur and asks how the guild can still claim to be neutral. Elise says it’s their duty to protect Aris and the surrounding towns."
+        ],
+        [
+          4,
+          "The retreat",
+          "Shieldfall Vale · Day 1, recording a message for Komoli and Binini",
+          "Elise and her band pull out of the outpost just after the dreadstone shatters. Macsen catches a glimpse of them through the confusion.",
+          "Killigan asks if Elise got out safely while they’re recording a message. Macsen waits until they’re done to answer, joking that she might have a few bruises but he doubts her pride took any damage."
+        ],
+        [
+          6,
+          "A competitive streak",
+          "Aris · Day 11, on the balcony at the banquet | Blueleaf Grove · Days 10–12, first camp talk with Macsen",
+          "To Macsen, Elise is still as competitive as she was when they were tadpoles. He doubts even losing an arm taught her to stop taking risks on her own.",
+          "After seeing how competitive Elise is, Killigan finds it hard to imagine Macsen trying to outdo his classmates too. Macsen says that once he cared less about winning, he started catching up on the work he’d neglected.",
+          "Camp talk"
+        ]
+      ]
+    ],
+    [
+      "elise",
+      "killigan",
+      [
+        [
+          2,
+          "A Bovolian sparring partner",
+          "Aris · Day 3, at the arena and the bathhouse",
+          "When Elise hears that Killigan’s father used to be an Echohunter, she assumes the whole family joined the guild. She says she can beat the hardscales at the arena without breaking a sweat. A chance to spar with a Bovolian is rare enough that she won’t take no for an answer.",
+          "At the bathhouse Killigan asks how he might visit the purescales in their homes. Elise wants to know what he hopes to get out of the Athlima Summit. He keeps his answers vague to avoid going into his past, but by the time she gets up to leave, she’s learned more from him than he has from her."
+        ],
+        [
+          2,
+          "What to call him",
+          "Aris · Day 3, standing up for Macsen at the tavern",
+          "Elise is sure anyone with talent can make a name for themselves the way she has. She’s only just met Killigan, but she’s certain he has too. To her, remembering his name hardly matters next to what he’s done.",
+          "Elise keeps calling him “Bovolian” and hasn’t used his name once. When she says Macsen’s done too little to deserve any respect, Killigan asks if she even remembers his name.",
+          "Tavern · “Stand up for Mac”"
+        ],
+        [
+          2,
+          "An invitation to dinner",
+          "Aris · Day 3, after Macsen leaves the table and later in the dorm",
+          "Elise is used to seeing Macsen run off after she’s given him a hard time. Since Killigan invited her to dinner, she’s surprised he’d rather go after Macsen to comfort him.",
+          "Knowing how much Macsen’s risked to keep him in Aris, Killigan goes out to look for him. He remembers being left out as a boy, but it takes hearing Macsen’s side to realize how much of the day he and Elise have spent ignoring him.",
+          "Tavern · “Calm down Elise” or “Let them sort it out.”"
+        ],
+        [
+          3,
+          "A different form",
+          "Crystal Plains · Day 10, meeting again at the outpost",
+          "Elise blurts out Killigan’s name as soon as she recognizes him under all those crystals. She wishes she could have sparred with him in this form at the arena a few weeks ago.",
+          "Killigan still has Macsen and Taavi on his back when he reaches the camp. First he recognizes the Echohunters’ emblem, then he spots a familiar face in the crowd."
+        ]
+      ]
+    ],
+    [
+      "elise",
+      "taavi",
+      [
+        [
+          3,
+          "A path to the dreadstone",
+          "Crystal Plains · Day 10, making plans at the outpost",
+          "Elise wants to know what Killigan plans to do with the dreadstone. She doubts two scrawny Skrilzi and a Bovolian wild with rage can even get past the soldiers.",
+          "Taavi has no time to explain how Killigan got that way. She wants Elise to help break through the ranks so Killigan has a clear path to the dreadstone."
+        ]
+      ]
+    ],
+    [
+      "elise",
+      "zhokhar",
+      [
+        [
+          3,
+          "The Echohunters’ guide",
+          "Crystal Plains · Day 10, the Echohunters fight the Va’Taur",
+          "Elise remembers that their guide was so badly hurt he looked as if someone had tortured him with a high-level spell. He blamed the Va’Taur for the trouble on the plains and led the Echohunters straight to the outpost.",
+          "Zhokhar tells Sir Dion he’s the one who led the Echohunters to the outpost. He says getting them riled up was just as easy as getting a rise out of Killigan."
+        ]
+      ]
+    ],
+    [
+      "elise",
+      "dion",
+      [
+        [
+          3,
+          "Two forces at the outpost",
+          "Crystal Plains · Day 10, Macsen meets Elise and then Sir Dion",
+          "Elise heard that someone was digging up crystals and stirring up powerful echoes all over the plains. She sees no conflict between the guild’s neutrality and its duty to protect nearby towns, even if that means fighting the Va’Taur.",
+          "Sir Dion has been fighting the Echohunters for hours and finds each one tougher than the last. When Macsen and Taavi turn up at the outpost again, he suspects they were scouting for the Echohunters on their last visit."
+        ]
+      ]
+    ],
+    [
+      "guster",
+      "killigan",
+      [
+        [
+          2,
+          "Consent to an experiment",
+          "Aris · Day 10, the argument at the Academy | Day 11, the banquet",
+          "Guster insists that Killigan has the right to decide for himself whether to take part in an experiment. Holding a Bovolian against his will could even start a war between their peoples. He’s all the more baffled by Komoli’s treatment of Killigan when he learns the young man is their old friend Sierra’s son.",
+          "Until Guster speaks up for him, Killigan has no idea his mother knew another Headwizard. At the banquet the next evening, he asks Komoli in private whether Guster knows Sierra has died. He agrees to let Komoli break the news to her old friend when the time is right."
+        ],
+        [
+          5,
+          "Pulling out the arrow",
+          "Spiceport City · Day 5, near the end of the library quiz",
+          "Guster likens a dreadstone to an arrow lodged in Canavar’s flesh, spreading the pestilence as long as it stays there. Pulling the arrow free let the daemons loose, but Killigan can count on the Headwizards and perhaps even the Echohunters to help clean the wound.",
+          "Komoli’s estimate that only a few hundred daemons escaped does little to ease Killigan’s mind. He broke the dreadstone, so he feels it’s up to him to deal with the daemons."
+        ]
+      ]
+    ],
+    [
+      "guster",
+      "macsen",
+      [
+        [
+          2,
+          "The hydronetics trial",
+          "Aris · Day 10, after the graduation trial",
+          "Guster has barely had a chance to study this new kind of hydronetic spell himself, so he thinks it’s a lot to ask of a student. As far as he’s concerned, Macsen earned his certification by saving dozens of classmates and noticing that the teachers’ spells had no effect on the monster.",
+          "Before the two Headwizards leave, Macsen asks if his work up to the moment the monster interrupted his trial was enough to earn him a passing grade. When Guster speaks up for him, Komoli finally certifies him as a mage and Guster gives him leave to use hydronetics as he pleases."
+        ],
+        [
+          5,
+          "A look in his eye",
+          "Spiceport City · Day 5, meeting again at the library",
+          "Guster says he can tell by the look in Macsen’s eye how far he’s come with hydronetics. He’s spotted an advanced looking glass spell that lets Macsen see things from afar.",
+          "Macsen plays along, explaining that he’s using the spell to keep an “eye” on a couple of friends. Guster likes the pun so much he might borrow it."
+        ],
+        [
+          2,
+          "A lesson before the banquet",
+          "Aris · Day 11, a lesson before the banquet and a demonstration in the gallery",
+          "Guster and Komoli have been working on a spell Macsen can use to send messages on the road. When Guster hears the group is leaving first thing in the morning, he makes time before the banquet to teach Macsen the spell while Binini shows him how to use the device that goes with it.",
+          "Macsen writes his message in hydronetic magic and sends it with Binini’s device. He can now do on his own what would usually take several hydronetic mages working together."
+        ],
+        [
+          5,
+          "Blue-green light at the inn",
+          "Spiceport City · Night 7, back at the inn after dinner",
+          "Academies usually collect the spell emitters at the end of each semester for the next class to use. The Hydronetics Academy has plenty to spare, and Guster gives Macsen his personal permission to use them.",
+          "Macsen wants Killigan to enjoy the quiet of being underwater in the middle of a busy city. He charges several emitters with hydronetic spells, bathing the room in blue-green light from orbs by the walls and on a side table. The air feels damp, like a fine mist.",
+          "Macsen romance"
+        ],
+        [
+          5,
+          "Hydronetics in the rain",
+          "Spiceport City · Day 8, fighting in the street",
+          "Guster has shown Macsen how much more powerful a spell can be in the right surroundings. For a Softscale practicing hydronetics, a downpour can make all the difference.",
+          "Macsen uses the rain to sweep away most of the Bovolians surrounding the group with a single spell. When Killigan asks where he learned to do that, Macsen credits Guster."
+        ]
+      ]
+    ],
+    [
+      "guster",
+      "komoli",
+      [
+        [
+          2,
+          "A Headwizard’s duties",
+          "Aris · Day 10, the experiments beneath the Academy | Day 11, the banquet",
+          "When Komoli faults Macsen for losing focus during a trial, Guster reminds her how she used to struggle with intermediate spells in front of other mages. He thinks putting every student and teacher at risk is reason enough for her to lose her post as Headwizard.",
+          "Komoli insists that several experiments underground will get out of hand without her. She later admits to Killigan that it took Guster pointing it out for her to realize how much damage she’d done. The Headwizards came close to dismissing her when they met."
+        ],
+        [
+          5,
+          "A dip in the sea",
+          "Spiceport City · Day 7, on the patio and by the sea at dusk",
+          "That morning Guster plans to relax in the shade on the patio and hasn’t decided whether to swim. When Komoli turns to leave the beach that evening, he drenches her with a ball of seawater.",
+          "Komoli figures the Headwizard of Hydronetics gets enough time with water as it is. At their age, she’s quite content just sitting by the sea herself. After a swim, she admits it was more refreshing than she’d expected."
+        ],
+        [
+          5,
+          "The library quiz",
+          "Spiceport City · Day 5, the start of the quiz and a conversation afterward",
+          "Guster sees no harm in Binini’s quiz. He enjoys playing the host’s assistant and encourages Komoli to join in.",
+          "Komoli tells Killigan the main reason she let the quiz go on so long was that Guster seemed to be enjoying himself. He’s the most senior Headwizard, and she has yet to regain his trust. Offending him again could cost her both her post and the resources she and Binini rely on for their research."
+        ]
+      ]
+    ],
+    [
+      "guster",
+      "binini",
+      [
+        [
+          2,
+          "A candidate for the interim post",
+          "Aris · Day 10, Binini volunteers to oversee the experiments",
+          "Even on the other side of the continent, Guster has heard of the trouble Binini caused in Aris. He admires the ingenuity and ambition behind Binini’s attempts to solve the city’s problems and considers him qualified to supervise the experiments in Komoli’s absence. Whether to shut them down is a matter for the Headwizards to discuss.",
+          "Binini takes pride in his skill with magical devices and is delighted to hear Guster praise him in front of Komoli. When she points out that his sentence forbids him to leave the coliseum, he reminds her how many mages she nearly killed that day."
+        ],
+        [
+          5,
+          "The quiz host’s assistant",
+          "Spiceport City · Day 5, the library quiz | Day 7, swimwear",
+          "Binini’s little contraptions dress the wrong Headwizard, and Guster enjoys the change of pace in an outfit meant for Komoli. As he reveals an answer, he has to remind the quiz host that there’s no “b” in his name.",
+          "Binini blames his inventions for ruining his plans until he notices how well the outfit suits Guster. He calls his assistant Glubster, then Globster, getting further and further from his real name."
+        ]
+      ]
+    ],
+    [
+      "guster",
+      "taavi",
+      [
+        [
+          5,
+          "Handing out the enchanted beads",
+          "Spiceport City · Day 7, an argument on the patio and the end of the beach trip",
+          "Guster urges Komoli to put more trust in Macsen and his companions. Going behind their backs again will only make it harder to win back their trust, and she could simply hand everyone their beads once they’re out of the water.",
+          "Taavi asks Komoli how to find someone using magic, and together they work out a way to keep enchanted beads on their friends at all times. When Guster suggests skipping the prank, Taavi says she’d have had nothing to do all day. Teasing her friends was much more fun."
+        ]
+      ]
+    ],
+    [
+      "riff",
+      "sierra",
+      [
+        [
+          1,
+          "A family road trip",
+          "Redroot · Before the Harvest Dance, in the kitchen and on the way into town",
+          "Riff took on extra armor commissions to save up for a family trip. By the time Sierra was due home, he had a big steel shield waiting on the kitchen table, piled high with her favorite flowers, honeysuckles.",
+          "Sierra promised her son a long road trip when she got back from her big magic meeting. Killigan could hardly wait to meet people in other towns, though he suspected what his father wanted most was to see Sierra again."
+        ],
+        [
+          1,
+          "Settling in Redroot",
+          "Redroot · Father and son discuss the treasure map | Codex · Riff and Sierra",
+          "When Killigan wonders how he’s meant to follow such a short stretch of trail, Riff recognizes his wife’s handiwork. She pulled the same trick on him on the way to Redroot. The best treasure to come of that journey, he tells his son, was Killigan himself.",
+          "Sierra persuaded her husband to settle in Redroot before their son was born. Years later Riff hands Killigan the map and calls it a gift from his mother. Then he amends that. Now, he reckons, it’s a gift from both of them."
+        ],
+        [
+          2,
+          "How they met",
+          "Aris · Night of Day 9 · Family stories in the lab",
+          "All Killigan knows is that his father met Sierra sometime after he left home to join the Echohunters and the two settled in Redroot together.",
+          "Komoli heard a much fuller account from Sierra. What swept her off her hooves were Riff’s tales of daring adventures and the intricate things he made by hand."
+        ]
+      ]
+    ],
+    [
+      "riff",
+      "killigan",
+      [
+        [
+          1,
+          "Chores upstairs",
+          "Redroot · Before going out to meet Sierra",
+          "Riff has done his son’s chores for him before, but today he gives him a ride upstairs with strict orders to finish the lot. Only then can Killigan come down to see the surprise he’s got for Sierra.",
+          "Killigan’s in a hurry to get outside to meet his mother. As soon as his father sets him on the back of his neck, he recognizes the game, grabs Riff by the horns and gives the order to charge."
+        ],
+        [
+          1,
+          "An afternoon under the tree",
+          "Redroot · The breastplate in the plaza and Riff’s last wishes",
+          "Riff meant to give Killigan the map under the tree. When he couldn’t find it, he took along a customer’s breastplate to show his son how strong he still was. Only the next day does he admit he’d never felt worse. He wanted his son’s last good memory of him to be that afternoon under the tree talking about Sierra.",
+          "Killigan planned to ask his father to leave Redroot with him. They so rarely had a chance to sit and talk about Sierra that he didn’t want to spoil it. By the time he tells Riff he wants to take him to a mage in Aris or Spiceport for treatment, his father’s too weak to go."
+        ],
+        [
+          1,
+          "The pauldron",
+          "Redroot · Riff’s last wish and the armor Killigan makes before leaving",
+          "Before he dies, Riff asks his son to promise he’ll follow the map to the end and take his ashes with him. He trusts Killigan to find a way to carry them.",
+          "Choosing “No” at “Honor his last wish?” gives Killigan a moment to struggle with the thought of losing his father. He still makes the promise. Before leaving town he spends all night finishing the pauldron with Riff’s tools. With his father’s ashes set into it, he can almost feel a hand on his shoulder guiding him along the road."
+        ],
+        [
+          2,
+          "A pair of boots",
+          "Aris · Day 2 · Macsen asks about hooves",
+          "Ordinary toewalker boots wouldn’t fit over his son’s hooves. Every so often Riff would buy a pair anyway and rework them to fit Killigan.",
+          "Macsen cautiously asks if having hooves ever bothers him. Killigan recalls that a good kick was enough to silence the kids who teased him about them. He has fond memories of wearing the boots his father altered for him, too."
+        ],
+        [
+          1,
+          "An extra hand at the shop",
+          "Redroot · Making plans for the market before breakfast",
+          "When Killigan mentions going to the market, Riff jokes that he might find a partner there. They could use another hand at the shop. As for carrying on the family line, Riff says they’re a different lot from those Va’Taur sticklers out east. Anyone who treats his son well and makes him happy is welcome in the family.",
+          "Killigan had worried his father might mind that he likes men. He’s barely thanked him when Riff tells him to save his thanks until he’s actually gone out and found himself a man."
+        ]
+      ]
+    ],
+    [
+      "sierra",
+      "killigan",
+      [
+        [
+          2,
+          "Trips to Aris",
+          "Redroot · Before the Harvest Dance | Aris · Night of Day 1 | Night of Day 9 · The lab",
+          "Sierra often went to Aris for her research, sometimes for months at a time. All she told her young son about her work with Komoli at the Academy was that they did “magic experiments.”",
+          "Killigan remembers how often his mother came to Aris. Now that he has a few days in town himself, he asks Macsen to show him around so he can see what all the fuss was about."
+        ],
+        [
+          2,
+          "Under the memorial tree",
+          "Redroot · The memorial tree in the plaza | Aris · Day 7 · A talk at the shipyard",
+          "Sierra could be overprotective, Killigan remembers, but nobody knew better how to cheer him up. With his parents around, he felt that whatever went wrong, they’d be there to sort it out.",
+          "Resting his head against the tree planted in Sierra’s memory, Killigan wishes it were her lap instead. With the pestilence getting worse, he asks his mother what to do. She wouldn’t want him sitting there in despair, he decides. He’ll go home and talk to his father about leaving Redroot."
+        ],
+        [
+          2,
+          "Taking after his mother",
+          "Aris · Day 6 · Komoli asks about his family",
+          "In decades of working with Sierra, Komoli never once saw her compassion waver. Hearing how Sierra saved her son, she remembers how often her friend spoke of wanting to do whatever was best for her family.",
+          "At first Komoli recognizes Sierra in Killigan’s fur color and the shape of his horns. When she apologizes for mistaking him for someone sent by Va’Taur, he tells her he understands she had to look out for the Academy. In that, too, she sees his mother."
+        ]
+      ]
+    ],
+    [
+      "sierra",
+      "komoli",
+      [
+        [
+          2,
+          "A shared lab",
+          "Aris · Day 6 · Remembering an old friend | Night of Day 9 · The lab",
+          "In her younger days Komoli considered Sierra both a colleague and a rival. They spent days at a time in their shared underground lab, practicing basic echo manipulation one week and studying how dreadstones affected their surroundings the next.",
+          "Komoli loved studying magic with Sierra, but one evening at a tavern convinced her that Sierra’s parties were too lively for her taste. She turned down all the invitations that followed. Years later she wishes she’d accepted just one more."
+        ],
+        [
+          2,
+          "How far to take an experiment",
+          "Aris · Day 10, the argument in the lab and a quiet word after graduation | Day 11, an apology at the banquet",
+          "Komoli remembers disagreeing with Sierra over the welfare of their research subjects. When Killigan learns that Komoli intends to keep him in the lab, he asks where his mother stood on the matter.",
+          "As the hall empties after graduation, Komoli quietly asks, “Was I wrong, Sierra...?” At the banquet the next day she apologizes to Killigan. She admits that fear of losing Sierra all over again drove her to use her authority to keep him at the Academy."
+        ]
+      ]
+    ],
+    [
+      "sierra",
+      "guster",
+      [
+        [
+          2,
+          "A guest at the Hydronetics Academy",
+          "Aris · Day 10, the two Headwizards argue in the hall",
+          "Sierra visited the Hydronetics Academy down south far less often than she came to Aris, but Guster remembers how she livened up the place every time she stopped by.",
+          "When Guster learns who Komoli’s prisoner is, he demands to know how she could force an old friend’s son to be a test subject. He hasn’t heard from Sierra in a long time and has no idea she’s dead. After introducing himself to Killigan, he asks how she’s doing."
+        ],
+        [
+          5,
+          "No word from Sierra",
+          "Aris · The banquet on Day 11 | Spiceport City · Day 5, meeting again at the library",
+          "Guster is sure that since they last met, Sierra must have told her son any number of stories about the trouble Komoli and Binini get into.",
+          "In Aris, Komoli promised to tell Guster about Sierra’s death herself once things settled down and her job was secure. In Spiceport City, Killigan barely gets a word out before Guster turns to compliment Macsen on his hydronetics."
+        ]
+      ]
+    ],
+    [
+      "sierra",
+      "binini",
+      [
+        [
+          2,
+          "Constructs at the Academy",
+          "Aris · Night of Day 9 · The collection in the lab | Day 10 · Binini repairs his constructs",
+          "Komoli remembers the uproar when Binini let his constructs loose in Aris. She doubts they could have stopped the Insigators without Sierra’s help.",
+          "A few of the confiscated Insigators are still in the lab Sierra and Komoli once shared. Binini hops up on the table and sets to work with Komoli’s tools, talking to his children about how their father will mend their wounds."
+        ]
+      ],
+      "reference"
+    ],
+    [
+      "riff",
+      "elise",
+      [
+        [
+          2,
+          "The Echohunters’ emblem",
+          "Redroot Wilds · Day 9 · Looking through the new codex | Aris · Day 3 · Meeting Elise",
+          "Riff hunted with the Echohunters and later made armor for the guild. When Killigan recognizes the emblem on Elise, he tells her about both of his father’s jobs.",
+          "Few of the local beasts have even heard of the guild, and here Elise thinks she’s come across a whole family of Bovolian Echohunters. Macsen tries to explain that only Killigan’s father was a hunter, but she cuts him off."
+        ]
+      ],
+      "reference"
+    ],
+    [
+      "riff",
+      "cabotte",
+      [
+        [
+          1,
+          "Two codices",
+          "Redroot · A childhood memory | Redroot Wilds · Day 9 · A parting gift",
+          "As a boy, Killigan used to leaf through his father’s old codex. It was mostly full of Echohunter business, but he still wishes he’d managed to save it when he left Redroot.",
+          "The hardcover codex Cabotte leaves him looks like a newer edition of Riff’s, divided into sections and still blank. Killigan thinks it’s a bit like a coloring book, only he has to draw the people and creatures he meets himself and write notes in the margins."
+        ],
+        [
+          1,
+          "Dinner at the inn",
+          "Redroot · A chat before breakfast | Redroot Wilds · Night of Day 8 · Talking about the pestilence with Cabotte",
+          "As Riff grew weaker, he spent most of the day asleep. Killigan remembers him losing his temper now and then, but his father had his impatient moments long before the pestilence reached Redroot.",
+          "When Cabotte hears that Riff died of the pestilence, he asks if Riff grew irritable while he was ill. He’s trying to find out if Riff showed any of the symptoms he saw in Bijouk.",
+          "At dinner at the inn, choose “Something to fill up on.”"
+        ]
+      ],
+      "reference"
+    ],
+    [
+      "riff",
+      "macsen",
+      [
+        [
+          2,
+          "His father’s trade",
+          "Aris · Night of Day 5 · Discussing the map in the dorm",
+          "One possibility Killigan considers is that his father enchanted the map before handing it on to him. After hearing Macsen out, he doubts Riff would have kept a talent like that from him all his life.",
+          "Macsen remembers Killigan saying that his father’s talents lay in practical crafts like smithing. Knowing how difficult it is for beasts to practice magic, he doubts the blacksmith could also have enchanted the map.",
+          "When studying the map, choose “Pa” before “Ma”"
+        ]
+      ],
+      "reference"
+    ],
+    [
+      "sierra",
+      "macsen",
+      [
+        [
+          2,
+          "The enchantment on the map",
+          "Aris · Night of Day 5 · Studying the map in the dorm | Night of Day 9 · Komoli examines it",
+          "Killigan remembers all the enchantment scrolls his mother made and her many trips to the Arcane Academy in Aris. When he and Macsen try to work out who could have enchanted the map, he settles on Sierra.",
+          "Macsen and Killigan suspect the enchantment involves aminetics, a school of magic that can manipulate souls. Komoli recognizes it too, but she also senses something else in the map. All she can tell is that it’s magical."
+        ],
+        [
+          2,
+          "The penalty for an overnight guest",
+          "Aris · Day 6, in Komoli’s office and over dinner that evening",
+          "When Sierra left Aris and never returned, Komoli assumed she’d gone home to spend time with her family and pursue her own research. Only when Killigan arrives in Aris does she learn her friend has died.",
+          "Macsen’s seen Komoli hand out much harsher punishments for smaller offenses. Over dinner, thinking of the trouble he got into for taking Killigan in, he’s grateful his teacher was such good friends with Killigan’s mother."
+        ]
+      ],
+      "reference"
     ]
   ],
   "topics": [
     [
-      0,
+      2,
       "Travel notes",
       "The codex and the sketchbook",
       [
         [
           "killigan",
           "Codex · Killigan and Cabotte",
-          "Killigan uses his codex to keep notes on the people he meets along the way. Writing about himself feels a little odd. Along with his hometown and his father’s name, he includes “Hates trees” on a line of its own."
+          "Killigan keeps notes in his codex about the people he meets, though writing about himself feels a little odd. Along with his hometown and his father’s name, he gives “Hates trees” a line of its own."
         ],
         [
           "macsen",
           "Aris · A sketch outside the tavern",
           "After meeting Killigan just once in the tavern, Macsen sits against the wall outside and sketches him from memory. Killigan’s chest was much broader than that, so Macsen scratches out his first attempt to start over."
         ]
+      ],
+      null,
+      [
+        1,
+        1
       ]
     ],
     [
@@ -2536,17 +3734,17 @@
         [
           "macsen",
           "Aris · Paying for meals at the tavern",
-          "Macsen figures his mage supplies can wait. He’d like to spend the money on Killigan’s meals for the rest of his stay in Aris."
+          "Macsen figures his mage supplies can wait and offers to pay for Killigan’s meals for the rest of his stay in Aris."
         ],
         [
           "zhokhar",
           "Aris · A fight at the tavern",
-          "Zhokhar considers Aris his turf. Convinced the visiting Bovolian is up to something, he tries to run Killigan out of town right in front of the tavern owner."
+          "Zhokhar considers Aris his turf. Convinced the visiting bovolian is up to something, he tries to run Killigan out of town right in front of the tavern owner."
         ],
         [
           "killigan",
           "Aris · Two conversations at the tavern",
-          "Killigan tells Macsen he’ll try to get used to accepting help, though he wishes Macsen wouldn’t insist so much on paying for his meals. When Zhokhar confronts him, Killigan starts by making it clear he has nothing to do with the Bovolians up in the mountains."
+          "Killigan tells Macsen he’ll try to get used to accepting help, though he wishes Macsen wouldn’t insist on paying for his meals. When Zhokhar confronts him, Killigan makes it clear he has nothing to do with the bovolians up in the mountains."
         ]
       ]
     ],
@@ -2620,7 +3818,7 @@
         [
           "taavi",
           "Crystal Plains · Third camp talk with Taavi",
-          "Taavi’s scales conduct magic so poorly that even at her best she can barely manage a few sparks. Macsen’s whole life revolves around magic, and sometimes she feels like he’s showing off just to spite her. Still, she turns down Killigan’s offer to talk to him about it."
+          "Taavi’s scales conduct magic so poorly that even at her best she can barely manage a few sparks. Macsen’s constant preoccupation with magic sometimes strikes her as showing off, but she turns down Killigan’s offer to talk to him about it."
         ],
         [
           "macsen",
@@ -2745,7 +3943,7 @@
         [
           "cabotte",
           "Spiceport City · Day 8 at the back of the wagon",
-          "Cabotte’s estimate of how much would fit assumed they’d pack the Marchanide way. Seeing the two struggle, he explains that his family has a few tricks for getting everything in."
+          "Cabotte assumed they’d pack the Marchanide way when he estimated how much would fit. Seeing the two struggle, he explains that his family has a few tricks for getting everything in."
         ],
         [
           "cookie",
@@ -2829,7 +4027,7 @@
         [
           "killigan",
           "Spiceport City · Day 8, Forest route",
-          "Zhokhar’s only account of how Banni got those scars and the holes in his fins comes from the crew. If the Va’Taur could do that to a captain who works for them, Killigan wonders what they might do to him or his friends."
+          "From what Zhokhar overheard, the Va’Taur may be responsible for Banni’s scars and the holes in his fins. Killigan wonders what they might do to him or his friends and hopes they haven’t caught Macsen or Taavi."
         ]
       ],
       "Forest route · Rules out Plaza route"
@@ -2842,7 +4040,7 @@
         [
           "banni",
           "Spiceport City · Day 8, at the edge of the plaza",
-          "Banni has long wanted to spend his life with Izashi. What hurts is how readily Izashi will put his life on the line for a few youngsters he barely knows when he still won’t commit to Banni after all their years together."
+          "Banni has long wanted to spend his life with Izashi. It hurts to see how readily Izashi risks his life for a few youngsters he barely knows when he still won’t commit to Banni after all their years together."
         ],
         [
           "izashi",
@@ -2877,7 +4075,7 @@
         [
           "killigan",
           "??? · The temple entrance and the following morning",
-          "On the way back to the temple with Ray, Killigan learns to tell the bell signals apart. When he can’t find Ray the next morning, Woodie figures Ray must still be helping out at the temple. He never heard the five rings that signal a counselor’s departure. Killigan, meanwhile, thinks back to where he first met Ray.",
+          "On the way back to the temple with Ray, Killigan learns to tell the bell signals apart. When Killigan can’t find Ray the next morning, Woodie figures Ray must still be helping out at the temple since he never heard the five rings that signal a counselor’s departure. Killigan thinks back to where he first met Ray.",
           "At the temple entrance"
         ],
         [
@@ -2935,7 +4133,7 @@
         [
           "ray",
           "??? · Cyren’s warning and morning worship the next day",
-          "When Cyren raises the alarm, Ray suspects the lichen has affected him again. The next morning, as shadowy figures crawl out of cracks in the sky above the temple, Ray cries out a name he’d always thought belonged in folktales."
+          "When Cyren raises the alarm, Ray suspects the lichen has affected him again. The next morning he recognizes the figures crawling out of cracks in the sky above the temple as daemons, creatures he thought existed only in folktales."
         ],
         [
           "macsen",
@@ -2957,13 +4155,13 @@
         [
           "ray",
           "??? · Talking about Kagu by the pool and Ismir the next day",
-          "Ray explains forgiveness with a simple example. If a neighbor breaks your pottery by accident, you should forgive them. He’s never considered that the same kindness might extend to him. When Killigan suggests he forgive himself, Ray echoes the thought aloud, “Forgiving myself…”",
+          "Ray explains that if a neighbor breaks your pottery by accident, you should forgive them. He’s never considered extending that same kindness to himself until Killigan suggests it, and he repeats the thought aloud.",
           "By the waterfall"
         ],
         [
           "killigan",
           "Spiceport City · Day 5, Guster’s story",
-          "When Guster’s friend prayed to Kagu to spare their clutchmates, the only answer was “Retribution.” When Killigan first woke up, he could barely recall what he’d learned. Now he asks Guster if he’s sure his friend had the right god in mind. He remembers that the Kagu the plumerians worshipped taught forgiveness.",
+          "When Guster’s friend prayed to Kagu to spare their clutchmates, the only answer was “Retribution.” Killigan could barely recall what he’d learned when he first woke up, but now he asks Guster if he’s sure his friend had the right god in mind. He remembers the Kagu the Plumerians worshipped as a god who taught forgiveness.",
           "Spiceport City"
         ],
         [
@@ -2972,6 +4170,11 @@
           "Sir Dion also uses the word “retribution” for the blow Izashi took in Taavi’s place. He admires the first mate’s swordsmanship and wit, yet believes Izashi fell under Killigan’s influence and deserved the punishment.",
           "On the boardwalk"
         ]
+      ],
+      null,
+      [
+        3.5,
+        1
       ]
     ],
     [
@@ -3019,6 +4222,11 @@
           "By the time they meet aboard ship, Killigan has to defend his claim that both his parents were bovolians. Dion insists no true bovolian could transform like that. He even points to the missing piece of Killigan’s horn that never grew back as proof.",
           "Spiceport City · Meeting again"
         ]
+      ],
+      null,
+      [
+        3,
+        2
       ]
     ],
     [
@@ -3034,7 +4242,7 @@
         [
           "dion",
           "Spiceport City · Day 8, deciding who dies first",
-          "Dion believes Killigan only dares to defy the Va’Taur time and again because he can count on Taavi to clean up his messes. That’s why he wants her executed first."
+          "Dion wants Taavi executed first because he believes Killigan only dares to keep defying the Va’Taur as long as he can count on her to clean up his messes."
         ],
         [
           "banni",
@@ -3056,10 +4264,288 @@
         [
           "zhokhar",
           "Blueleaf Grove · Day 9, at camp",
-          "Zhokhar remembers how viciously the first mate and the commander fought in the street. He suspects Dion had been looking for an excuse to kill Izashi all along. He can see why Banni lashed out at Killigan. The captain had just seen his best friend run through and didn’t dare blame the Va’Taur. Zhokhar urges Killigan to let go of the blame Banni put on him."
+          "From the way the first mate and the commander fought in the street, Zhokhar suspects Dion had been looking for an excuse to kill Izashi all along. He thinks Banni took his anger out on Killigan because he’d seen his best friend stabbed and didn’t dare blame the Va’Taur. He urges Killigan not to take the captain’s accusations to heart."
         ]
       ],
       "Camp talk · Talk to Zhokhar"
+    ],
+    [
+      2,
+      "Commentary",
+      "How Binini’s voice reaches the stands",
+      [
+        [
+          "binini",
+          "Aris · Day 9, the opening ceremony",
+          "Binini asks the spectators to notice how close he sounds from all the way across the arena. By the time they feel a little water in their ears, he’s ready to introduce the mages’ new hydronetics communication system."
+        ],
+        [
+          "macsen",
+          "Aris · Day 9, the Mage Pavillion",
+          "Macsen’s classes never went into much detail about spells like this, so he wants to spend his lunch break finding out how they work. Komoli suspects he’s after extra credit for tomorrow’s graduation exam. The spells are still experimental, she explains, and only experienced wizards and a few select mages get to learn them."
+        ],
+        [
+          "komoli",
+          "Aris · Day 9, the Mage Pavillion",
+          "Binini is forbidden to cast spells while serving his sentence, so other wizards make it look as if he’s casting theirs. Komoli admires his knack for getting the crowd excited. When she takes the stage, the audience is usually too terrified to make a sound."
+        ]
+      ],
+      "Lunch break · The Mage Pavillion"
+    ],
+    [
+      5,
+      "Messages",
+      "Sending messages by SCALD",
+      [
+        [
+          "binini",
+          "Spiceport City · Day 5, the library",
+          "Binini counts the SCALD among his finest inventions. It’s still experimental, and he gave it to Macsen because he thought the young mage would appreciate the ingenuity behind it."
+        ],
+        [
+          "macsen",
+          "Spiceport City · Dinner on Day 4 and the library on Day 5",
+          "To Macsen, using the SCALD is a lot like sending mail without pen and paper. He’s only supposed to use it to contact Komoli and Binini, but he’s willing to try reaching a sailor he’s never met if it might help Taavi find her mother."
+        ],
+        [
+          "komoli",
+          "Spiceport City · Day 7, the beach",
+          "Komoli’s enchantment lets her and Binini see roughly where each traveler is on the SCALD, even once they’re back in Aris. She says knowing which way to aim will help them send messages without interference from other constructs."
+        ]
+      ]
+    ],
+    [
+      5,
+      "Beach",
+      "A third school of magic in the beads",
+      [
+        [
+          "zhokhar",
+          "Spiceport City · Day 7, getting their clothes back",
+          "Zhokhar is the first to notice a tiny bead in his clothes. As Komoli explains how it wards off the pestilence, the pleased look on her face tells him she’s leaving something out."
+        ],
+        [
+          "binini",
+          "Spiceport City · Day 7, debating what went into the enchantment",
+          "Komoli names only arcanics and hydronetics, but Binini can smell aminetics too. He says he’s half Insi and can pick up even the faintest trace, especially with something like five beads sewn into his bikini."
+        ],
+        [
+          "macsen",
+          "Spiceport City · Day 7, recalling a textbook",
+          "Binini cites the textbooks Komoli left in her lab, and Macsen remembers the passage. Mages can cast spells through their own scales, but using traces of someone else’s fur or scales from their clothes makes this a form of aminetics."
+        ],
+        [
+          "killigan",
+          "Spiceport City · Day 7, asking about the risks",
+          "Killigan wants to know why Komoli used magic she forbids her students to practice, and on their clothes without even asking. When she asks him to take her word that it’s safe, he invites her to join them for a swim and see if the beads are waterproof."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Fighting alone",
+      "How Elise lost her arm",
+      [
+        [
+          "elise",
+          "Aris · Day 3, talking about her arm at the bathhouse",
+          "Elise remembers how hard it was to get used to losing an arm. Looking back, she’s grateful it gave her a reason to spend years finding out just what an arm made of magic can do."
+        ],
+        [
+          "macsen",
+          "Aris · Day 11, on the balcony at the banquet",
+          "Macsen admits Elise was far better at magic than he was. Even as a new recruit, she was sure she could handle rogue echoes alone. Macsen believes refusing help cost her an arm and made things harder for the whole band."
+        ],
+        [
+          "killigan",
+          "Aris · Day 11, on the balcony at the banquet",
+          "Killigan worries that if he’s the only one who can touch a dreadstone, he’ll put his friends in danger by bringing them along. It reminds Macsen of the way Elise used to think. He tells Killigan that he and Taavi have already decided to see the journey through with him."
+        ]
+      ]
+    ],
+    [
+      3.5,
+      "The informant",
+      "What the Echohunters heard",
+      [
+        [
+          "elise",
+          "Crystal Plains · Day 10, a conversation at the outpost",
+          "Elise says the Echohunters usually have the echoes on the plains under control. This time they’re facing creatures as powerful as the one that took her arm. An informant told her the trouble started at the Va’Taur camp and showed her the way there himself."
+        ],
+        [
+          "zhokhar",
+          "Crystal Plains · Day 10, the confrontation at the outpost",
+          "Sir Dion recognizes the big fellow his men beat a few days ago. Zhokhar claims he let them win that easily to get them to drop their guard. Then he tells Dion he’s the one who led the Echohunters to the outpost."
+        ],
+        [
+          "taavi",
+          "Crystal Plains · Day 13, after Killigan wakes up",
+          "The night they rescued Zhokhar, Taavi made a plan with him while Killigan slept. She told Zhokhar to punch a few crystals to stir up the echoes, then lead the Echohunters to the outpost when they came running. She worried Killigan wouldn’t get angry enough to break through if he knew help was coming."
+        ]
+      ],
+      null,
+      [
+        3,
+        2
+      ]
+    ],
+    [
+      5,
+      "Kagu’s emblem",
+      "The circle on Plumerian artifacts",
+      [
+        [
+          "ray",
+          "??? · Talking about the emblem by the pool",
+          "Ray says the emblem commemorates the day Kagu entrusted the land to the Plumerians. Their ancestors forgave Kagu even though it cost them the ability to fly, and Ray believes their descendants should extend the same forgiveness to those who wrong them."
+        ],
+        [
+          "guster",
+          "Spiceport City · Day 5, recognizing Kagu’s emblem",
+          "Guster remembers seeing Kagu’s circular emblem on many of his friend’s belongings. It was almost identical to the one on Plumerian artifacts. What happened to that family left Guster with a deep hatred of Kagu, though he doubts anyone can know for certain what the god intended."
+        ],
+        [
+          "killigan",
+          "Spiceport City · Day 5, the third question in the library quiz",
+          "Killigan remembers that the Kagu the Plumerians worshipped taught forgiveness. He wonders if Guster’s friend prayed to a different god. When he hears how closely the emblems match, he can’t imagine what could have changed Kagu so much."
+        ]
+      ],
+      null,
+      [
+        3.5,
+        1
+      ]
+    ],
+    [
+      5,
+      "Next semester",
+      "Plans after the beach trip",
+      [
+        [
+          "komoli",
+          "Spiceport City · Day 7, on the way back from the beach",
+          "Komoli is eager to get back to Aris to prepare for next semester. She’ll also be coordinating the efforts of graduate mages and Echohunters in response to reports of daemons across the region."
+        ],
+        [
+          "binini",
+          "Spiceport City · Day 7, on the way back from the beach",
+          "Even before leaving for Aris, Binini has six inventions in mind that would harness daemon magic. Several call for Komoli’s tools for dissecting daemons, a little payback for tampering with his things."
+        ],
+        [
+          "guster",
+          "Spiceport City · Day 7, on the way back from the beach",
+          "Daemons may be weaker now than they were in the past, but Guster wants mages to be ready to care for the wounded after a battle. He’s staying in Spiceport to plan his courses."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Honeysuckle",
+      "A welcome-home gift for Sierra",
+      [
+        [
+          "riff",
+          "Redroot · The kitchen table",
+          "His son is itching to get going, but Riff takes his time listing all the other flowers Sierra likes. He gets as far as alfalfa and agrees they should go. Then he adds, “It was definitely alfalfa.”"
+        ],
+        [
+          "killigan",
+          "Redroot · Before the Harvest Dance",
+          "Killigan buries his snout in the heap of flowers in the steel shield. When Riff says Sierra’s been away so long he nearly forgot her favorite flower, his son has the answer ready. It’s always been honeysuckle."
+        ],
+        [
+          "sierra",
+          "Redroot · The Harvest Dance | Aris · Day 7 · A talk at the shipyard",
+          "Honeysuckle was Sierra’s favorite flower. By the time they reached the top of a hill, Killigan would be so tired she’d have to give him a ride on her shoulders. Back down in the honeysuckle fields, he had energy to spare."
+        ]
+      ],
+      null,
+      [
+        1,
+        2
+      ]
+    ],
+    [
+      2,
+      "Scrolls",
+      "Magic research through a child’s eyes",
+      [
+        [
+          "sierra",
+          "Aris · Examining scrolls on Day 1, a talk in the dorm on Day 5 and the lab on the night of Day 9",
+          "Sierra made a great many enchantment scrolls, and her son still remembers the incantations written on them. As for what she and Komoli did at the Academy, “magic experiments” was all the explanation she gave him as a child."
+        ],
+        [
+          "killigan",
+          "Aris · Day 7 · A talk at the shipyard",
+          "Killigan remembers his mother going away for months at a time, but what stands out is how she took him hiking when she was home. When Taavi tells him her mother studied magic too, he asks if she was a mage."
+        ],
+        [
+          "taavi",
+          "Aris · Day 7 · A talk at the shipyard",
+          "Every spell Taavi’s mother tried to cast fizzled out. Eventually she spent a fortune on scrolls and set about working out how they functioned. During the time they lived together, that left her hardly a moment to spend with Taavi."
+        ]
+      ]
+    ],
+    [
+      2,
+      "Treasure map",
+      "The treasure at the end of the trail",
+      [
+        [
+          "riff",
+          "Redroot · Riff’s last wishes",
+          "Riff only learned a few days ago that it was a treasure map. He could have sworn he heard Sierra’s spirit urging him to find it, and when he did, it was glowing like fire. She’d led him to Redroot much the same way years before. The treasure that came of that trip, he says, was his son."
+        ],
+        [
+          "komoli",
+          "Aris · Day 11 · A conversation at the banquet",
+          "Komoli is more interested in how Sierra enchanted the map than in where it leads. She suspects her friend used aminetics, a form of magic that can manipulate souls, and wonders why Sierra would do that with no one else around."
+        ],
+        [
+          "guster",
+          "Aris · Day 11 · A conversation at the banquet",
+          "Guster is sure a mage as accomplished as Sierra had her reasons. He suspects she wanted her son to make lasting friends and allies along the way."
+        ],
+        [
+          "binini",
+          "Aris · Day 11 · A conversation at the banquet",
+          "Binini is convinced the secret to tremendous power awaits at the end of the trail. If he weren’t facing possible execution, he’d go after it himself. Killigan points out that the map only works in his own hands. Binini doubts that’ll stop him."
+        ]
+      ],
+      null,
+      [
+        1,
+        1
+      ]
+    ],
+    [
+      2,
+      "Experiments",
+      "Consent at the Arcane Academy",
+      [
+        [
+          "sierra",
+          "Aris · Day 10, Komoli on her work with Sierra",
+          "Komoli still regrets the experiments she and Sierra never got to run. In her view, the results could have advanced several schools of magic. She remembers Sierra putting the welfare of the people involved first."
+        ],
+        [
+          "killigan",
+          "Aris · Day 10, in the underground lab",
+          "Komoli promises to meet his every need, but Killigan can’t even see the morning sun from her lab. When he tells her how much there is to learn outside the Academy, she recognizes Sierra in his words."
+        ],
+        [
+          "komoli",
+          "Aris · Day 10, in the hall, and Day 11, at the banquet",
+          "Komoli tells Guster she needs to keep Killigan at the Academy to find out what caused the changes in his body. Only when she apologizes to Killigan does she admit how afraid she was of losing Sierra a second time."
+        ],
+        [
+          "guster",
+          "Aris · Day 10, funding for the underground expansion",
+          "When Guster and the other Headwizards approved funding to expand the labs underground, they had no idea the experiments would put students at risk. As for studying the changes in Killigan’s body, Guster insists that the decision belongs to Killigan alone."
+        ]
+      ]
     ]
   ],
   "regions": [
@@ -3079,7 +4565,7 @@
           1,
           "The job at the lumberyard",
           "Redroot Wilds · Memories on the mountain road",
-          "Killigan would have left the lumberyard in a heartbeat if a better job had come along. His father insisted he take up logging. The family needed the money, and he hoped that if Killigan put his strength to work felling trees, he’d get into fewer fights."
+          "Killigan would have left the lumberyard if a better job had come along. Riff insisted he take up logging because the family needed the money and he hoped his son would get into fewer fights if he put his strength to work felling trees."
         ],
         [
           2,
@@ -3225,7 +4711,8 @@
       "Finding the way",
       "Before the match",
       "An answer on the balcony",
-      "Boardwalk"
+      "Boardwalk",
+      "Tavern"
     ],
     [
       "First meeting",
@@ -3426,6 +4913,130 @@
     [
       "Old friends",
       "Clash"
+    ],
+    [
+      "Lodging",
+      "Banquet",
+      "A promise"
+    ],
+    [
+      "Report",
+      "Research",
+      "Enchantment class",
+      "Outside the dorm"
+    ],
+    [
+      "Finding someone"
+    ],
+    [
+      "Clothing"
+    ],
+    [
+      "Returning a favor",
+      "Quiz"
+    ],
+    [
+      "Old times",
+      "Demonstration"
+    ],
+    [
+      "Lunch break"
+    ],
+    [
+      "A trade",
+      "New clothes"
+    ],
+    [
+      "Craftsmanship",
+      "Colleagues",
+      "Repairs",
+      "Dinner"
+    ],
+    [
+      "Studies",
+      "Duty",
+      "News",
+      "Competition"
+    ],
+    [
+      "Sparring",
+      "Names",
+      "Dinner",
+      "Reunion"
+    ],
+    [
+      "The way through"
+    ],
+    [
+      "Guide"
+    ],
+    [
+      "Taking sides"
+    ],
+    [
+      "Research",
+      "The arrow"
+    ],
+    [
+      "Trial",
+      "Eyes",
+      "Messages",
+      "At the inn",
+      "Rain"
+    ],
+    [
+      "Duties",
+      "Swimming",
+      "The quiz"
+    ],
+    [
+      "A candidate",
+      "Assistant"
+    ],
+    [
+      "Enchanted beads"
+    ],
+    [
+      "Road trip",
+      "Settling down",
+      "First meeting"
+    ],
+    [
+      "Chores",
+      "Under the tree",
+      "Pauldron",
+      "Boots",
+      "A partner"
+    ],
+    [
+      "Travel",
+      "Plaza",
+      "Family"
+    ],
+    [
+      "Lab",
+      "Experiments"
+    ],
+    [
+      "Visits",
+      "Library"
+    ],
+    [
+      "Academy"
+    ],
+    [
+      "Guild"
+    ],
+    [
+      "Codices",
+      "Dinner"
+    ],
+    [
+      "Trade"
+    ],
+    [
+      "Enchantment",
+      "Dinner"
     ]
   ],
   "hints": {
@@ -3450,8 +5061,7 @@
       [
         "Self-portrait",
         "Job",
-        "Extra page",
-        "Family"
+        "Extra page"
       ]
     ],
     "macsen": [
@@ -3629,6 +5239,96 @@
         "Crew",
         "Later entry"
       ]
+    ],
+    "komoli": [
+      [
+        "Office hours",
+        "Youth",
+        "Lab",
+        "Tests",
+        "Academy",
+        "Travel plans",
+        "Artifacts",
+        "Student accounts",
+        "Time off"
+      ],
+      [
+        "First entry",
+        "Later entry"
+      ]
+    ],
+    "binini": [
+      [
+        "Quarters",
+        "Family",
+        "Craft",
+        "Modifications",
+        "Travel clothes",
+        "Tailoring",
+        "Teaching",
+        "Flyers",
+        "Beach"
+      ],
+      [
+        "First entry",
+        "Messages"
+      ]
+    ],
+    "elise": [
+      [
+        "Studies",
+        "Belt",
+        "Rules",
+        "Result",
+        "Bounties",
+        "New recruit",
+        "Childhood",
+        "Time off"
+      ],
+      [
+        "First entry"
+      ]
+    ],
+    "riff": [
+      [
+        "Trade",
+        "Family expenses",
+        "Craftwork",
+        "Family history",
+        "Church",
+        "Turns of phrase",
+        "Back room",
+        "Pastime",
+        "Advertising"
+      ],
+      [
+        "First entry"
+      ]
+    ],
+    "sierra": [
+      [
+        "Trade routes",
+        "Plaza",
+        "Scrolls",
+        "Parties",
+        "Family history",
+        "Wristband"
+      ],
+      [
+        "First entry"
+      ]
+    ],
+    "guster": [
+      [
+        "Academy",
+        "Morning walk",
+        "An old friend",
+        "A memory",
+        "Faith",
+        "Time off",
+        "Classes"
+      ],
+      []
     ]
   }
 }
