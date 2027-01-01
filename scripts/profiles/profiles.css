@@ -245,7 +245,8 @@ fieldset [aria-pressed=true],#entries a[aria-current]{background:var(--gold);col
 #find-links small { flex: none; font-size: 13px; color: var(--find-accent); border: 1px solid currentColor; border-radius: 5px; padding: 1px 6px; }
 #find-links a::after { content: "›"; margin-left: auto; color: var(--find-accent); }
 #find-links a:is(:hover,:focus-visible) { background: color-mix(in srgb,var(--find-accent) 9%,transparent); }
-html:has(#cast-find[open]) { overflow: hidden; }
+/* WebKit scrolls the page to reveal the selected query if the header offset applies to the dialog. */
+html:has(#cast-find[open]) { overflow: hidden; scroll-padding-top: 0; }
 @media (max-width:480px) {
   #cast-search { width: 40px; }
   #cast-find { margin-top: max(12px, env(safe-area-inset-top)); }
