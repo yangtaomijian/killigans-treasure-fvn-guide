@@ -82,22 +82,26 @@ include-after-body:
 
 ## 攻略与版本 {#guide-versions .update-group .major-update}
 
+### 人物志改版 {#profile-search}
+
+<time datetime="2027-01-01">2027 年 1 月 1 日</time>
+
+- [人物志](guide/profiles.html)按生平、性格与习惯、人际关系等分节。几位角色对同一件事各有说法时，相关记述分别收在各自的条目里。
+- 站内搜索已收录人物志全文，点选结果可直接跳到相应段落。人物资料和搜索结果会提到后续剧情与可选分支，不再按地区隐藏。
+
 ### 新增六位角色的资料和徽章 {#cast-expansion}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>
 
-- [人物志](guide/profiles.html)新增 Riff、Sierra、Elise、Komoli、Binini 和 Guster，页尾的「人物索引」可以查到全部十六位角色。留言或回复时也能选用这六位的角色徽章。
-- 「学院与公会」新增一组对读「实验」，收录了 Sierra、Killigan、Komoli 和 Guster 对学院实验的看法。
-- 「消息来源」等七组对读按地区分段显示。读完水晶平原第 10 天就能看当时的两份说法，重返平原后才会显示余下的内容。
+- [人物志](guide/profiles.html)新增 Riff、Sierra、Elise、Komoli、Binini 和 Guster，收录的角色增至十六位。留言或回复时也能选用这六位的角色徽章。
+- 补充了 Sierra、Killigan、Komoli 和 Guster 对学院实验的看法，也交代了猎人公会如何得知水晶平原的异状。
 
-### 人物志与人物对读 {#character-profiles}
+### 首批十位角色的人物志 {#character-profiles}
 
 <time datetime="2027-01-01">2027 年 1 月 1 日</time>
 
-- [人物志](guide/profiles.html)收录了 Killigan 等十位角色的经历、彼此的关系和 Killigan 的手写笔记。在「人物对读」里可以对照几个人对同一件事的看法，也能沿着旅程回顾 Killigan、Macsen、Taavi 和 Zhokhar 各自的变化。
-- 在「剧透保护」里选好已读完的地区，后续剧情和可选分支会保持折叠，切换人物或语言时仍沿用当前标签页的设置。
-- 在站内搜索角色名，结果中会优先显示对应的人物资料。
-- 重新选择「初识」会收起单独展开的剧情，往返于人物资料和人物对读时也能接着看上次选的话题。
+- [人物志](guide/profiles.html)首批收录了 Killigan 等十位角色的经历、彼此的关系和 Killigan 的笔记。
+- 在站内搜索角色名时，对应的人物资料会排在前面。
 
 ### Public 0.58c · 攻略勘误 {#corrections-058c}
 

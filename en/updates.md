@@ -82,22 +82,26 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Guide content and releases {#guide-versions .update-group .major-update}
 
+### Character profiles and search {#profile-search}
+
+<time datetime="2027-01-01">January 1, 2027</time>
+
+- The [profiles](guide/profiles.html) now have separate sections for biography, personality, relationships and more. When characters give different accounts of the same event, each account appears in that character’s profile.
+- Site search now covers the full text of all profiles and links directly to matching passages. Profiles and search results can reveal later events and optional scenes regardless of which regions you’ve visited.
+
 ### Six more character profiles and badges {#cast-expansion}
 
 <time datetime="2027-01-01">January 1, 2027</time>
 
-- [Cast](guide/profiles.html) now includes Riff, Sierra, Elise, Komoli, Binini and Guster. The character index at the bottom lists all sixteen profiles. You can also choose any of the six new badges when posting a comment or reply.
-- **Experiments** brings together Sierra’s, Killigan’s, Komoli’s and Guster’s views on the research at the Arcane Academy.
-- Seven comparisons now open in stages. In **The informant**, you can read two accounts after Day 10 on the Crystal Plains. The rest stays hidden until you return to the plains.
+- The [cast](guide/profiles.html) grew to sixteen with the addition of Riff, Sierra, Elise, Komoli, Binini and Guster. Their badges are available for comments and replies.
+- The profiles cover how Sierra, Killigan, Komoli and Guster viewed the Academy’s experiments and how the Echohunters Guild learned of the trouble on the Crystal Plains.
 
-### Character profiles and comparisons {#character-profiles}
+### The first ten character profiles {#character-profiles}
 
 <time datetime="2027-01-01">January 1, 2027</time>
 
-- [Cast](guide/profiles.html) brings together ten character profiles, their relationships and Killigan’s notes. Open **Compare** to see how different characters remember the same event or follow how Killigan, Macsen, Taavi and Zhokhar change over the course of the journey.
-- Choose the last region you finished under **Spoilers** to keep later events and optional scenes hidden. Your choice carries over when you switch characters or languages in the same tab.
-- Search the guide for a character by name to find their profile at the top of the results.
-- Selecting **Introductions** again hides scenes you opened individually. When you return to **Compare** from a profile, the last topic you chose stays selected.
+- The first ten [profiles](guide/profiles.html) covered the characters’ lives and relationships and included Killigan’s notes.
+- When you search for a character by name, their profile appears at the top of the results.
 
 ### Public 0.58c · Guide corrections {#corrections-058c}
 

@@ -158,7 +158,10 @@ aside{max-height:calc(100dvh - var(--top) - 40px);overflow:auto;scrollbar-width:
  .library{gap:4px}.library a{font-size:13px;min-height:77px}.library .face{width:37px;height:37px}
 }
 @media(max-width:370px){.library{grid-template-columns:repeat(3,1fr)}}
-dialog.finder{width:min(610px,94vw)}
+html:has(dialog.finder[open]){overflow:hidden;overscroll-behavior:none;scrollbar-gutter:stable}
+dialog.finder{width:min(610px,94vw);overscroll-behavior:contain}
+dialog.finder::backdrop{touch-action:pinch-zoom}
+.finder #results{overscroll-behavior:contain}
 .finder input{position:sticky;top:-2px;z-index:2;background:var(--card)}
 .finder .tool{padding:13px 2px;align-items:flex-start;font-weight:600;line-height:1.5}
 .finder .tool small{display:block;color:var(--dim);line-height:1.65;margin-top:4px;font-weight:400;font-size:14px}

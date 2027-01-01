@@ -276,7 +276,12 @@ function loadGuide(){
  if(pending||catalog||!FOLIO.guide)return
  pending=Promise.resolve().then(()=>FOLIO.guide()).then(rows=>{
   catalog=rows.filter(r=>r.href&&!/^(?:javascript|data):/i.test(r.href)).map(r=>({to:r.href,label:uniq([r.title,r.section].filter(Boolean)).join(' · '),hay:canon([r.title,r.section,r.text].join(' '))}))
-  if(modal.open&&$('#results'))results()
+  const box=$('#results')
+  if(modal.open&&box){
+   const offset=box.scrollTop
+   results()
+   box.scrollTop=offset
+  }
  }).catch(()=>{pending=null})
 }
 function results(){
@@ -327,13 +332,29 @@ function search(){
  results();const input=$('#drawer input');input.oninput=results;input.focus({preventScroll:true})
 }
 
+function onBackdrop(e){
+ if(e.target!==modal)return false
+ const r=modal.getBoundingClientRect()
+ return e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom
+}
+// A drag can end in a click when the background cannot scroll.
+let backdropTap=null
+modal.addEventListener('pointerdown',e=>{
+ backdropTap=modal.classList.contains('finder')&&onBackdrop(e)?[e.clientX,e.clientY]:null
+})
+function checkDrag(e){
+ if(backdropTap&&Math.hypot(e.clientX-backdropTap[0],e.clientY-backdropTap[1])>8)backdropTap=null
+}
+modal.addEventListener('pointermove',checkDrag)
+modal.addEventListener('pointerup',checkDrag)
+modal.addEventListener('pointercancel',()=>{backdropTap=null})
 function navigate(h){if(modal.open)modal.close();if(location.hash===h)route();else location.hash=h}
 document.addEventListener('click',e=>{
  const a=e.target.closest('a')
  if(a&&a.getAttribute('href').startsWith('#')&&!e.metaKey&&!e.ctrlKey&&!e.altKey&&!e.shiftKey){e.preventDefault()
   if(a.closest('.library')&&a.hash==='#'+key){modal.close();revealPerson(rail.querySelector('[aria-current]'),true);return}
   navigate(a.hash);return}
- if(e.target===modal){let r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close()}
+ if(onBackdrop(e)&&(!modal.classList.contains('finder')||backdropTap))modal.close()
  const b=e.target.closest('button');if(!b)return
  let d=b.dataset
  if(b.id==='people'||b.id==='directory')directory()
