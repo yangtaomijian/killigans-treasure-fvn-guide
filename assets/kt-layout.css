@@ -483,3 +483,14 @@
 main a[id^="blueleaf-day"]:empty {
   scroll-margin-top: calc(var(--kt-mobile-header-height, 68px) + 10px);
 }
+
+/* Reserve the fixed header until Quarto measures it and sets inline padding. */
+@media (scripting: enabled) and (min-width: 992px) { html body.nav-fixed {padding-top: 67px;} }
+
+/* Reserve the taller of the two reading controls until they mount. */
+@media (scripting: enabled) {
+  #quarto-document-content .kt-page-breadcrumb { min-height: 2.25rem; }
+}
+@media (scripting: enabled) and (max-width: 767.98px), (scripting: enabled) and (pointer: coarse) {
+  #quarto-document-content .kt-page-breadcrumb { min-height: 44px; }
+}

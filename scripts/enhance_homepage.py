@@ -34,7 +34,19 @@ for locale,prefix in [('zh',''),('en','en/')]:
 </script>
 </head>''',1)
  t=t.replace('</head>','\n'.join(f'<link rel="stylesheet" href="{depth}assets/home/{x}.css">'for x in CSS)+'\n</head>',1)
- t=t.replace('</body>',''.join(f'<script src="{depth}assets/home/{x}.js"></script>'for x in ['experience','approach','tabs','map-loader'])+'\n</body>',1)
+ # A streamed response can paint the book before its last panel arrives.
+ book='<section id="kt-reading" class="level2 v5-book">'
+ assert t.count(book)==1
+ t=t.replace(book,book+'<script>document.currentScript.parentElement.classList.add("v9-tabs")</script>',1)
+ t=t.replace('</head>','''<style>
+ #kt-reading.v9-tabs { --book-ready: 0; }
+ #kt-reading.v9-tabs .kt-home-entry:not([role]) ~ .kt-home-entry { display: none; }
+ </style></head>''',1)
+ # Apply the saved tab as soon as the book is parsed, before scene scripts load.
+ tabs='\n'.join((SITE/f'assets/home/{name}.js').read_text() for name in ('tabs','approach'))
+ assert t.count('</main>')==1 and '</script' not in tabs.lower()
+ t=t.replace('</main>','</main><script>'+tabs+'</script>',1)
+ t=t.replace('</body>',''.join(f'<script src="{depth}assets/home/{x}.js"></script>'for x in ['experience','map-loader'])+'\n</body>',1)
  t=t.replace('</body>',f'<script defer src="{depth}assets/portrait-blink/blink.js"></script>\n</body>',1)
  assert '私人原型'not in t and 'Private prototype'not in t
  p.write_text(t)
