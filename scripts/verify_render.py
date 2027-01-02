@@ -52,9 +52,9 @@ PUBLIC_ASSETS.update(release_assets)
 from hashlib import sha256
 def verify_reader():
     from reader.reader_assets import bundles
-    from reader import reader_upgrade, community
+    from reader import reader_upgrade, community, folio_feedback
     reader = SITE / 'scripts/reader'
-    for name, data in (*bundles(), *reader_upgrade.bundles(), *community.bundles()):
+    for name, data in (*bundles(), *reader_upgrade.bundles(), *community.bundles(), *folio_feedback.bundles()):
         rel = Path('assets/reader') / name
         if (OUTPUT / rel).read_bytes() != data:
             raise ValueError(f'Mismatched reader asset {rel}')

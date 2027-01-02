@@ -59,6 +59,10 @@ This page tracks additions and corrections to the guide. Dates refer to guide up
 
 ## Discussions {#discussion-updates .update-group}
 
+### <time datetime="2027-01-02">January 2, 2027</time> {#private-feedback-location}
+
+- Open “Private feedback” from the contents of character profiles and world guide entries to include a link to the current section. You can remove the link before sending. You can also report an issue with the selected location on the map.
+
 ### <time datetime="2026-12-30">December 30, 2026</time> {#discussion-source}
 
 - Choose from 10 **character badges** and pick a color. The pixel portrait and character name appear next to your name on comments and replies.

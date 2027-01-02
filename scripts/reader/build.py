@@ -87,7 +87,7 @@ for page in ROOT.rglob('*.html'):
         pos = text.index('if (window.__' + SITE + 'FeedbackDialog)')
         start = text.rindex('<script', 0, pos)
         end = text.index('</script>', pos)
-        text = text[:start] + feedback + reader_assets.paragraph_form(text[start:end]) + text[end:]
+        text = text[:start] + feedback + text[start:end] + text[end:]
     text = reader_assets.mobile_links(mobile, page, text)
     text = reader_assets.protect_return(text, home)
     page.write_text(text, encoding='utf8')
@@ -107,3 +107,6 @@ icon_fonts.apply(ROOT)
 
 import reading_peek
 reading_peek.apply(ROOT, script("reading-peek.js"))
+
+import folio_feedback
+folio_feedback.install(ROOT)

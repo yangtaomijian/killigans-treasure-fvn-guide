@@ -205,8 +205,25 @@ function relation(rows,i){
  const family=fi<0?'':'<a class="inner family" href="#'+key+'/s'+fi+'">'+tr('家庭资料','Family')+' '+icon('arrow')+'</a>'
  return choices+family+'<div class="reldetail"><h3>'+otherName+'</h3>'+direct+(back?'<details class="flip"><summary>'+icon('down')+' '+(en?'From '+otherName+'’s perspective':otherName+' 的视角')+'</summary>'+back+'</details>':'')+other+'</div>'
 }
-function nav(){
- return contents.map(([id,t,i])=>'<a href="#'+key+'/'+id+'" class="'+(i!=null?'sub':'sect')+'" data-parent="'+(i??id)+'">'+(i==null?'<span>'+(id==='start'?'':sections.indexOf(id)+1)+'</span>':'')+t+'</a>').join('')
+// Resolve the visible section when the reader opens feedback. The last
+// visited hash may still point to a search result or an earlier chapter.
+window.folioLocation = function(button){
+ const fromDrawer = modal.contains(button)
+ const opener = fromDrawer ? $('#navpick') : button
+ if(fromDrawer) modal.close()
+ const cutoff = $('header').offsetHeight + 55
+ const [id, title, parent] = contents.filter(([id]) =>
+   document.getElementById(id)?.getBoundingClientRect().top <= cutoff).at(-1) || contents[0]
+ const peer = id === 'bond' && selected ? selected : ''
+ const section = parent ? contents.find(([i]) => i === parent)?.[1] : ''
+ const label = [NAMES[key], section, title, peer && NAMES[peer]].filter(Boolean).join(' · ')
+ const hash = '#' + key + (id === 'start' ? '' : '/' + id) + (peer ? '/' + peer : '')
+ return {id:hash, label, opener}
+}
+function nav(drawer=false){
+ const feedback='<button type="button" class="folioFeedback" aria-haspopup="dialog">'+tr('私下反馈','Private feedback')+'</button>'
+ const links=contents.map(([id,t,i])=>'<a href="#'+key+'/'+id+'" class="'+(i!=null?'sub':'sect')+'" data-parent="'+(i??id)+'">'+(i==null?'<span>'+(id==='start'?'':sections.indexOf(id)+1)+'</span>':'')+t+'</a>').join('')
+ return drawer ? feedback+links : links+feedback
 }
 // Use the displayed heading, not the last hash visited or a search query.
 const shareNotice=document.createElement('div')
@@ -462,7 +479,7 @@ document.addEventListener('click',e=>{
  if(b.id==='people'||b.id==='directory')directory()
  if(b.id==='close')modal.close()
  if(b.id==='settings')settings()
- if(b.id==='navpick')dialog(tocLabel,'<nav class="toc">'+nav()+'</nav>')
+ if(b.id==='navpick')dialog(tocLabel,'<nav class="toc">'+nav(true)+'</nav>')
  if(b.id==='find')search()
  if(b.id==='bios')directory(true)
  if(b.dataset.plate)guide?.plate(b.dataset.plate)
@@ -482,7 +499,7 @@ document.addEventListener('click',e=>{
  }
 })
 modal.onclose=()=>{if(!modal.open)$('#drawer').replaceChildren()}
-document.addEventListener('keydown',e=>{if(e.key==='/'&&!modal.open&&!e.metaKey&&!e.ctrlKey){e.preventDefault();search()}})
+document.addEventListener('keydown',e=>{if(e.key==='/'&&!document.querySelector('dialog[open]')&&!e.metaKey&&!e.ctrlKey){e.preventDefault();search()}})
 history.scrollRestoration='manual'
 addEventListener('scroll',progress,{passive:true})
 addEventListener('hashchange',route)

@@ -144,5 +144,12 @@ points.onfocusin=e=>{
  const t=book[e.target.dataset.id];if(t&&z>1&&(Math.abs(t.x-cx)*scale>w/2-60||Math.abs(t.y-cy)*scale>h/2-64)){cx=t.x;cy=t.y;draw()}
 }
 render(location.hash.slice(1))
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!menu.open&&z>1)reset()})
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('dialog[open]')&&z>1)reset()})
 new ResizeObserver(draw).observe(view)
+
+// Use the selected place, stone or route stage even on a fresh visit with no hash.
+window.folioLocation = opener => ({
+ id: '#' + current.id,
+ label: tr('大陆地图', 'World Map') + ' · ' + current.name,
+ opener
+})

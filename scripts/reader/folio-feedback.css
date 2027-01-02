@@ -1,0 +1,43 @@
+:root {
+  --kt-bg: var(--paper);
+  --kt-surface: var(--card);
+  --kt-surface-hover: var(--tint);
+  --kt-surface-muted: var(--tint);
+  --kt-text: var(--ink);
+  --kt-heading: var(--strong);
+  --kt-border-strong: var(--line);
+  --kt-text-muted: var(--dim);
+  --kt-link: var(--link);
+  --kt-link-hover: var(--accent);
+  --kt-radius-md: 12px; --kt-radius-sm: 8px;
+}
+.folioFeedback { display: none; }
+.hasFeedback .toc .folioFeedback {
+  display: block; margin-top: .8em; padding: .8em 1em; min-height: 44px; width: 100%;
+  text-align: left; border-top: 1px solid var(--line); color: var(--link);
+}
+.toc .folioFeedback:hover, .linkedLocation button:hover { text-decoration: underline; }
+footer { flex-wrap: wrap; }
+footer span { flex: 1 1 6em; }
+.linkedLocation {
+  display: flex; align-items: center; gap: .7em; justify-content: space-between;
+  color: var(--strong); background: var(--tint); font-size: .9em;
+  border-radius: 8px; padding: .2em .85em; overflow-wrap: anywhere;
+}
+.linkedLocation button { flex: none; color: var(--link); min-height: 44px; max-width: 42%; }
+#drawer .toc .folioFeedback {
+  margin: 0 0 .4em; border-top: 0; border-bottom: 1px solid var(--line);
+}
+
+/* The map has a separate palette and search form. */
+body:has(.atlas) {
+  --strong: var(--ink); --link: var(--green); --dim: var(--muted);
+  --line: var(--edge); --tint: color-mix(in srgb, var(--green) 8%, var(--paper));
+  --kt-bg: var(--paper); --kt-text: var(--ink); --kt-heading: var(--ink);
+  --kt-text-muted: var(--muted); --kt-border-strong: var(--edge); --kt-link: var(--green);
+  --kt-surface: var(--paper); --kt-surface-muted: var(--tint);
+}
+#info + .kt-feedback-slot { display: block; margin-top: 1em; border-top: 1px solid var(--edge); width: 100%; text-align: left; }
+body:has(.atlas) .kt-feedback-form { align-items: normal; font-size: inherit; font-weight: normal; }
+body:has(.atlas) .kt-feedback-form button { width: auto; font-size: inherit; }
+body:has(.atlas) .kt-feedback-form input, body:has(.atlas) .kt-feedback-form p { margin-block: 0; }

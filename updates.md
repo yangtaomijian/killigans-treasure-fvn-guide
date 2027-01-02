@@ -59,6 +59,10 @@ include-after-body:
 
 ## 讨论区 {#discussion-updates .update-group}
 
+### <time datetime="2027-01-02">2027 年 1 月 2 日</time> {#private-feedback-location}
+
+- 在人物志和世界志的目录里选择「私下反馈」时，表单会附上当前章节的链接。发送前可以移除位置。在大陆地图上也可以反馈选中地点的问题。
+
 ### <time datetime="2026-12-30">2026 年 12 月 30 日</time> {#discussion-source}
 
 - 新增 10 枚**角色徽章**，配色可以自己选。发留言或回复时，选中的像素头像和角色名会显示在昵称旁。

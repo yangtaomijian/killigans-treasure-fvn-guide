@@ -80,24 +80,3 @@ if (performance.getEntriesByType('navigation')[0]?.type === 'back_forward' &&
 </script>
 </head>""")
     return text
-
-
-def paragraph_form(js):
-    """Add paragraph drafts to the existing form without changing the report target."""
-    def replace(source, before, after):
-        if source.count(before) != 1:
-            raise ValueError('Unexpected feedback form layout')
-        return source.replace(before, after)
-
-    attach = """  const place13=window.guideFeedback13?.({dialog,form,trigger,context,busy:()=>sending,
-    open:info=>openDialog('feedback','',trigger,info)});
-"""
-    js = replace(js, '  function openDialog(mode, commentId, opener) {',
-                 attach + '  function openDialog(mode, commentId, opener, info) {')
-    js = replace(js, "    const key = mode === 'report' ? 'report:' + commentId : 'feedback';",
-                 """    const key = mode === 'report' ? 'report:' + commentId : info ? 'paragraph:'+info.id : 'feedback';
-    place13?.begin(info,mode==='report');""")
-    js = replace(js, 'points(location.hash)', "points(active.mode==='report'?location.hash:place13?.hash()||'')")
-    js = replace(js, 'pageHash: location.hash,', "pageHash: active.mode==='report'?location.hash:place13?.hash()||'',")
-    js = replace(js, 'drafts.delete(active.key);', 'drafts.delete(active.key);place13?.clear();')
-    return replace(js, '    dialog.showModal();', '    dialog.showModal();dialog.scrollTop=0;')

@@ -1,4 +1,4 @@
-/* Staging Feedback and Report share one native modal dialog. */
+/* Private feedback and Report share one native modal dialog. */
 html.kt-feedback-open,
 body.kt-feedback-open { overflow: hidden; }
 .kt-feedback-slot:not(:disabled) { opacity: 1; cursor: pointer; color: var(--kt-link); }
@@ -27,17 +27,11 @@ body.kt-feedback-open { overflow: hidden; }
 .kt-feedback-header { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
 .kt-feedback-header h2 { margin: 0; color: var(--kt-heading); font-size: 1.5rem; }
 .kt-feedback-close {
-  flex: none;
-  min-height: 2.75rem;
-  padding: .45rem .7rem;
-  border: 1px solid var(--kt-border-strong);
-  border-radius: var(--kt-radius-sm);
-  background: var(--kt-surface);
-  color: var(--kt-link);
-  font: inherit;
-  cursor: pointer;
+  flex: none; width: 44px; height: 44px; padding: 0; border: 0;
+  border-radius: 50%; background: transparent; cursor: pointer;
+  color: var(--kt-text-muted); font: 26px/1 system-ui, sans-serif;
 }
-.kt-feedback-intro { margin: .75rem 0 1rem; color: var(--kt-text-muted); line-height: 1.6; }
+.kt-feedback-intro { margin: .15rem 0 1rem; color: var(--kt-text-muted); line-height: 1.6; }
 .kt-feedback-status:not(:empty) { margin: 0 0 .75rem; line-height: 1.5; }
 .kt-feedback-status:empty { display: none; }
 .kt-feedback-form { display: grid; gap: .85rem; min-width: 0; }
@@ -61,7 +55,7 @@ body.kt-feedback-open { overflow: hidden; }
 .kt-feedback-field-error { margin: 0; color: var(--kt-link); font-size: .84rem; }
 .kt-feedback-field-error:empty { display: none; }
 .kt-feedback-turnstile { min-width: 0; min-height: 65px; overflow: hidden; }
-.kt-feedback-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.kt-feedback-actions { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: .55rem; }
 .kt-feedback-action {
   min-height: 2.75rem;
   padding: .55rem .85rem;
@@ -104,4 +98,50 @@ body.kt-feedback-open { overflow: hidden; }
     max-height: calc(100dvh - 1rem);
     padding: 1rem;
   }
+}
+
+dialog.kt-feedback-dialog {
+  font: max(16px, 1rem)/1.5 system-ui, sans-serif;
+  overscroll-behavior: contain;
+  bottom: auto;
+  margin-block: 0;
+  top: calc(var(--visible-top, 0px) + var(--visible-height, 100dvh) / 2);
+  transform: translateY(-50%);
+  max-height: calc(var(--visible-height, 100dvh) - 1rem);
+  border-radius: 16px;
+}
+.kt-feedback-dialog .kt-feedback-header h2 {
+  border: 0; padding: 0; margin: 0; font: 680 1.42em/1.35 system-ui, sans-serif;
+}
+.kt-feedback-dialog .kt-feedback-intro { margin: .15rem 0 1rem; font-size: .93em; }
+.kt-feedback-caption { display: flex; align-items: baseline; justify-content: space-between; gap: .5em; }
+.kt-feedback-count { color: var(--kt-text-muted); font-size: .84em; font-variant-numeric: tabular-nums; }
+.kt-feedback-count.over { font-weight: 700; color: var(--kt-link); }
+.kt-feedback-form { grid-template-columns: minmax(0, 1fr); }
+.kt-feedback-form .kt-feedback-input {
+  min-height: 44px; padding: .55em .7em; font-size: 1em; line-height: 1.5; border-radius: 8px;
+}
+.kt-feedback-form textarea.kt-feedback-input { min-height: 6em; }
+.kt-feedback-form .kt-feedback-actions { justify-content: flex-end; display: flex; gap: .6em; }
+.kt-feedback-form .kt-feedback-action { min-height: 44px; border-radius: 9px; padding: .55em 1.2em; }
+.kt-feedback-form .kt-feedback-submit {
+  color: var(--kt-bg); background: var(--kt-link); border-color: transparent; font-weight: 650;
+}
+.kt-feedback-form .kt-feedback-submit:enabled:hover { filter: brightness(1.1); }
+.kt-feedback-form select.kt-feedback-input {
+  -webkit-appearance: none; appearance: none; height: 2.8em; padding-right: 2.2em;
+  background-image: linear-gradient(45deg, transparent 50%, currentColor 50%),
+                    linear-gradient(135deg, currentColor 50%, transparent 50%);
+  background-position: right 1.14em center, right .8em center;
+  background-size: .35em .35em; background-repeat: no-repeat;
+}
+.kt-feedback-form textarea::placeholder { color: inherit; opacity: .68; }
+.kt-feedback-turnstile:empty { min-height: 0; }
+@media (max-width: 540px), (max-height: 700px) {
+  dialog.kt-feedback-dialog { padding: .8rem 1rem 1rem; }
+  .kt-feedback-dialog .kt-feedback-intro { margin-bottom: .7em; }
+  .kt-feedback-dialog .kt-feedback-form { gap: .65em; }
+  .kt-feedback-actions button { flex: 1 1 auto; }
+  .kt-feedback-form .kt-feedback-action { padding-inline: .55em; }
+  .kt-feedback-form textarea.kt-feedback-input { height: 6.5em; }
 }

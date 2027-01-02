@@ -13,11 +13,18 @@
 
   const en = context.locale === 'en';
   const words = en ? {
-    feedback: 'Feedback', privateFeedback: 'Private feedback', report: 'Report comment',
-    feedbackIntro: "Spot an error or find something confusing? Send me a private message here. It won’t appear in the discussion.",
+    privateFeedback: 'Private feedback', report: 'Report comment',
+    feedbackIntro: 'Your message goes directly to me and won’t appear in the discussion.',
+    unknown: 'Delivery couldn’t be confirmed. Your message is still here. Sending it again may create a duplicate.',
+    hints: {
+      wrong: 'Which detail looks wrong? Include the game version or route if it matters.',
+      unclear: 'Which part was hard to follow?', help: 'Where are you stuck? What have you tried?',
+      ui: 'What did you do, and what happened? Include your device and browser if relevant.',
+      suggestion: 'What would make the guide more useful?', other: 'What would you like to tell me?',
+    },
     reportIntro: 'What’s wrong with this comment? Only the maintainer will see your report.',
     type: 'Type', message: 'Message', reason: 'Reason', contact: 'Contact (optional)',
-    contactHelp: 'Only used if I need to follow up on this feedback.',
+    contactHelp: 'I’ll only use this if I need to follow up.',
     reportContactHelp: 'Only used if I need to follow up on this report.',
     sendFeedback: 'Send feedback', sendReport: 'Send report',
     cancel: 'Cancel', close: 'Close', sending: 'Sending…',
@@ -36,16 +43,22 @@
     reportFailed: 'Couldn’t send the report. Your message is still here — please try again.',
     verifyRetry: 'Try verification again',
     categories: [
-      ['wrong', 'Possible error'], ['unclear', "I don't understand this part"],
-      ['help', 'I need help'], ['ui', 'Website issue'],
-      ['suggestion', 'Suggestion'], ['other', 'Other'],
+      ['wrong', 'Incorrect information'], ['unclear', 'Unclear wording'], ['help', 'Gameplay help'],
+      ['ui', 'Website issue'], ['suggestion', 'Suggestion'], ['other', 'Other'],
     ],
   } : {
-    feedback: '反馈', privateFeedback: '私下反馈', report: '举报评论',
-    feedbackIntro: '攻略有误、哪里没说清楚，或网站用起来不方便，都可以私下告诉我。反馈不会显示在讨论区。',
+    privateFeedback: '私下反馈', report: '举报评论',
+    feedbackIntro: '反馈会直接发给我，不会显示在讨论区。',
+    unknown: '暂时无法确认是否送达。内容已保留，重新发送可能会重复提交。',
+    hints: {
+      wrong: '请指出哪里有误，必要时可注明游戏版本或路线。',
+      unclear: '请指出哪段说明不够清楚。', help: '请写下卡住的步骤和试过的方法。',
+      ui: '请描述操作步骤和遇到的问题，方便的话也请注明设备和浏览器。',
+      suggestion: '你希望攻略站增加或改进哪些内容？', other: '请在这里填写反馈内容。',
+    },
     reportIntro: '请告诉我这条评论有什么问题。举报内容只会私下发送给维护者。',
     type: '类型', message: '内容', reason: '原因', contact: '联系方式（可选）',
-    contactHelp: '仅在需要进一步确认反馈时使用。',
+    contactHelp: '只在需要核对细节时联系你。',
     reportContactHelp: '仅在需要进一步确认举报时使用。',
     sendFeedback: '发送反馈', sendReport: '提交举报',
     cancel: '取消', close: '关闭', sending: '正在发送…',
@@ -64,9 +77,8 @@
     reportFailed: '举报未能发送。内容仍然保留，请重试。',
     verifyRetry: '重试验证',
     categories: [
-      ['wrong', '内容可能有误'], ['unclear', '这部分我没看懂'],
-      ['help', '我需要帮助'], ['ui', '网站使用问题'],
-      ['suggestion', '建议'], ['other', '其他'],
+      ['wrong', '内容有误'], ['unclear', '表述不清'], ['help', '攻略求助'],
+      ['ui', '网站使用问题'], ['suggestion', '改进建议'], ['other', '其他'],
     ],
   };
   const make = (tag, className, value) => {
@@ -87,8 +99,9 @@
 
   const dialog = make('dialog', 'kt-feedback-dialog');
   dialog.setAttribute('aria-labelledby', 'kt-feedback-title');
-  const title = make('h2', '', words.feedback); title.id = 'kt-feedback-title';
-  const close = make('button', 'kt-feedback-close', words.close); close.type = 'button';
+  const title = make('h2', '', words.privateFeedback); title.id = 'kt-feedback-title';
+  const close = make('button', 'kt-feedback-close', '×'); close.type = 'button';
+  close.setAttribute('aria-label', words.close);
   const header = make('div', 'kt-feedback-header'); header.append(title, close);
   const intro = make('p', 'kt-feedback-intro');
   const status = make('p', 'kt-feedback-status');
@@ -104,10 +117,21 @@
   const messageRow = make('div', 'kt-feedback-field');
   const messageLabel = make('label', '', words.message); messageLabel.htmlFor = 'kt-feedback-message';
   const message = make('textarea', 'kt-feedback-input');
-  message.id = 'kt-feedback-message'; message.rows = 6;
+  message.id = 'kt-feedback-message'; message.rows = 4;
   const messageError = make('p', 'kt-feedback-field-error'); messageError.id = 'kt-feedback-message-error';
   message.setAttribute('aria-describedby', messageError.id);
-  messageRow.append(messageLabel, message, messageError);
+  const count = make('span', 'kt-feedback-count');
+  const row = make('div', 'kt-feedback-caption');
+  row.append(messageLabel, count);
+  messageRow.append(row, message, messageError);
+  function refreshMessage() {
+    const length = points(message.value.trim());
+    count.textContent = length + ' / 2000';
+    count.classList.toggle('over', length > 2000);
+    message.placeholder = typeRow.hidden ? '' : words.hints[category.value] || '';
+  }
+  category.addEventListener('change', refreshMessage);
+  message.addEventListener('input', refreshMessage);
   const contactRow = make('div', 'kt-feedback-field');
   const contactLabel = make('label', '', words.contact); contactLabel.htmlFor = 'kt-feedback-contact';
   const contact = make('input', 'kt-feedback-input');
@@ -125,10 +149,19 @@
   const submit = make('button', 'kt-feedback-action kt-feedback-submit', words.sendFeedback);
   submit.type = 'submit'; submit.disabled = true;
   const cancel = make('button', 'kt-feedback-action', words.cancel); cancel.type = 'button';
-  const actions = make('div', 'kt-feedback-actions'); actions.append(submit, cancel);
+  const actions = make('div', 'kt-feedback-actions'); actions.append(cancel, submit);
   form.append(typeRow, messageRow, contactRow, honeypot, verifySlot, verifyRetry, actions);
   dialog.append(header, intro, status, form);
   document.body.append(dialog);
+  // Keep the focused field reachable when a phone keyboard covers the bottom.
+  function fitKeyboard(event) {
+    if (!dialog.open || !window.visualViewport) return;
+    const view = window.visualViewport;
+    dialog.style.setProperty('--visible-height', view.height + 'px');
+    dialog.style.setProperty('--visible-top', view.offsetTop + 'px');
+    if (event?.type === 'resize' && dialog.contains(document.activeElement))
+      document.activeElement.scrollIntoView({ block: 'nearest' });
+  }
 
   function saveDraft() {
     if (active && !succeeded) drafts.set(active.key, {
@@ -178,6 +211,7 @@
     if (!dialog.open || !active || succeeded) return;
     const current = generation;
     status.textContent = text;
+    if (text !== words.verifyWait) dialog.scrollTop = 0;
     verifyRetry.hidden = true;
     try {
       const turnstile = await ensureTurnstile();
@@ -185,7 +219,8 @@
       widgetId = turnstile.render(verifySlot, {
         sitekey: transport.turnstileSitekey,
         action: active.mode === 'report' ? 'report_comment' : 'feedback_send',
-        theme: 'auto', size: matchMedia('(max-width: 370px)').matches ? 'compact' : 'flexible',
+        theme: getComputedStyle(dialog).colorScheme === 'dark' ? 'dark' : 'auto',
+        size: verifySlot.clientWidth < 300 ? 'compact' : 'flexible',
         'response-field': false,
         callback(value) {
           if (current !== generation || sending) return;
@@ -195,25 +230,27 @@
         },
         'error-callback'() {
           queueMicrotask(() => {
-            if (current !== generation) return;
+            if (current !== generation || sending) return;
             clearWidget(); status.textContent = words.verifyLoad; verifyRetry.hidden = false;
           });
           return true;
         },
         'expired-callback'() {
-          if (current === generation) renderChallenge();
+          if (current === generation && !sending) renderChallenge(status.textContent || words.verifyWait);
         },
         'timeout-callback'() {
-          if (current === generation) renderChallenge();
+          if (current === generation && !sending) renderChallenge(status.textContent || words.verifyWait);
         },
       });
     } catch {
-      if (current !== generation) return;
+      if (current !== generation || sending) return;
       clearWidget(); status.textContent = words.verifyLoad; verifyRetry.hidden = false;
     }
   }
   function closeDialog() {
     if (!dialog.open || sending) return;
+    window.visualViewport?.removeEventListener('resize', fitKeyboard);
+    window.visualViewport?.removeEventListener('scroll', fitKeyboard);
     saveDraft();
     const opener = active?.opener;
     active = null;
@@ -223,10 +260,13 @@
     document.body.classList.remove('kt-feedback-open');
     if (opener?.isConnected && !opener.hidden) opener.focus({ preventScroll: true });
   }
-  function openDialog(mode, commentId, opener) {
+  const place = window.guideFeedback13?.({ dialog, form, trigger, context, busy: () => sending,
+    open:info=>openDialog('feedback', '', info?.opener || trigger, info)});
+  function openDialog(mode, commentId, opener, info) {
     if (sending || !opener?.isConnected) return;
     if (dialog.open) closeDialog();
-    const key = mode === 'report' ? 'report:' + commentId : 'feedback';
+    const key = mode === 'report' ? 'report:' + commentId : info ? 'paragraph:'+info.id : 'feedback';
+    place?.begin(info, mode === 'report');
     active = { mode, commentId, key, opener };
     succeeded = false;
     const draft = drafts.get(key);
@@ -235,7 +275,7 @@
     contact.value = draft?.contact ?? '';
     honeypot.value = '';
     clearErrors();
-    title.textContent = mode === 'report' ? words.report : words.feedback;
+    title.textContent = mode === 'report' ? words.report : words.privateFeedback;
     intro.textContent = mode === 'report' ? words.reportIntro : words.feedbackIntro;
     typeRow.hidden = mode === 'report';
     messageLabel.textContent = mode === 'report' ? words.reason : words.message;
@@ -243,11 +283,20 @@
     submit.textContent = mode === 'report' ? words.sendReport : words.sendFeedback;
     form.hidden = false;
     status.textContent = '';
+    refreshMessage();
     dialog.showModal();
+    dialog.scrollTop = 0;
+    fitKeyboard();
+    window.visualViewport?.addEventListener('resize', fitKeyboard);
+    window.visualViewport?.addEventListener('scroll', fitKeyboard);
     document.documentElement.classList.add('kt-feedback-open');
     document.body.classList.add('kt-feedback-open');
     (mode === 'report' ? message : category).focus({ preventScroll: true });
     renderChallenge();
+  }
+  function feedbackHash() {
+    if (active.mode === 'report' || !place) return location.hash;
+    return place.hash() || '';
   }
   function validate() {
     clearErrors();
@@ -257,7 +306,7 @@
     if (points(body) < 3) { fieldError(message, messageError, words.messageShort); valid = false; }
     else if (points(body) > 2000) { fieldError(message, messageError, words.messageLong); valid = false; }
     if (points(replyTo) > 200) { fieldError(contact, contactError, words.contactLong); valid = false; }
-    if (points(location.hash) > 256) { status.textContent = words.badHash; valid = false; }
+    if (points(feedbackHash()) > 256) { status.textContent = words.badHash; valid = false; }
     if (active.mode === 'feedback' && !words.categories.some(([value]) => value === category.value)) valid = false;
     if (!valid) (message.hasAttribute('aria-invalid') ? message : contact).focus();
     return valid;
@@ -265,6 +314,7 @@
   function failureText(error) {
     if (error?.code === 'RATE_LIMITED') return active.mode === 'report' ? words.reportRateLimited : words.rateLimited;
     if (error?.code === 'VERIFICATION_FAILED') return words.verifyFailed;
+    if (error?.outcomeUnknown !== false) return words.unknown;
     return active.mode === 'report' ? words.reportFailed : words.feedbackFailed;
   }
   form.addEventListener('submit', async event => {
@@ -273,12 +323,14 @@
     if (!token) { status.textContent = words.verifyWait; return; }
     const usedToken = token;
     token = null;
-    sending = true; updateSubmit(); close.disabled = true; cancel.disabled = true;
+    sending = true; updateSubmit();
+    const controls = [close, cancel, message, contact, category];
+    controls.forEach(node => { node.disabled = true; });
     status.textContent = words.sending;
     const payload = {
       category: active.mode === 'report' ? 'report' : category.value,
       message: message.value, contact: contact.value, guideVersion: context.guideVersion,
-      locale: context.locale, pagePath: location.pathname, pageHash: location.hash,
+      locale: context.locale, pagePath: location.pathname, pageHash: feedbackHash(),
       viewportClass: innerWidth < 768 ? 'mobile' : 'desktop',
       relatedCommentId: active.mode === 'report' ? active.commentId : '',
       turnstileToken: usedToken, honeypot: honeypot.value,
@@ -287,16 +339,19 @@
       const response = await transport.sendFeedback(payload);
       if (response?.httpStatus !== 202) throw Error('FEEDBACK_SEND_FAILED');
       drafts.delete(active.key);
+      place?.clear();
       succeeded = true;
       clearWidget();
       form.hidden = true;
       status.textContent = active.mode === 'report' ? words.reportSuccess : words.feedbackSuccess;
-      close.focus({ preventScroll: true });
     } catch (error) {
       saveDraft();
       renderChallenge(failureText(error));
     } finally {
-      sending = false; close.disabled = false; cancel.disabled = false; updateSubmit();
+      sending = false;
+      controls.forEach(node => { node.disabled = false; });
+      if (succeeded) close.focus({ preventScroll: true });
+      updateSubmit();
     }
   });
   close.addEventListener('click', closeDialog);
@@ -309,7 +364,7 @@
   trigger.disabled = false;
   trigger.removeAttribute('title');
   trigger.textContent = words.privateFeedback;
-  trigger.addEventListener('click', () => openDialog('feedback', '', trigger));
+  trigger.addEventListener('click', () => openDialog('feedback', '', trigger, window.folioLocation?.(trigger)));
   window.__ktFeedbackDialog = Object.freeze({
     openReport(commentId, opener) {
       if (typeof commentId === 'string' && commentId) openDialog('report', commentId, opener);
